@@ -1,5 +1,5 @@
 /*  GNU SED, a batch stream editor.
-    Copyright (C) 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1998
+    Copyright (C) 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1998, 1999
     Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
@@ -16,9 +16,8 @@
     along with this program; if not, write to the Free Software
     Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA. */
 
-#undef EXPERIMENTAL_DASH_N_OPTIMIZATION	/*don't use -- is buggy*/
+#undef EXPERIMENTAL_DASH_N_OPTIMIZATION	/*don't use -- is very buggy*/
 #define INITIAL_BUFFER_SIZE	50
-#define LCMD_OUT_LINE_LEN	70
 #define FREAD_BUFFER_SIZE	8192
 
 #include "config.h"
@@ -38,7 +37,7 @@ extern int errno;
 
 #ifdef __GNUC__
 # if __GNUC__ > 2 || (__GNUC__ == 2 && __GNUC_MINOR__-0 >= 7)
-  /* silence warning about unused parameter even for "gcc -W -Wunused" */
+   /* silence warning about unused parameter even for "gcc -W -Wunused" */
 #  define UNUSED	__attribute__((unused))
 # endif
 #endif
@@ -53,7 +52,7 @@ extern int errno;
 # endif
 #else
 # include <string.h>
-#endif /* HAVE_STRING_H */
+#endif /*HAVE_STRING_H*/
 
 #ifdef HAVE_STDLIB_H
 # include <stdlib.h>
@@ -62,28 +61,24 @@ extern int errno;
 #ifdef HAVE_SYS_TYPES_H
 # include <sys/types.h>
 #endif
+
 #include "regex-sed.h"
 #include "basicdefs.h"
 #include "utils.h"
 #include "sed.h"
 
-#ifdef BOOTSTRAP
-# ifdef memchr
-#  undef memchr
-# endif
-# define memchr bootstrap_memchr
-static VOID *bootstrap_memchr P_((const VOID *s, int c, size_t n));
-#endif /*BOOTSTRAP*/
+/* If set, buffer input as minimally as practical,
+   and fflush(stdout) more often. */
+extern flagT force_unbuffered;
 
-#ifndef HAVE_REGNEXEC
-# define regnexec(x,t,l,r,n,f)	regexec(x,t,r,n,f)
-#endif
-
-/* If set, don't write out the line unless explicitly told to */
+/* If set, don't write out the line unless explicitly told to. */
 extern flagT no_default_output;
 
 /* Do we need to be pedantically POSIX compliant? */
 extern flagT POSIXLY_CORRECT;
+
+/* How long should the `l' command's output line be? */
+extern countT lcmd_out_line_len;
 
 
 /* Sed operates a line at a time. */
@@ -111,7 +106,7 @@ struct input {
 			   When *file_list is NULL we are
 			   currently processing the last file. */
   countT bad_count;	/* count of files we failed to open */
-  countT line_number;	/* Current input line number (over all files) */
+  countT line_number;	/* current input line number (over all files) */
 
   flagT (*read_fn) P_((struct input *));	/* read one line */
   /* If fp is NULL, read_fn better not be one which uses fp;
@@ -122,164 +117,155 @@ struct input {
   const char *cur;	/* only valid if base is non-NULL */
   size_t length;	/* only valid if base is non-NULL */
   size_t left;		/* only valid if base is non-NULL */
-#ifdef HAVE_ISATTY
-  flagT is_tty;		/* only valid if base is NULL */
-#endif
+  flagT no_buffering;	/* only valid if base is NULL */
 };
 
-static void resize_line P_((struct line *lb, size_t len));
-static void open_next_file P_((const char *name, struct input *input));
-static void closedown P_((struct input *input));
-static flagT read_always_fail P_((struct input *input));
-static flagT read_mem_line P_((struct input *input));
-static size_t slow_getline P_((char *buf, size_t buflen, FILE *in));
-static flagT read_file_line P_((struct input *input));
-static flagT read_pattern_space P_((struct input *input, flagT append));
-static flagT last_file_with_data_p P_((struct input *input));
-static flagT test_dollar_EOF P_((struct input *input));
-static flagT match_an_address_p P_((struct addr *, struct input *, flagT));
-static flagT match_address_p P_((struct sed_cmd *cmd, struct input *input));
-static void do_list P_((void));
-static void do_subst P_((struct subst *subst));
-static flagT execute_program P_((struct vector *, struct input *input));
-static void output_line
-		P_((const char *text, size_t length, flagT nl, FILE *fp));
-static void line_init P_((struct line *buf, size_t initial_size));
-static void line_copy P_((struct line *from, struct line *to));
-static void str_append P_((struct line *to, const char *string, size_t length));
-static void nul_append P_((struct line *dest));
-static void line_append P_((struct line *from, struct line *to));
-static void dump_append_queue P_((void));
-static struct append_queue *next_append_slot P_((void));
 
-#ifdef EXPERIMENTAL_DASH_N_OPTIMIZATION
-static countT count_branches P_((struct vector *));
-static struct sed_cmd *shrink_program
-		P_((struct vector *vec, struct sed_cmd *cur_cmd, countT*n));
-
-/* Used to attempt a simple-minded optimization. */
-static countT branches_in_top_level;
-#endif /*EXPERIMENTAL_DASH_N_OPTIMIZATION*/
-
-
-/* Have we done any replacements lately?  This is used by the 't' command. */
+/* Have we done any replacements lately?  This is used by the `t' command. */
 static flagT replaced = 0;
 
-/* The 'current' input line. */
+/* The `current' input line. */
 static struct line line;
 
 /* An input line that's been stored by later use by the program */
 static struct line hold;
 
-/* The buffered input look-ahead. */
+/* The buffered input look-ahead.  The only field that should be
+   used outside of read_mem_line() or line_init() is buffer.length. */
 static struct line buffer;
 
 static struct append_queue *append_head = NULL;
 static struct append_queue *append_tail = NULL;
 
 
-/* Apply the compiled script to all the named files. */
-countT
-process_files(the_program, argv)
-  struct vector *the_program;
-  char **argv;
+#ifdef BOOTSTRAP
+/* We can't be sure that the system we're boostrapping on has
+   memchr(), and ../lib/memchr.c requires configuration knowledge
+   about how many bits are in a `long'.  This implementation
+   is far from ideal, but it should get us up-and-limping well
+   enough to run the configure script, which is all that matters.
+*/
+# ifdef memchr
+#  undef memchr
+# endif
+# define memchr bootstrap_memchr
+
+static VOID *bootstrap_memchr P_((const VOID *s, int c, size_t n));
+static VOID *
+bootstrap_memchr(s, c, n)
+  const VOID *s;
+  int c;
+  size_t n;
 {
-  static char dash[] = "-";
-  static char *stdin_argv[2] = { dash, NULL };
-  struct input input;
+  char *p;
 
-#ifdef EXPERIMENTAL_DASH_N_OPTIMIZATION
-  branches_in_top_level = count_branches(the_program);
-#endif /*EXPERIMENTAL_DASH_N_OPTIMIZATION*/
-  input.file_list = stdin_argv;
-  if (argv && *argv)
-    input.file_list = argv;
-  input.bad_count = 0;
-  input.line_number = 0;
-  input.read_fn = read_always_fail;
-  input.fp = NULL;
-
-  line_init(&line, INITIAL_BUFFER_SIZE);
-  line_init(&hold, INITIAL_BUFFER_SIZE);
-  line_init(&buffer, FREAD_BUFFER_SIZE);
-
-  while (read_pattern_space(&input, 0))
-    {
-      flagT quit = execute_program(the_program, &input);
-      if (!no_default_output)
-	output_line(line.text, line.length, line.chomped, stdout);
-      if (quit)
-	break;
-    }
-  closedown(&input);
-  return input.bad_count;
+  for (p=(char *)s; n-- > 0; ++p)
+    if (*p == c)
+      return p;
+  return CAST(VOID *)0;
 }
+#endif /*BOOTSTRAP*/
 
 /* increase a struct line's length, making some attempt at
    keeping realloc() calls under control by padding for future growth.  */
+static void resize_line P_((struct line *, size_t));
 static void
 resize_line(lb, len)
   struct line *lb;
   size_t len;
 {
   lb->alloc *= 2;
-  if (lb->alloc - lb->length < len)
-    lb->alloc = lb->length + len;
+  if (lb->alloc < len)
+    lb->alloc = len;
+  if (lb->alloc < INITIAL_BUFFER_SIZE)
+    lb->alloc = INITIAL_BUFFER_SIZE;
   lb->text = REALLOC(lb->text, lb->alloc, char);
 }
 
-/* Initialize a struct input for the named file. */
+/* Append `length' bytes from `string' to the line `to'. */
+static void str_append P_((struct line *, const char *, size_t));
 static void
-open_next_file(name, input)
-  const char *name;
-  struct input *input;
+str_append(to, string, length)
+  struct line *to;
+  const char *string;
+  size_t length;
 {
-  input->base = NULL;
-  buffer.length = 0;
+  size_t new_length = to->length + length;
 
-  if (name[0] == '-' && name[1] == '\0')
-    {
-      clearerr(stdin);	/* clear any stale EOF indication */
-      input->fp = stdin;
-    }
-  else if ( ! (input->fp = fopen(name, "r")) )
-    {
-      const char *ptr = strerror(errno);
-      fprintf(stderr, "%s: can't read %s: %s\n", myname, name, ptr);
-      input->read_fn = read_always_fail; /* a redundancy */
-      ++input->bad_count;
-      return;
-    }
-
-  input->read_fn = read_file_line;
-  if (map_file(input->fp, &input->base, &input->length))
-    {
-      input->cur = VCAST(char *)input->base;
-      input->left = input->length;
-      input->read_fn = read_mem_line;
-    }
-#ifdef HAVE_ISATTY
-  else
-    input->is_tty = isatty(fileno(input->fp));
-#endif
+  if (to->alloc < new_length)
+    resize_line(to, new_length);
+  MEMCPY(to->text + to->length, string, length);
+  to->length = new_length;
 }
 
-/* Clean up an input stream that we are done with. */
+/* initialize a "struct line" buffer */
+static void line_init P_((struct line *, size_t initial_size));
 static void
-closedown(input)
-  struct input *input;
+line_init(buf, initial_size)
+  struct line *buf;
+  size_t initial_size;
 {
-  input->read_fn = read_always_fail;
-  if (!input->fp)
-    return;
-  if (input->base)
-    unmap_file(input->base, input->length);
-  if (input->fp != stdin) /* stdin can be reused on tty and tape devices */
-    ck_fclose(input->fp);
-  input->fp = NULL;
+  buf->text = MALLOC(initial_size, char);
+  buf->active = NULL;
+  buf->alloc = initial_size;
+  buf->length = 0;
+  buf->chomped = 1;
 }
 
+/* Copy the contents of the line `from' into the line `to'.
+   This destroys the old contents of `to'. */
+static void line_copy P_((struct line *from, struct line *to));
+static void
+line_copy(from, to)
+  struct line *from;
+  struct line *to;
+{
+  if (to->alloc < from->length)
+    {
+      to->alloc *= 2;
+      if (to->alloc < from->length)
+	to->alloc = from->length;
+      if (to->alloc < INITIAL_BUFFER_SIZE)
+	to->alloc = INITIAL_BUFFER_SIZE;
+      /* Use FREE()+MALLOC() instead of REALLOC() to
+	 avoid unnecessary copying of old text. */
+      FREE(to->text);
+      to->text = MALLOC(to->alloc, char);
+    }
+  MEMCPY(to->text, from->text, from->length);
+  to->length = from->length;
+  to->chomped = from->chomped;
+}
+
+/* Append the contents of the line `from' to the line `to'. */
+static void line_append P_((struct line *from, struct line *to));
+static void
+line_append(from, to)
+  struct line *from;
+  struct line *to;
+{
+  str_append(to, "\n", 1);
+  str_append(to, from->text, from->length);
+  to->chomped = from->chomped;
+}
+
+/* Exchange the contents of two "struct line" buffers. */
+static void line_exchange P_((struct line *, struct line *));
+static void
+line_exchange(a, b)
+  struct line *a;
+  struct line *b;
+{
+  struct line t;
+
+  MEMCPY(&t,  a, sizeof(struct line));
+  MEMCPY( a,  b, sizeof(struct line));
+  MEMCPY( b, &t, sizeof(struct line));
+}
+
+
 /* dummy function to simplify read_pattern_space() */
+static flagT read_always_fail P_((struct input *));
 static flagT
 read_always_fail(input)
   struct input *input UNUSED;
@@ -288,6 +274,7 @@ read_always_fail(input)
 }
 
 /* The quick-and-easy mmap()'d case... */
+static flagT read_mem_line P_((struct input *));
 static flagT
 read_mem_line(input)
   struct input *input;
@@ -299,7 +286,6 @@ read_mem_line(input)
     {
       /* common case */
       l = e++ - input->cur;
-      line.chomped = 1;
     }
   else
     {
@@ -309,25 +295,22 @@ read_mem_line(input)
 	 savings is trivial.  I'm doing it anyway. */
       if (input->left == 0)
 	return 0;
-      e = input->cur + input->left;
       l = input->left;
-      if (*input->file_list || POSIXLY_CORRECT)
-	line.chomped = 1;
+      e = input->cur + l;
+      if (!*input->file_list && !POSIXLY_CORRECT)
+	line.chomped = 0;
     }
 
-  if (line.alloc - line.length < l)
-    resize_line(&line, l);
-  memcpy(line.text + line.length, input->cur, l);
-  line.length += l;
+  str_append(&line, input->cur, l);
   input->left -= e - input->cur;
   input->cur = e;
   return 1;
 }
 
-#ifdef HAVE_ISATTY
 /* fgets() doesn't let us handle NULs and fread() buffers too much
- * for interactive use.
+ * for interactive (or other unbuffered) uses.
  */
+static size_t slow_getline P_((char *buf, size_t buflen, FILE *));
 static size_t
 slow_getline(buf, buflen, in)
   char *buf;
@@ -345,11 +328,11 @@ slow_getline(buf, buflen, in)
 	break;
     }
   if (ferror(in))
-    panic("input read error: %s", strerror(errno));
+    panic(_("input read error: %s"), strerror(errno));
   return resultlen;
 }
-#endif /*HAVE_ISATTY*/
 
+static flagT read_file_line P_((struct input *));
 static flagT
 read_file_line(input)
   struct input *input;
@@ -358,66 +341,203 @@ read_file_line(input)
   size_t blen;
   size_t initial_length = line.length;
 
-  if (!buffer.active)
-    buffer.active = buffer.text;
+  if (buffer.alloc == 0)
+    {
+      FREE(buffer.text);
+      line_init(&buffer, FREAD_BUFFER_SIZE);
+      buffer.active = buffer.text;
+    }
   while (!(b = memchr(buffer.active, '\n', buffer.length)))
     {
-      if (line.alloc-line.length < buffer.length)
-	resize_line(&line, buffer.length);
-      memcpy(line.text+line.length, buffer.active, buffer.length);
-      line.length += buffer.length;
+      str_append(&line, buffer.active, buffer.length);
       buffer.length = 0;
       if (!feof(input->fp))
 	{
-#ifdef HAVE_ISATTY
-	  if (input->is_tty)
+	  if (input->no_buffering)
 	    buffer.length = slow_getline(buffer.text, buffer.alloc, input->fp);
 	  else
-#endif
 	    buffer.length = ck_fread(buffer.text, 1, buffer.alloc, input->fp);
 	}
 
       if (buffer.length == 0)
 	{
-	  if (*input->file_list || POSIXLY_CORRECT)
-	    line.chomped = 1;
+	  if (!*input->file_list && !POSIXLY_CORRECT)
+	    line.chomped = 0;
 	  /* Did we hit EOF without reading anything?  If so, try
 	     the next file; otherwise just go with what we did get. */
-	  return (line.length > initial_length);
+	  return (initial_length < line.length);
 	}
       buffer.active = buffer.text;
     }
 
   blen = b - buffer.active;
-  if (line.alloc-line.length < blen)
-    resize_line(&line, blen);
-  memcpy(line.text+line.length, buffer.active, blen);
-  line.length += blen;
+  str_append(&line, buffer.active, blen);
   ++blen;
-  line.chomped = 1;
   buffer.active += blen;
   buffer.length -= blen;
   return 1;
 }
 
+
+static void output_line P_((const char *, size_t, flagT, FILE *));
+static void
+output_line(text, length, nl, fp)
+  const char *text;
+  size_t length;
+  flagT nl;
+  FILE *fp;
+{
+  if (length)
+    ck_fwrite(text, 1, length, fp);
+  if (nl)
+    ck_fwrite("\n", 1, 1, fp);
+  if (fp != stdout || force_unbuffered)
+    ck_fflush(fp);
+}
+
+static struct append_queue *next_append_slot P_((void));
+static struct append_queue *
+next_append_slot()
+{
+  struct append_queue *n = MALLOC(1, struct append_queue);
+
+  n->rfile = NULL;
+  n->text = NULL;
+  n->textlen = 0;
+  n->next = NULL;
+
+  if (append_tail)
+      append_tail->next = n;
+  else
+      append_head = n;
+  return append_tail = n;
+}
+
+static void release_append_queue P_((void));
+static void
+release_append_queue()
+{
+  struct append_queue *p, *q;
+
+  for (p=append_head; p; p=q)
+    {
+      q = p->next;
+      FREE(p);
+    }
+  append_head = append_tail = NULL;
+}
+
+static void dump_append_queue P_((void));
+static void
+dump_append_queue()
+{
+  struct append_queue *p;
+
+  for (p=append_head; p; p=p->next)
+    {
+      if (p->text)
+	  output_line(p->text, p->textlen, 0, stdout);
+      if (p->rfile)
+	{
+	  char buf[FREAD_BUFFER_SIZE];
+	  size_t cnt;
+	  FILE *fp;
+
+	  fp = fopen(p->rfile, "r");
+	  /* Not ck_fopen() because: "If _rfile_ does not exist or cannot be
+	     read, it shall be treated as if it were an empty file, causing
+	     no error condition."  IEEE Std 1003.2-1992 */
+	  if (fp)
+	    {
+	      while ((cnt = ck_fread(buf, 1, sizeof buf, fp)) > 0)
+		ck_fwrite(buf, 1, cnt, stdout);
+	      fclose(fp);
+	    }
+	}
+    }
+  release_append_queue();
+}
+
+
+/* Initialize a struct input for the named file. */
+static void open_next_file P_((const char *name, struct input *));
+static void
+open_next_file(name, input)
+  const char *name;
+  struct input *input;
+{
+  input->base = NULL;
+  buffer.length = 0;
+
+  if (name[0] == '-' && name[1] == '\0')
+    {
+      clearerr(stdin);	/* clear any stale EOF indication */
+      input->fp = stdin;
+    }
+  else if ( ! (input->fp = fopen(name, "r")) )
+    {
+      const char *ptr = strerror(errno);
+      fprintf(stderr, _("%s: can't read %s: %s\n"), myname, name, ptr);
+      input->read_fn = read_always_fail; /* a redundancy */
+      ++input->bad_count;
+      return;
+    }
+
+  input->read_fn = read_file_line;
+  if (force_unbuffered)
+    input->no_buffering = 1;
+  else if (map_file(input->fp, &input->base, &input->length))
+    {
+      input->cur = VCAST(char *)input->base;
+      input->left = input->length;
+      input->read_fn = read_mem_line;
+    }
+#ifdef HAVE_ISATTY
+  else
+    input->no_buffering = isatty(fileno(input->fp));
+#endif
+}
+
+
+/* Clean up an input stream that we are done with. */
+static void closedown P_((struct input *));
+static void
+closedown(input)
+  struct input *input;
+{
+  input->read_fn = read_always_fail;
+  if (!input->fp)
+    return;
+  if (input->base)
+    unmap_file(input->base, input->length);
+  if (input->fp != stdin) /* stdin can be reused on tty and tape devices */
+    ck_fclose(input->fp);
+  input->fp = NULL;
+}
+
 /* Read in the next line of input, and store it in the pattern space.
    Return zero if there is nothing left to input. */
+static flagT read_pattern_space P_((struct input *, flagT append));
 static flagT
 read_pattern_space(input, append)
   struct input *input;
   flagT append;
 {
-  dump_append_queue();
+  if (append_head) /* redundant test to optimize for common case */
+    dump_append_queue();
   replaced = 0;
-  line.chomped = 0;
   if (!append)
     line.length = 0;
+  line.chomped = 1;  /* default, until proved otherwise */
 
   while ( ! (*input->read_fn)(input) )
     {
       closedown(input);
       if (!*input->file_list)
-	return 0;
+	{
+	  line.chomped = 0;
+	  return 0;
+	}
       open_next_file(*input->file_list++, input);
     }
 
@@ -425,13 +545,12 @@ read_pattern_space(input, append)
   return 1;
 }
 
+
+static flagT last_file_with_data_p P_((struct input *));
 static flagT
 last_file_with_data_p(input)
   struct input *input;
 {
-  /*XXX reference implementation is equivalent to:
-      return !*input->file_list;
-   */
   for (;;)
     {
       int ch;
@@ -456,7 +575,8 @@ last_file_with_data_p(input)
     }
 }
 
-/* Determine if we match the '$' address.  */
+/* Determine if we match the `$' address. */
+static flagT test_dollar_EOF P_((struct input *));
 static flagT
 test_dollar_EOF(input)
   struct input *input;
@@ -477,60 +597,55 @@ test_dollar_EOF(input)
   return 0;
 }
 
-/* Append a NUL char after the end of DEST, without resizing DEST.
-   This is to permit the use of regexp routines which expect C strings
-   instead of counted strings.
- */
-static void
-nul_append(dest)
-  struct line *dest;
-{
-#ifndef HAVE_REGNEXEC
-  if (dest->alloc - dest->length < 1)
-    resize_line(dest, 1);
-  dest->text[dest->length] = '\0';
-#endif
-}
-
 /* Return non-zero if the current line matches the address
-   pointed to by 'addr'.  */
+   pointed to by `addr'. */
+static flagT match_an_address_p P_((struct addr *, struct input *));
 static flagT
-match_an_address_p(addr, input, is_addr2_p)
+match_an_address_p(addr, input)
   struct addr *addr;
   struct input *input;
-  flagT is_addr2_p;
 {
   switch (addr->addr_type)
     {
     case addr_is_null:
       return 1;
+
+    case addr_is_regex:
+      return match_regex(addr->addr_regex, line.text, line.length, 0, NULL);
+
     case addr_is_num:
-      if (is_addr2_p)
-	return (input->line_number >= addr->a.addr_number);
-      return (input->line_number == addr->a.addr_number);
-    case addr_is_mod:
-      if (addr->a.m.offset < addr->a.m.modulo)
-	return (input->line_number%addr->a.m.modulo == addr->a.m.offset);
-      /* offset >= modulo implies we have an extra initial skip */
-      if (input->line_number < addr->a.m.offset)
+      return (addr->addr_number == input->line_number);
+
+    case addr_is_num_mod:
+      if (addr->addr_number < addr->addr_step)
+	return (addr->addr_number == input->line_number%addr->addr_step);
+      /* addr_number >= step implies we have an extra initial skip */
+      if (input->line_number < addr->addr_number)
 	return 0;
       /* normalize */
-      addr->a.m.offset %= addr->a.m.modulo;
-      return 1;
+      addr->addr_number %= addr->addr_step;
+      return (addr->addr_number == 0);
+
+    case addr_is_num2:
+    case addr_is_step:
+    case addr_is_step_mod:
+      /* reminder: these are only meaningful for a2 addresses */
+      /* a2->addr_number needs to be recomputed each time a1 address
+         matches for the step and step_mod types */
+      return (addr->addr_number <= input->line_number);
+
     case addr_is_last:
       return test_dollar_EOF(input);
-    case addr_is_regex:
-      nul_append(&line);
-      return !regnexec(addr->a.addr_regex,
-			line.text, line.length, 0, NULL, 0);
+
     default:
-      panic("INTERNAL ERROR: bad address type");
+      panic(_("INTERNAL ERROR: bad address type"));
     }
   /*NOTREACHED*/
   return 0;
 }
 
 /* return non-zero if current address is valid for cmd */
+static flagT match_address_p P_((struct sed_cmd *, struct input *));
 static flagT
 match_address_p(cmd, input)
   struct sed_cmd *cmd;
@@ -540,29 +655,47 @@ match_address_p(cmd, input)
 
   if (addr_matched)
     {
-      if (match_an_address_p(&cmd->a2, input, 1))
+      if (match_an_address_p(cmd->a2, input))
 	cmd->a1_matched = 0;
     }
-  else if (match_an_address_p(&cmd->a1, input, 0))
+  else if (match_an_address_p(&cmd->a1, input))
     {
       addr_matched = 1;
-      if (cmd->a2.addr_type != addr_is_null)
-	if (   (cmd->a2.addr_type == addr_is_regex)
-	    || !match_an_address_p(&cmd->a2, input, 1))
+      if (cmd->a2)
+	{
 	  cmd->a1_matched = 1;
+	  switch (cmd->a2->addr_type)
+	    {
+	    case addr_is_regex:
+	      break;
+	    case addr_is_step:
+	      cmd->a2->addr_number = input->line_number + cmd->a2->addr_step;
+	      break;
+	    case addr_is_step_mod:
+	      cmd->a2->addr_number = input->line_number + cmd->a2->addr_step
+				     - (input->line_number%cmd->a2->addr_step);
+	      break;
+	    default:
+	      if (match_an_address_p(cmd->a2, input))
+		cmd->a1_matched = 0;
+	      break;
+	    }
+	}
     }
   if (cmd->addr_bang)
-    addr_matched = !addr_matched;
+    return !addr_matched;
   return addr_matched;
 }
 
+
+static void do_list P_((void));
 static void
 do_list()
 {
   unsigned char *p = CAST(unsigned char *)line.text;
   countT len = line.length;
   countT width = 0;
-  char obuf[180];	/* just in case we encounter a 512-bit char ;-) */
+  char obuf[180];	/* just in case we encounter a 512-bit char (;-) */
   char *o;
   size_t olen;
 
@@ -575,10 +708,9 @@ do_list()
       } else {
 	  *o++ = '\\';
 	  switch (*p) {
-#if defined __STDC__ && __STDC__
+#if defined __STDC__ && __STDC__-0
 	    case '\a': *o++ = 'a'; break;
-#else
-	    /* If not STDC we'll just assume ASCII */
+#else /* Not STDC; we'll just assume ASCII */
 	    case 007:  *o++ = 'a'; break;
 #endif
 	    case '\b': *o++ = 'b'; break;
@@ -594,7 +726,7 @@ do_list()
 	    }
       }
       olen = o - obuf;
-      if (width+olen >= LCMD_OUT_LINE_LEN) {
+      if (width+olen >= lcmd_out_line_len && lcmd_out_line_len > 0) {
 	  ck_fwrite("\\\n", 1, 2, stdout);
 	  width = 0;
       }
@@ -604,59 +736,50 @@ do_list()
   ck_fwrite("$\n", 1, 2, stdout);
 }
 
+static void do_subst P_((struct subst *));
 static void
 do_subst(sub)
   struct subst *sub;
 {
-  /* s_accum will accumulate the result of the s command. */
   /* static so as to keep malloc() calls down */
-  static struct line s_accum;
+  static struct line s_accum;	/* accumulate the result of the s command. */
+  size_t start = 0;	/* where to start scan for (next) match in LINE */
+  countT count = 0;	/* number of matches found */
+  flagT did_subst = 0;
+#define MAX_BACKREFERENCES 10
+  regoff_t begbuf[MAX_BACKREFERENCES+1];
+  regoff_t endbuf[MAX_BACKREFERENCES+1];
+  struct re_registers regs;
 
-  size_t start;		/* where to start scan for match in LINE */
-  size_t offset;	/* where in LINE a match was found */
-  size_t remain;	/* length after START, sans trailing newline */
-  countT count;		/* number of matches found */
-  char *rep;		/* the replacement string */
-  char *rep_end;	/* end of the replacement string */
-  flagT not_bol_p;
-  flagT did_subst;
-  regmatch_t regs[10];
-
+#ifdef DEBUG_LEAKS
+  /* A hack of a mechanism to free the static buffers for
+     the DEBUG_LEAKS cleanup. */
+  if (!sub)
+    {
+      FREE(regs.start);
+      FREE(regs.end);
+      regs.start = regs.end = NULL;
+      regs.num_regs = 0;
+      FREE(s_accum.text);
+      s_accum.text = NULL;
+      s_accum.alloc = 0;
+      return;
+    }
+#endif /*DEBUG_LEAKS*/
   if (s_accum.alloc == 0)
     line_init(&s_accum, INITIAL_BUFFER_SIZE);
   s_accum.length = 0;
 
-  count = 0;
-  did_subst = 0;
-  not_bol_p = 0;
-  start = 0;
-  remain = line.length - start;
-  rep = sub->replacement;
-  rep_end = rep + sub->replace_length;
+  regs.num_regs = MAX_BACKREFERENCES+1;
+  regs.start = begbuf;
+  regs.end = endbuf;
 
-  nul_append(&line);
-  while ( ! regnexec(sub->regx,
-		     line.text + start, remain,
-		     sizeof(regs) / sizeof(regs[0]), regs, not_bol_p) )
+  while (match_regex(sub->regx, line.text, line.length, start, &regs))
     {
+      size_t offset = regs.start[0];
       ++count;
-      offset = regs[0].rm_so + start;
 
-      /*
-       *  +- line.text   +-[offset]
-       *  V              V
-       * "blah blah blah xyzzy blah blah blah blah"
-       *       ^             ^                    ^
-       *       +-[start]     +-[end]              +-[start + remain]
-       *
-       *
-       * regs[0].rm_so == offset - start
-       * regs[0].rm_eo == end - start
-       */
-
-      /* Copy stuff to the left of the next match into the output
-       * string.
-       */
+      /* Copy stuff to the left of this match into the output string. */
       if (start < offset)
 	str_append(&s_accum, line.text + start, offset - start);
 
@@ -664,7 +787,7 @@ do_subst(sub)
       if (count < sub->numb)
 	{
 	  /* Not there yet...so skip this match. */
-	  size_t matched = regs[0].rm_eo - regs[0].rm_so;
+	  size_t matched = regs.end[0] - regs.start[0];
 
 	  /* If the match was vacuous, skip ahead one character
 	   * anyway.   It isn't at all obvious to me that this is
@@ -672,99 +795,54 @@ do_subst(sub)
 	   */
 	  if (matched == 0 && offset < line.length)
 	    matched = 1;
+
 	  str_append(&s_accum, line.text + offset, matched);
 	  start = offset + matched;
-	  remain = line.length - start;
-	  not_bol_p = 1;
 	  continue;
 	}
 
       /* Expand the replacement string into the output string. */
       {
-	char *rep_cur;	/* next burst being processed in replacement */
-	char *rep_next;	/* end of burst in replacement */
+	struct replacement *p;
 
-	/* Replacement strings can be viewed as a sequence of variable
-	 * length commands.  A command can be a literal string or a
-	 * backreference (either numeric or "&").
-	 *
-	 * This loop measures off the next command between
-	 * REP_CUR and REP_NEXT, handles that command, and loops.
-	 */
-	for (rep_next = rep_cur = rep;
-	     rep_next < rep_end;
-	     rep_next++)
+	for (p=sub->replacement; p; p=p->next)
 	  {
-	    if (*rep_next == '\\')
-	      {
-		/* Preceding the backslash may be some literal
-		 * text:
-		 */
-		if (rep_cur < rep_next)
-		  str_append(&s_accum, rep_cur,
-			     CAST(size_t)(rep_next - rep_cur));
-
-		/* Skip the backslash itself and look for
-		 * a numeric back-reference:
-		 */
-		rep_next++;
-		if (rep_next < rep_end
-		    && '0' <= *rep_next && *rep_next <= '9')
-		  {
-		    int i = *rep_next - '0';
-		    str_append(&s_accum, line.text + start + regs[i].rm_so,
-			       CAST(size_t)(regs[i].rm_eo-regs[i].rm_so));
-		  }
-		else
-		  str_append(&s_accum, rep_next, 1);
-		rep_cur = rep_next + 1;
-	      }
-	    else if (*rep_next == '&')
-	      {
-		/* Preceding the ampersand may be some literal
-		 * text:
-		 */
-		if (rep_cur < rep_next)
-		  str_append(&s_accum, rep_cur,
-			     CAST(size_t)(rep_next - rep_cur));
-		str_append(&s_accum, line.text + start + regs[0].rm_so,
-			   CAST(size_t)(regs[0].rm_eo - regs[0].rm_so));
-		rep_cur = rep_next + 1;
-	      }
+	    int i = p->subst_id;
+	    if (p->prefix_length)
+	      str_append(&s_accum, p->prefix, p->prefix_length);
+	    if (0 <= i)
+	      str_append(&s_accum, line.text+regs.start[i],
+			 CAST(size_t)(regs.end[i]-regs.start[i]));
 	  }
-
-	/* There may be a trailing literal in the replacement string. */
-	if (rep_cur < rep_next)
-	  str_append(&s_accum, rep_cur, CAST(size_t)(rep_next - rep_cur));
       }
 
       did_subst = 1;
-      not_bol_p = 1;
-      start += regs[0].rm_eo;
-      remain = line.length - start;
-      if (!sub->global || remain == 0)
+      start = regs.end[0];
+      if (!sub->global || start == line.length)
 	break;
 
       /* If the match was vacuous, skip over one character
        * and add that character to the output.
        */
-      if (regs[0].rm_so == regs[0].rm_eo)
+      if (regs.start[0] == regs.end[0])
 	{
 	  str_append(&s_accum, line.text + offset, 1);
 	  ++start;
-	  --remain;
 	}
     }
 
   if (did_subst)
     {
-      struct line tmp;
+      /* Copy stuff to the right of the last match into the output string. */
       if (start < line.length)
-	str_append(&s_accum, line.text + start, remain);
-      memcpy(VCAST(VOID *)&tmp, VCAST(VOID *)&line, sizeof line);
-      memcpy(VCAST(VOID *)&line, VCAST(VOID *)&s_accum, sizeof line);
-      line.chomped = tmp.chomped;
-      memcpy(VCAST(VOID *)&s_accum, VCAST(VOID *)&tmp, sizeof line);
+	str_append(&s_accum, line.text + start, line.length-start);
+      s_accum.chomped = line.chomped;
+
+      /* Exchange line and s_accum.  This can be much cheaper
+	 than copying s_accum.text into line.text (for huge lines). */
+      line_exchange(&line, &s_accum);
+
+      /* Finish up. */
       if (sub->wfile)
 	output_line(line.text, line.length, line.chomped, sub->wfile);
       if (sub->print)
@@ -773,75 +851,102 @@ do_subst(sub)
     }
 }
 
-/* Execute the program 'vec' on the current input line.
-   Return non-zero if caller should quit, 0 otherwise.  */
+#ifdef EXPERIMENTAL_DASH_N_OPTIMIZATION
+/* Used to attempt a simple-minded optimization. */
+
+static countT branches;
+
+static countT count_branches P_((struct vector *));
+static countT
+count_branches(program)
+  struct vector *program;
+{
+  struct sed_cmd *cur_cmd = program->v;
+  countT isn_cnt = program->v_length;
+  countT cnt = 0;
+
+  while (isn_cnt-- > 0)
+    {
+      switch (cur_cmd->cmd)
+	{
+	case 'b':
+	case 't':
+	case '{':
+	  ++cnt;
+	}
+    }
+  return cnt;
+}
+
+static struct sed_cmd *shrink_program P_((struct vector *, struct sed_cmd *));
+static struct sed_cmd *
+shrink_program(vec, cur_cmd)
+  struct vector *vec;
+  struct sed_cmd *cur_cmd;
+{
+  struct sed_cmd *v = vec->v;
+  struct sed_cmd *last_cmd = v + vec->v_length;
+  struct sed_cmd *p;
+  countT cmd_cnt;
+
+  for (p=v; p < cur_cmd; ++p)
+    if (p->cmd != ':')
+      MEMCPY(v++, p, sizeof *v);
+  cmd_cnt = v - vec->v;
+
+  for (; p < last_cmd; ++p)
+    if (p->cmd != ':')
+      MEMCPY(v++, p, sizeof *v);
+  vec->v_length = v - vec->v;
+
+  return (0 < vec->v_length) ? (vec->v + cmd_cnt) : CAST(struct sed_cmd *)0;
+}
+#endif /*EXPERIMENTAL_DASH_N_OPTIMIZATION*/
+
+/* Execute the program `vec' on the current input line.
+   Return non-zero if caller should quit, 0 otherwise. */
+static flagT execute_program P_((struct vector *, struct input *));
 static flagT
 execute_program(vec, input)
   struct vector *vec;
   struct input *input;
 {
-  struct vector *cur_vec;
   struct sed_cmd *cur_cmd;
-  size_t n;
+  struct sed_cmd *end_cmd;
 
-  cur_vec = vec;
-  cur_cmd = cur_vec->v;
-  n = cur_vec->v_length;
-  while (n)
+  cur_cmd = vec->v;
+  end_cmd = vec->v + vec->v_length;
+  while (cur_cmd < end_cmd)
     {
       if (match_address_p(cur_cmd, input))
 	{
 	  switch (cur_cmd->cmd)
 	    {
-	    case '{':		/* Execute sub-program */
-	      if (cur_cmd->x.sub->v_length)
-		{
-		  cur_vec = cur_cmd->x.sub;
-		  cur_cmd = cur_vec->v;
-		  n = cur_vec->v_length;
-		  continue;
-		}
-	      break;
-
-	    case '}':
-	      {
-		countT i = cur_vec->return_i;
-		cur_vec = cur_vec->return_v;
-		cur_cmd = cur_vec->v + i;
-		n = cur_vec->v_length - i;
-	      }
-	      continue;
-
 	    case 'a':
 	      {
 		struct append_queue *aq = next_append_slot();
 		aq->text = cur_cmd->x.cmd_txt.text;
-		aq->textlen = cur_cmd->x.cmd_txt.text_len;
+		aq->textlen = cur_cmd->x.cmd_txt.text_length;
 	      }
 	      break;
 
+	    case '{':
 	    case 'b':
-	      if (cur_cmd->x.jump)
-		{
-		  struct sed_label *j = cur_cmd->x.jump;
-		  countT i = j->v_index;
-		  cur_vec = j->v;
-		  cur_cmd = cur_vec->v + i;
-		  n = cur_vec->v_length - i;
-		  continue;
-		}
-	      return 0;
+	      cur_cmd = vec->v + cur_cmd->x.jump_index;
+	      continue;
+
+	    case '}':
+	    case ':':
+	      /* Executing labels and block-ends are easy. */
+	      break;
 
 	    case 'c':
-	      line.length = 0;
-	      line.chomped = 0;
 	      if (!cur_cmd->a1_matched)
 		output_line(cur_cmd->x.cmd_txt.text,
-			    cur_cmd->x.cmd_txt.text_len, 0, stdout);
+			    cur_cmd->x.cmd_txt.text_length, 0, stdout);
 	      /* POSIX.2 is silent about c starting a new cycle,
 		 but it seems to be expected (and make sense). */
-	      return 0;
-
+	      /* Fall Through */
 	    case 'd':
 	      line.length = 0;
 	      line.chomped = 0;
@@ -857,13 +962,11 @@ execute_program(vec, input)
 		    return 0;
 		  }
 		++p;
-		memmove(line.text, p, line.length);
 		line.length -= p - line.text;
+		memmove(line.text, p, line.length);
 
 		/* reset to start next cycle without reading a new line: */
-		cur_vec = vec;
-		cur_cmd = cur_vec->v;
-		n = cur_vec->v_length;
+		cur_cmd = vec->v;
 		continue;
 	      }
 
@@ -885,7 +988,7 @@ execute_program(vec, input)
 
 	    case 'i':
 	      output_line(cur_cmd->x.cmd_txt.text,
-			  cur_cmd->x.cmd_txt.text_len, 0, stdout);
+			  cur_cmd->x.cmd_txt.text_length, 0, stdout);
 	      break;
 
 	    case 'l':
@@ -929,23 +1032,15 @@ execute_program(vec, input)
 	      break;
 
 	    case 's':
-	      do_subst(&cur_cmd->x.cmd_regex);
+	      do_subst(cur_cmd->x.cmd_subst);
 	      break;
 
 	    case 't':
 	      if (replaced)
 		{
 		  replaced = 0;
-		  if (cur_cmd->x.jump)
-		    {
-		      struct sed_label *j = cur_cmd->x.jump;
-		      countT i = j->v_index;
-		      cur_vec = j->v;
-		      cur_cmd = cur_vec->v + i;
-		      n = cur_vec->v_length - i;
-		      continue;
-		    }
-		  return 0;
+		  cur_cmd = vec->v + cur_cmd->x.jump_index;
+		  continue;
 		}
 	      break;
 
@@ -956,12 +1051,7 @@ execute_program(vec, input)
 	      break;
 
 	    case 'x':
-	      {
-		struct line temp;
-		memcpy(VCAST(VOID *)&temp, VCAST(VOID *)&line, sizeof line);
-		memcpy(VCAST(VOID *)&line, VCAST(VOID *)&hold, sizeof line);
-		memcpy(VCAST(VOID *)&hold, VCAST(VOID *)&temp, sizeof line);
-	      }
+	      line_exchange(&line, &hold);
 	      break;
 
 	    case 'y':
@@ -973,21 +1063,17 @@ execute_program(vec, input)
 	      }
 	      break;
 
-	    case ':':
-	      /* Executing labels is easy. */
-	      break;
-
 	    case '=':
 	      printf("%lu\n", CAST(unsigned long)input->line_number);
 	      break;
 
 	    default:
-	      panic("INTERNAL ERROR: Bad cmd %c", cur_cmd->cmd);
+	      panic(_("INTERNAL ERROR: Bad cmd %c"), cur_cmd->cmd);
 	    }
 	}
 #ifdef EXPERIMENTAL_DASH_N_OPTIMIZATION
 /* If our top-level program consists solely of commands with addr_is_num
- * address then once we past the last mentioned line we should be able
+ * addresses then once we past the last mentioned line we should be able
  * to quit if no_default_output is true, or otherwise quickly copy input
  * to output.  Now whether this optimization is a win or not depends
  * on how cheaply we can implement this for the cases where it doesn't
@@ -1000,232 +1086,86 @@ execute_program(vec, input)
 	{
 	  /* can we ever match again? */
 	  if (cur_cmd->a1.addr_type == addr_is_num &&
-	      ((input->line_number < cur_cmd->a1.a.addr_number)
-		!= !cur_cmd->addr_bang))
+	      ((input->line_number < cur_cmd->a1.addr_number)
+	       != !cur_cmd->addr_bang))
 	    {
 	      /* skip all this next time */
 	      cur_cmd->a1.addr_type = addr_is_null;
 	      cur_cmd->addr_bang = 1;
 	      /* can we make an optimization? */
-	      if (cur_cmd->cmd == '{' || cur_cmd->cmd == '}'
-		    || cur_cmd->cmd == 'b' || cur_cmd->cmd == 't')
-		{
-		  if (cur_vec == vec)
-		    --branches_in_top_level;
-		  cur_cmd->cmd = ':';	/* replace with no-op */
-		}
-	      if (cur_vec == vec && branches_in_top_level == 0)
+	      if (cur_cmd->cmd == 'b' || cur_cmd->cmd == 't'
+		  || cur_cmd->cmd == '{')
+		--branches;
+	      cur_cmd->cmd = ':';	/* replace with no-op */
+	      if (branches == 0)
 		{
 		  /* whew!  all that just so that we can get to here! */
-		  countT new_n = n;
-		  cur_cmd = shrink_program(cur_vec, cur_cmd, &new_n);
-		  n = new_n;
+		  cur_cmd = shrink_program(vec, cur_cmd);
 		  if (!cur_cmd && no_default_output)
 		    return 1;
+		  end_cmd = vec->v + vec->v_length;
+		  if (!cur_cmd)
+		    cur_cmd = end_cmd;
 		  continue;
 		}
 	    }
 	}
 #endif /*EXPERIMENTAL_DASH_N_OPTIMIZATION*/
 
-      /* these are buried down here so that a "continue" statement
-	 can skip them */
+      /* this is buried down here so that a "continue" statement can skip it */
       ++cur_cmd;
-      --n;
     }
     return 0;
 }
 
-static void
-output_line(text, length, nl, fp)
-  const char *text;
-  size_t length;
-  flagT nl;
-  FILE *fp;
-{
-  ck_fwrite(text, 1, length, fp);
-  if (nl)
-    ck_fwrite("\n", 1, 1, fp);
-  if (fp != stdout)
-    ck_fflush(fp);
-}
-
 
-/* initialize a "struct line" buffer */
-static void
-line_init(buf, initial_size)
-  struct line *buf;
-  size_t initial_size;
+
+/* Apply the compiled script to all the named files. */
+countT
+process_files(the_program, argv)
+  struct vector *the_program;
+  char **argv;
 {
-  buf->text = MALLOC(initial_size, char);
-  buf->active = NULL;
-  buf->alloc = initial_size;
-  buf->length = 0;
-  buf->chomped = 1;
-}
+  static char dash[] = "-";
+  static char *stdin_argv[2] = { dash, NULL };
+  struct input input;
 
-/* Copy the contents of the line 'from' into the line 'to'.
-   This destroys the old contents of 'to'.  It will still work
-   if the line 'from' contains NULs. */
-static void
-line_copy(from, to)
-  struct line *from;
-  struct line *to;
-{
-  if (to->alloc < from->length)
-    {
-      to->alloc = from->length;
-      to->text = REALLOC(to->text, to->alloc, char);
-    }
-  memcpy(to->text, from->text, from->length);
-  to->length = from->length;
-  to->chomped = from->chomped;
-}
-
-/* Append 'length' bytes from 'string' to the line 'to'
-   This routine *will* append NUL bytes without failing.  */
-static void
-str_append(to, string, length)
-  struct line *to;
-  const char *string;
-  size_t length;
-{
-  if (to->alloc - to->length < length)
-    resize_line(to, length);
-  memcpy(to->text + to->length, string, length);
-  to->length += length;
-}
-
-/* Append the contents of the line 'from' to the line 'to'.
-   This routine will work even if the line 'from' contains nulls */
-static void
-line_append(from, to)
-  struct line *from;
-  struct line *to;
-{
-  str_append(to, "\n", 1);
-  str_append(to, from->text, from->length);
-  to->chomped = from->chomped;
-}
-
-
-
-static struct append_queue *
-next_append_slot()
-{
-  struct append_queue *n = MALLOC(1, struct append_queue);
-
-  n->rfile = NULL;
-  n->text = NULL;
-  n->textlen = 0;
-  n->next = NULL;
-
-  if (append_tail)
-      append_tail->next = n;
-  else
-      append_head = n;
-  return append_tail = n;
-}
-
-static void
-dump_append_queue()
-{
-  struct append_queue *p, *q;
-
-  for (p=append_head; p; p=q)
-    {
-      if (p->text)
-	  output_line(p->text, p->textlen, 0, stdout);
-      if (p->rfile)
-	{
-	  char buf[FREAD_BUFFER_SIZE];
-	  size_t cnt;
-	  FILE *fp;
-
-	  fp = fopen(p->rfile, "r");
-	  /* Not ck_fopen() because: "If _rfile_ does not exist or cannot be
-	     read, it shall be treated as if it were an empty file, causing
-	     no error condition."  IEEE Std 1003.2-1992 */
-	  if (fp)
-	    {
-	      while ((cnt = ck_fread(buf, 1, sizeof buf, fp)) > 0)
-		ck_fwrite(buf, 1, cnt, stdout);
-	      fclose(fp);
-	    }
-	}
-      q = p->next;
-      FREE(p);
-    }
-  append_head = append_tail = NULL;
-}
+  line_init(&line, INITIAL_BUFFER_SIZE);
+  line_init(&hold, 0);
+  line_init(&buffer, 0);
 
 #ifdef EXPERIMENTAL_DASH_N_OPTIMIZATION
-static countT
-count_branches(program)
-  struct vector *program;
-{
-  struct sed_cmd *cur_cmd = program->v;
-  countT isn_cnt = program->v_length;
-  countT cnt = 0;
-
-  while (isn_cnt-- > 0)
-    {
-      switch (cur_cmd->cmd)
-	{
-	case '{':
-	case '}':
-	case 'b':
-	case 't':
-	  ++cnt;
-	}
-    }
-  return cnt;
-}
-
-static struct sed_cmd *
-shrink_program(vec, cur_cmd, n)
-  struct vector *vec;
-  struct sed_cmd *cur_cmd;
-  countT *n;
-{
-  struct sed_cmd *v = vec->v;
-  struct sed_cmd *last_cmd = v + vec->v_length;
-  struct sed_cmd *p;
-  countT cmd_cnt;
-
-  for (p=v; p < cur_cmd; ++p)
-    if (p->cmd != ':')
-      *v++ = *p;
-  cmd_cnt = v - vec->v;
-
-  for (++p; p < last_cmd; ++p)
-    if (p->cmd != ':')
-      *v++ = *p;
-  vec->v_length = v - vec->v;
-
-  *n = vec->v_length - cmd_cnt;
-  return 0 < vec->v_length ? cur_cmd-cmd_cnt : CAST(struct sed_cmd *)0;
-}
+  branches = count_branches(the_program);
 #endif /*EXPERIMENTAL_DASH_N_OPTIMIZATION*/
+  input.file_list = stdin_argv;
+  if (argv && *argv)
+    input.file_list = argv;
+  input.bad_count = 0;
+  input.line_number = 0;
+  input.read_fn = read_always_fail;
+  input.fp = NULL;
 
-#ifdef BOOTSTRAP
-/* We can't be sure that the system we're boostrapping on has
-   memchr(), and ../lib/memchr.c requires configuration knowledge
-   about how many bits are in a `long'.  This implementation
-   is far from ideal, but it should get us up-and-limping well
-   enough to run the configure script, which is all that matters.
-*/
-static VOID *
-bootstrap_memchr(s, c, n)
-  const VOID *s;
-  int c;
-  size_t n;
-{
-  char *p;
+  while (read_pattern_space(&input, 0))
+    {
+      flagT quit = execute_program(the_program, &input);
+      if (!no_default_output)
+	output_line(line.text, line.length, line.chomped, stdout);
+      if (quit)
+	break;
+    }
+  closedown(&input);
 
-  for (p=(char *)s; n-- > 0; ++p)
-    if (*p == c)
-      return p;
-  return CAST(VOID *)0;
+#ifdef DEBUG_LEAKS
+  /* We're about to exit, so these free()s are redundant.
+     But if we're running under a memory-leak detecting
+     implementation of malloc(), we want to explicitly
+     deallocate in order to avoid extraneous noise from
+     the allocator. */
+  release_append_queue();
+  do_subst(NULL);
+  FREE(buffer.text);
+  FREE(hold.text);
+  FREE(line.text);
+#endif /*DEBUG_LEAKS*/
+  return input.bad_count;
 }
-#endif /*BOOTSTRAP*/

@@ -1,5 +1,5 @@
 /*  Functions from hack's utils library.
-    Copyright (C) 1989, 1990, 1991, 1998
+    Copyright (C) 1989, 1990, 1991, 1998, 1999
     Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
@@ -23,6 +23,14 @@
 #include "config.h"
 
 #include <stdio.h>
+
+
+#if ENABLE_NLS
+# include <libintl.h>
+#else
+# define gettext(msgid) (msgid)
+#endif
+#define _(String) gettext(String)
 
 #include <errno.h>
 #ifndef errno
@@ -58,7 +66,7 @@ const char *myname;
 
 
 /* Print an error message and exit */
-#if !defined __STDC__ || !__STDC__
+#if !defined __STDC__ || !(__STDC__-0)
 # include <varargs.h>
 # define VSTART(l,a)	va_start(l)
 void
@@ -103,9 +111,9 @@ struct id
   };
 
 static struct id *utils_id_s = NULL;
-static const char *utils_fp_name P_((FILE *fp));
 
 /* Internal routine to get a filename from utils_id_s */
+static const char *utils_fp_name P_((FILE *fp));
 static const char *
 utils_fp_name(fp)
   FILE *fp;
@@ -134,7 +142,7 @@ ck_fopen(name, mode)
   struct id *p;
 
   if ( ! (fp = fopen(name, mode)) )
-    panic("Couldn't open file %s", name);
+    panic(_("Couldn't open file %s"), name);
   for (p=utils_id_s; p; p=p->link)
     {
       if (fp == p->fp)
@@ -163,8 +171,14 @@ ck_fwrite(ptr, size, nmemb, stream)
   FILE *stream;
 {
   if (size && fwrite(ptr, size, nmemb, stream) != nmemb)
-    panic("couldn't write %d item%s to %s: %s",
-	  nmemb, nmemb==1 ? "" : "s", utils_fp_name(stream), strerror(errno));
+    {
+      if (nmemb==1)
+	  panic(_("couldn't write an item to %s: %s"),
+		utils_fp_name(stream), strerror(errno));
+      else
+	  panic(_("couldn't write %d items to %s: %s"),
+		nmemb, utils_fp_name(stream), strerror(errno));
+    }
 }
 
 /* Panic on failing fread */
@@ -176,7 +190,7 @@ ck_fread(ptr, size, nmemb, stream)
   FILE *stream;
 {
   if (size && (nmemb=fread(ptr, size, nmemb, stream)) <= 0 && ferror(stream))
-    panic("read error on %s: %s", utils_fp_name(stream), strerror(errno));
+    panic(_("read error on %s: %s"), utils_fp_name(stream), strerror(errno));
   return nmemb;
 }
 
@@ -198,22 +212,18 @@ ck_fclose(stream)
   struct id *prev;
   struct id *cur;
 
-  if (!stream)
-    return;
-  if (fclose(stream) == EOF)
+  /* a NULL stream means to close all files */
+  if (stream && fclose(stream) == EOF)
     panic("Couldn't close %s", utils_fp_name(stream));
   r.link = utils_id_s;
   prev = &r;
   while ( (cur = prev->link) )
     {
-      if (stream == cur->fp)
+      if (!stream || stream == cur->fp)
 	{
 	  prev->link = cur->link;
 	  FREE(cur->name);
 	  FREE(cur);
-#ifdef TRUST_THAT_ID_CHAIN_IS_CLEAN
-	  break;
-#endif
 	}
       else
 	{
@@ -293,7 +303,7 @@ ck_free(ptr)
 }
 
 
-/* Implement a variable sized buffer of 'stuff'.  We don't know what it is,
+/* Implement a variable sized buffer of `stuff'.  We don't know what it is,
 nor do we care, as long as it doesn't mind being aligned by malloc. */
 
 struct buffer
@@ -330,7 +340,6 @@ size_buffer(b)
 }
 
 static void resize_buffer P_((struct buffer *b, size_t newlen));
-
 static void
 resize_buffer(b, newlen)
   struct buffer *b;

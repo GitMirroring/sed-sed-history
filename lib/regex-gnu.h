@@ -558,6 +558,12 @@ extern void __regfree _RE_ARGS ((regex_t *__preg));
 extern void regfree _RE_ARGS ((regex_t *__preg));
 
 /* POSIX-like pseudo-compatibility.  */
+extern int __regncomp _RE_ARGS ((regex_t *__preg,
+				 const char *__pattern, size_t len,
+				 int __cflags));
+extern int regncomp _RE_ARGS ((regex_t *__preg,
+			       const char *__pattern, size_t len,
+			       int __cflags));
 extern int __regnexec _RE_ARGS ((const regex_t *preg,
 				 const char *string, size_t string_len,
 				 size_t nmatch, regmatch_t pmatch[],

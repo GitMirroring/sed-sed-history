@@ -1,3 +1,4 @@
+Alan Modra <alan@spri.levels.unisa.edu.au>
 Andreas Schwab <schwab@issan.informatik.uni-dortmund.de>
 Andrew Herbert <andrew@werple.apana.org.au>
 Chip Salzenberg <chip@fin.uucp>
@@ -21,10 +22,10 @@ Kaveh R. Ghazi <ghazi@caip.rutgers.edu>
 Kevin Buettner <kev@cujo.geg.mot.com>
 Mark Kettenis <kettenis@phys.uva.nl>
 Michael De La Rue <delarue@NTCCSC01WA.ntc.nokia.com>
+Michel de Ruiter <mdruiter@cs.vu.nl>
 Paul Eggert <eggert@twinsun.com>
 Robert A Bruce <rab@allspice.berkeley.edu>
 Ronnie Glasscock <Ronnie.N.Glasscock@bridge.bellsouth.com>
-Ruiter de M <mdruiter@cs.vu.nl>
 Simon Taylor <simon@unisolve.com.au>
 Stephen Davis <stephend@ksr.com>
 Steve Ingram <si@maps-r-us.com>
@@ -33,3 +34,5 @@ Timothy J Luoma <luomat@peak.org>
 Tom R.Hageman <tom@basil.icce.rug.nl>
 Vladimir Volovich <vvv@vvv.vsu.ru>
 Wichert Akkerman <wakkerma@debian.org>
+
+And the GNU translation teams.

@@ -1,4 +1,30 @@
 \input texinfo  @c -*-texinfo-*-
+@c
+@c -- Stuff that needs adding: ----------------------------------------------
+@c internationalization translations: nl fr ru de it
+@c 
+@c The s/// command now understands the following escapes (in both halves):
+@c 	\a	an "alert" (BEL)
+@c 	\f	a form-feed
+@c 	\n	a newline
+@c 	\r	a carriage-return
+@c 	\t	a horizontal tab
+@c 	\v	a vertical tab
+@c 	\xNN	a character with the hexadecimal value NN
+@c This behavior is disabled if POSIXLY_CORRECT is set, at least for the
+@c time being (until I can be convinced that this behavior does not violate
+@c the POSIX standard).  (Incidentally, \b (backspace) was omitted because
+@c of the conflict with the existing "word boundary" meaning. \ooo octal
+@c format was omitted because of the conflict with backreference syntax.)
+@c 
+@c If POSIXLY_CORRECT is set, the empty RE // now is the null match
+@c instead of "repeat the last REmatch".  As far as I can tell this
+@c behavior is mandated by POSIX, but it would break too many legacy
+@c sed scripts to blithely change GNU sed's default behavior.
+@c 
+@c (document the `;' command-separator)
+@c --------------------------------------------------------------------------
+@c
 @c %**start of header
 @setfilename sed.info
 @settitle sed, a stream editor
@@ -27,14 +53,14 @@
 @direntry
 * sed: (sed).                   Stream EDitor.
 @end direntry
-This file documents @sc{sed}, a stream editor.
+This file documents @code{sed}, a stream editor.
 
 
 Published by the Free Software Foundation,
 59 Temple Place - Suite 330
 Boston, MA 02111-1307, USA
 
-Copyright (C) 1998 Free Software Foundation, Inc.
+Copyright (C) 1998, 1999 Free Software Foundation, Inc.
 
 Permission is granted to make and distribute verbatim copies of
 this manual provided the copyright notice and this permission notice
@@ -67,7 +93,7 @@ by the Foundation.
 
 @page
 @vskip 0pt plus 1filll
-Copyright @copyright{} 1998 Free Software Foundation, Inc.
+Copyright @copyright{} 1998, 1999 Free Software Foundation, Inc.
 
 @sp 2
 Published by the Free Software Foundation, @*
@@ -96,56 +122,56 @@ by the Foundation.
 @comment  node-name,  next,  previous,  up
 
 @ifinfo
-This document was produced for version @value{VERSION} of @sc{GNU} @sc{sed}.
+This document was produced for version @value{VERSION} of @sc{GNU} @code{sed}.
 @end ifinfo
 
 @menu
 * Introduction::                Introduction
-* Invoking SED::                Invocation
-* sed Programs::                @sc{sed} programs
+* Invoking sed::                Invocation
+* sed Programs::                @code{sed} programs
 * Examples::                    Some sample scripts
 * Limitations::                 About the (non-)limitations on line length
-* Other Resources::             Other resources for learning about @sc{sed}
+* Other Resources::             Other resources for learning about @code{sed}
 * Reporting Bugs::              Reporting bugs
 * Concept Index::               A menu with all the topics in this manual.
-* Command and Option Index::    A menu with all @sc{sed} commands and
+* Command and Option Index::    A menu with all @code{sed} commands and
                                  command-line options.
 @end menu
 
 
-@node Introduction, Invoking SED, Top, Top
+@node Introduction, Invoking sed, Top, Top
 @chapter Introduction
 
 @cindex Stream editor
-@sc{sed} is a stream editor.
+@code{sed} is a stream editor.
 A stream editor is used to perform basic text
 transformations on an input stream
 (a file or input from a pipeline).
 While in some ways similar to an editor which
-permits scripted edits (such as @sc{ed}),
-@sc{sed} works by making only one pass over the
+permits scripted edits (such as @code{ed}),
+@code{sed} works by making only one pass over the
 input(s), and is consequently more efficient.
-But it is @sc{sed}'s ability to filter text in a pipeline
+But it is @code{sed}'s ability to filter text in a pipeline
 which particularly distinguishes it from other types of
 editors.
 
 
-@node Invoking SED, sed Programs, Introduction, Top
+@node Invoking sed, sed Programs, Introduction, Top
 @chapter Invocation
 
-@sc{sed} may be invoked with the following command-line options:
+@code{sed} may be invoked with the following command-line options:
 
 @table @samp
-@item -V
-@itemx --version
+@item @code{-V}
+@itemx @code{--version}
 @opindex -V
 @opindex --version
 @cindex Version, printing
-Print out the version of @sc{sed} that is being run and a copyright notice,
+Print out the version of @code{sed} that is being run and a copyright notice,
 then exit.
 
-@item -h
-@itemx --help
+@item @code{-h}
+@itemx @code{--help}
 @opindex -h
 @opindex --help
 @cindex Usage summary, printing
@@ -153,28 +179,47 @@ Print a usage message briefly summarizing these command-line options
 and the bug-reporting address,
 then exit.
 
-@item -n
-@itemx --quiet
-@itemx --silent
+@item @code{-n}
+@itemx @code{--quiet}
+@itemx @code{--silent}
 @opindex -n
 @opindex --quiet
 @opindex --silent
-By default, @sc{sed} will print out the pattern space
-at then end of each cycle through the script.
+@cindex Disabling autoprint, from command line
+By default, @code{sed} will print out the pattern space
+at the end of each cycle through the script.
 These options disable this automatic printing,
-and @sc{sed} will only produce output when explicitly told to
+and @code{sed} will only produce output when explicitly told to
 via the @code{p} command.
 
-@item -e @var{script}
-@itemx --expression=@var{script}
+@item @code{-l} @var{N}
+@itemx @code{--line-length=@var{N}}
+@opindex -l
+@opindex --line-length
+@cindex Line length, setting
+Specify the desired line-wrap length for the 'l' command.
+A length of 0 (zero) means to never wrap long lines.
+
+@item @code{-u}
+@itemx @code{--unbuffered}
+@opindex -u
+@opindex --unbuffered
+@cindex Unbuffered I/O, choosing
+Buffer both input and output as minimally as practical.
+(This is particularly useful if the input is coming from
+the likes of @code{tail -f}, and you wish to see the transformed
+output as soon as possible.)
+
+@item @code{-e} @var{script}
+@itemx @code{--expression=@var{script}}
 @opindex -e
 @opindex --expression
 @cindex Script, from command line
 Add the commands in @var{script} to the set of commands to be
 run while processing the input.
 
-@item -f @var{script-file}
-@itemx --file=@var{script-file}
+@item @code{-f} @var{script-file}
+@itemx @code{--file=@var{script-file}}
 @opindex -f
 @opindex --file
 @cindex Script, from a file
@@ -183,7 +228,7 @@ to the set of commands to be run while processing the input.
 
 @end table
 
-If no @code{-e}, @code{-f}, @code{--expression}, or @code{--file}
+If no @samp{-e}, @samp{-f}, @samp{--expression}, or @samp{--file}
 options are given on the command-line,
 then the first non-option argument on the command line is
 taken to be the @var{script} to be executed.
@@ -193,51 +238,51 @@ If any command-line parameters remain after processing the above,
 these parameters are interpreted as the names of input files to
 be processed.
 @cindex Standard input, processing as input
-A file name of @code{-} refers to the standard input stream.
-The standard input will processed if no file names are specified.
+A file name of @samp{-} refers to the standard input stream.
+The standard input will be processed if no file names are specified.
 
 
-@node sed Programs, Examples, Invoking SED, Top
-@chapter @sc{sed} Programs
+@node sed Programs, Examples, Invoking sed, Top
+@chapter @code{sed} Programs
 
-@cindex @sc{sed} program structure
+@cindex @code{sed} program structure
 @cindex Script structure
-A @sc{sed} program consists of one or more @sc{sed} commands,
+A @code{sed} program consists of one or more @code{sed} commands,
 passed in by one or more of the
-@code{-e}, @code{-f}, @code{--expression}, and @code{--file}
+@samp{-e}, @samp{-f}, @samp{--expression}, and @samp{--file}
 options, or the first non-option argument if zero of these
 options are used.
-This document will refer to ``the'' @sc{sed} script;
+This document will refer to ``the'' @code{sed} script;
 this will be understood to mean the in-order catenation
 of all of the @var{script}s and @var{script-file}s passed in.
 
-Each @sc{sed} command consists of an optional address or
+Each @code{sed} command consists of an optional address or
 address range, followed by a one-character command name
 and any additional command-specific code.
 
 @menu
-* Addresses::                Selecting lines with @sc{sed}
+* Addresses::                Selecting lines with @code{sed}
 * Regular Expressions::      Overview of regular expression syntax
-* Data Spaces::              Where @sc{sed} buffers data
+* Data Spaces::              Where @code{sed} buffers data
 * Common Commands::          Often used commands
 * Other Commands::           Less frequently used commands
-* Programming Commands::     Commands for die-hard @sc{sed} programmers
+* Programming Commands::     Commands for die-hard @code{sed} programmers
 @end menu
 
 
 @node Addresses, Regular Expressions, sed Programs, sed Programs
-@section Selecting lines with @sc{sed}
-@cindex Addresses, in @sc{sed} scripts
+@section Selecting lines with @code{sed}
+@cindex Addresses, in @code{sed} scripts
 @cindex Line selection
 @cindex Selecting lines to process
 
-Addresses in a @sc{sed} script can be in any of the following forms:
+Addresses in a @code{sed} script can be in any of the following forms:
 @table @samp
 @item @var{number}
 @cindex Address, numeric
 @cindex Line, selecting by number
 Specifying a line number will match only that line in the input.
-(Note that @sc{sed} counts lines continuously across all input files.)
+(Note that @code{sed} counts lines continuously across all input files.)
 
 @item @var{first}~@var{step}
 @cindex @sc{GNU} extensions, @code{@var{n}~@var{m}} addresses
@@ -303,6 +348,31 @@ If the second address is a @var{number} less than (or equal to)
 the line matching the first address,
 then only the one line is matched.
 
+@cindex Special addressing forms
+@cindex Range with start address of zero
+@cindex Zero, as range start address
+@cindex @var{addr1},+N
+@cindex @var{addr1},~N
+@cindex @sc{GNU} extensions, special two-address forms
+@cindex @sc{GNU} extensions, 0,@var{addr2} addressing
+@cindex @sc{GNU} extensions, @var{addr1},+@var{N} addressing
+@cindex @sc{GNU} extensions, @var{addr1},~@var{N} addressing
+@sc{GNU} @code{sed} also supports some special 2-address forms:
+@table @samp
+@item 0,@var{addr2}
+Start out in "matched first address" state,
+until @var{addr2} is found.
+This is similar to 1,@var{addr2},
+except that if @var{addr2} matches the very first line of input
+the 0,@var{addr2} form will be at the end of its range,
+whereas the 1,@var{addr2} form will still be at the beginning of its range.
+@item @var{addr1},+@var{N}
+Will match @var{addr1} and the @var{N} lines following @var{addr1}.
+@item @var{addr1},~@var{N}
+Will match @var{addr1} and the lines following @var{addr1}
+until the next line whose input line number is a multiple of @var{N}.
+@end table
+
 @cindex Excluding lines
 @cindex Selecting non-matching lines
 Appending the @code{!} character to the end of an address
@@ -320,19 +390,19 @@ and, perhaps perversely, for the null address.
 @c XXX FIXME
 [[I may add a brief overview of regular expressions at a later date;
 for now see any of the various other documentations for regular
-expressions, such as the @sc{awk} info page.]]
+expressions, such as the @code{awk} info page.]]
 
 
 @node Data Spaces, Common Commands, Regular Expressions, sed Programs
-@section Where @sc{sed} buffers data
+@section Where @code{sed} buffers data
 
 @cindex Buffer spaces, pattern and hold
 @cindex Spaces, pattern and hold
 @cindex Pattern space, definition
 @cindex Hold space, definition
-@sc{sed} maintains two data buffers: the active @emph{pattern} space,
+@code{sed} maintains two data buffers: the active @emph{pattern} space,
 and the auxiliary @emph{hold} space.
-In ``normal'' operation, @sc{sed} reads in one line from the
+In ``normal'' operation, @code{sed} reads in one line from the
 input stream and places it in the pattern space.
 This pattern space is where text manipulations occur.
 The hold space is initially empty, but there are commands
@@ -343,28 +413,28 @@ for moving data between the pattern and hold spaces.
 @node Common Commands, Other Commands, Data Spaces, sed Programs
 @section Often used commands
 
-If you use @sc{sed} at all, you will quite likely want to know
+If you use @code{sed} at all, you will quite likely want to know
 these commands.
 
 @table @samp
 @item #
 [No addresses allowed.]
 
-@findex # (comment) command
+@findex # (comments)
 @cindex Comments, in scripts
-The @code{#} ``command'' begins a comment;
+The @code{#} character begins a comment;
 the comment continues until the next newline.
 
 @cindex Portability, comments
 If you are concerned about portability, be aware that
-some implementations of @sc{sed} (which are not POSIX.2
+some implementations of @code{sed} (which are not @sc{POSIX.2}
 conformant) may only support a single one-line comment,
 and then only when the very first character of the script is a @code{#}.
 
 @findex -n, forcing from within a script
 @cindex Caveat --- #n on first line
-Warning: if the first two characters of the @sc{sed} script
-are @code{#n}, then the @code{-n} (no-autoprint) option is forced.
+Warning: if the first two characters of the @code{sed} script
+are @code{#n}, then the @samp{-n} (no-autoprint) option is forced.
 If you want to put a comment in the first line of your script
 and that comment begins with the letter `n'
 and you do not want this behavior,
@@ -431,12 +501,25 @@ If the substitution was made, then write out the result to the named file.
 Match @var{regexp} in a case-insensitive manner.
 @end table
 
+@cindex @sc{GNU} extensions, @code{g} and @var{number} modifier interaction in @code{s} command
+@cindex Mixing @code{g} and @var{number} modifiers in the @code{s} command
+Note: the @sc{POSIX.2} standard does not specify what should happen
+when you mix the @code{g} and @var{number} modifiers,
+and currently there is no widely agreed upon meaning
+across @code{sed} implementations.
+As of recent implementations of @sc{GNU} @code{sed},
+the interaction is defined to be:
+ignore matches before the @var{number}th,
+and then match and replace all matches from
+the @var{number}th on.
+
+
 @item q
 [At most one address allowed.]
 
 @findex q (quit) command
 @cindex Quitting
-Exit @sc{sed} without processing any more commands or input.
+Exit @code{sed} without processing any more commands or input.
 Note that the current pattern space is printed
 if auto-print is not disabled.
 
@@ -450,19 +533,19 @@ immediately start next cycle.
 @findex p (print) command
 @cindex Print selected lines
 Print out the pattern space (to the standard output).
-This command is usually only used in conjunction with the @code{-n}
+This command is usually only used in conjunction with the @samp{-n}
 command-line option.
 
-@cindex Caveat --- @code{p} command and -n flag
-Note: some implementations of @sc{sed}, such as this one, will
+@cindex Caveat --- @code{p} command and @samp{-n} flag
+Note: some implementations of @code{sed}, such as this one, will
 double-print lines when auto-print is not disabled and the @code{p}
 command is given.
 Other implementations will only print the line once.
-Both ways conform with the POSIX.2 standard, and so neither
+Both ways conform with the @sc{POSIX.2} standard, and so neither
 way can be considered to be in error.
-@cindex Portability, @code{p} command and -n flag
-Portable @sc{sed} scripts should thus avoid relying on either behavior;
-either use the @code{-n} option and explicitly print what you want,
+@cindex Portability, @code{p} command and @samp{-n} flag
+Portable @code{sed} scripts should thus avoid relying on either behavior;
+either use the @samp{-n} option and explicitly print what you want,
 or avoid use of the @code{p} command (and also the @code{p} flag to the
 @code{s} command).
 
@@ -472,7 +555,7 @@ or avoid use of the @code{p} command (and also the @code{p} flag to the
 @cindex Read next input line
 If auto-print is not disabled, print the pattern space,
 then, regardless, replace the pattern space with the next line of input.
-If there is no more input then @sc{sed} exits without processing
+If there is no more input then @code{sed} exits without processing
 any more commands.
 
 @item @{ @var{commands} @}
@@ -481,7 +564,6 @@ any more commands.
 @cindex Command groups
 A group of commands may be enclosed between
 @code{@{} and @code{@}} characters.
-(The @code{@}} must appear in a zero-address command context.)
 This is particularly useful when you want a group of commands
 to be triggered by a single address (or address-range) match.
 
@@ -492,7 +574,7 @@ to be triggered by a single address (or address-range) match.
 @section Less frequently used commands
 
 Though perhaps less frequently used than those in the previous
-section, some very small yet useful @sc{sed} scripts can be built with
+section, some very small yet useful @code{sed} scripts can be built with
 these commands.
 
 @table @samp
@@ -512,8 +594,6 @@ lists, provide that each instance is escaped by a @code{\}.
 The @var{source-chars} and @var{dest-chars} lists @emph{must}
 contain the same number of characters (after de-escaping).
 
-@c XXX was getting a bad page break; remove this @need if formatting changes
-@need 1000
 @item a\
 @itemx @var{text}
 [At most one address allowed.]
@@ -526,6 +606,14 @@ Queue the lines of text which follow this command
 which will be removed from the output)
 to be output at the end of the current cycle,
 or when the next input line is read.
+
+@sc{GNU} extension: if, between the @code{a} and the newline there is
+other than a whitespace-@code{\} sequence,
+then the text of this line,
+starting at the first non-whitespace character after the @code{a},
+is taken as the first line of the @var{text} block.
+(This enables a simplification in scripting a one-line add.)
+This extension also works with the @code{i} and @code{c} commands.
 
 @item i\
 @itemx @var{text}
@@ -567,9 +655,9 @@ Print out the current input line number (with a trailing newline).
 Print the pattern space in an unambiguous form:
 non-printable characters (and the @code{\} character)
 are printed in C-style escaped form;
-long lines are split, with a trailing @code{\} character
-to indicate the split; the end of each line is marked
-with a @code{$}.
+long lines are split,
+with a trailing @code{\} character to indicate the split;
+the end of each line is marked with a @code{$}.
 
 @item r @var{filename}
 [At most one address allowed.]
@@ -588,10 +676,11 @@ if it were an empty file, without any error indication.
 @cindex Write to a file
 Write the pattern space to @var{filename}.
 The @var{filename} will be created (or truncated) before the
-first input line is read; all @code{w} commands (including
-instances of @code{w} flag on successful @code{s} commands)
+first input line is read;
+all @code{w} commands
+(including instances of @code{w} flag on successful @code{s} commands)
 which refer to the same @var{filename} are output through
-the same @sc{FILE} stream.
+the same @code{FILE} stream.
 
 @item D
 @findex D (delete first line) command
@@ -607,7 +696,7 @@ otherwise start a normal new cycle.
 @cindex Append next input line to pattern space
 Add a newline to the pattern space,
 then append the next line of input to the pattern space.
-If there is no more input then @sc{sed} exits without processing
+If there is no more input then @code{sed} exits without processing
 any more commands.
 
 @item P
@@ -653,11 +742,11 @@ Exchange the contents of the hold and pattern spaces.
 
 
 @node Programming Commands, , Other Commands, sed Programs
-@section Commands for die-hard @sc{sed} programmers
+@section Commands for die-hard @code{sed} programmers
 
 In most cases, use of these commands indicates that you are
-probably better off programming in something like @sc{perl}.
-But occasionally one is committed to sticking with @sc{sed},
+probably better off programming in something like @code{perl}.
+But occasionally one is committed to sticking with @code{sed},
 and these commands can enable one to write quite convoluted
 scripts.
 
@@ -695,7 +784,7 @@ The @var{label} may be omitted, in which case the next cycle is started.
 @c XXX FIXME
 [[Not this release, sorry.
 But check out the scripts in the testsuite directory,
-and the amazing dc.sed script in the
+and the amazing @file{dc.sed} script in the
 top-level directory of this distribution.]]
 
 
@@ -704,42 +793,55 @@ top-level directory of this distribution.]]
 
 @cindex @sc{GNU} extensions, unlimited line length
 @cindex Portability, line length limitations
-For those who want to write portable @sc{sed} scripts,
+For those who want to write portable @code{sed} scripts,
 be aware that some implementations have been known to
 limit line lengths (for the pattern and hold spaces)
 to be no more than 4000 bytes.
-The POSIX.2 standard specifies that conforming @sc{sed}
+The @sc{POSIX.2} standard specifies that conforming @code{sed}
 implementations shall support at least 8192 byte line lengths.
-@sc{GNU} @sc{sed} has no built-in limit on line length;
-as long as @sc{sed} can malloc() more (virtual) memory,
+@sc{GNU} @code{sed} has no built-in limit on line length;
+as long as @code{sed} can malloc() more (virtual) memory,
 it will allow lines as long as you care to feed it
 (or construct within it).
 
 @node Other Resources, Reporting Bugs, Limitations, Top
-@chapter Other resources for learning about @sc{sed}
+@chapter Other resources for learning about @code{sed}
 
-@cindex Addtional reading about @sc{sed}
-In addition to several books that have been written about @sc{sed}
+@cindex Additional reading about @code{sed}
+In addition to several books that have been written about @code{sed}
 (either specifically or as chapters in books which discuss
-shell programming), one can find out more about @sc{sed}
+shell programming), one can find out more about @code{sed}
 (including suggestions of a few books) from the FAQ
-for the seders mailing list, available from any of:
+for the sed-users mailing list, available from any of:
 @display
+ @uref{http://www.cornerstonemag.com/sed/sedfaq.html}
  @uref{http://www.dbnet.ece.ntua.gr/~george/sed/sedfaq.html}
- @uref{http://www.ptug.org/sed/sedfaq.htm}
- @uref{http://www.wollery.demon.co.uk/sedtut10.txt}
+ @uref{http://seders.icheme.org/tutorials/sedfaq.html}
+ @uref{http://www.ptug.org/sed/sedfaq.html}
 @end display
+Also of interest is @uref{http://seders.icheme.org/}.
+This site includes sed tutorials under its
+@uref{http://seders.icheme.org/tutorials/} section,
+in addition to other sed-related goodies.
 
-There is an informal ``seders'' mailing list manually maintained
-by Al Aab.  To subscribe, send e-mail to @email{af137@@torfree.net}
-with a brief description of your interest.
+@c ``seders'' is defunct, replaced by sed-users
+@c There is an informal ``seders'' mailing list manually maintained
+@c by Al Aab.  To subscribe, send e-mail to @email{af137@@torfree.net}
+@c with a brief description of your interest.
+There is a ``sed-users'' mailing list maintained by Eric Pement.
+To subscribe, send e-mail to @email{Majordomo@@jpusa.chi.il.us}
+with an arbitrary @code{Subject:} line and the command
+@code{subscribe sed-users} in the body of your email message.
+
 
 @node Reporting Bugs, Concept Index, Other Resources, Top
 @chapter Reporting bugs
 
 @cindex Bugs, reporting
 Email bug reports to @email{bug-gnu-utils@@gnu.org}.
-Be sure to include the word ``sed'' somewhere in the ``Subject:'' field.
+Be sure to include the word ``sed'' somewhere in the @code{Subject:} field.
+Also, please include the output of @code{sed --version} in the body
+of your report if at all possible.
 
 @c XXX FIXME: the term "cycle" is never defined...
 
@@ -748,7 +850,7 @@ Be sure to include the word ``sed'' somewhere in the ``Subject:'' field.
 @unnumbered Concept Index
 
 This is a general index of all issues discussed in this manual, with the
-exception of the @sc{sed} commands and command-line options.
+exception of the @code{sed} commands and command-line options.
 
 @printindex cp
 
@@ -756,8 +858,8 @@ exception of the @sc{sed} commands and command-line options.
 @node Command and Option Index, , Concept Index, Top
 @unnumbered Command and Option Index
 
-This is an alphabetical list of all @sc{sed} commands and command-line
-opions.
+This is an alphabetical list of all @code{sed} commands and command-line
+options.
 
 @printindex fn
 

@@ -1,5 +1,5 @@
 /*  GNU SED, a batch stream editor.
-    Copyright (C) 1998 Free Software Foundation, Inc.
+    Copyright (C) 1998, 1999 Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -21,7 +21,7 @@
 #define BASICDEFS_H
 
 /* Can the compiler grok function prototypes? */
-#if defined __STDC__ && __STDC__
+#if defined __STDC__ && __STDC__-0
 # define P_(s)		s
 #else
 # define P_(s)		()
@@ -46,6 +46,7 @@
 #define REALLOC(x,n,t)	(VCAST(t *)ck_realloc(VCAST(VOID *)(x),(n)*sizeof(t)))
 #define MEMDUP(x,n,t)	(VCAST(t *)ck_memdup(VCAST(VOID *)(x),(n)*sizeof(t)))
 #define FREE(x)		(ck_free(VCAST(VOID *)x))
+#define MEMCPY(d,s,l)	(memcpy(VCAST(VOID *)(d),VCAST(const VOID *)(s),l))
 
 
 #ifdef HAVE_MEMORY_H

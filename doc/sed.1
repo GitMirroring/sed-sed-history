@@ -2,7 +2,7 @@
 .\" sed.1 - the *roff document processor source for the sed manual
 .\"
 .\" This file is part of GNU sed.
-.\" Copyright (C) 1998 Free Software Foundation, Inc.
+.\" Copyright (C) 1998, 1999 Free Software Foundation, Inc.
 .\"
 .\" This program is free software; you can redistribute it and/or modify
 .\" it under the terms of the GNU General Public License as published by
@@ -17,14 +17,15 @@
 .\" You should have received a copy of the GNU General Public License
 .\" along with this program; if not, write to the Free Software
 .\" Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA. */
-.TH SED 1 "1998-05-07" "GNU Project"
+.TH SED 1 "1999-09-06" "GNU Project"
 .ds sd \fIsed\fP
 .ds Sd \fISed\fP
 .SH NAME
 sed \- a Stream EDitor
 .SH SYNOPSIS
 .nf
-sed [-n] [-V] [--quiet] [--silent] [--version] [--help]
+sed [-V] [--version] [--help] [-n] [--quiet] [--silent]
+    [-l N] [--line-length=N] [-u] [--unbuffered]
     [-e script] [--expression=script]
     [-f script-file] [--file=script-file]
     [script-if-no-other-script]
@@ -49,7 +50,7 @@ editors.
 .B -V
 .TP
 .B --version
-Print out the version of sed that is being run and a copyright notice,
+Print out the version of \*(sd that is being run and a copyright notice,
 then exit.
 .TP
 .B -h
@@ -71,6 +72,20 @@ and \*(sd will only produce output when explicitly told to
 via the
 .B p
 command.
+.TP
+.BI -l N
+.TP
+.BI --line-length= N
+Specify the desired line-wrap length for the 'l' command.
+A length of 0 (zero) means to never wrap long lines.
+.TP
+-u
+.TP
+--unbuffered
+Buffer both input and output as minimally as practical.
+(This is particularly useful if the input is coming from
+the likes of "tail -f", and you wish to see the transformed
+output as soon as possible.)
 .TP
 .B -e \fIscript\fP
 .TP
@@ -107,7 +122,7 @@ The standard input will processed if no file names are specified.
 .SH
 Command Synopsis
 This is just a brief synopsis of \*(sd commands to serve as
-a reminder to those who already know sed;
+a reminder to those who already know \*(sd;
 other documentation (such as the texinfo document)
 must be consulted for fuller descriptions.
 .SS
@@ -138,19 +153,19 @@ a \e
 .I text
 Append
 .IR text ,
-which has each embedded newline preceeded by a backslash.
+which has each embedded newline preceded by a backslash.
 .TP
 i \e
 .TP
 .I text
 Insert
 .IR text ,
-which has each embedded newline preceeded by a backslash.
+which has each embedded newline preceded by a backslash.
 .TP
 q
 Immediately quit the \*(sd script without processing
 any more input,
-except that if auto-print is not diabled
+except that if auto-print is not disabled
 the current pattern space will be printed.
 .TP
 .RI r\  filename
@@ -183,7 +198,7 @@ c \e
 .I text
 Replace the selected lines with
 .IR text ,
-which has each embedded newline preceeded by a backslash.
+which has each embedded newline preceded by a backslash.
 .TP
 d
 Delete pattern space.
@@ -307,6 +322,38 @@ Match lines matching the regular expression
 The
 .B c
 may be any character.
+.PP
+GNU \*(sd also supports some special 2-address forms:
+.TP
+.RI 0, addr2
+Start out in "matched first address" state, until
+.I addr2
+is found.
+This is similar to
+.RI 1, addr2 ,
+except that if
+.I addr2
+matches the very first line of input the
+.RI 0, addr2
+form will be at the end of its range, whereas the
+.RI 1, addr2
+form will still be at the beginning of its range.
+.TP
+.IR addr1 ,+ N
+Will match
+.I addr1
+and the
+.I N
+lines following
+.IR addr1 .
+.TP
+.IR addr1 ,~ N
+Will match
+.I addr1
+and the lines following
+.I addr1
+until the next line whose input line number is a multiple of
+.IR N .
 .SH
 Regular expressions
 POSIX.2 BREs
@@ -321,7 +368,7 @@ At the very least, a reference to another document which
 describes what is supported should be given.]
 .SH
 Miscellaneous notes
-This version of sed supports a
+This version of \*(sd supports a
 .RB \e <newline>
 sequence in
 all regular expressions, the
@@ -348,11 +395,13 @@ to be written... XXX],
 sed.info,
 any of various books on \*(sd,
 .na
-the \*(sd FAQ (http://www.wollery.demon.co.uk/sedtut10.txt,
-http://www.ptug.org/sed/sedfaq.htm).
+the \*(sd FAQ (http://www.cornerstonemag.com/sed/sedfaq.html),
+http://seders.icheme.org/.
 .SH
 BUGS
 .PP
 E-mail bug reports to
 .BR bug-gnu-utils@gnu.org .
 Be sure to include the word ``sed'' somewhere in the ``Subject:'' field.
+Also, please include the output of ``sed --version'' in the body
+of your report if at all possible.

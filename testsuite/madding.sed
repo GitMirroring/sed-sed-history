@@ -1,6 +1,6 @@
 # this is from Thomas Hardy's _Far From the Madding Crowd_.
 #
-# cf ftp://mrcnext.cso.uiuc.edu/pub/etext/etext94/crowd10a.txt
+# cf ftp://ftp.cdrom.com/pub/gutenberg/etext94/crowd10a.txt
 #
 # the point of this test, in case it isn't obvious, is to overfill fixed
 # buffers wherever they might be.

@@ -1,0 +1,248 @@
+# Dutch messages for GNU sed.
+# Copyright (C) 1998 Free Software Foundation, Inc.
+# Erick Branderhorst <Erick.Branderhorst@asml.nl>, 1998.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sed 3.01b\n"
+"POT-Creation-Date: 1999-09-06 17:44-0700\n"
+"PO-Revision-Date: 1998-07-24 21:18+02:00\n"
+"Last-Translator: Erick Branderhorst <Erick.Branderhorst@asml.nl>\n"
+"Language-Team: Dutch <nl@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=8859-1\n"
+"Content-Transfer-Encoding: 8-bit\n"
+
+#. Various error messages we may want to print
+#: sed/compile.c:140
+#, c-format
+msgid "bad regexp: %s\n"
+msgstr ""
+
+#: sed/compile.c:141
+msgid "Invalid use of address modifier"
+msgstr ""
+
+#: sed/compile.c:142
+msgid "Multiple `!'s"
+msgstr "Meerdere `!'s"
+
+#: sed/compile.c:143
+msgid "Unexpected `,'"
+msgstr "Onverwachte `,'"
+
+#: sed/compile.c:144
+#, fuzzy
+msgid "Unexpected End-of-file"
+msgstr "Onverwachte `,'"
+
+#: sed/compile.c:145
+msgid "Cannot use +N or ~N as first address"
+msgstr ""
+
+#: sed/compile.c:146
+msgid "Unmatched `{'"
+msgstr ""
+
+#: sed/compile.c:147
+#, fuzzy
+msgid "Unexpected `}'"
+msgstr "Onverwachte `,'"
+
+#: sed/compile.c:148
+msgid "Extra characters after command"
+msgstr ""
+
+#: sed/compile.c:149
+#, fuzzy
+msgid "`}' doesn't want any addresses"
+msgstr "} wil geen adressen"
+
+#: sed/compile.c:150
+msgid ": doesn't want any addresses"
+msgstr ": wil geen adressen"
+
+#: sed/compile.c:151
+#, fuzzy
+msgid "Comments don't accept any addresses"
+msgstr "} wil geen adressen"
+
+#: sed/compile.c:152
+msgid "Missing command"
+msgstr ""
+
+#: sed/compile.c:153
+msgid "Command only uses one address"
+msgstr ""
+
+#: sed/compile.c:154
+msgid "Unterminated address regex"
+msgstr "Onbeeindigde adres reguliere expressie"
+
+#: sed/compile.c:155
+#, fuzzy
+msgid "Unterminated `s' command"
+msgstr "Onbeeindigde adres reguliere expressie"
+
+#: sed/compile.c:156
+#, fuzzy
+msgid "Unterminated `y' command"
+msgstr "Onbeeindigde adres reguliere expressie"
+
+#: sed/compile.c:157
+msgid "Unknown option to `s'"
+msgstr "Onbekende optie voor `s'"
+
+#: sed/compile.c:158
+#, fuzzy
+msgid "multiple `p' options to `s' command"
+msgstr "meerdere nummer opties voor `s' commando"
+
+#: sed/compile.c:159
+#, fuzzy
+msgid "multiple `g' options to `s' command"
+msgstr "meerdere nummer opties voor `s' commando"
+
+#: sed/compile.c:161
+msgid "multiple number options to `s' command"
+msgstr "meerdere nummer opties voor `s' commando"
+
+#: sed/compile.c:163
+msgid "number option to `s' command may not be zero"
+msgstr "nummer optie voor `s' commando mag geen nul zijn"
+
+#: sed/compile.c:165
+msgid "strings for y command are different lengths"
+msgstr "strings voor y commando zijn van verschillende lengte"
+
+#: sed/compile.c:207
+#, c-format
+msgid "Called savchar() with unexpected pushback (%x)"
+msgstr "Aangeroepen savchar() met onverwachte pushback (%x)"
+
+#: sed/compile.c:1049
+msgid "Unknown command:"
+msgstr ""
+
+#: sed/compile.c:1070
+#, c-format
+msgid "%s: file %s line %lu: %s\n"
+msgstr "%s: bestand %s regel %lu: %s\n"
+
+#: sed/compile.c:1073
+#, c-format
+msgid "%s: -e expression #%lu, char %lu: %s\n"
+msgstr "%s: -e expressie #%lu, karakter %lu: %s\n"
+
+#: sed/compile.c:1251
+#, c-format
+msgid "Can't find label for jump to `%s'"
+msgstr "Kan geen label vinden voor sprong naar `%s'"
+
+#: sed/execute.c:331
+#, c-format
+msgid "input read error: %s"
+msgstr "invoer lees fout: %s"
+
+#: sed/execute.c:480
+#, c-format
+msgid "%s: can't read %s: %s\n"
+msgstr "%s: kan %s niet lezen: %s\n"
+
+#: sed/execute.c:641
+msgid "INTERNAL ERROR: bad address type"
+msgstr "INTERNE FOUT: onjuist adres type"
+
+#: sed/execute.c:1071
+#, c-format
+msgid "INTERNAL ERROR: Bad cmd %c"
+msgstr "INTERNE FOUT: Onjuist cmd %c"
+
+#: sed/sed.c:97
+#, fuzzy, c-format
+msgid ""
+"Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
+"\n"
+"  -n, --quiet, --silent\n"
+"                 suppress automatic printing of pattern space\n"
+"  -e script, --expression=script\n"
+"                 add the script to the commands to be executed\n"
+"  -f script-file, --file=script-file\n"
+"                 add the contents of script-file to the commands to be "
+"executed\n"
+"  -l N, --line-length=N\n"
+"                 specify the desired line-wrap length for the `l' command\n"
+"  -u, --unbuffered\n"
+"\n"
+"      --help     display this help and exit\n"
+"  -V, --version  output version information and exit\n"
+"\n"
+"If no -e, --expression, -f, or --file option is given, then the first\n"
+"non-option argument is taken as the sed script to interpret.  All\n"
+"remaining arguments are names of input files; if no input files are\n"
+"specified, then the standard input is read.\n"
+"\n"
+msgstr ""
+"Aanroep: %s [OPTIE]... {script-indien-geen-ander-script} "
+"[invoer-bestand]...\n"
+"\n"
+"  -n, --quiet, --silent\n"
+"                 onderdruk automatisch afdrukken van de patroon ruimte\n"
+"  -e script, --expression=script\n"
+"                 voeg het script toe aan de uit te voeren commando's\n"
+"  -f script-file, --file=script-bestand\n"
+"                 voeg de inhoud van script-bestand toe aan de uit te\n"
+"                 voeren commando's\n"
+"      --help     toon deze hulptekst en beeindig het programma\n"
+"  -V, --version  toon versie informatie en beeindig het programma\n"
+"\n"
+"Als geen -e, --expression, -f, of --file optie is gegeven, zal het\n"
+"eerste niet-optie argument gebruikt worden als te interpreteren sed\n"
+"script.  Alle overblijvende argumenten zijn namen van invoer\n"
+"bestanden; als geen invoer bestanden zijn gespecificeerd wordt\n"
+"standaard invoer gelezen.\n"
+
+#: sed/sed.c:118
+#, c-format
+msgid ""
+"E-mail bug reports to: %s .\n"
+"Be sure to include the word ``%s'' somewhere in the ``Subject:'' field.\n"
+msgstr ""
+"E-mail fout rapporten naar: %s .\n"
+"Vermeld het woord ``%s'' ergens in het ``Subject:'' veld.\n"
+
+#: sed/sed.c:202
+#, c-format
+msgid ""
+"%s\n"
+"This is free software; see the source for copying conditions.  There is NO\n"
+"warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE,\n"
+"to the extent permitted by law.\n"
+msgstr ""
+"%s\n"
+"Dit is vrije programmatuur; zie de broncode voor copieer voorwaarden.\n"
+"Er is GEEN garantie; zelfs niet voor VERKOOPBAARHEID of GESCHIKTHEID\n"
+"VOOR EEN BEPAALD DOEN, to the extent permitted by law.\n"
+
+#: sed/utils.c:145
+#, c-format
+msgid "Couldn't open file %s"
+msgstr "Kan bestand %s niet openen"
+
+#: sed/utils.c:176
+#, fuzzy, c-format
+msgid "couldn't write an item to %s: %s"
+msgstr "kan geen %d item%s schrijven naar %s: %s"
+
+#: sed/utils.c:179
+#, fuzzy, c-format
+msgid "couldn't write %d items to %s: %s"
+msgstr "kan geen %d item%s schrijven naar %s: %s"
+
+#: sed/utils.c:193
+#, c-format
+msgid "read error on %s: %s"
+msgstr "lees fout bij %s: %s"
+
+#~ msgid "Zero step size for ~ addressing is not valid"
+#~ msgstr "Nul stap grootte voor ~ adressen is niet geldig"

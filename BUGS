@@ -4,15 +4,15 @@ Before reporting a bug, please check the list of known bugs
 and the list of oft-reported non-bugs (below).
 
 Bugs and comments may be sent to bug-gnu-utils@gnu.org; please
-include the word ``sed'' in the Subject: header.
+include the word ``sed'' in the Subject: header and the output
+of ``sed --version'' somewhere in the body of your report (if
+possible).
 
 Please do not send a bug report like this:
 
 	[while building frobme-1.3.4] 
 	$ configure 
 	sed: file sedscr line 1: Unknown option to 's'
-	$ sed --version
-	GNU sed version 3.01
 
 If GNU sed doesn't configure your favorite package, take a few extra
 minutes to identify the specific problem and make a stand-alone test
@@ -30,15 +30,15 @@ for the bug, but that is not a very practical prospect.
 * KNOWN BUGS
 
 Regular expression evaluation performance sucks.  Fixing this is
-a high priority for the next release, but I did not want to open
-this can of worms for the 3.01 release because there were more
+a priority for the next release, but I did not want to open this
+can of worms for the 3.01/3.02 release because there were more
 important functional bugs which had been wanting fixing.  And
 another issue is that the regular expression routines provided
 do not _fully_ support POSIX.2 BREs.
 
 Improvement of the documentation and the testsuite are also in the
-plans for 3.02.  Specific suggestions are welcome, but I am
-already aware of the general complaint of "this ain't good
+plans for 3.03.  Specific suggestions are welcome, but I am
+already aware of the non-specific complaint of "this ain't good
 enough", so you don't need to tell me that.
 
 

@@ -1,0 +1,244 @@
+# sed german translation
+# Copyright (C) 1998 Free Software Foundation, Inc.
+# Walter Koch <walterk@dip.de>, 1998.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sed 3.02a\n"
+"POT-Creation-Date: 1999-09-06 17:44-0700\n"
+"PO-Revision-Date: 1998-12-21 02:01+0020\n"
+"Last-Translator: Walter Koch <walterk@dip.de>\n"
+"Language-Team: German <de@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=iso-8859-1\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Various error messages we may want to print
+#: sed/compile.c:140
+#, c-format
+msgid "bad regexp: %s\n"
+msgstr "Falscher regulärer Ausdruck: %s\n"
+
+#: sed/compile.c:141
+msgid "Invalid use of address modifier"
+msgstr "Ungültige Verwendung von \"address modifier\""
+
+#: sed/compile.c:142
+msgid "Multiple `!'s"
+msgstr "Mehrfache `!'"
+
+#: sed/compile.c:143
+msgid "Unexpected `,'"
+msgstr "Unerwartetes `,'"
+
+#: sed/compile.c:144
+msgid "Unexpected End-of-file"
+msgstr "Unerwartetes Dateiende"
+
+#: sed/compile.c:145
+msgid "Cannot use +N or ~N as first address"
+msgstr "+N oder ^N können nicht als erste Adresse benutzt werden"
+
+#: sed/compile.c:146
+msgid "Unmatched `{'"
+msgstr "Überflüssiges `{'"
+
+#: sed/compile.c:147
+msgid "Unexpected `}'"
+msgstr "Unerwartetes `}'"
+
+#: sed/compile.c:148
+msgid "Extra characters after command"
+msgstr "Weiter Zeichen nach dem Befehl"
+
+#: sed/compile.c:149
+msgid "`}' doesn't want any addresses"
+msgstr "`}' erwartet keine Adressen"
+
+#: sed/compile.c:150
+msgid ": doesn't want any addresses"
+msgstr "`:' erwartet keine Adressen"
+
+#: sed/compile.c:151
+msgid "Comments don't accept any addresses"
+msgstr "Kommentare erlauben keine Adressen"
+
+#: sed/compile.c:152
+msgid "Missing command"
+msgstr "Fehlender Befehl"
+
+#: sed/compile.c:153
+msgid "Command only uses one address"
+msgstr "Befehl verwendet nur eine Adresse"
+
+#: sed/compile.c:154
+msgid "Unterminated address regex"
+msgstr "Nicht beendeter regulärer Adress-Ausdruck"
+
+#: sed/compile.c:155
+msgid "Unterminated `s' command"
+msgstr "Nicht beendeter `s'-Befehl"
+
+#: sed/compile.c:156
+msgid "Unterminated `y' command"
+msgstr "Nicht beendeter `y'-Befehl"
+
+#: sed/compile.c:157
+msgid "Unknown option to `s'"
+msgstr "Unbekannte Option betreffs `s'"
+
+#: sed/compile.c:158
+msgid "multiple `p' options to `s' command"
+msgstr "Mehrere 'p'-Optionen am `s'-Befehl"
+
+#: sed/compile.c:159
+msgid "multiple `g' options to `s' command"
+msgstr "Mehrere 'g'-Optionen am `s'-Befehl"
+
+#: sed/compile.c:161
+msgid "multiple number options to `s' command"
+msgstr "Mehrere numerische Optionen am `s'-Befehl"
+
+#: sed/compile.c:163
+msgid "number option to `s' command may not be zero"
+msgstr "Numerisch Option am `s'-Befehl darf nicht Null sein"
+
+#: sed/compile.c:165
+msgid "strings for y command are different lengths"
+msgstr "Unterschiedliche Länge der Zeichenketten am `y'-Befehl"
+
+#: sed/compile.c:207
+#, c-format
+msgid "Called savchar() with unexpected pushback (%x)"
+msgstr "Aufruf von savchar() mit unerwartetem \"pushback\" (%x)"
+
+#: sed/compile.c:1049
+msgid "Unknown command:"
+msgstr "Unbekannter Befehl"
+
+#: sed/compile.c:1070
+#, c-format
+msgid "%s: file %s line %lu: %s\n"
+msgstr "%s: Datei %s Zeile %lu: %s\n"
+
+#: sed/compile.c:1073
+#, c-format
+msgid "%s: -e expression #%lu, char %lu: %s\n"
+msgstr "%s: -e Ausdruck #%lu, Zeichen %lu: %s\n"
+
+#: sed/compile.c:1251
+#, c-format
+msgid "Can't find label for jump to `%s'"
+msgstr "Kann das Ziel für den Sprung nach `%s' nicht finden"
+
+#: sed/execute.c:331
+#, c-format
+msgid "input read error: %s"
+msgstr "Eingabe-Lesefehler: %s"
+
+#: sed/execute.c:480
+#, c-format
+msgid "%s: can't read %s: %s\n"
+msgstr "%s: kann %s nicht lesen: %s\n"
+
+#: sed/execute.c:641
+msgid "INTERNAL ERROR: bad address type"
+msgstr "INTERNER FEHLER: Falsche Adressenart"
+
+#: sed/execute.c:1071
+#, c-format
+msgid "INTERNAL ERROR: Bad cmd %c"
+msgstr "INTERNER FEHLER: Falscher Befehl %c"
+
+#: sed/sed.c:97
+#, fuzzy, c-format
+msgid ""
+"Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
+"\n"
+"  -n, --quiet, --silent\n"
+"                 suppress automatic printing of pattern space\n"
+"  -e script, --expression=script\n"
+"                 add the script to the commands to be executed\n"
+"  -f script-file, --file=script-file\n"
+"                 add the contents of script-file to the commands to be "
+"executed\n"
+"  -l N, --line-length=N\n"
+"                 specify the desired line-wrap length for the `l' command\n"
+"  -u, --unbuffered\n"
+"\n"
+"      --help     display this help and exit\n"
+"  -V, --version  output version information and exit\n"
+"\n"
+"If no -e, --expression, -f, or --file option is given, then the first\n"
+"non-option argument is taken as the sed script to interpret.  All\n"
+"remaining arguments are names of input files; if no input files are\n"
+"specified, then the standard input is read.\n"
+"\n"
+msgstr ""
+"Aufruf: %s [OPTION]... {script-nur-wenn-kein-anderes} [Eingabedatei]...\n"
+"\n"
+"  -n, --quiet, --silent\n"
+"                 verhindert die automatische Ausgabe des Arbeitspuffers\n"
+"  -e script, --expression=script\n"
+"                 hängt script an die auszuführenden Befehle an\n"
+"  -f script-file, --file=script-Datei\n"
+"                 hängt den Inhalt von script-Datei an die\n"
+"                 auszuführenden Befehle\n"
+"      --help     nur diese Hilfe anzeigen\n"
+"  -V, --version  nur die Version ausgeben\n"
+"\n"
+"Falls kein -e, --expression, -f, oder --file Option angegeben ist, wird das\n"
+"erste Argument, das keine Option ist als sed-Skript verwendet.\n"
+"Alle restlichen Argumente sind Namen von Eingabedateien. Falls keine\n"
+"Eingabedateien angegeben sind, wird von der Standardeingabe gelesen.\n"
+"\n"
+
+#: sed/sed.c:118
+#, c-format
+msgid ""
+"E-mail bug reports to: %s .\n"
+"Be sure to include the word ``%s'' somewhere in the ``Subject:'' field.\n"
+msgstr ""
+"Fehlermeldungen (in Englisch!) per E-Mail an: %s .\n"
+"Verwenden Sie dabei den Begriff ``%s'' irgendwo in der ``Subject:''-Zeile.\n"
+
+#: sed/sed.c:202
+#, c-format
+msgid ""
+"%s\n"
+"This is free software; see the source for copying conditions.  There is NO\n"
+"warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE,\n"
+"to the extent permitted by law.\n"
+msgstr ""
+"%s\n"
+"(Der folgende Text ist eine nicht überprüfte Übersetzung, die zur\n"
+" Information dient;  in rechtlichen Fragen ist immer das englische\n"
+" Original ausschlaggebend)\n"
+"\n"
+"Dieses Program ist freie Software; In den Quelldateien können Sie die\n"
+"Bedingungen für die Weitergabe nachlesen.\n"
+"Es gibt KEINE GARANTIE; nicht einmal die implizite Garantie der\n"
+"MARKTFÄHIGKEIT oder der ERFÜLLUNG EINES BESTIMMTEN ZWECKES.\n"
+
+#: sed/utils.c:145
+#, c-format
+msgid "Couldn't open file %s"
+msgstr "Datei %s kann nicht geöffnet werden"
+
+#: sed/utils.c:176
+#, fuzzy, c-format
+msgid "couldn't write an item to %s: %s"
+msgstr "Kann %d Felder%s nicht auf %s schreiben: %s"
+
+#: sed/utils.c:179
+#, fuzzy, c-format
+msgid "couldn't write %d items to %s: %s"
+msgstr "Kann %d Felder%s nicht auf %s schreiben: %s"
+
+#: sed/utils.c:193
+#, c-format
+msgid "read error on %s: %s"
+msgstr "Lesefehler in %s: %s"
+
+#~ msgid "No previous regular expression"
+#~ msgstr "Kein vorheriger regulärer Ausdruck"

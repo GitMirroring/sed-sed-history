@@ -74,7 +74,8 @@ allsub::
 	@$(RM) tmp.$@
 
 8to7::
-	$(TIME) $(SED) -f $(srcdir)/$@.sed < $(srcdir)/8bit.inp > tmp.$@
+	LC_CTYPE=C $(TIME) $(SED) -f $(srcdir)/$@.sed \
+		< $(srcdir)/8bit.inp > tmp.$@
 	$(CMP) $(srcdir)/$@.good tmp.$@
 	@$(RM) tmp.$@
 

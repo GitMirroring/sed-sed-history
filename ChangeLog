@@ -1,4 +1,530 @@
+------ sed 3.02.80 ------
+Mon Aug 30 23:40:08 PDT 1999  Ken Pizzini <ken@gnu.org>
+	* sed/execute.c(do_subst): lib/regex.c(re_search_2) seems to
+	  want one extra backreference register; humor it.
+
+	* sed/regex.c(compile_regex): work around some odd assumptions
+	  that lib/regex.c(re_compile_pattern) makes about our desired
+	  RE syntax.
+
+	* configure.in: tweaked version to 3.02.80; added new entries
+	  to the ALL_LINGUAS definition.
+
+	* doc/sed.1, doc/sed.texi, BUGS: explicitly request the output
+	  of sed --version in bug-reporting instructions.
+
+	* doc/sed.texi: the old "informal seders list" is dead; document
+	  the new sed-users mailing list instead (under Other Resources).
+
+
+Thu Aug 19 23:27:54 PDT 1999  Ken Pizzini <ken@gnu.org>
+	* sed/sed.h: Add explicit #include of "regex-sed.h" (rather
+	 than relying on parent file doing so); change the "cmd_regex"
+	 member of sed_cmd: make it a pointer (instead of a struct),
+	 and change its name to cmd_subst; add prototypes for newly
+	 exported functions bad_prog(), normalize_text(), compile_regex(),
+	 match_regex(), and release_regex(); drop rx_testing variable.
+
+	* sed/compile.c: move the compile_regex() function to regex.c;
+	  export bad_prog() and normalize_text() functions; eliminate the
+	  rx_testing debris; rename the NOLEAKS symbol to more descriptive
+	  DEBUG_LEAKS; make cmd_regex to cmd_subst fixes (see above);
+	  make use of newly abstracted release_regex() function.
+
+	* sed/execute.c: abstract out the regex matching to
+	  regex.c:match_regex(); NOLEAKS to DEBUG_LEAKS change;
+	  cmd_regex to cmd_subst structure member name change.
+
+	* sed/execute.c(do_subst): use re_registers/regoff_t instead of
+	  regmatch_t to hold the backreference registers, make "offset"
+	  always be relative to the beginning of the string (rather than
+	  a delta from "start"), defer some matching bookkeeping (e.g.,
+	  not_bol_p) to match_regex().
+
+	* sed/sed.c(main): loose rx_testing variable; NOLEAKS
+	  (aka DEBUG_LEAKS) code attempting to release
+	  _nl_current_default_domain is problematic, so omit it.
+
+	* sed/regex.c: new file --- abstracts out the interface to the
+	  regex engine so that less conditional code is required in
+	  compile.c and execute.c, and so as to make a change of engine
+	  easier; implements compile_regex() (which looks an awful lot
+	  like the one that used to live in compile.c), match_regex(),
+	  and (if DEBUG_LEAKS is set) release_regex().
+
+Sun Apr 18 04:40:46 PDT 1999  Ken Pizzini <ken@gnu.org>
+
+	* sed/sed.c(main): conditionalize calls to setlocale() and
+	  textdomain() to only occur if their support is needed/wanted.
+
+Sun Apr 18 03:01:46 PDT 1999  Ken Pizzini <ken@gnu.org>
+
+	* bootstrap.sh: "foo || bar && baz" was not grouping like I
+	  expected ("foo || (bar && baz)") under at least one shell,
+	  so change the test for a pre-existing config.h file to an
+	  if statement.
+
+	* bootstrap.sh: added -DUSE_REGEX_GNU_H option to the
+	  compiler invocation, to ensure that we get a usable
+	  regex library included.
+
+Sun Apr 18 02:59:42 PDT 1999  Ken Pizzini <ken@gnu.org>
+
+	* sed/sed.h, sed/utils.c: conditionalized inclusion of <libintl.h>
+	  to occur only if ENABLE_NLS is defined.
+
+Sun Apr 18 01:48:45 PDT 1999  Ken Pizzini <ken@gnu.org>
+
+	* sed/compile.c(xofa,normalize_text,convert_number): change
+	  name of xofa() function to convert_number(); change semantics
+	  to do all of the work of the text->number conversion.
+
+	* sed/compile.c(normalize_text): add new \dDDD decimal
+	  and \oOOO octal escapes.
+
+Sun Mar 28 21:05:07 PST 1999  Ken Pizzini <ken@gnu.org>
+
+	* sed/sed.c(main): if NOLEAKS is set, free up a word that
+	  the call to textdomain() allocated.
+
+	* sed/execute.c(read_file_line): plug up (minor) memory leak:
+	  if buffer.alloc==0 we may have malloc()'d 1 byte anyway,
+	  so be sure to FREE(buffer.text) before calling line_init();
+
+Fri Mar 26 16:52:10 PST 1999  Ken Pizzini <ken@gnu.org>
+
+	* sed/compile.c(match_slash): somewhere between 3.02
+	  and 3.02a we lost the ability to use a newline as
+	  the s/// delimiter; restore this ability.
+
+	* sed/compile.c(compile_regex): forget about trying
+	  to cache the compiled form of the last RE --- it
+	  causes more problems than its worth.  We now only
+	  cache the source form.
+
+	* testsuite/help.good: update to reflect output containing
+	  new options.
+
+Mon Mar 15 16:25:53 PST 1999  Ken Pizzini <ken@gnu.org>
+
+	* po/it.po: new translation file.
+
+Sun Feb  7 21:22:17 PST 1999  Ken Pizzini <ken@gnu.org>
+
+	* po/de.po: new translation file.
+
+Sat Dec 12 11:18:55 PST 1998  Ken Pizzini <ken@gnu.org>
+
+	* po/ru.po: new translation file.
+
+Sun Dec  6 00:51:23 PST 1998  Ken Pizzini <ken@gnu.org>
+
+	* sed/utils.c(ck_fwrite): fix i18n bug of using a printf
+	  fragment of "item%s" to handle plural text.
+
+	* po/fr.po: new translation file.
+
+Mon Nov 23 11:03:40 PST 1998  Ken Pizzini <ken@gnu.org>
+
+	* doc/sed.1, doc/sed.texi: ran ispell over these
+	  files to catch the more obvious typos...
+
+Sun Nov  1 00:09:07 PST 1998  Ken Pizzini <ken@gnu.org>
+
+	* sed/execute.c(do_list): make a `lcmd_out_line_len'
+	  (--line-length) of zero mean "infinite length",
+	  i.e., "never wrap".
+
+Sat Oct 31 23:06:50 PST 1998  Ken Pizzini <ken@gnu.org>
+
+	* execute.c(match_an_address_p,process_files),
+	  compile.c(compile_program): back out the "zero-address"
+	  changes of 1998-09-27.  It was a neat idea, but there are
+	  too many dark corners which don't work well.  The
+	  special code for handling line ranges starting at
+	  address zero (from 1998-08-31) are still there though:
+	  this seems to work fine with no surprises.
+
+Sat Oct 31 22:18:59 PST 1998  Ken Pizzini <ken@gnu.org>
+
+	* sed/sed.c, sed/sed.h, sed/execute.c: added new
+	  `lcmd_out_line_len' variable.  (Idea suggested by
+	  Carlos J. G. Duarte <l38076@alfa.ist.utl.pt>.)
+	  Also added ATOI macro (which uses strtoul() if available,
+	  with fall-back to atoi()).
+	* sed/sed.c(main): attempt to use COLS environment variable
+	  to set a reasonable `lcmd_out_line_len'; added -l/--line-length
+	  command-line options to set the new `lcmd_out_line_len' flag.
+	* sed/sed.c(usage): documented new -l/--line-length options.
+	* sed/execute.c(do_list): use `lcmd_out_line_len' variable
+	  instead of `LCMD_OUT_LINE_LEN'.
+	* sed/execute.c: deleted now obsolete LCMD_OUT_LINE_LEN define.
+	* configure.in: added strtoul to the AC_CHECK_FUNCS call.
+
+Sat Oct 31 21:37:17 PST 1998  Ken Pizzini <ken@gnu.org>
+
+	* sed/sed.c, sed/sed.h, sed/execute.c: added new `force_unbuffered'
+	  flag.  (Idea suggested by Frank Strauss <strauss@escape.de>.)
+	* sed/sed.c(main): added -u/--unbuffered command-line options
+	  to set the new `force_unbuffered' flag.
+	* sed/sed.c(usage): documented new -u/--unbuffered options.
+	* sed/execute.c: changed the name of the `is_tty' flag in struct
+	  input to a more generic `no_buffering'; also removed HAVE_ISATTY
+	  conditional on this member.
+	* sed/execute.c(slow_getline): removed HAVE_ISATTY conditonal
+	  compilation of this function.
+	* sed/execute.c(output_line): if force_unbuffered is set,
+	  then force a fflush() even if writing to stdout.
+	* sed/execute.c(open_next_file): added handling of the
+	  new `force_unbuffered' flag so that slow_getline()
+	  will always be used for input.
+	* sed/execute.c(read_file_line): changed the (conditionally
+	  compiled) test of `input->is_tty' to (unconditionally)
+	  use the new spelling `input->no_buffering'.
+
+Thu Oct 15 12:08:09 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* configure.in: deleted AC_ARG_PROGRAM call; this is already
+	  done for us by AM_INIT_AUTOMAKE, and we were winding up
+	  with a doubled-transform.
+
+Sun Sep 27 01:42:42 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* compile.c(compile_program): remove special-case code for matching
+	  address range with a `0' beginning.
+
+	* compile.c(compile_address): change default addr_number to
+	  be a pragmatically impossible countT value, instead of zero.
+
+	* execute.c: spell macro REGNEXEC() unconditionally instead of
+	  playing with conditional definition of regnexec() macro.
+
+	* execute.c(match_an_address_p): added third argument (and changed
+	  callers in match_address_p).  Added special code to ignore
+	  non-numeric matches when processing "line zero".
+
+	* execute.c(process_files): added a "line zero" pass through the
+	  commands script.
+
+Sun Sep 27 00:20:53 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* compile.c(xofa,normalize_text): new functions.
+	* compile.c(compile_regex): cache last_compiled_re (with its
+	  associated flags); add POSIXLY_CORRECT behavior for empty RE.
+	  Make use of the new normalize_text() function.
+	* compile.c(setup_replacement): Make use of the new normalize_text()
+	  function.
+
+Sat Sep 26 22:59:13 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* lib/regex-gnu.h: added missing prototype for regncomp().
+
+Mon Sep 14 20:47:23 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* sed/sed.c(main): use EXIT_SUCCESS instead of 0, in case
+	  we are built on a system (such as VMS) where EXIT_SUCCESS
+	  is distinct from 0.
+
+Wed Sep  9 22:17:28 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* sed/Makefile.am: added -I../intl the INCLUDES line; if we are
+	  building in a directory outside the source tree and the system
+	  we are building on does not have a <libintl.h> header, then
+	  the build was failing, because libintl.h is a build-time
+	  constructed source file.
+
+	* configure.in: tweaked version to be 3.02b.
+
+------ sed 3.02a ------
+
+Wed Sep  9 19:28:14 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* sed/compile.c(mark_subst_opts,read_label,compile_program):
+	  wherever we accept a ; as a command terminator, also allow a } or
+	  a # to appear.  (This allows for less cluttered-looking scripts,
+	  such as: sed '/foo/{x;G}' (instead of: sed '/foo/{x;G;}').)
+
+Wed Sep  9 18:17:07 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* sed/compile.c(compile_regex): use regncomp() instead
+	  of regcomp(), so that a script with NULs in its REs
+	  will work in the expected manner.
+
+	* sed/compile.c(ADDNUL,REGNCOMP): added support macros
+	  for above.
+
+	* lib/regex.c(regncomp,regcomp): added regncomp() and
+	  made regcomp() a simple wrapper function.
+
+Mon Aug 31 21:48:30 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* sed/sed.c(compile_program): if the first address of
+	  a range is the number 0 (or a 0~N sequence), start
+	  out in the "a1_matched" state.  This allows one
+	  to match an initial chunk of a file without undue
+	  convolutions for handling the case where the match
+	  for the end of the sequence happens to be the first
+	  line.
+
+Sun Aug 16 03:34:25 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* sed/compile.c(snarf_char_class,match_slash): simplify
+	  handling of "premature newline" error. Also, get the
+	  line number right in the error message if we encounter
+	  a "premature newline" during char-class snarfing.
+
+Sun Aug 16 02:59:20 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* Merged in i18n contribution from Erick Branderhorst
+	  <Erick.Branderhorst@asml.nl>.  His ChangeLog entry
+	  for the changes I've incorporated so far:
+
+	1998-07-24  Erick Branderhorst  <Erick.Branderhorst@asml.nl>
+	* configure.in (ALL_LINGUAS, AM_GNU_GETTEXT): nl
+	* sed/{sed.h,utils.c}: #include <libintl.h> #define _(String)
+	  gettext (String)
+	* sed/sed.c: #include <locale.h>
+	* po/POTFILES.in: sed/{compile,execute,sed,utils}.c
+	* run gettextize -f
+	* acconfig.h: #undef LOCALEDIR ENABLE_NLS HAVE_CATGETS
+	  HAVE_GETTEXT HAVE_LC_MESSAGES HAVE_STPCPY
+
+	[ken@gnu.org here again:]
+	* sed/compile.c: added N_() markers and corresponding gettext()
+	  (er, _()) calls.
+	* po/sed.pot: updated to reflect changed and newly marked text.
+
+Fri Aug 14 13:52:57 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* Merged code from 3.02 with a branched development
+	  tree from late May; the following (out-of-order)
+	  changelog entry is from the branched tree.
+
+Sat May 30 12:23:16 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* sed/compile.c, sed/execute.c: added (conditional on NOLEAKS macro)
+	  code to free all dynamically allocated memory.
+
+	* sed/sed.c, sed/compile.c, sed/execute.c: much shuffling
+	  of code --- ordered functions such that no forward
+	  declarations are necessary, and placed all static prototypes
+	  immediately before the actual function definition.
+	  This accomplished two things: first, I find the new ordering
+	  a more natural way to read the code than the previous
+	  ordering, and second, the new ordering give the compiler
+	  a better opportunity to discover inlining possibilities.
+	  (The odd "prototype declaration+old-style definition"
+	  style is used because I feel it is the least ugly way
+	  of supporting K&R1 C while still getting the benefit of
+	  prototypes when they are available.)
+
+	* sed/basicdefs.h: added MEMCPY() macro to hide the VCAST()s
+	  that ought to be used with memcpy().
+
+	* sed/execute.c: Change calls to memcpy() to go through the
+	  new MEMCPY() macro.  Various prototypes: elide variable name
+	  if it does not add any human-useful documentary information
+	  to the bare type.
+
+	* sed/sed.c(main): Updated calls to compile_string() to add third
+	  (length) argument.  Changed call to obsolete close_all_files()
+	  to a call to the new finish_program().
+
+	* sed/sed.c(map_file): Attempt to clean-up how "size" gets
+	  cast and tested; remove spurious S_ISREG test (just let
+	  mmap() fail if it doesn't support the underlying file type).
+
+	* sed/sed.c: Deleted old RX library stub declarations.
+
+	* sed/sed.c(map_file,unmap_file): added VCAST()s to the
+	  mmap()/munmap() calls.
+
+	* sed/utils.c(ck_fclose): added support for ANSI C
+	  functionality where passing a NULL argument means
+	  to fclose() _all_ open streams.  (Well, almost.
+	  Only closes streams which were previously ck_fopen()ed,
+	  as I don't care to figure out how to autoconf-detect
+	  whether fclose(NULL) is properly supported on a given
+	  platform.)
+
+	* sed/sed.h: Renamed `struct text_buf' member `text_len'
+	  to `text_length'.  Abstracted out `enum addr_types'
+	  from `struct addr'; added new enum types num2,step,step_mod;
+	  renamed mod to num_mod.  De-unionized the regex,number,
+	  {modulo-offset/step} components of `struct addr', in
+	  anticipation of new features.  Changed type of `a2' member
+	  of `struct sed_cmd': now a pointer to save space.
+	  Abstracted out `struct replacement' from `struct subst'.
+	  Cleaned up declaration of `x' union of `struct addr'.
+	  Fixed prototype for compile_string().  Replaced prototype
+	  for old close_all_files() with one for new finish_program().
+
+	* sed/sed.h, sed/compile.c, sed/execute.c: changed to
+	  simplify the data structures used for branches and
+	  command blocks: simplified `struct vector'; made
+	  `struct label' local to compile.c; `struct sed_cmd'
+	  was modified to support a simpler design for branches
+	  and blocks.
+
+	* sed/execute.c: Conditionally added ADDNUL() macro so that
+	  the function call overhead is only incurred if nul_append()
+	  _must_ be called.  Made some commentary edits, including
+	  typo fixes.
+	* sed/execute.c(resize_line): changed semantics of "len" argument
+	  from "additional length" to "target length"; made
+	  INITIAL_BUFFER_SIZE a minimum allocation length.
+	* sed/execute.c(str_append): adjusted to new resize_line()
+	  semantics.
+	* sed/execute.c(line_copy): use FREE()+MALLOC() instead of
+	  REALLOC() to avoid unnecessary copying of old text; add the
+	  "try doubling first" allocation heuristic (just like
+	  resize_line() does).
+	* sed/execute.c(line_exchange): new function.
+	* sed/execute.c(nul_append): make whole function (not just its
+	  body) conditional on HAVE_REGNEXEC macro; adjust to new
+	  resize_line() semantics.
+	* sed/execute.c(read_mem_line): use str_append() instead if
+	  custom in-line code; compensate for new default of
+	  "line.chomped = 0" in read_pattern_space() by setting
+	  "line.chomped = 1" where appropriate.
+	* sed/execute.c(read_file_line): use different trigger to
+	  determine that "buffer" is uninitialized, and do a full
+	  initialization if required; use str_append() instead of custom
+	  in-line code in two places; compensate for new default of
+	  "line.chomped = 0" in read_pattern_space() by setting
+	  "line.chomped = 1" where appropriate.
+	* sed/execute.c(output_line): don't bother calling ck_fwrite()
+	  if length==0.
+	* sed/execute.c(release_append_queue): new function.
+	* sed/execute.c(dump_append_queue): use release_append_queue()
+	  instead of in-line equivalent.
+	* sed/execute.c(read_pattern_space): conditionalize call to
+	  dump_append_queue() for alleged performance reasons; changed
+	  default "line.chomped" value to more common "1", and added an
+	  assignment of "0" where this made a difference.
+	* sed/execute.c(match_an_address_p): deleted "is_addr2_p"
+	  argument; reorder cases to match order in enum declaration; add
+	  cases for new "addr_is_num2", "addr_is_step", and
+	  "addr_is_step_mod" address types; alter nul_append() call to be
+	  through ADDNUL() macro; fix to new struct member and enum
+	  spellings in (formerly addr_is_mod); addr_is_num_mod case.
+	* sed/execute.c(match_address_p): remove oblsolete third argument
+	  to calls to match_address_p(); alter references to sed_cmd
+	  member a2 to reflect new pointer status; add new support for
+	  a2->addr_type addr_is_step and addr_is_step_mod cases.
+	* sed/execute.c(do_subst): add NOLEAKS support logic; use
+	  ADDNUL() wrapper to nul_append(); simplify replacement
+	  expansion by using the new "struct replacement" data structure;
+	  use line_exchange() function instead of custom in-line code.
+	* sed/execute.c(process_files): added NOLEAKS code.
+	* sed/execute.c(execute_program): updated implementations
+	  of the `{', `}', `:', `b', and `t' commands; modified
+	  `c' command gratuituosly; fixed potential memory
+	  overrun in `D' command.  Simplified how nonstandard
+	  `loop increments' work.  Use line_exchange() instead of
+	  custom in-line code in 'x' case.
+	* sed/execute.c[EXPERIMENTAL_DASH_N_OPTIMIZATION conditional
+	  code]: various modifications intended to keep this
+	  code in sync with the new changes, but the code still
+	  retains its previous bugs.
+
+	* sed/compile.c: use "exit(EXIT_FAILURE) instead of "exit(1)",
+	  just in case we get compiled under VMS.
+	* sed/compile.c: Change type of prog_info.base to decrease needs
+	  for casting; then elimiated the casts in question ;-).
+	* sed/compile.c: Added struct sed_label (moved from sed.h, then
+	  modified).
+	* sed/compile.c: Removed "readit_p" flag from struct fp_list.
+	* sed/compile.c: Added module-global "blocks" variable.
+	* sed/compile.c: Extracted more error-message constant strings
+	  to named variables.
+	* sed/compile.c(check_final_program): updated to
+	  reflect new data structures and use new fucntions.
+	  Added call to compile_regex() to release unneeded
+	  memory.
+	* sed/compile.c: deleted obsolete new_vector() function;
+	  abstracted new read_label() function; abstracted new
+	  release_label() function; added new `blocks' module-static
+	  variable.
+	* sed/compile.c(compile_program): updated implementations
+	  of the `{', `}', `:', `b', and `t' commands; modified
+	  initialization from NULL vector.
+	* sed/compile.c(compile_regex): added mechanism to
+	  release memory consumed by the cached `last' RE.
+	* sed/compile.c(setup_jump,setup_label): updated
+	  name (from setup_jump to setup_label) and prototype;
+	  changed body to reflect data structure changes.
+	* sed/compile.c: Add OPEN_BRACE and CLOSE_BRACE macros for better
+	  "vi" editing behavior.
+	* sed/compile.c(compile_filename,read_filename,get_writefile):
+	  Replaced function compile_filename() with more orthogonal functions
+	  read_filename(), get_writefile().
+	* sed/compile.c(compile_regex): Added ability to free the remembered
+	  "last RE" in compile_regex (for benifit of "NOLEAKS" code).
+	* Made adjustments dictated by the change to struct sed_cmd which made
+	  the a2 member a pointer-to-addr instead of an addr.
+	* sed/compile.c(setup_jump,read_label,setup_label,release_label):
+	  Added functions read_label(), setup_label(), release_label(); deleted
+	  function setup_jump().
+	* sed/compile.c(new_replacement,setup_replacement,release_replacement):
+	  new functions.
+	* sed/compile.c: Adjusted to new spelling of text_buf member
+	  ("text_length" instead of "text_len").
+	* sed/compile.c(new_vector): deleted function.  (Due to new handling
+	  of blocks, only one instance remained, and that one was just as
+	  clear in-lined.)
+	* sed/compile.c(compile_string): Added third argument; it now
+	  takes a counted string instead of a NUL-terminated string.
+	* sed/compile.c(compile_file): added variable "map_base" to
+	  compensate for new type of prog_info.base.
+	* sed/compile.c(check_final_program): reflect new style of
+	  handling blocks and struct sed_label.
+	* sed/compile.c(close_all_files,finish_program): replaced function
+	  close_all_files() with more generic finish_program().
+	* sed/compile.c(read_text): added new feature: if first non-blank
+	  character after the {a,i,c} command character is not "\", then
+	  use the trailing text on that line as the (first) line of text.
+	  Also added code conditional on NO_INPUT_INDENT to support the
+	  "feature" of stripping leading blanks from each input line; I
+	  do not read POSIX as permitting this behavior, nor do I think
+	  it is a good idea, so it is disabled by default, but some have
+	  argued that this blank-stripping is the "correct" behavior, so
+	  I offer them the option of building their sed that way.
+	* sed/compile.c(compile_address): added xxx,+n and xxx,~n addressing;
+	  simplified code.
+	* sed/compile.c(compile_program): added BAD_PLUS error detection;
+	  adjusted to new cur_cmd->a2 pointer status; added addr_is_num2
+	  detection; deleted pointless "a2->addr_number < a1.addr_number"
+	  check (addr_is_num2 semantics handle this just fine); updated
+	  code for '{', '}', ':', 'b', and 't' to reflect new design
+	  of branch handling, including making use of new functions
+	  related to the new design); added support for feature already
+	  mentioned in read_text() where {a,i,c} commands are able to have
+	  their text start on the same line as the command; changed some
+	  error messages (hopefully for the better); localized variables
+	  specific to individual commands (particularly 's' and 'y');
+	  made use of new setup_replacement() function in 's' command.
+
+Mon Aug 10 19:58:49 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* doc/sed.texi, doc/sed.1: sedtut10.txt is apparently dead.
+	  Deleted references to it and added a pointer to
+	  http://seders.icheme.org/tutorials/.  (Pointed out by
+	  Joerg Heitkoetter <joerg@de.uu.net>.)
+
+Sat Aug  8 18:11:57 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* djgpp/config.btm: per request by Michel de Ruiter
+	   <mdruiter@cs.vu.nl>, added "%1" to "%9" parameters.
+
+Mon Aug  3 11:44:55 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* doc/sed.texi: fix a couple of typos.  (Submitted by
+	  Alan Modra <alan@spri.levels.unisa.edu.au>.)
+
 ------ sed 3.02 ------
+
+Sat Aug 01 17:49:06 PDT 1998  Ken Pizzini <ken@gnu.org>
 
 	* configure.in: Because of code change in 3.01a, bump the
 	  minor revision number for the release (now 3.02).
@@ -147,7 +673,7 @@ Thu Jul  2 23:46:13 PDT 1998  Ken Pizzini <ken@gnu.org>
 	  rename lib/regex.h to lib/regex-gnu.h, so that those who
 	  choose to use a different regex implementation will not
 	  pick-up lib/regex.h when doing "#include <regex.h>".
-	
+
 	* sed/regex-sed.h, sed/Makefile.am, sed/compile.c, sed/execute.c,
 	  sed/sed.c: create sed/regex-sed.h which acts as a switch
 	  to choose either lib/regex.h or the user-supplied <regex.h>,
