@@ -1,5 +1,5 @@
 dnl Process this file with -*- autoconf -*- to produce a configure script.
-AC_INIT(sed, 4.0.8, bonzini@gnu.org, sed)
+AC_INIT(sed, 4.0.9, bonzini@gnu.org, sed)
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_SRCDIR([sed/sed.c])
 AM_CONFIG_HEADER(config.h:config_h.in)
@@ -43,7 +43,7 @@ int main()
 AC_HEADER_STDC
 AC_CHECK_HEADERS(string.h strings.h stdlib.h unistd.h io.h \
 		 limits.h locale.h stdarg.h alloca.h stddef.h errno.h \
-		 wctype.h wchar.h sys/file.h)
+		 wchar.h wctype.h sys/file.h)
 AC_C_CONST
 AC_TYPE_SIZE_T
 AC_CHECK_TYPE(ssize_t, int)
@@ -53,13 +53,19 @@ AC_FUNC_VPRINTF
 AM_FUNC_GETLINE
 AC_FUNC_OBSTACK
 gl_FUNC_STRVERSCMP
+AC_FUNC_MBRTOWC
+AC_TYPE_MBSTATE_T
 AC_REPLACE_FUNCS(memchr memcmp memmove strerror mkstemp)
 AC_CHECK_FUNCS(isatty bcopy bzero isascii memcpy memset strchr strtoul popen \
-		isblank fchmod setlocale mbrtowc wcrtomb wcscoll)
+		isblank fchmod setlocale wcrtomb wcscoll)
 
 AC_ARG_WITH(included-regex, 
 [  --with-included-regex   use included regex matcher (default=yes)], ,
 with_included_regex=yes)
+
+AC_ARG_ENABLE(regex-tests,
+[  --enable-regex-tests    enable regex matcher regression tests (default=no)], ,
+enable_regex_tests=no)
 
 if test "x$with_included_regex" = xno; then
   AC_CHECK_HEADERS(regex.h)
@@ -71,6 +77,11 @@ if test "x$with_included_regex" = xno; then
   fi
 fi
 
+if test "x$with_included_regex" = xno; then
+  enable_regex_tests=no
+fi
+
+AM_CONDITIONAL(TEST_REGEX, test "x$enable_regex_tests" != xno)
 if test "x$with_included_regex" != xno; then
   AC_CONFIG_LINKS(lib/regex.h:lib/regex_.h)
   AC_LIBOBJ(regex)
@@ -106,7 +117,8 @@ AM_CONDITIONAL(MAKEINFO_HTML, test "x$enable_html" = xmakeinfo)
 AM_CONDITIONAL(TEXI2HTML_HTML, test "x$enable_html" = xtexi2html)
 
 
-ALL_LINGUAS="ca cs da de el eo es et fi fr ga gl he hr hu id it ja ko nl pl pt_BR ro ru sk sl sv tr zh_CN"
+ALL_LINGUAS="ca cs da de el eo es et fi fr ga gl he hr hu id it ja ko nl pl pt_BR ro ru sk sl sr sv tr zh_CN"
+AM_GNU_GETTEXT_VERSION(0.11)
 AM_GNU_GETTEXT(, need-ngettext)
 
 AC_CONFIG_FILES([bootstrap.sh], chmod +x bootstrap.sh)

@@ -1,4 +1,4 @@
-This is sed.info, produced by makeinfo version 4.5 from sed.texi.
+This is sed.info, produced by makeinfo version 4.3 from sed.texi.
 
 INFO-DIR-SECTION Text creation and manipulation
 START-INFO-DIR-ENTRY
@@ -6,9 +6,10 @@ START-INFO-DIR-ENTRY
 
 END-INFO-DIR-ENTRY
 
-This file documents version 4.0.8 of GNU `sed', a stream editor.
+This file documents version 4.0.9 of GNU `sed', a stream editor.
 
-   Copyright (C) 1998, 1999, 2001, 2002 Free Software Foundation, Inc.
+   Copyright (C) 1998, 1999, 2001, 2002, 2003, 2004 Free Software
+Foundation, Inc.
 
    This document is released under the terms of the GNU Free
 Documentation License as published by the Free Software Foundation;
@@ -26,9 +27,10 @@ File: sed.info,  Node: Top,  Next: Introduction,  Up: (dir)
 
 
 
-This file documents version 4.0.8 of GNU `sed', a stream editor.
+This file documents version 4.0.9 of GNU `sed', a stream editor.
 
-   Copyright (C) 1998, 1999, 2001, 2002 Free Software Foundation, Inc.
+   Copyright (C) 1998, 1999, 2001, 2002, 2003, 2004 Free Software
+Foundation, Inc.
 
    This document is released under the terms of the GNU Free
 Documentation License as published by the Free Software Foundation;
@@ -192,7 +194,6 @@ Invocation
      Add the commands contained in the file SCRIPT-FILE to the set of
      commands to be run while processing the input.
 
-
    If no `-e', `-f', `--expression', or `--file' options are given on
 the command-line, then the first non-option argument on the command
 line is taken to be the SCRIPT to be executed.
@@ -299,11 +300,10 @@ Selecting lines with `sed'
 `\%REGEXP%M'
      The `M' modifier to regular-expression matching is a GNU `sed'
      extension which causes `^' and `$' to match respectively (in
-     addition to the normal behavior) the empty string after a new-line,
-     and the empty string before a new-line.  There are special
-     character sequences (`\`' and `\'') which always match the
-     beginning or the end of the buffer.  `M' stands for `multi-line'.
-
+     addition to the normal behavior) the empty string after a newline,
+     and the empty string before a newline.  There are special character
+     sequences (`\`' and `\'') which always match the beginning or the
+     end of the buffer.  `M' stands for `multi-line'.
 
    If no addresses are given, then all lines are matched; if one
 address is given, then only lines matching that address are matched.
@@ -349,36 +349,43 @@ Overview of Regular Expression Syntax
 
    To know how to use `sed', people should understand regular
 expressions ("regexp" for short).  A regular expression is a pattern
-that is matched against a subject string from left to right. Most
-characters stand for themselves in a pattern, and match the
-corresponding characters in the subject. As a trivial example, the
-pattern
+that is matched against a subject string from left to right.  Most
+characters are "ordinary": they stand for themselves in a pattern, and
+match the corresponding characters in the subject.  As a trivial
+example, the pattern
 
           The quick brown fox
 
 matches a portion of a subject string that is identical to itself.  The
 power of regular expressions comes from the ability to include
 alternatives and repetitions in the pattern.  These are encoded in the
-pattern by the use of metacharacters, which do not stand for themselves
-but instead are interpreted in some special way.  Here is a brief
-description of regular expression syntax as used in `sed'.
+pattern by the use of "special characters", which do not stand for
+themselves but instead are interpreted in some special way.  Here is a
+brief description of regular expression syntax as used in `sed'.
 
 `CHAR'
-     A single character, if not special, is matched against text.
+     A single ordinary character matches itself.
 
 `*'
-     Matches a sequence of zero or more repetitions of previous
-     character, grouped regexp (see below), or class.
+     Matches a sequence of zero or more instances of matches for the
+     preceding regular expression, which must be an ordinary character,
+     a special character preceded by `\', a `.', a grouped regexp (see
+     below), or a bracket expression.  As a GNU extension, a postfixed
+     regular expression can also be followed by `*'; for example, `a**'
+     is equivalent to `a*'.  POSIX 1003.1-2001 says that `*' stands for
+     itself when it appears at the start of a regular expression or
+     subexpression, but many nonGNU implementations do not support this
+     and portable scripts should instead use `\*' in these contexts.
 
 `\+'
-     As *, but matches one or more.  It is a GNU extension.
+     As `*', but matches one or more.  It is a GNU extension.
 
 `\?'
-     As *, but only matches zero or one.  It is a GNU extension.
+     As `*', but only matches zero or one.  It is a GNU extension.
 
 `\{I\}'
-     As *, but matches exactly I sequences (I is a number; for
-     portability, keep it between 0 and 255)
+     As `*', but matches exactly I sequences (I is a decimal integer;
+     for portability, keep it between 0 and 255 inclusive).
 
 `\{I,J\}'
      Matches between I and J, inclusive, sequences.
@@ -392,26 +399,31 @@ description of regular expression syntax as used in `sed'.
         * Apply postfix operators, like `\(abcd\)*': this will search
           for zero or more whole sequences of `abcd', while `abcd*'
           would search for `abc' followed by zero or more occurrences
-          of `d'.  Note that this is not in the POSIX standard and
-          hence is not portable.
+          of `d'.  Note that support for `\(abcd\)*' is required by
+          POSIX 1003.1-2001, but many non-GNU implementations do not
+          support it and hence it is not universally portable.
 
-        * Use back references (see below)
+        * Use back references (see below).
 
 `.'
-     Matches any character
+     Matches any single character, including newline.
 
 `^'
      Matches the null string at beginning of line, i.e. what appears
-     after the caret must appear at the beginning of line. `^#include'
-     will match only lines where `#include' is the first thing on
-     line--if there are spaces before, for example, the match fails.
-     `^' acts as a metacharacter only at the beginning of the regular
-     expression or subexpression (that is, after a parenthesis).
+     after the circumflex must appear at the beginning of line.
+     `^#include' will match only lines where `#include' is the first
+     thing on line--if there are spaces before, for example, the match
+     fails.  `^' acts as a special character only at the beginning of
+     the regular expression or subexpression (that is, after `\(' or
+     `\|').  Portable scripts should avoid `^' at the beginning of a
+     subexpression, though, as POSIX allows implementations that treat
+     `^' as an ordinary character in that context.
 
 `$'
      It is the same as `^', but refers to end of line.  `$' also acts
-     as a metacharacter only at the beginning of the regular expression
-     or subexpression (that is, after a parenthesis).
+     as a special character only at the end of the regular expression
+     or subexpression (that is, before `\)' or `\|'), and its use at
+     the end of a subexpression is not portable.
 
 `[LIST]'
 `[^LIST]'
@@ -420,11 +432,21 @@ description of regular expression syntax as used in `sed'.
      `CHAR1-CHAR2', which matches any character between (inclusive)
      CHAR1 and CHAR2.
 
-     The caret reverses the meaning of the regexp, so that it matches
-     any single character NOT in list.  To include `]' in the list,
-     make it the first character (after the caret if needed), to
-     include `-' in the list, make it the first or last; to include `^'
-     put it after the first character.
+     A leading `^' reverses the meaning of LIST, so that it matches any
+     single character _not_ in LIST.  To include `]' in the list, make
+     it the first character (after the `^' if needed), to include `-'
+     in the list, make it the first or last; to include `^' put it
+     after the first character.
+
+     The characters `$', `*', `.', `[', and `\' are normally not
+     special within LIST.  For example, `[\*]' matches either `\' or
+     `*', because the `\' is not special here.  However, strings like
+     `[.ch.]', `[=a=]', and `[:space:]' are special within LIST and
+     represent collating symbols, equivalence classes, and character
+     classes, respectively, and `[' is therefore special within LIST
+     when it is followed by `.', `=', or `:'.  Special escapes like
+     `\n' and `\t' are recognized within LIST; this will change in a
+     future version in `POSIXLY_CORRECT' mode.  *Note Escapes::.
 
 `REGEXP1\|REGEXP2'
      Matches either REGEXP1 or REGEXP2.  Use parentheses to use complex
@@ -432,16 +454,26 @@ description of regular expression syntax as used in `sed'.
      alternative in turn, from left to right, and the first one that
      succeeds is used.  It is a GNU extension.
 
+`REGEXP1REGEXP2'
+     Matches the concatenation of REGEXP1 and REGEXP2.  Concatenation
+     binds more tightly than `\|', `^', and `$', but less tightly than
+     the other regular expression operators.
+
 `\DIGIT'
-     Matches the DIGIT-th `\(...\)' reference in the regular expression.
+     Matches the DIGIT-th `\(...\)' parenthesized subexpression in the
+     regular expression.  This is called a "back reference".
+     Subexpressions are implicity numbered by counting occurrences of
+     `\(' left-to-right.
+
+`\n'
+     Matches the newline character.
 
 `\CHAR'
-     Matches character CHAR; this is to be used to match special
-     characters, referred above.  Note that the only C-like backslash
-     sequence that you can portably assume to be interpreted is `\n'
-     for a new-line; in particular `\t' matches a `t' under most
-     implementations of `sed', rather than a tabulation character.
-
+     Matches CHAR, where CHAR is one of `$', `*', `.', `[', `\', or `^'.
+     Note that the only C-like backslash sequences that you can
+     portably assume to be interpreted are `\n' and `\\'; in particular
+     `\t' is not portable, and matches a `t' under most implementations
+     of `sed', rather than a tab character.
 
    Note that the regular expression matcher is greedy, i.e., if two or
 more matches are detected, it selects the longest; if there are two or
@@ -460,48 +492,49 @@ Examples:
 
 `a\+b\+'
      Matches one or more `a's followed by one or more `b's: `ab' is the
-     shorter possible match, but other examples are `aaaab' or `abbbbb'
-     or `aaaaaabbbbbbb'.
+     shortest possible match, but other examples are `aaaab' or
+     `abbbbb' or `aaaaaabbbbbbb'.
 
 `.*'
 `.\+'
-     These two both match all the characters on a line; however, the
-     first matches every line (including empty ones), while the second
-     only matches lines containing at least one character.
+     These two both match all the characters in a string; however, the
+     first matches every string (including the empty string), while the
+     second matches only strings containing at least one character.
 
 `^main.*(.*)'
-     This searches for a line containing `main' as the first thing on
-     the line, followed by an opening and closing parenthesis.  The
-     `n', `(' and `)' need not be adjacent.
+     This matches a string starting with `main', followed by an opening
+     and closing parenthesis.  The `n', `(' and `)' need not be
+     adjacent.
 
 `^#'
-     This matches lines beginning with a hash (or sharp) character.
+     This matches a string beginning with `#'.
 
 `\\$'
-     This matches lines ending with a single backslash.  The regexp
+     This matches a string ending with a single backslash.  The regexp
      contains two backslashes for escaping.
 
 `\$'
-     Instead, this matches lines containing a single dollar, because it
-     is escaped.
+     Instead, this matches a string consisting of a single dollar sign,
+     because it is escaped.
 
 `[a-zA-Z0-9]'
-     This matches any letters or digits.
+     In the C locale, this matches any ASCII letters or digits.
 
 `[^ tab]\+'
-     This matches one or more sequences of any character that isn't a
-     space or tab.  Usually this means a word.
+     (Here `tab' stands for a single tab character.)  This matches a
+     string of one or more characters, none of which is a space or a
+     tab.  Usually this means a word.
 
 `^\(.*\)\n\1$'
-     This matches two equal lines without a trailing new-line.
+     This matches a string consisting of two equal substrings separated
+     by a newline.
 
 `.\{9\}A$'
-     This matches an `A' that is the last character on line, with at
-     least nine preceding characters.
+     This matches nine characters followed by an `A'.
 
 `^.\{15\}A'
-     This matches an `A' that is the 16th character on a line.
-
+     This matches the start of a string that contains 16 characters,
+     the last of which is an `A'.
 
 
 File: sed.info,  Node: Data Spaces,  Next: Common Commands,  Prev: Regular Expressions,  Up: sed Programs
@@ -580,7 +613,6 @@ commands.
      A group of commands may be enclosed between `{' and `}' characters.
      This is particularly useful when you want a group of commands to
      be triggered by a single address (or address-range) match.
-
 
 
 File: sed.info,  Node: The "s" Command,  Next: Other Commands,  Prev: Common Commands,  Up: sed Programs
@@ -670,7 +702,7 @@ FLAGS:
      This command allows one to pipe input from a shell command into
      pattern space.  If a substitution was made, the command that is
      found in pattern space is executed and pattern space is replaced
-     with its output.  A trailing new-line is suppressed; results are
+     with its output.  A trailing newline is suppressed; results are
      undefined if the command to be executed contains a NUL character.
      This is a GNU `sed' extension.
 
@@ -683,11 +715,10 @@ FLAGS:
 `m'
      The `M' modifier to regular-expression matching is a GNU `sed'
      extension which causes `^' and `$' to match respectively (in
-     addition to the normal behavior) the empty string after a new-line,
-     and the empty string before a new-line.  There are special
-     character sequences (`\`' and `\'') which always match the
-     beginning or the end of the buffer.  `M' stands for `multi-line'.
-
+     addition to the normal behavior) the empty string after a newline,
+     and the empty string before a newline.  There are special character
+     sequences (`\`' and `\'') which always match the beginning or the
+     end of the buffer.  `M' stands for `multi-line'.
 
    ---------- Footnotes ----------
 
@@ -825,7 +856,6 @@ these commands.
 `x'
      Exchange the contents of the hold and pattern spaces.
 
-
    ---------- Footnotes ----------
 
    (1) This is equivalent to `p' unless the `-i' option is being used.
@@ -856,7 +886,6 @@ commands can enable one to write quite convoluted scripts.
      since the last input line was read or conditional branch was taken.
      The LABEL may be omitted, in which case the next cycle is started.
 
-
 
 File: sed.info,  Node: Extended Commands,  Next: Escapes,  Prev: Programming Commands,  Up: sed Programs
 
@@ -872,7 +901,7 @@ are required quite often, yet are unsupported by standard `sed's.
      This command allows one to pipe input from a shell command into
      pattern space.  Without parameters, the `e' command executes the
      command that is found in pattern space and replaces the pattern
-     space with the output; a trailing new-line is suppressed.
+     space with the output; a trailing newline is suppressed.
 
      If a parameter is specified, instead, the `e' command interprets
      it as a command and sends its output to the output stream (like
@@ -961,7 +990,7 @@ GNU Extensions for Escapes in Regular Expressions
 =================================================
 
    Until this chapter, we have only encountered escapes of the form
-`\^', which tell `sed' not to interpret the caret as a special
+`\^', which tell `sed' not to interpret the circumflex as a special
 character, but rather to take it literally.  For example, `\*' matches
 a single asterisk rather than zero or more backslashes.
 
@@ -984,7 +1013,7 @@ character it represents:
      Produces or matches a form feed (ASCII 12).
 
 `\n'
-     Produces or matches a new-line (ASCII 10).
+     Produces or matches a newline (ASCII 10).
 
 `\r'
      Produces or matches a carriage return (ASCII 13).
@@ -1015,8 +1044,8 @@ character it represents:
    `\b' (backspace) was omitted because of the conflict with the
 existing "word boundary" meaning.
 
-   Other escapes match particular character class and are only valid in
-regular expressions:
+   Other escapes match a particular character class and are valid only
+in regular expressions:
 
 `\w'
      Matches any "word" character.  A "word" character is any letter or
@@ -1046,8 +1075,7 @@ regular expressions:
    ---------- Footnotes ----------
 
    (1) All the escapes introduced here are GNU extensions, with the
-exception of `\n'.  In basic regular expression mode, setting
-`POSIXLY_CORRECT' disables them.
+exception of `\n'.
 
 
 File: sed.info,  Node: Examples,  Next: Limitations,  Prev: sed Programs,  Up: Top
@@ -1109,10 +1137,10 @@ regular expressions to be matched--this is a common technique.
      s/^ *//
      s/ *$//
      
-     # add a new-line and 80 spaces to end of line
+     # add a newline and 80 spaces to end of line
      G
      
-     # keep first 81 chars (80 + a new-line)
+     # keep first 81 chars (80 + a newline)
      s/^\(.\{81\}\).*$/\1/
      
      # \2 matches half of the spaces, which are moved to the beginning
@@ -1316,77 +1344,4 @@ output of the `set' Bourne-shell command.
      # work on the new line now
      x; bx
      '
-
-
-File: sed.info,  Node: Reverse chars of lines,  Next: tac,  Prev: Print bash environment,  Up: Examples
-
-Reverse Characters of Lines
-===========================
-
-   This script can be used to reverse the position of characters in
-lines.  The technique moves two characters at a time, hence it is
-faster than more intuitive implementations.
-
-   Note the `tx' command before the definition of the label.  This is
-often needed to reset the flag that is tested by the `t' command.
-
-   Imaginative readers will find uses for this script.  An example is
-reversing the output of `banner'.(1)
-
-     #!/usr/bin/sed -f
-     
-     /../! b
-     
-     # Reverse a line.  Begin embedding the line between two new-lines
-     s/^.*$/\
-     &\
-     /
-     
-     # Move first character at the end.  The regexp matches until
-     # there are zero or one characters between the markers
-     tx
-     :x
-     s/\(\n.\)\(.*\)\(.\n\)/\3\2\1/
-     tx
-     
-     # Remove the new-line markers
-     s/\n//g
-
-   ---------- Footnotes ----------
-
-   (1) This requires another script to pad the output of banner; for
-example
-
-     #! /bin/sh
-     
-     banner -w $1 $2 $3 $4 |
-       sed -e :a -e '/^.\{0,'$1'\}$/ { s/$/ /; ba; }' |
-       ~/sedscripts/reverseline.sed
-
-
-File: sed.info,  Node: tac,  Next: cat -n,  Prev: Reverse chars of lines,  Up: Examples
-
-Reverse Lines of Files
-======================
-
-   This one begins a series of totally useless (yet interesting)
-scripts emulating various Unix commands.  This, in particular, is a
-`tac' workalike.
-
-   Note that on implementations other than GNU `sed' this script might
-easily overflow internal buffers.
-
-     #!/usr/bin/sed -nf
-     
-     # reverse all lines of input, i.e. first line became last, ...
-     
-     # from the second line, the buffer (which contains all previous lines)
-     # is *appended* to current line, so, the order will be reversed
-     1! G
-     
-     # on the last line we're done -- print everything
-     $ p
-     
-     # store everything on the buffer again
-     h
 

@@ -1,176 +1,177 @@
 # Estonian translations for GNU sed.
 # Copyright (C) 2001 Free Software Foundation, Inc.
-# Toomas Soome <tsoome@ut.ee>, 2001.
+# Toomas Soome <Toomas.Soome@microlink.ee>, 2003.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 4.0.6\n"
-"POT-Creation-Date: 2003-10-14 19:29+0200\n"
-"PO-Revision-Date: 2003-03-21 10:36+0200\n"
+"Project-Id-Version: sed 4.0.8\n"
+"POT-Creation-Date: 2004-01-10 08:46+0100\n"
+"PO-Revision-Date: 2003-10-24 19:39+0300\n"
 "Last-Translator: Toomas Soome <Toomas.Soome@microlink.ee>\n"
 "Language-Team: Estonian <et@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=iso-8859-15\n"
 "Content-Transfer-Encoding: 8-bit\n"
+"Report-Msgid-Bugs-To: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: sed/compile.c:182
+#: sed/compile.c:172
 msgid "Multiple `!'s"
 msgstr "Korduv `!'"
 
-#: sed/compile.c:183
+#: sed/compile.c:173
 msgid "Unexpected `,'"
 msgstr "Ootamatu `,'"
 
-#: sed/compile.c:184
+#: sed/compile.c:174
 msgid "Cannot use +N or ~N as first address"
 msgstr "+N või ~N ei või kasutada esimese aadressina"
 
-#: sed/compile.c:185
+#: sed/compile.c:175
 msgid "Unmatched `{'"
 msgstr "Liigne `{'"
 
-#: sed/compile.c:186
+#: sed/compile.c:176
 msgid "Unexpected `}'"
 msgstr "Ootamatu `}'"
 
-#: sed/compile.c:187
+#: sed/compile.c:177
 msgid "Extra characters after command"
 msgstr "Lisasümbolid peale käsku"
 
-#: sed/compile.c:188
+#: sed/compile.c:178
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr "Peale `a', `c' või `i' peab olema \\"
 
-#: sed/compile.c:189
+#: sed/compile.c:179
 msgid "`}' doesn't want any addresses"
 msgstr "`}' ei vaja aadresse"
 
-#: sed/compile.c:190
+#: sed/compile.c:180
 msgid ": doesn't want any addresses"
 msgstr ": ei vaja aadresse"
 
-#: sed/compile.c:191
+#: sed/compile.c:181
 msgid "Comments don't accept any addresses"
 msgstr "Kommentaarid ei vaja aadresse"
 
-#: sed/compile.c:192
+#: sed/compile.c:182
 msgid "Missing command"
 msgstr "Käsk puudub"
 
-#: sed/compile.c:193
+#: sed/compile.c:183
 msgid "Command only uses one address"
 msgstr "Käsk kasutab vaid üht aadressi"
 
-#: sed/compile.c:194
+#: sed/compile.c:184
 msgid "Unterminated address regex"
 msgstr "Lõpetamata aadressi avaldis"
 
-#: sed/compile.c:195
+#: sed/compile.c:185
 msgid "Unterminated `s' command"
 msgstr "Lõpetamata `s' käsk"
 
-#: sed/compile.c:196
+#: sed/compile.c:186
 msgid "Unterminated `y' command"
 msgstr "Lõpetamata `y' käsk"
 
-#: sed/compile.c:197
+#: sed/compile.c:187
 msgid "Unknown option to `s'"
 msgstr "Tundmatu võti `s' käsule"
 
-#: sed/compile.c:198
+#: sed/compile.c:188
 msgid "multiple `p' options to `s' command"
 msgstr "korduv `p' võti `s' käsus"
 
-#: sed/compile.c:199
+#: sed/compile.c:189
 msgid "multiple `g' options to `s' command"
 msgstr "korduv `g' võti `s' käsus"
 
-#: sed/compile.c:200
+#: sed/compile.c:190
 msgid "multiple number options to `s' command"
 msgstr "korduvad numbrivõtmed `s' käsus"
 
-#: sed/compile.c:201
+#: sed/compile.c:191
 msgid "number option to `s' command may not be zero"
 msgstr "numbrivõti `s' käsus ei või olla null"
 
-#: sed/compile.c:202
+#: sed/compile.c:192
 msgid "strings for y command are different lengths"
 msgstr "sõned y käsus on erineva pikkusega"
 
-#: sed/compile.c:203
+#: sed/compile.c:193
 msgid "expected newer version of sed"
 msgstr "oodati sedi uuemat versiooni"
 
-#: sed/compile.c:246
+#: sed/compile.c:236
 #, c-format
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "kutsuti savchar() ootamatu pushback (%x)"
 
-#: sed/compile.c:1341
+#: sed/compile.c:1331
 msgid "Unknown command:"
 msgstr "Tundmatu käsk:"
 
-#: sed/compile.c:1362
+#: sed/compile.c:1352
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: fail %s rida %lu: %s\n"
 
-#: sed/compile.c:1365
+#: sed/compile.c:1355
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e avaldis #%lu, sümbol %lu: %s\n"
 
-#: sed/compile.c:1565
+#: sed/compile.c:1555
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Ei leia märgendit, et hüpata kohale `%s'"
 
-#: sed/execute.c:516
+#: sed/execute.c:505
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: ei saa lugeda %s: %s\n"
 
-#: sed/execute.c:541 sed/execute.c:553
-#, fuzzy, c-format
+#: sed/execute.c:530 sed/execute.c:542
+#, c-format
 msgid "Couldn't open temporary file %s: %s"
-msgstr "Faili %s ei saa avada: %s"
+msgstr "Ajutist faili %s ei saa avada: %s"
 
-#: sed/execute.c:732
+#: sed/execute.c:728
 msgid "INTERNAL ERROR: bad address type"
 msgstr "SISEMINE VIGA: vigane aadressi tüüp"
 
-#: sed/execute.c:1026 sed/execute.c:1204
+#: sed/execute.c:1022 sed/execute.c:1200
 msgid "error in subprocess"
 msgstr "viga alamprotsessis"
 
-#: sed/execute.c:1028
+#: sed/execute.c:1024
 msgid "option `e' not supported"
 msgstr "võtit `e' ei toetata"
 
-#: sed/execute.c:1206
+#: sed/execute.c:1202
 msgid "`e' command not supported"
 msgstr "käsku `e' ei toetata"
 
-#: sed/execute.c:1435
+#: sed/execute.c:1438
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "SISEMINE VIGA: Halb käsk %c"
 
-#: sed/regex.c:48 lib/regcomp.c:621
+#: sed/regexp.c:39 lib/regcomp.c:665
 msgid "No previous regular expression"
 msgstr "Eelmist regulaaravaldist pole"
 
-#: sed/regex.c:49
+#: sed/regexp.c:40
 msgid "Cannot specify modifiers on empty regexp"
 msgstr "Muudatusi tühjale regulaaravaldisele ei saa määrata"
 
-#: sed/regex.c:145
+#: sed/regexp.c:134
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr "Vigane viide \\%d käsu `s' paremas pooles"
 
-#: sed/sed.c:97
+#: sed/sed.c:95
 msgid ""
 "  -R, --regexp-perl\n"
 "                 use Perl 5's regular expressions syntax in the script.\n"
@@ -178,7 +179,7 @@ msgstr ""
 "  -R, --regexp-perl\n"
 "                 kasuta skriptis Perl 5 regulaaravaldiste süntaksit.\n"
 
-#: sed/sed.c:102
+#: sed/sed.c:100
 #, c-format
 msgid ""
 "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
@@ -240,7 +241,7 @@ msgstr ""
 "pole, loetakse info standardsisendist.\n"
 "\n"
 
-#: sed/sed.c:131
+#: sed/sed.c:129
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
@@ -249,12 +250,12 @@ msgstr ""
 "Postitage teated vigadest: %s .\n"
 "Lisage kindlasti sõna ``%s'' ``Subject:'' reale.\n"
 
-#: sed/sed.c:256
+#: sed/sed.c:254
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed versioon %s\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:255
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
@@ -262,12 +263,12 @@ msgstr ""
 "põhineb GNU sed versioonil 3.02.80\n"
 "\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:257
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed versioon %s\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:259
 #, c-format
 msgid ""
 "%s\n"
@@ -297,70 +298,70 @@ msgstr[1] "%d elemendi faili %s kirjutamine ebaõnnestus: %s"
 msgid "read error on %s: %s"
 msgstr "lugemisviga %s: %s"
 
-#: lib/regcomp.c:138
+#: lib/regcomp.c:149
 msgid "Success"
 msgstr "Edukas"
 
-#: lib/regcomp.c:141
+#: lib/regcomp.c:152
 msgid "No match"
 msgstr "Ei leia"
 
-#: lib/regcomp.c:144
+#: lib/regcomp.c:155
 msgid "Invalid regular expression"
 msgstr "Vigane regulaaravaldis"
 
-#: lib/regcomp.c:147
+#: lib/regcomp.c:158
 msgid "Invalid collation character"
 msgstr "Vigane sortimise sümbol"
 
-#: lib/regcomp.c:150
+#: lib/regcomp.c:161
 msgid "Invalid character class name"
 msgstr "Vigane sümbolite klassi nimi"
 
-#: lib/regcomp.c:153
+#: lib/regcomp.c:164
 msgid "Trailing backslash"
 msgstr "Lõpetav langkriips"
 
-#: lib/regcomp.c:156
+#: lib/regcomp.c:167
 msgid "Invalid back reference"
 msgstr "Vigane tagasi viide"
 
-#: lib/regcomp.c:159
+#: lib/regcomp.c:170
 msgid "Unmatched [ or [^"
 msgstr "Puudub [ või [^"
 
-#: lib/regcomp.c:162
+#: lib/regcomp.c:173
 msgid "Unmatched ( or \\("
 msgstr "Puudub ( või \\("
 
-#: lib/regcomp.c:165
+#: lib/regcomp.c:176
 msgid "Unmatched \\{"
 msgstr "Puudub \\{"
 
-#: lib/regcomp.c:168
+#: lib/regcomp.c:179
 msgid "Invalid content of \\{\\}"
 msgstr "Vigane \\{\\} sisu"
 
-#: lib/regcomp.c:171
+#: lib/regcomp.c:182
 msgid "Invalid range end"
 msgstr "Vigane vahemiku lõpp"
 
-#: lib/regcomp.c:174
+#: lib/regcomp.c:185
 msgid "Memory exhausted"
 msgstr "Mälu on otsas"
 
-#: lib/regcomp.c:177
+#: lib/regcomp.c:188
 msgid "Invalid preceding regular expression"
 msgstr "Vigane eelnev regulaaravaldis"
 
-#: lib/regcomp.c:180
+#: lib/regcomp.c:191
 msgid "Premature end of regular expression"
 msgstr "Ootamatu regulaaravaldise lõpp"
 
-#: lib/regcomp.c:183
+#: lib/regcomp.c:194
 msgid "Regular expression too big"
 msgstr "Regulaaravaldis on liiga suur"
 
-#: lib/regcomp.c:186
+#: lib/regcomp.c:197
 msgid "Unmatched ) or \\)"
 msgstr "Puudub ) või \\)"

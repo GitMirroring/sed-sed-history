@@ -1,29 +1,42 @@
-CLEANFILES = tmp* core *.core $(EXTRA_PROGRAMS) *.*out
+CLEANFILES = tmp* core *.core $(EXTRA_PROGRAMS) *.*out *.log
 
-XFAIL_TESTS = lvl-030323-4 lvl-030323-5 lvl-030323-6 lvl-030824
+TESTS = $(check_PROGRAMS) $(SEDTESTS)
+SEDTESTS =
 
-TESTS = $(SEDTESTS)
+LDADD = ../lib/libsed.a
+noinst_HEADERS = testcases.h ptestcases.h
+AM_CPPFLAGS = -I../lib
 
-SEDTESTS = \
-	lvl-030323-1 lvl-030323-2 lvl-030323-3 lvl-030323-4 \
-	lvl-030323-5 lvl-030323-6 lvl-030824 lvl-030912 \
+if TEST_REGEX
+check_PROGRAMS = bug-regex7 \
+                 bug-regex8 bug-regex9 bug-regex10 bug-regex11 bug-regex12 \
+                 bug-regex13 bug-regex14 bug-regex15 bug-regex16 \
+                 bug-regex21 tst-pcre tst-boost runtests runptests tst-rxspencer
+
+SEDTESTS += space
+endif
+
+SEDTESTS += \
 	enable sep inclib 8bit newjis xabcx dollar noeol \
-	numsub numsub2 numsub3 numsub4 numsub5 \
+	numsub numsub2 numsub3 numsub4 numsub5 0range bkslashes \
 	head madding mac-mf empty xbxcx xbxcx3 recall xemacs \
-	fasts uniq manis khadafy linecnt eval distrib 8to7 space \
+	fasts uniq manis khadafy linecnt eval distrib 8to7 \
 	allsub cv-vars classes middle spencer stdin flipcase \
-	subwrite writeout readin \
+	insens subwrite writeout readin \
 	help version file quiet \
 	factor binary3 binary2 binary dc
 
 TESTS_ENVIRONMENT = MAKE="$(MAKE)" VERSION="$(VERSION)" $(srcdir)/runtest
 
 EXTRA_DIST = \
-	Makefile.in runtest Makefile.tests \
+        PCRE.tests BOOST.tests SPENCER.tests \
+	runtest Makefile.tests \
+        0range.good 0range.inp 0range.sed \
 	8bit.good 8bit.inp 8bit.sed \
 	8to7.good 8to7.inp 8to7.sed \
 	allsub.good allsub.inp allsub.sed \
 	binary.good binary.inp binary.sed binary2.sed binary3.sed \
+	bkslashes.good bkslashes.inp bkslashes.sed \
 	cv-vars.good cv-vars.inp cv-vars.sed \
 	classes.good classes.inp classes.sed \
 	dc.good dc.inp dc.sed \
@@ -37,17 +50,10 @@ EXTRA_DIST = \
 	flipcase.good flipcase.inp flipcase.sed \
 	head.good head.inp head.sed \
 	inclib.good inclib.inp inclib.sed \
+	insens.good insens.inp insens.sed \
 	khadafy.good khadafy.inp khadafy.sed \
 	linecnt.good linecnt.inp linecnt.sed \
 	space.good space.inp space.sed \
-	lvl-030323-1.good lvl-030323-1.inp lvl-030323-1.sed \
-	lvl-030323-2.good lvl-030323-2.inp lvl-030323-2.sed \
-	lvl-030323-3.good lvl-030323-3.inp lvl-030323-3.sed \
-	lvl-030323-4.good lvl-030323-4.inp lvl-030323-4.sed \
-	lvl-030323-5.good lvl-030323-5.inp lvl-030323-5.sed \
-	lvl-030323-6.good lvl-030323-6.inp lvl-030323-6.sed \
-	lvl-030824.good lvl-030824.inp lvl-030824.sed \
-	lvl-030912.good lvl-030912.inp lvl-030912.sed \
 	mac-mf.good mac-mf.inp mac-mf.sed \
 	madding.good madding.inp madding.sed \
 	manis.good manis.inp manis.sed \

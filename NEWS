@@ -1,3 +1,19 @@
+Sed 4.0.9
+
+* 0 address behaves correctly in single-file (-i and -s) mode.
+
+* documentation improvements.
+
+* tested with many hosts and compilers.
+
+* updated regex matcher from upstream, with many bugfixes and speedups.
+
+* the `N' command's feature that is detailed in the BUGS file was disabled
+  by the first change below in sed 4.0.8.  The behavior has now been
+  restored, and is only enabled if POSIXLY_CORRECT behavior is not
+  requested.
+
+----------------------------------------------------------------------------
 Sed 4.0.8
 
 * fix `sed n' printing the last line twice.
@@ -9,6 +25,8 @@ Sed 4.0.8
 * fix incorrect parsing of ^ after escaped (.
 
 * more comprehensive test suite (and with many expected failures...)
+
+* fix for -i option under Cygwin
 
 ----------------------------------------------------------------------------
 Sed 4.0.7
@@ -32,8 +50,6 @@ Sed 4.0.6
 * added parameter to `v' for the version of sed that is expected.
 
 * configure switch --without-included-regex to use the system regex matcher
-
-* fix for -i option under Cygwin
 
 ----------------------------------------------------------------------------
 Sed 4.0.5

@@ -1,8 +1,36 @@
+2004-01-03  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/execute.c (execute_program): print final line
+	after executing N, if not POSIXLY_CORRECT.
+
+2003-12-28  Paolo Bonzini  <bonzini@gnu.org>
+
+        * testsuite/bkslashes.inp, testsuite/bkslashes.good,
+        testsuite/bkslashes.sed: New files, for a bug in
+	sed 4.0b.
+        * testsuite/Makefile.am, testsuite/Makefile.tests: Add
+        the bkslashes test.
+
+2003-12-14  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/regex.c (match_regex): fix memory leak.
+
+2003-11-27  Paolo Bonzini  <bonzini@gnu.org>
+
+        * sed/execute.c (reset_addresses): leave addresses 0
+        and 0~STEP enabled.
+
+2003-11-15  Jakub Jelinek  <jakub@redhat.com>
+
+	* sed/regex.c: Use fastmap.
+
 2003-09-18  Stepan Kasal  <kasal@ucw.cz>
+
+	*** Version 4.0.8 released.
 
         * sed/execute.c (process_files): Don't do the default `p' at the
 	end, ...
-        (execute_program): ... as this function is now reaposible for it;
+        (execute_program): ... as this function is now responsible for it;
         add the code to the end of the function and to the command `q';
         the commands `d', `D' and `Q' thus no longer have to forge an empty
         line.

@@ -34,7 +34,8 @@
 This file documents version @value{VERSION} of
 @value{SSED}, a stream editor.
 
-Copyright (C) 1998, 1999, 2001, 2002 Free Software Foundation, Inc.
+Copyright @copyright{} 1998, 1999, 2001, 2002, 2003, 2004 Free
+Software Foundation, Inc.
 
 This document is released under the terms of the GNU Free Documentation
 License as published by the Free Software Foundation; either version 1.1, or
@@ -128,7 +129,7 @@ Examples:
 @ifset PERL
 Perl regexps::                      Perl-style regular expressions
 * Backslash::                       Introduces special sequences
-* Caret/dollar/full stop::          Behave specially with regard to new lines
+* Circumflex/dollar sign/period::   Behave specially with regard to new lines
 * Square brackets::                 Are a bit different in strange cases
 * Options setting::                 Toggle modifiers in the middle of a regexp
 * Non-capturing subpatterns::       Are not counted when backreferencing
@@ -442,8 +443,8 @@ a case-insensitive manner.
 @cindex Perl-style regular expressions, multiline
 The @code{M} modifier to regular-expression matching is a @value{SSED}
 extension which causes @code{^} and @code{$} to match respectively
-(in addition to the normal behavior) the empty string after a new-line,
-and the empty string before a new-line.  There are special character
+(in addition to the normal behavior) the empty string after a newline,
+and the empty string before a newline.  There are special character
 sequences
 @ifset PERL
 (@code{\A} and @code{\Z} in Perl mode, @code{\`} and @code{\'}
@@ -462,7 +463,7 @@ which always match the beginning or the end of the buffer.
 @cindex Perl-style regular expressions, single line
 The @code{S} modifier to regular-expression matching is only valid
 in Perl mode and specifies that the dot character (@code{.}) will
-match the new-line character too.  @code{S} stands for @cite{single-line}.
+match the newline character too.  @code{S} stands for @cite{single-line}.
 @end ifset
 
 @ifset PERL
@@ -547,9 +548,10 @@ and, perhaps perversely, for the null address.
 To know how to use @command{sed}, people should understand regular
 expressions (@dfn{regexp} for short).  A regular expression
 is a pattern that is matched against a
-subject string from left to right. Most characters stand for
+subject string from left to right.  Most characters are
+@dfn{ordinary}: they stand for
 themselves in a pattern, and match the corresponding characters
-in the subject. As a trivial example, the pattern
+in the subject.  As a trivial example, the pattern
 
 @example
      The quick brown fox
@@ -559,30 +561,40 @@ in the subject. As a trivial example, the pattern
 matches a portion of a subject string that is identical to
 itself.  The power of regular expressions comes from the
 ability to include alternatives and repetitions in the pattern.
-These are encoded in the pattern by the use of metacharacters,
+These are encoded in the pattern by the use of @dfn{special characters},
 which do not stand for themselves but instead
 are interpreted in some special way.  Here is a brief description
 of regular expression syntax as used in @command{sed}.
 
 @table @code
 @item @var{char}
-A single character, if not special, is matched against text.
+A single ordinary character matches itself.
 
 @item *
-Matches a sequence of zero or more repetitions of previous character,
-grouped regexp (see below), or class.
+@cindex @acronym{GNU} extensions, to basic regular expressions
+Matches a sequence of zero or more instances of matches for the
+preceding regular expression, which must be an ordinary character, a
+special character preceded by @code{\}, a @code{.}, a grouped regexp
+(see below), or a bracket expression.  As a @acronym{GNU} extension, a
+postfixed regular expression can also be followed by @code{*}; for
+example, @code{a**} is equivalent to @code{a*}.  @acronym{POSIX}
+1003.1-2001 says that @code{*} stands for itself when it appears at
+the start of a regular expression or subexpression, but many
+non@acronym{GNU} implementations do not support this and portable
+scripts should instead use @code{\*} in these contexts.
 
 @item \+
 @cindex @acronym{GNU} extensions, to basic regular expressions
-As *, but matches one or more.  It is a @acronym{GNU} extension.
+As @code{*}, but matches one or more.  It is a @acronym{GNU} extension.
 
 @item \?
 @cindex @acronym{GNU} extensions, to basic regular expressions
-As *, but only matches zero or one.  It is a @acronym{GNU} extension.
+As @code{*}, but only matches zero or one.  It is a @acronym{GNU} extension.
 
 @item \@{@var{i}\@}
-As *, but matches exactly @var{i} sequences (@var{i} is a
-number; for portability, keep it between 0 and 255)
+As @code{*}, but matches exactly @var{i} sequences (@var{i} is a
+decimal integer; for portability, keep it between 0 and 255
+inclusive).
 
 @item \@{@var{i},@var{j}\@}
 Matches between @var{i} and @var{j}, inclusive, sequences.
@@ -595,51 +607,68 @@ Groups the inner @var{regexp} as a whole, this is used to:
 
 @itemize @bullet
 @item
-@cindex @acronym{GNU} extensions, to basic regular expressions
 Apply postfix operators, like @code{\(abcd\)*}:
 this will search for zero or more whole sequences 
 of @samp{abcd}, while @code{abcd*} would search
 for @samp{abc} followed by zero or more occurrences
-of @samp{d}.  Note that this is not in the @sc{posix}
-standard and hence is not portable.
+of @samp{d}.  Note that support for @code{\(abcd\)*} is required by
+@acronym{POSIX} 1003.1-2001, but many non-@acronym{GNU}
+implementations do not support it and hence it is not universally
+portable.
 
 @item
-Use back references (see below)
+Use back references (see below).
 @end itemize
 
 @item .
-Matches any character 
+Matches any single character, including newline.
 
 @item ^
 Matches the null string at beginning of line, i.e. what
-appears after the caret must appear at the 
+appears after the circumflex must appear at the 
 beginning of line. @code{^#include} will match only 
 lines where @samp{#include} is the first thing on line---if
 there are spaces before, for example, the match fails.
-@code{^} acts as a metacharacter only at the beginning
-of the regular expression or subexpression (that is,
-after a parenthesis).
+@code{^} acts as a special character only at the beginning
+of the regular expression or subexpression (that is, after @code{\(}
+or @code{\|}).  Portable scripts should avoid @code{^} at the
+beginning of a subexpression, though, as @acronym{POSIX} allows
+implementations that treat @code{^} as an ordinary character in that
+context.
 
 @item $
 It is the same as @code{^}, but refers to end of line.
-@code{$} also acts as a metacharacter only at the beginning
-of the regular expression or subexpression (that is,
-after a parenthesis).
+@code{$} also acts as a special character only at the end
+of the regular expression or subexpression (that is, before @code{\)}
+or @code{\|}), and its use at the end of a subexpression is not
+portable.
 
 @item [@var{list}]
 @itemx [^@var{list}]
 Matches any single character in @var{list}: for example,
-@samp{[aeiou]} matches all vowels.  A list may include
-sequences like @samp{@var{char1}-@var{char2}}, which
+@code{[aeiou]} matches all vowels.  A list may include
+sequences like @code{@var{char1}-@var{char2}}, which
 matches any character between (inclusive) @var{char1}
 and @var{char2}.
 
-The caret reverses the meaning of the regexp, so that
-it matches any single character NOT in list.  To include
-@samp{]} in the list, make it the first character (after
-the caret if needed), to include @samp{-} in the list,
-make it the first or last; to include @samp{^} put
+A leading @code{^} reverses the meaning of @var{list}, so that
+it matches any single character @emph{not} in @var{list}.  To include
+@code{]} in the list, make it the first character (after
+the @code{^} if needed), to include @code{-} in the list,
+make it the first or last; to include @code{^} put
 it after the first character.
+
+@cindex @code{POSIXLY_CORRECT} behavior, bracket expressions
+The characters @code{$}, @code{*}, @code{.}, @code{[}, and @code{\}
+are normally not special within @var{list}.  For example, @code{[\*]}
+matches either @samp{\} or @samp{*}, because the @code{\} is not
+special here.  However, strings like @code{[.ch.]}, @code{[=a=]}, and
+@code{[:space:]} are special within @var{list} and represent collating
+symbols, equivalence classes, and character classes, respectively, and
+@code{[} is therefore special within @var{list} when it is followed by
+@code{.}, @code{=}, or @code{:}.  Special escapes like @code{\n} and
+@code{\t} are recognized within @var{list}; this will change in a
+future version in @code{POSIXLY_CORRECT} mode.  @xref{Escapes}.
 
 @item @var{regexp1}\|@var{regexp2}
 @cindex @acronym{GNU} extensions, to basic regular expressions
@@ -649,17 +678,29 @@ The matching process tries each alternative in turn, from
 left to right, and the first one that succeeds is used.
 It is a @acronym{GNU} extension.
 
+@item @var{regexp1}@var{regexp2}
+Matches the concatenation of @var{regexp1} and @var{regexp2}.
+Concatenation binds more tightly than @code{\|}, @code{^}, and
+@code{$}, but less tightly than the other regular expression
+operators.
+
 @item \@var{digit}
-Matches the @var{digit}-th @code{\(@dots{}\)} reference in the
-regular expression.
+Matches the @var{digit}-th @code{\(@dots{}\)} parenthesized
+subexpression in the regular expression.  This is called a @dfn{back
+reference}.  Subexpressions are implicity numbered by counting
+occurrences of @code{\(} left-to-right.
+
+@item \n
+Matches the newline character.
 
 @item \@var{char}
-Matches character @var{char}; this is to be used to match
-special characters, referred above.  Note that the only C-like
-backslash sequence that you can portably assume to be
-interpreted is @code{\n} for a new-line; in particular
-@code{\t} matches a @samp{t} under most implementations
-of @command{sed}, rather than a tabulation character.
+Matches @var{char}, where @var{char} is one of @code{$},
+@code{*}, @code{.}, @code{[}, @code{\}, or @code{^}.
+Note that the only C-like
+backslash sequences that you can portably assume to be
+interpreted are @code{\n} and @code{\\}; in particular
+@code{\t} is not portable, and matches a @samp{t} under most
+implementations of @command{sed}, rather than a tab character.
 
 @end table
 
@@ -684,52 +725,53 @@ Matches @samp{b} or @samp{ab}.
 
 @item a\+b\+
 Matches one or more @samp{a}s followed by one or more
-@samp{b}s: @samp{ab} is the shorter possible match, but
+@samp{b}s: @samp{ab} is the shortest possible match, but
 other examples are @samp{aaaab} or @samp{abbbbb} or
 @samp{aaaaaabbbbbbb}.
 
 @item .*
 @itemx .\+
-These two both match all the characters on a line;
-however, the first matches every line (including empty
-ones), while the second only matches lines containing
+These two both match all the characters in a string;
+however, the first matches every string (including the empty
+string), while the second matches only strings containing
 at least one character.
 
 @item ^main.*(.*)
-This searches for a line containing @samp{main} as the first
-thing on the line, followed by an opening and closing
+This matches a string starting with @samp{main},
+followed by an opening and closing
 parenthesis.  The @samp{n}, @samp{(} and @samp{)} need not
 be adjacent.
 
 @item ^#
-This matches lines beginning with a hash (or sharp)
-character.
+This matches a string beginning with @samp{#}.
 
 @item \\$
-This matches lines ending with a single backslash.  The
+This matches a string ending with a single backslash.  The
 regexp contains two backslashes for escaping.
 
 @item \$
-Instead, this matches lines containing a single dollar,
+Instead, this matches a string consisting of a single dollar sign,
 because it is escaped.
 
 @item [a-zA-Z0-9]
-This matches any letters or digits.
+In the C locale, this matches any @acronym{ASCII} letters or digits.
 
 @item [^ @kbd{tab}]\+
-This matches one or more sequences
-of any character that isn't a space or tab.
+(Here @kbd{tab} stands for a single tab character.)
+This matches a string of one or more
+characters, none of which is a space or a tab.
 Usually this means a word.
 
 @item ^\(.*\)\n\1$
-This matches two equal lines without a trailing new-line.
+This matches a string consisting of two equal substrings separated by
+a newline.
 
 @item .\@{9\@}A$
-This matches an @code{A} that is the last
-character on line, with at least nine preceding characters.
+This matches nine characters followed by an @samp{A}.
 
 @item ^.\@{15\@}A
-This matches an @code{A} that is the 16th character on a line.
+This matches the start of a string that contains 16 characters,
+the last of which is an @samp{A}.
 
 @end table
 
@@ -961,7 +1003,7 @@ option is being used.}
 This command allows one to pipe input from a shell command
 into pattern space.  If a substitution was made, the command
 that is found in pattern space is executed and pattern space
-is replaced with its output.  A trailing new-line is suppressed;
+is replaced with its output.  A trailing newline is suppressed;
 results are undefined if the command to be executed contains
 a @sc{nul} character.  This is a @value{SSED} extension.
 
@@ -984,8 +1026,8 @@ case-insensitive manner.
 @end ifset
 The @code{M} modifier to regular-expression matching is a @value{SSED}
 extension which causes @code{^} and @code{$} to match respectively
-(in addition to the normal behavior) the empty string after a new-line,
-and the empty string before a new-line.  There are special character
+(in addition to the normal behavior) the empty string after a newline,
+and the empty string before a newline.  There are special character
 sequences
 @ifset PERL
 (@code{\A} and @code{\Z} in Perl mode, @code{\`} and @code{\'}
@@ -1004,7 +1046,7 @@ which always match the beginning or the end of the buffer.
 @cindex Perl-style regular expressions, single line
 The @code{S} modifier to regular-expression matching is only valid
 in Perl mode and specifies that the dot character (@code{.}) will
-match the new-line character too.  @code{S} stands for @cite{single-line}.
+match the newline character too.  @code{S} stands for @cite{single-line}.
 @end ifset
 
 @ifset PERL
@@ -1272,7 +1314,7 @@ quite often, yet are unsupported by standard @command{sed}s.
 This command allows one to pipe input from a shell command
 into pattern space.  Without parameters, the @code{e} command
 executes the command that is found in pattern space and
-replaces the pattern space with the output; a trailing new-line
+replaces the pattern space with the output; a trailing newline
 is suppressed.
 
 If a parameter is specified, instead, the @code{e} command
@@ -1389,7 +1431,7 @@ file handling holds here too.
 
 @cindex @acronym{GNU} extensions, special escapes
 Until this chapter, we have only encountered escapes of the form
-@samp{\^}, which tell @command{sed} not to interpret the caret
+@samp{\^}, which tell @command{sed} not to interpret the circumflex
 as a special character, but rather to take it literally.  For
 example, @samp{\*} matches a single asterisk rather than zero
 or more backslashes.
@@ -1397,8 +1439,7 @@ or more backslashes.
 @cindex @code{POSIXLY_CORRECT} behavior, escapes
 This chapter introduces another kind of escape@footnote{All
 the escapes introduced here are @acronym{GNU}
-extensions, with the exception of @code{\n}.  In basic regular
-expression mode, setting @code{POSIXLY_CORRECT} disables them.}---that
+extensions, with the exception of @code{\n}.}---that
 is, escapes that are applied to a character or sequence of characters
 that ordinarily are taken literally, and that @command{sed} replaces
 with a special character.  This provides a way
@@ -1419,7 +1460,7 @@ Produces or matches a @sc{bel} character, that is an ``alert'' (@sc{ascii} 7).
 Produces or matches a form feed (@sc{ascii} 12).
 
 @item \n
-Produces or matches a new-line (@sc{ascii} 10).
+Produces or matches a newline (@sc{ascii} 10).
 
 @item \r
 Produces or matches a carriage return (@sc{ascii} 13).
@@ -1458,7 +1499,7 @@ Produces or matches a character whose hexadecimal @sc{ascii} value is @var{xx}.
 @samp{\b} (backspace) was omitted because of the conflict with
 the existing ``word boundary'' meaning.
 
-Other escapes match particular character class and are only valid in
+Other escapes match a particular character class and are valid only in
 regular expressions:
 
 @table @code
@@ -1546,10 +1587,10 @@ y/@kbd{tab}/ /
 s/^ *//
 s/ *$//
 
-# add a new-line and 80 spaces to end of line
+# add a newline and 80 spaces to end of line
 G
 
-# keep first 81 chars (80 + a new-line)
+# keep first 81 chars (80 + a newline)
 s/^\(.\@{81\@}\).*$/\1/
 
 # \2 matches half of the spaces, which are moved to the beginning
@@ -1793,7 +1834,7 @@ banner -w $1 $2 $3 $4 |
 
 /../! b
 
-# Reverse a line.  Begin embedding the line between two new-lines
+# Reverse a line.  Begin embedding the line between two newlines
 s/^.*$/\
 &\
 /
@@ -1805,7 +1846,7 @@ tx
 s/\(\n.\)\(.*\)\(.\n\)/\3\2\1/
 tx
 
-# Remove the new-line markers
+# Remove the newline markers
 s/\n//g
 @end example
 @c end---------------------------------------------
@@ -1909,7 +1950,7 @@ x
 # keep unchanged digits in pattern space
 s/x.*$//
 
-# compose the new number, remove the new-line implicitly added by G
+# compose the new number, remove the newline implicitly added by G
 G
 s/\n//
 h
@@ -1985,7 +2026,7 @@ until no more letters remain.
 @example
 #!/usr/bin/sed -nf
 
-# Add n+1 a's to hold space (+1 is for the new-line)
+# Add n+1 a's to hold space (+1 is for the newline)
 s/./a/g
 H
 x
@@ -2564,8 +2605,10 @@ instead of just
 /foo/@{ N;N;N;N;N;N;N;N;N; @}
 @end example
  
+@cindex @code{POSIXLY_CORRECT} behavior, @code{N} command
 In any case, the simplest workaround is to use @code{$d;N} in
-scripts that rely on the traditional behavior.
+scripts that rely on the traditional behavior, or to set
+the @code{POSIXLY_CORRECT} variable to a non-empty value.
 
 @item Regex syntax clashes
 @cindex @acronym{GNU} extensions, to basic regular expressions
@@ -2577,7 +2620,7 @@ this syntax;  notable in the case of @command{sed} are @code{\|},
 @code{\>}, @code{\b}, @code{\B}, @code{\w}, and @code{\W}.
 
 As in all GNU programs that use @sc{posix} basic regular expressions, @command{sed}
-interprets these escape sequences as meta-characters.  So, @code{x\+}
+interprets these escape sequences as special characters.  So, @code{x\+}
 matches one or more occurrences of @samp{x}.  @code{abc\|def} matches
 either @samp{abc} or @samp{def}.
 
@@ -2681,7 +2724,7 @@ Summarizing, we have:
 A backslash can introduce several special sequences
 
 @item
-The caret, dollar, and full stop characters behave specially 
+The circumflex, dollar sign, and period characters behave specially 
 with regard to new lines
 
 @item
@@ -2731,7 +2774,7 @@ parentheses it should give a special meaning to the parenthesized
 group.
 
 * Backslash::                       Introduces special sequences
-* Caret/dollar/full stop::          Behave specially with regard to new lines
+* Circumflex/dollar sign/period::   Behave specially with regard to new lines
 * Square brackets::                 Are a bit different in strange cases
 * Options setting::                 Toggle modifiers in the middle of a regexp
 * Non-capturing subpatterns::       Are not counted when backreferencing
@@ -2867,42 +2910,42 @@ for the beginning and the end of word; the @acronym{GNU} extensions
 instead.
 
 The @code{\A}, @code{\Z}, and @code{\z} assertions differ
-from the traditional circumflex and dollar (described below)
+from the traditional circumflex and dollar sign (described below)
 in that they only ever match at the very start and end of the
 subject string, whatever options are set; in particular @code{\A}
 and @code{\z} are the same as the @acronym{GNU} extensions
 @code{\`} and @code{\'} that are active in @sc{posix} mode.
 
-@node Caret/dollar/full stop
-@appendixsec Caret, dollar, full stop
-@cindex Perl-style regular expressions, new-lines
+@node Circumflex/dollar sign/period
+@appendixsec Circumflex, dollar sign, period
+@cindex Perl-style regular expressions, newlines
 
 Outside a character class, in the default matching mode, the
-caret character is an assertion which is true only if
+circumflex character is an assertion which is true only if
 the current matching point is at the start of the subject
-string.  Inside a character class, the caret has an entirely
+string.  Inside a character class, the circumflex has an entirely
 different meaning (see below).
 
-The caret need not be the first character of the pattern if
+The circumflex need not be the first character of the pattern if
 a number of alternatives are involved, but it should be the
 first thing in each alternative in which it appears if the
 pattern is ever to match that branch. If all possible alternatives,
-start with a caret, that is, if the pattern is
+start with a circumflex, that is, if the pattern is
 constrained to match only at the start of the subject, it is
 said to be an @dfn{anchored} pattern. (There are also other constructs
 structs that can cause a pattern to be anchored.)
 
-A dollar character is an assertion which is true only if the
+A dollar sign is an assertion which is true only if the
 current matching point is at the end of the subject string,
 or immediately before a newline character that is the last
-character in the string (by default). Dollar need not be the
+character in the string (by default).  A dollar sign need not be the
 last character of the pattern if a number of alternatives
 are involved, but it should be the last item in any branch
-in which it appears.  Dollar has no special meaning in a
+in which it appears.  A dollar sign has no special meaning in a
 character class.
 
 @cindex Perl-style regular expressions, multiline
-The meanings of the caret and dollar characters are
+The meanings of the circumflex and dollar sign characters are
 changed if the @code{M} modifier option is used. When this is
 the case, they match immediately after and immediately
 before an internal @code{\n} character, respectively, in addition
@@ -2924,8 +2967,8 @@ Outside a character class, a dot in the pattern matches any
 one character in the subject, including a non-printing character,
 but not (by default) newline.  If the @code{S} modifier is used,
 dots match newlines as well.  Actually, the handling of
-dot is entirely independent of the handling of caret
-and dollar, the only relationship being that they both
+dot is entirely independent of the handling of circumflex
+and dollar sign, the only relationship being that they both
 involve newline characters. Dot has no special meaning in a
 character class.
 
@@ -2937,11 +2980,11 @@ An opening square bracket introduces a character class, terminated
 by a closing square bracket.  A closing square bracket on its own
 is not special.  If a closing square bracket is required as a
 member of the class, it should be the first data character in
-the class (after an initial caret, if present) or escaped with a backslash.
+the class (after an initial circumflex, if present) or escaped with a backslash.
 
 A character class matches a single character in the subject;
 the character must be in the set of characters defined by
-the class, unless the first character in the class is a caret,
+the class, unless the first character in the class is a circumflex,
 in which case the subject character must not be in
 the set defined by the class. If a circumflex is actually
 required as a member of the class, ensure it is not the
@@ -2949,7 +2992,7 @@ first character, or escape it with a backslash.
 
 For example, the character class [aeiou] matches any lower
 case vowel, while [^aeiou] matches any character that is not
-a lower case vowel. Note that a caret is just a convenient
+a lower case vowel. Note that a circumflex is just a convenient
 venient notation for specifying the characters which are in
 the class by enumerating those that are not. It is not an
 assertion: it still consumes a character from the subject
@@ -3069,7 +3112,7 @@ Matches hexadecimal digits
 
 The names @code{ascii} and @code{word} are extensions valid only in
 Perl mode.  Another Perl extension is negation, which is
-indicated by a caret character after the colon. For example,
+indicated by a circumflex character after the colon. For example,
 
 @example
      [12[:^digit:]]
@@ -3226,7 +3269,7 @@ of the following items:
 a single character, possibly escaped
 
 @item
-the @code{.} metacharacter
+the @code{.} special character
 
 @item
 a character class
