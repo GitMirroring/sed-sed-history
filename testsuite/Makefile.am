@@ -52,7 +52,7 @@ EXTRA_DIST = \
 	xemacs.good xemacs.inp xemacs.sed
 
 clean-local:
-	test x$(srcdir) = x. || rm readin.in2
+	test x$(srcdir) = x. || rm readin.in2 eval.in2
 
 # automake makes `check' depend on $(TESTS).  Declare
 # dummy targets for $(TESTS) so that make does not complain.

@@ -8,7 +8,7 @@ RM=rm -f
 
 enable sep inclib 8bit 8to7 newjis xabcx dollar noeol \
 numsub head madding mac-mf empty xbxcx recall xemacs \
-fasts uniq manis linecnt eval khadafy allsub flipcase::
+fasts uniq manis linecnt khadafy allsub flipcase::
 	$(TIME) $(SED) -f $(srcdir)/$@.sed \
 		< $(srcdir)/$@.inp > $@.out 
 	$(CMP) $(srcdir)/$@.good $@.out 
@@ -48,6 +48,14 @@ readin.in2: $(srcdir)/readin.in2
 
 readin:: readin.in2
 	$(TIME) $(SED) -f $(srcdir)/$@.sed < $(srcdir)/$@.inp >$@.out 
+	$(CMP) $(srcdir)/$@.good $@.out 
+	@$(RM) $@.out 
+
+eval.in2: $(srcdir)/eval.inp
+	cat $< > $@
+
+eval:: eval.in2
+	$(TIME) $(SED) -f $(srcdir)/$@.sed < $(srcdir)/$@.inp > $@.out 
 	$(CMP) $(srcdir)/$@.good $@.out 
 	@$(RM) $@.out 
 

@@ -1934,9 +1934,9 @@ sift_states_bkref (preg, mctx, sctx, str_idx, dest_nodes)
 	        {
                   struct re_backref_cache_entry *entry;
                   entry = mctx->bkref_ents + enabled_idx;
-                  if (entry->hash == hash
-		      && BE(entry->node == node, 1)
-		      && BE(entry->str_idx == str_idx, 1))
+                  if (BE (entry->hash == hash, 0)
+		      && BE (entry->str_idx == str_idx, 1)
+		      && BE(entry->node == node, 1))
 		    {
 		      mctx->cache_node = node;
 		      mctx->cache_str_idx = str_idx;
@@ -1948,9 +1948,9 @@ sift_states_bkref (preg, mctx, sctx, str_idx, dest_nodes)
 	        {
                   struct re_backref_cache_entry *entry;
                   entry = mctx->bkref_ents + enabled_idx;
-                  if (entry->hash == hash
-		      && BE(entry->node == node, 1)
-		      && BE(entry->str_idx == str_idx, 1))
+                  if (BE (entry->hash == hash, 0)
+		      && BE (entry->str_idx == str_idx, 1)
+		      && BE(entry->node == node, 1))
 		    {
 		      mctx->cache_first_idx = enabled_idx;
 		      break;
@@ -1963,7 +1963,7 @@ sift_states_bkref (preg, mctx, sctx, str_idx, dest_nodes)
               int disabled_idx, subexp_len, to_idx, dst_node;
               struct re_backref_cache_entry *entry;
               entry = mctx->bkref_ents + enabled_idx;
-              if (entry->hash != hash
+              if (BE(entry->hash != hash, 0)
 		  || BE(entry->node != node, 0)
 		  || BE(entry->str_idx != str_idx, 0))
 		continue;
@@ -2007,7 +2007,7 @@ sift_states_bkref (preg, mctx, sctx, str_idx, dest_nodes)
                     {
                       struct re_backref_cache_entry *entry2;
                       entry2 = mctx->bkref_ents + disabled_idx;
-		      if (entry2->hash != hash
+		      if (BE(entry2->hash != hash, 0)
 			  || BE(entry2->node != node, 0)
 		          || BE(entry2->str_idx != str_idx, 0))
                         continue;
@@ -2051,7 +2051,7 @@ sift_states_bkref (preg, mctx, sctx, str_idx, dest_nodes)
             {
               struct re_backref_cache_entry *entry;
               entry = mctx->bkref_ents + enabled_idx;
-	      if (entry->hash == hash
+	      if (BE(entry->hash == hash, 1)
 		  && BE(entry->node == node, 1)
 	          && BE(entry->str_idx == str_idx, 1))
                 entry->flag = 0;

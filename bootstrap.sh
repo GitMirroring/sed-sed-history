@@ -19,7 +19,7 @@ if test -f config.h; then :; else
 */
 
 #define PACKAGE "sed"
-#define VERSION "4.0-boot"
+#define VERSION "4.0.1-boot"
 #define BOOTSTRAP 1
 
 /* Undefine if your compiler/headers have a conflicting definition. */

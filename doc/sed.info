@@ -8,54 +8,54 @@ END-INFO-DIR-ENTRY
 
 Indirect:
 sed.info-1: 156
-sed.info-2: 50021
+sed.info-2: 50025
 
 Tag Table:
 (Indirect)
 Node: Top156
-Node: Introduction3729
-Node: Invoking sed4283
-Ref: Invoking sed-Footnote-18133
-Ref: Invoking sed-Footnote-28325
-Node: sed Programs8432
-Node: Addresses9593
-Node: Regular Expressions14265
-Node: Data Spaces19426
-Node: Common Commands19957
-Node: The "s" Command22483
-Ref: The "s" Command-Footnote-126847
-Node: Other Commands26919
-Ref: Other Commands-Footnote-133989
-Node: Programming Commands34061
-Node: SSED-specific Commands35210
-Node: Escapes38847
-Ref: Escapes-Footnote-141352
-Node: Examples41537
-Node: Centering lines42634
-Node: Increment a number43548
-Ref: Increment a number-Footnote-145122
-Node: Rename files to lower case45242
-Node: Print bash environment48038
-Node: Reverse chars of lines48791
-Ref: Reverse chars of lines-Footnote-149799
-Node: tac50021
-Node: cat -n50816
-Node: cat -b52668
-Node: wc -c53420
-Ref: wc -c-Footnote-155355
-Node: wc -w55424
-Node: wc -l56897
-Node: head57134
-Node: tail57458
-Node: uniq58889
-Node: uniq -d59683
-Node: uniq -u60407
-Node: cat -s61130
-Node: Limitations63046
-Node: Other Resources63886
-Node: Reporting Bugs64806
-Node: Extended regexps68760
-Node: Concept Index69927
-Node: Command and Option Index80633
+Node: Introduction3733
+Node: Invoking sed4287
+Ref: Invoking sed-Footnote-18137
+Ref: Invoking sed-Footnote-28329
+Node: sed Programs8436
+Node: Addresses9597
+Node: Regular Expressions14269
+Node: Data Spaces19430
+Node: Common Commands19961
+Node: The "s" Command22487
+Ref: The "s" Command-Footnote-126851
+Node: Other Commands26923
+Ref: Other Commands-Footnote-133993
+Node: Programming Commands34065
+Node: SSED-specific Commands35214
+Node: Escapes38851
+Ref: Escapes-Footnote-141356
+Node: Examples41541
+Node: Centering lines42638
+Node: Increment a number43552
+Ref: Increment a number-Footnote-145126
+Node: Rename files to lower case45246
+Node: Print bash environment48042
+Node: Reverse chars of lines48795
+Ref: Reverse chars of lines-Footnote-149803
+Node: tac50025
+Node: cat -n50820
+Node: cat -b52672
+Node: wc -c53424
+Ref: wc -c-Footnote-155359
+Node: wc -w55428
+Node: wc -l56901
+Node: head57138
+Node: tail57462
+Node: uniq58893
+Node: uniq -d59687
+Node: uniq -u60411
+Node: cat -s61134
+Node: Limitations63050
+Node: Other Resources63890
+Node: Reporting Bugs64810
+Node: Extended regexps68764
+Node: Concept Index69931
+Node: Command and Option Index80637
 
 End Tag Table

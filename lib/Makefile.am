@@ -6,8 +6,7 @@ libsed_a_SOURCES = getopt1.c getopt.c utils.c regex.c
 
 EXTRA_DIST = memmove.c strerror.c regcomp.c regexec.c regex_internal.c
 
-INCLUDES = -I$(top_srcdir)/lib -I$(top_srcdir)/intl -I$(top_srcdir)/pcre \
-	-I$(top_srcdir)
+INCLUDES = -I$(top_srcdir)/lib -I$(top_srcdir)/intl -I$(top_srcdir)
 
 libsed_a_LIBADD = @LIBOBJS@ @ALLOCA@
 libsed_a_DEPENDENCIES = $(libsed_a_LIBADD)

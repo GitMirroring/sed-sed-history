@@ -1,6 +1,8 @@
+1d
+
 	#Try eval command
 	/cpu/!b2
-	efactor 17380
+	e../sed/sed 1q eval.in2
 
 :2
 p
@@ -8,7 +10,7 @@ i---
 h
 
 	#Try eval option
-	s/.* *cpu */factor 17380; echo "&"/e
+	s,.* *cpu *,../sed/sed 1q eval.in2; echo "&",e
 
 :3
 p
@@ -17,7 +19,7 @@ i---
 
 	h
 	#Try eval option with print
-	s/.* *cpu.*/factor 17380/ep
+	s,.* *cpu.*,../sed/sed 1q eval.in2,ep
 	g
 
 
@@ -29,11 +31,11 @@ $!d
 
 #Do some more tests
 s/.*/Doing some more tests -----------------------/p
-s/.*/factor 17380/ep
+s,.*,../sed/sed 1q eval.in2,ep
 i---
-s/.*/factor 17380/pe
+s,.*,../sed/sed 1q eval.in2,pe
 i---
-s/.*/factor 17380/
+s,.*,../sed/sed 1q eval.in2,
 h
 e
 p

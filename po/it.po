@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ssed 3.46\n"
-"POT-Creation-Date: 2002-10-23 11:30+0200\n"
+"POT-Creation-Date: 2002-10-28 08:07+0100\n"
 "PO-Revision-Date: 2000-12-21 12:44+0100\n"
 "Last-Translator: Paolo Bonzini <bonzini@gnu.org>\n"
 "Language-Team: Italian <it@li.org>\n"
@@ -171,7 +171,7 @@ msgstr "Non e' possibile specificare dei modificatori per l'espressione vuota"
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr "Riferimento non valido \\%d nel secondo membro del comando `s'"
 
-#: sed/sed.c:95
+#: sed/sed.c:98
 msgid ""
 "  -R, --regexp-perl\n"
 "                 use Perl 5's regular expressions syntax in the script.\n"
@@ -179,7 +179,7 @@ msgstr ""
 "  -R, --regexp-perl\n"
 "                 usa la sintassi Perl 5 per le espressioni regolari\n"
 
-#: sed/sed.c:100
+#: sed/sed.c:103
 #, c-format
 msgid ""
 "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
@@ -247,7 +247,7 @@ msgstr ""
 "sono specificati file di input sarà letto lo standard input.\n"
 "\n"
 
-#: sed/sed.c:129
+#: sed/sed.c:132
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
@@ -256,12 +256,12 @@ msgstr ""
 "Segnalare eventuali bug a: %s .\n"
 "Assicurarsi di includere la parola ``%s'' nell'oggetto del messaggio.\n"
 
-#: sed/sed.c:254
+#: sed/sed.c:255
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed versione %s\n"
 
-#: sed/sed.c:255
+#: sed/sed.c:256
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
@@ -269,12 +269,12 @@ msgstr ""
 "basato su GNU sed 3.02.80\n"
 "\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed versione %s\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid ""
 "%s\n"
@@ -300,7 +300,7 @@ msgid_plural "couldn't write %d items to %s: %s"
 msgstr[0] "Impossibile scrivere %d elemento su %s: %s"
 msgstr[1] "Impossibile scrivere %d elementi su %s: %s"
 
-#: lib/utils.c:179
+#: lib/utils.c:176
 #, c-format
 msgid "read error on %s: %s"
 msgstr "errore di lettura su %s: %s"

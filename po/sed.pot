@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2002-10-23 11:30+0200\n"
+"POT-Creation-Date: 2002-10-28 08:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -171,13 +171,13 @@ msgstr ""
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr ""
 
-#: sed/sed.c:95
+#: sed/sed.c:98
 msgid ""
 "  -R, --regexp-perl\n"
 "                 use Perl 5's regular expressions syntax in the script.\n"
 msgstr ""
 
-#: sed/sed.c:100
+#: sed/sed.c:103
 #, c-format
 msgid ""
 "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
@@ -213,30 +213,30 @@ msgid ""
 "\n"
 msgstr ""
 
-#: sed/sed.c:129
+#: sed/sed.c:132
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
 "Be sure to include the word ``%s'' somewhere in the ``Subject:'' field.\n"
 msgstr ""
 
-#: sed/sed.c:254
+#: sed/sed.c:255
 #, c-format
 msgid "super-sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:255
+#: sed/sed.c:256
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
 msgstr ""
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid ""
 "%s\n"
@@ -257,7 +257,7 @@ msgid_plural "couldn't write %d items to %s: %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/utils.c:179
+#: lib/utils.c:176
 #, c-format
 msgid "read error on %s: %s"
 msgstr ""

@@ -1,21 +1,22 @@
 # Japanese messages for GNU sed
-# Copyright (C) 1999 Free Software Foundation, Inc.
+# Copyright (C) 1999, 2002 Free Software Foundation, Inc.
 # IIDA Yosiaki <iida@gnu.org>, 1999, 2002.
 # This file is distributed under the same license as the GNU sed package.
 # Contributed by
 # Yasuyuki Furukawa <yasu@on.cs.keio.ac.jp>, 1999.
-# and taken over on 1999-09-24 by <ja@li.org>.
+# and taken over on 1999-09-24 by Japanese Team.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: GNU sed 3.02.80\n"
-"POT-Creation-Date: 2002-10-23 11:30+0200\n"
-"PO-Revision-Date: 2002-02-08 23:08+0900\n"
+"Project-Id-Version: GNU sed 4.0\n"
+"POT-Creation-Date: 2002-10-28 08:07+0100\n"
+"PO-Revision-Date: 2002-10-24 23:18+0900\n"
 "Last-Translator: IIDA Yosiaki <iida@gnu.org>\n"
-"Language-Team: Japanese <ja@li.org>\n"
+"Language-Team: Japanese <translation-team-ja@lists.sourceforge.net>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=EUC-JP\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #. Various error messages we may want to print
 #: sed/compile.c:165
@@ -52,7 +53,7 @@ msgstr "コマンドの後ろに余計な文字があります"
 
 #: sed/compile.c:173
 msgid "Expected \\ after `a', `c' or `i'"
-msgstr ""
+msgstr "\\が「a」「c」「i」の後に予期されます"
 
 #: sed/compile.c:174
 msgid "`}' doesn't want any addresses"
@@ -145,15 +146,15 @@ msgstr "内部エラー: 不正アドレス型"
 
 #: sed/execute.c:1003 sed/execute.c:1183
 msgid "error in subprocess"
-msgstr ""
+msgstr "子プロセスのエラー"
 
 #: sed/execute.c:1005
 msgid "option `e' not supported"
-msgstr ""
+msgstr "eオプションは、サポートされていません"
 
 #: sed/execute.c:1185
 msgid "`e' command not supported"
-msgstr ""
+msgstr "eコマンドは、サポートされていません"
 
 #: sed/execute.c:1415
 #, c-format
@@ -163,25 +164,27 @@ msgstr "内部エラー: 不正コマンド %c"
 #. XXX shouldn't this be (UCHAR_MAX+1)?
 #: lib/regcomp.c:658 sed/regex.c:47
 msgid "No previous regular expression"
-msgstr ""
+msgstr "直前の正規表現が、ありません"
 
 #: sed/regex.c:48
 msgid "Cannot specify modifiers on empty regexp"
-msgstr ""
+msgstr "修飾子は、空の正規表現に指定できません"
 
 #: sed/regex.c:146
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
-msgstr ""
+msgstr "「s」コマンドの右側に無効な\\%dの参照"
 
-#: sed/sed.c:95
+#: sed/sed.c:98
 msgid ""
 "  -R, --regexp-perl\n"
 "                 use Perl 5's regular expressions syntax in the script.\n"
 msgstr ""
+"  -R, --regexp-perl\n"
+"                 スクリプトでPerl 5の正規表現構文を使う。\n"
 
-#: sed/sed.c:100
-#, fuzzy, c-format
+#: sed/sed.c:103
+#, c-format
 msgid ""
 "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
 "\n"
@@ -215,28 +218,38 @@ msgid ""
 "specified, then the standard input is read.\n"
 "\n"
 msgstr ""
-"使用法: %s [オプション]... {スクリプト(他にスクリプトがないとき)}\n"
-"                            [入力ファイル]...\n"
+"使用法: %s [オプション]... {スクリプト(他になければ)} [入力ファイル]...\n"
 "\n"
 "  -n, --quiet, --silent\n"
-"                 パターンスペースの自動出力を抑制します\n"
+"                 suppress automatic printing of pattern space\n"
+"                 パターンスペースの自動出力を抑制\n"
 "  -e スクリプト, --expression=スクリプト\n"
-"                 実行するコマンドとしてスクリプトを追加します\n"
-"  -f script-file, --file=スクリプトファイル\n"
-"                 実行するコマンドとしてスクリプトファイルの内容を追加します\n"
+"                 実行するコマンドとしてスクリプトを追加\n"
+"  -f script-file, --file=script-file\n"
+"  -f スクリプト・ファイル, --file=スクリプト・ファイル\n"
+"                 add the contents of script-file to the commands to be "
+"executed\n"
+"                 実行するコマンドとしてスクリプト・ファイルの内容を追加\n"
+"  -i[接尾辞], --in-place[=接尾辞]\n"
+"                 ファイルをその場で編集 (拡張子があれば、バックアップを作"
+"成)\n"
 "  -l N, --line-length=N\n"
 "                 `l'コマンド用の行折返し長を指定\n"
+"  -r, --regexp-extended\n"
+"                 スクリプトで拡張正規表現を使用します。\n"
+"%s  -s, --separate\n"
+"                 ファイルを一連の入力にせず、別々に処理します。\n"
 "  -u, --unbuffered\n"
+"                 入力から極小のデータをとりこみ、早く出力バッファーに掃出し\n"
+"      --help     使い方を表示して終了\n"
+"  -V, --version  バージョン情報を表示して終了\n"
 "\n"
-"      --help     使い方を表示して抜けます\n"
-"  -V, --version  バージョン情報を表示して抜けます\n"
-"\n"
-"-eや--expression、-fや--fileオプションのどれもないと、オプション以外の\n"
+"-e、--expression、-f、--fileオプションのどれもないと、オプション以外の\n"
 "最初の引数をsedスクリプトとして解釈します。残りの引数すべては、入力\n"
 "ファイル名となります。入力ファイルの指定がないと、標準入力を読み込みます。\n"
 "\n"
 
-#: sed/sed.c:129
+#: sed/sed.c:132
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
@@ -245,23 +258,27 @@ msgstr ""
 "電子メールによるバグ報告の宛先: %s\n"
 "報告する際には``Subject:''フィールドのどこかに``%s''を入れてください。\n"
 
-#: sed/sed.c:254
+#: sed/sed.c:255
 #, c-format
 msgid "super-sed version %s\n"
-msgstr ""
+msgstr "super-sed %s版\n"
 
-#: sed/sed.c:255
+#: sed/sed.c:256
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
 msgstr ""
+"原作GNU sed 3.02.80版\n"
+"\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr ""
+"GNU sed %s版\n"
+"\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid ""
 "%s\n"
@@ -283,98 +300,86 @@ msgstr ""
 "もありません。\n"
 
 #: lib/utils.c:131
-#, fuzzy, c-format
+#, c-format
 msgid "Couldn't open file %s: %s"
-msgstr "ファイル%sを開けませんでした"
+msgstr "ファイル%sを開けませんでした: %s"
 
 #: lib/utils.c:161
-#, fuzzy, c-format
+#, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
 msgstr[0] "%d個のアイテムを%sへ書き込めませんでした: %s"
+msgstr[1] "%d個のアイテムを%sへ書き込めませんでした: %s"
 
-#: lib/utils.c:179
+#: lib/utils.c:176
 #, c-format
 msgid "read error on %s: %s"
 msgstr "%sの読込みエラー: %s"
 
 #: lib/regcomp.c:179
 msgid "Success"
-msgstr ""
+msgstr "成功"
 
 #: lib/regcomp.c:182
 msgid "No match"
-msgstr ""
+msgstr "照合しません"
 
 #: lib/regcomp.c:185
 msgid "Invalid regular expression"
-msgstr ""
+msgstr "無効な正規表現"
 
 #: lib/regcomp.c:188
 msgid "Invalid collation character"
-msgstr ""
+msgstr "無効な校合文字"
 
 #: lib/regcomp.c:191
 msgid "Invalid character class name"
-msgstr ""
+msgstr "無効な文字クラス名"
 
 #: lib/regcomp.c:194
 msgid "Trailing backslash"
-msgstr ""
+msgstr "後続の逆スラッシュ"
 
 #: lib/regcomp.c:197
 msgid "Invalid back reference"
-msgstr ""
+msgstr "無効な逆参照"
 
 #: lib/regcomp.c:200
-#, fuzzy
 msgid "Unmatched [ or [^"
-msgstr "`{'が一致しません"
+msgstr "[や[^が釣合いません"
 
 #: lib/regcomp.c:203
-#, fuzzy
 msgid "Unmatched ( or \\("
-msgstr "`{'が一致しません"
+msgstr "(や\\(が釣合いません"
 
 #: lib/regcomp.c:206
-#, fuzzy
 msgid "Unmatched \\{"
-msgstr "`{'が一致しません"
+msgstr "\\{が釣合いません"
 
 #: lib/regcomp.c:209
 msgid "Invalid content of \\{\\}"
-msgstr ""
+msgstr "無効な\\{\\}の内容\""
 
 #: lib/regcomp.c:212
 msgid "Invalid range end"
-msgstr ""
+msgstr "無効な範囲の終端"
 
 #: lib/regcomp.c:215
 msgid "Memory exhausted"
-msgstr ""
+msgstr "メモリーが足りません"
 
 #: lib/regcomp.c:218
 msgid "Invalid preceding regular expression"
-msgstr ""
+msgstr "無効な先行正規表現"
 
 #: lib/regcomp.c:221
 msgid "Premature end of regular expression"
-msgstr ""
+msgstr "予期せぬ正規表現の終端"
 
 #: lib/regcomp.c:224
 msgid "Regular expression too big"
-msgstr ""
+msgstr "大き過ぎる正規表現"
 
 #: lib/regcomp.c:227
-#, fuzzy
 msgid "Unmatched ) or \\)"
-msgstr "`{'が一致しません"
-
-#~ msgid "bad regexp: %s\n"
-#~ msgstr "不正な正規表現: %s\n"
-
-#~ msgid "input read error: %s"
-#~ msgstr "入力読込みエラー: %s"
-
-#~ msgid "couldn't write an item to %s: %s"
-#~ msgstr "アイテムを%sへ書き込めませんでした: %s"
+msgstr ")や\\)が一致しません"

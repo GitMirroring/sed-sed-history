@@ -1,3 +1,14 @@
+Sed 4.0.1
+
+* Remove last vestiges of super-sed
+
+* man page automatically built
+
+* more translations provided
+
+* portability improvements
+
+----------------------------------------------------------------------------
 Sed 4.0
 
 * Update regex matcher
@@ -110,7 +121,7 @@ an exit code from a sed script to the caller.
 * Added `T' command for `branch if failed'.
 
 * Added `v' command, which is a do-nothing intended to fail on
-seds that do not support super-sed's extensions.
+seds that do not support GNU sed 4.0's extensions.
 
 ----------------------------------------------------------------------------
 Sed 3.02.80

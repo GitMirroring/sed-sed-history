@@ -1,18 +1,22 @@
 # French translation of GNU sed.
-# Copyright (C) 1998 Free Software Foundation, Inc.
-# Gaël Quéri <gqueri@mail.dotcom.fr>, 1998.
+# Copyright (C) 1998, 2000, 2001, 2002 Free Software Foundation, Inc.
+# Gaël Quéri <gael@lautre.net>, 1998.
+#
+# J'ai préféré utiliser le terme <<Expression régulière>> plutôt
+# qu'<<expression rationnelle>> car celui-là est moins déroutant
+# pour ceux qui sont habitués à la formulation anglaise
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 3.02a\n"
-"POT-Creation-Date: 2002-10-23 11:30+0200\n"
-"PO-Revision-Date: 1998-10-31 04:01+0200\n"
-"Last-Translator: Gaël Quéri <gqueri@mail.dotcom.fr>\n"
-"Language-Team: French <fr@li.org>\n"
+"Project-Id-Version: sed 4.0\n"
+"POT-Creation-Date: 2002-10-28 08:07+0100\n"
+"PO-Revision-Date: 2002-11-04 01:45+0100\n"
+"Last-Translator: Gaël Quéri <gael@lautre.net>\n"
+"Language-Team: French <traduc@traduc.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=ISO-8859-1\n"
 "Content-Transfer-Encoding: 8-bit\n"
-"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. Various error messages we may want to print
 #: sed/compile.c:165
@@ -33,7 +37,7 @@ msgstr "Fin de fichier inattendue"
 
 #: sed/compile.c:169
 msgid "Cannot use +N or ~N as first address"
-msgstr "Ne peut utiliser +N ou ~N comme première adresse"
+msgstr "Impossible d'utiliser +N ou ~N comme première adresse"
 
 #: sed/compile.c:170
 msgid "Unmatched `{'"
@@ -49,7 +53,7 @@ msgstr "Caractères inutiles après la commande"
 
 #: sed/compile.c:173
 msgid "Expected \\ after `a', `c' or `i'"
-msgstr ""
+msgstr "\\ attendu après `a', `c' ou `i'"
 
 #: sed/compile.c:174
 msgid "`}' doesn't want any addresses"
@@ -110,7 +114,9 @@ msgstr "les chaînes destinées à la commande y ont des longueurs différentes"
 #: sed/compile.c:233
 #, c-format
 msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "savchar() a été appelé avec un pushback inattendu (%x)"
+msgstr ""
+"La fonction savchar() a été appelée avec un caractère de rebroussement\n"
+"inattendu (%x)"
 
 #: sed/compile.c:1319
 msgid "Unknown command:"
@@ -129,12 +135,12 @@ msgstr "%s: -e expression n°%lu, caractère %lu: %s\n"
 #: sed/compile.c:1543
 #, c-format
 msgid "Can't find label for jump to `%s'"
-msgstr "Ne peut trouver l'étiquette pour aller à `%s'"
+msgstr "Impossible de trouver l'étiquette pour aller à `%s'"
 
 #: sed/execute.c:516
 #, c-format
 msgid "%s: can't read %s: %s\n"
-msgstr "%s: ne peut lire %s: %s\n"
+msgstr "%s: impossible de lire %s: %s\n"
 
 #: sed/execute.c:722
 msgid "INTERNAL ERROR: bad address type"
@@ -142,44 +148,48 @@ msgstr "ERREUR INTERNE: mauvais type d'adresse"
 
 #: sed/execute.c:1003 sed/execute.c:1183
 msgid "error in subprocess"
-msgstr ""
+msgstr "erreur dans le sous-processus"
 
 #: sed/execute.c:1005
 msgid "option `e' not supported"
-msgstr ""
+msgstr "l'option `e' n'est pas supportée"
 
 #: sed/execute.c:1185
 msgid "`e' command not supported"
-msgstr ""
+msgstr "la commande `e' n'est pas supportée"
 
 #: sed/execute.c:1415
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
-msgstr "ERREUR INTERNE: Mauvaise commande %c"
+msgstr "ERREUR INTERNE: mauvaise commande %c"
 
 #. XXX shouldn't this be (UCHAR_MAX+1)?
 #: lib/regcomp.c:658 sed/regex.c:47
-#, fuzzy
 msgid "No previous regular expression"
-msgstr "Expression régulière trop grosse"
+msgstr "Pas d'expression régulière précédente"
 
 #: sed/regex.c:48
 msgid "Cannot specify modifiers on empty regexp"
 msgstr ""
+"Impossible de spécifier des modifieurs sur une expression\n"
+"rationnelle vide"
 
 #: sed/regex.c:146
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
-msgstr ""
+msgstr "Référence \\%d invalide dans le côté droit de la commande `s'"
 
-#: sed/sed.c:95
+#: sed/sed.c:98
 msgid ""
 "  -R, --regexp-perl\n"
 "                 use Perl 5's regular expressions syntax in the script.\n"
 msgstr ""
+"  -R, --regexp-perl\n"
+"                 utiliser la syntaxe des expressions régulières\n"
+"                 de Perl 5 dans le script.\n"
 
-#: sed/sed.c:100
-#, fuzzy, c-format
+#: sed/sed.c:103
+#, c-format
 msgid ""
 "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
 "\n"
@@ -213,7 +223,8 @@ msgid ""
 "specified, then the standard input is read.\n"
 "\n"
 msgstr ""
-"Usage: %s [OPTION]... {script si aucun autre n'est spécifié} [entrée]...\n"
+"Utilisation: %s [OPTION]... {script si aucun autre n'est spécifié} "
+"[entrée]...\n"
 "\n"
 "  -n, --quiet, --silent\n"
 "                 supprimer l'écriture automatique de l'espace des motifs\n"
@@ -221,17 +232,34 @@ msgstr ""
 "                 ajouter le script aux commandes qui seront executées\n"
 "  -f fichier de script, --file=fichier de script\n"
 "                 ajouter le contenu du fichier aux commandes\n"
-"                         qui seront executées\n"
-"      --help     afficher l'aide-mémoire\n"
-"  -V, --version  afficher le nom et la version du logiciel\n"
+"                 qui seront executées\n"
+"  -i[suffixe], --in-place[=suffix]\n"
+"                 éditer les fichiers à leur place (fait une sauvegarde\n"
+"                 si l'extension est fournie)\n"
+"  -l N, --line-length=N\n"
+"                 spécifier la longueur de coupure de ligne désirée pour\n"
+"                 la commande `l'\n"
+"  -r, --regexp-extended\n"
+"                 utiliser des expressions régulières étendues dans le\n"
+"                 script.\n"
+"%s  -s, --separate\n"
+"                 considérer que les fichiers sont séparés et non un\n"
+"                 simple long flux continu.\n"
+"  -u, --unbuffered\n"
+"                 charger les quantités minimales de données des fichiers\n"
+"                 d'entrée et vider les tampons de sortie plus souvent\n"
+"      --help     afficher cette aide et sortir\n"
+"  -V, --version  afficher les informations de version du logiciel et\n"
+"                 sortir\n"
 "\n"
-"Si les options -e, --expression, -f ou --file sont données, le premier\n"
-"argument n'étant pas une option est considéré être le script sed à\n"
-"interpréter. Les arguments restants sont les noms des fichiers d'entrée;\n"
+"Si aucune des options -e, --expression, -f ou --file n'est donnée, le "
+"premier\n"
+"argument n'étant pas une option est interprété comme un script sed.\n"
+"Les arguments restants sont les noms des fichiers d'entrée.\n"
 "Si aucun fichier d'entrée n'est spécifié l'entrée standard est lue.\n"
 "\n"
 
-#: sed/sed.c:129
+#: sed/sed.c:132
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
@@ -241,23 +269,23 @@ msgstr ""
 "N'oubliez pas d'inclure le mot ``%s'' quelque-part dans la zone "
 "``Subject:''\n"
 
-#: sed/sed.c:254
+#: sed/sed.c:255
 #, c-format
 msgid "super-sed version %s\n"
-msgstr ""
+msgstr "super-sed version %s\n"
 
-#: sed/sed.c:255
+#: sed/sed.c:256
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
-msgstr ""
+msgstr "fondé sur GNU sed version 3.02.80\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 #, c-format
 msgid "GNU sed version %s\n"
-msgstr ""
+msgstr "GNU sed version %s\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid ""
 "%s\n"
@@ -272,135 +300,86 @@ msgstr ""
 "pour RÉPONDRE A UN BESOIN PARTICULIER, à l'étendue permise par la loi.\n"
 
 #: lib/utils.c:131
-#, fuzzy, c-format
+#, c-format
 msgid "Couldn't open file %s: %s"
-msgstr "N'a pu ouvrir le fichier %s"
+msgstr "Impossible d'ouvrir le fichier %s: %s"
 
 #: lib/utils.c:161
 #, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
-msgstr[0] "n'a pu écrire %d item à %s: %s"
-msgstr[1] "n'a pu écrire %d items à %s: %s"
+msgstr[0] "impossible d'écrire %d item à %s: %s"
+msgstr[1] "impossible d'écrire %d items à %s: %s"
 
-#: lib/utils.c:179
+#: lib/utils.c:176
 #, c-format
 msgid "read error on %s: %s"
 msgstr "erreur de lecture sur %s: %s"
 
 #: lib/regcomp.c:179
 msgid "Success"
-msgstr ""
+msgstr "Succès"
 
 #: lib/regcomp.c:182
 msgid "No match"
-msgstr ""
+msgstr "Pas de concordance"
 
 #: lib/regcomp.c:185
-#, fuzzy
 msgid "Invalid regular expression"
-msgstr "Expression régulière trop grosse"
+msgstr "Expression régulière invalide"
 
 #: lib/regcomp.c:188
 msgid "Invalid collation character"
-msgstr ""
+msgstr "Caractère de collation invalide"
 
 #: lib/regcomp.c:191
 msgid "Invalid character class name"
-msgstr ""
+msgstr "Nom de classe de caractères invalide"
 
 #: lib/regcomp.c:194
 msgid "Trailing backslash"
-msgstr ""
+msgstr "Antislash de protection"
 
 #: lib/regcomp.c:197
 msgid "Invalid back reference"
-msgstr ""
+msgstr "Référence arrière invalide"
 
 #: lib/regcomp.c:200
-#, fuzzy
 msgid "Unmatched [ or [^"
-msgstr "`{' non refermée"
+msgstr "[ ou [^ non refermé"
 
 #: lib/regcomp.c:203
-#, fuzzy
 msgid "Unmatched ( or \\("
-msgstr "`{' non refermée"
+msgstr "( ou \\( non refermé"
 
 #: lib/regcomp.c:206
-#, fuzzy
 msgid "Unmatched \\{"
-msgstr "`{' non refermée"
+msgstr "\\{ non refermé"
 
 #: lib/regcomp.c:209
-#, fuzzy
 msgid "Invalid content of \\{\\}"
-msgstr "Contenu invalide de {}"
+msgstr "Contenu de \\{\\} invalide"
 
 #: lib/regcomp.c:212
 msgid "Invalid range end"
-msgstr ""
+msgstr "Fin d'intervalle invalide"
 
 #: lib/regcomp.c:215
 msgid "Memory exhausted"
-msgstr ""
+msgstr "Mémoire épuisée"
 
 #: lib/regcomp.c:218
-#, fuzzy
 msgid "Invalid preceding regular expression"
-msgstr "Expression régulière trop grosse"
+msgstr "L'expression régulière précédente est invalide"
 
 #: lib/regcomp.c:221
-#, fuzzy
 msgid "Premature end of regular expression"
-msgstr "Expression régulière trop grosse"
+msgstr "Fin prématurée d'une expression régulière"
 
 #: lib/regcomp.c:224
-#, fuzzy
 msgid "Regular expression too big"
-msgstr "Expression régulière trop grosse"
+msgstr "Expression régulière trop grande"
 
 #: lib/regcomp.c:227
-#, fuzzy
 msgid "Unmatched ) or \\)"
-msgstr "`{' non refermée"
-
-#~ msgid "\\ at end of pattern"
-#~ msgstr "Barre oblique inverse en suffixe"
-
-#~ msgid "missing terminating ] for character class"
-#~ msgstr "Échec du pairage de ["
-
-#~ msgid "range out of order in character class"
-#~ msgstr "Fin d'intervalle invalide"
-
-#~ msgid "nothing to repeat"
-#~ msgstr "Expression régulière précédente invalide"
-
-#, fuzzy
-#~ msgid "unused error"
-#~ msgstr "erreur de lecture de l'entrée: %s"
-
-#~ msgid "unmatched braces"
-#~ msgstr "Échec du pairage de {"
-
-#~ msgid "failed to get memory"
-#~ msgstr "Mémoire épuisée"
-
-#~ msgid "unmatched parentheses"
-#~ msgstr "Échec du pairage de ( ou de )"
-
-#~ msgid "unknown POSIX class name"
-#~ msgstr "Nom de classe de caractères invalide"
-
-#~ msgid "pattern error"
-#~ msgstr "Expression régulière invalide"
-
-#~ msgid "bad collating element"
-#~ msgstr "Caractère de fusionnement invalide"
-
-#~ msgid "match failed"
-#~ msgstr "Pas de concordance"
-
-#~ msgid "bad regexp: %s\n"
-#~ msgstr "mauvaise expression régulière: %s\n"
+msgstr ") ou \\) non refermé"

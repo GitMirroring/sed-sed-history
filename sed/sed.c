@@ -84,6 +84,9 @@ flagT POSIXLY_CORRECT;
 /* How long should the `l' command's output line be? */
 countT lcmd_out_line_len = 70;
 
+/* The complete compiled SED program that we are going to run: */
+static struct vector *the_program = NULL;
+
 static void usage P_((int));
 static void
 usage(status)
@@ -163,8 +166,6 @@ main(argc, argv)
     {NULL, 0, NULL, 0}
   };
 
-  /* The complete compiled SED program that we are going to run: */
-  struct vector *the_program = NULL;
   int opt;
   int return_code;
 

@@ -156,14 +156,11 @@ ck_fwrite(ptr, size, nmemb, stream)
   size_t nmemb;
   FILE *stream;
 {
+  clearerr(stream);
   if (size && fwrite(ptr, size, nmemb, stream) != nmemb)
-    {
-      panic(ngettext("couldn't write %d item to %s: %s",
-		     "couldn't write %d items to %s: %s", nmemb), 
+    panic(ngettext("couldn't write %d item to %s: %s",
+		   "couldn't write %d items to %s: %s", nmemb), 
 		nmemb, utils_fp_name(stream), strerror(errno));
-
-      clearerr(stream);
-    }
 }
 
 /* Panic on failing fread */
@@ -174,11 +171,10 @@ ck_fread(ptr, size, nmemb, stream)
   size_t nmemb;
   FILE *stream;
 {
+  clearerr(stream);
   if (size && (nmemb=fread(ptr, size, nmemb, stream)) <= 0 && ferror(stream))
-    {
-      panic(_("read error on %s: %s"), utils_fp_name(stream), strerror(errno));
-      clearerr(stream);
-    }
+    panic(_("read error on %s: %s"), utils_fp_name(stream), strerror(errno));
+
   return nmemb;
 }
 
@@ -187,11 +183,9 @@ void
 ck_fflush(stream)
   FILE *stream;
 {
-  if (fflush(stream) == EOF)
-    {
-      panic("Couldn't flush %s: %s", utils_fp_name(stream), strerror(errno));
-      clearerr(stream);
-    }
+  clearerr(stream);
+  if (fflush(stream) == EOF && errno != EBADF)
+    panic("Couldn't flush %s: %s", utils_fp_name(stream), strerror(errno));
 }
 
 /* Panic on failing fclose */
@@ -237,6 +231,7 @@ do_ck_fclose(stream)
   FILE *stream;
 {
   ck_fflush(stream);
+  clearerr(stream);
   if (fclose(stream) == EOF)
     panic("Couldn't close %s: %s", utils_fp_name(stream), strerror(errno));
 }

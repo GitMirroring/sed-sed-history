@@ -1,186 +1,189 @@
 # Slovak translations for GNU sed package.
-# Copyright (C) 1998 Free Software Foundation, Inc.
-# Miroslav Vasko <vasko@debian.cz>, 1999
+# Copyright (C) 1999, 2002 Free Software Foundation, Inc.
+# Marcel Telka <marcel@telka.sk>, 2002.
+# Miroslav Vasko <vasko@debian.cz>, 1999.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 3.02a\n"
-"POT-Creation-Date: 2002-10-23 11:30+0200\n"
-"PO-Revision-Date: 1999-04-02 12:00 +01:00\n"
-"Last-Translator: Miroslav Vasko <vasko@debian.cz>\n"
-"Language-Team: Slovak <sk-i18n@rak.isternet.sk>\n"
+"Project-Id-Version: GNU sed 4.0\n"
+"POT-Creation-Date: 2002-10-28 08:07+0100\n"
+"PO-Revision-Date: 2002-10-25 08:37+0200\n"
+"Last-Translator: Marcel Telka <marcel@telka.sk>\n"
+"Language-Team: Slovak <sk-i18n@lists.linux.sk>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=ISO-8859-2\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%"
-"10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural= (n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;\n"
 
 #. Various error messages we may want to print
 #: sed/compile.c:165
 msgid "Invalid use of address modifier"
-msgstr "Chybné pou¾itie adresy modifikátoru"
+msgstr "Chybnï¿½ pouï¿½itie adresy modifikï¿½tora"
 
 #: sed/compile.c:166
 msgid "Multiple `!'s"
-msgstr "Viacnásobný `!'"
+msgstr "Viacnï¿½sobnï¿½ `!'"
 
 #: sed/compile.c:167
 msgid "Unexpected `,'"
-msgstr "Neoèekávaná `,'"
+msgstr "Neoï¿½ekï¿½vanï¿½ `,'"
 
 #: sed/compile.c:168
 msgid "Unexpected End-of-file"
-msgstr "Neoèekávaný koniec súboru (EOF)"
+msgstr "Neoï¿½ekï¿½vanï¿½ koniec sï¿½boru"
 
 #: sed/compile.c:169
 msgid "Cannot use +N or ~N as first address"
-msgstr "+N alebo ~N sa nedá pou¾i» ako prvá adresa"
+msgstr "+N alebo ~N sa nedï¿½ pouï¿½iï¿½ ako prvï¿½ adresa"
 
 #: sed/compile.c:170
 msgid "Unmatched `{'"
-msgstr "Nezodpovedajúca `{'"
+msgstr "Nezodpovedajï¿½ca `{'"
 
 #: sed/compile.c:171
 msgid "Unexpected `}'"
-msgstr "Neoèakávaná `}'"
+msgstr "Neoï¿½akï¿½vanï¿½ `}'"
 
 #: sed/compile.c:172
 msgid "Extra characters after command"
-msgstr "Nadbytoèné znaky po príkaze"
+msgstr "Nadbytoï¿½nï¿½ znaky po prï¿½kaze"
 
 #: sed/compile.c:173
 msgid "Expected \\ after `a', `c' or `i'"
-msgstr ""
+msgstr "Oï¿½akï¿½vanï¿½ \\ po `a', `c' alebo `i'"
 
 #: sed/compile.c:174
 msgid "`}' doesn't want any addresses"
-msgstr "`}' nevy¾aduje akúkoµvek adresu"
+msgstr "`}' nevyï¿½aduje akï¿½koï¿½vek adresu"
 
 #: sed/compile.c:175
 msgid ": doesn't want any addresses"
-msgstr ": nechce akúkoµvek adresu"
+msgstr ": nechce akï¿½koï¿½vek adresu"
 
 #: sed/compile.c:176
 msgid "Comments don't accept any addresses"
-msgstr "V komentári nie je prípustná akákoµvek adresa"
+msgstr "V komentï¿½ri nie je prï¿½pustnï¿½ akï¿½koï¿½vek adresa"
 
 #: sed/compile.c:177
 msgid "Missing command"
-msgstr "Chýbajúci príkaz"
+msgstr "Chï¿½bajï¿½ci prï¿½kaz"
 
 #: sed/compile.c:178
 msgid "Command only uses one address"
-msgstr "Príkaz pou¾íva iba jedinú adresu"
+msgstr "Prï¿½kaz pouï¿½ï¿½va iba jednu adresu"
 
 #: sed/compile.c:179
 msgid "Unterminated address regex"
-msgstr "Neukonèená adresa regulárneho výrazu"
+msgstr "Neukonï¿½enï¿½ regulï¿½rny vï¿½raz adresy"
 
 #: sed/compile.c:180
 msgid "Unterminated `s' command"
-msgstr "Neukonèený príkaz `s'"
+msgstr "Neukonï¿½enï¿½ prï¿½kaz `s'"
 
 #: sed/compile.c:181
 msgid "Unterminated `y' command"
-msgstr "Neukonèený príkaz `y'"
+msgstr "Neukonï¿½enï¿½ prï¿½kaz `y'"
 
 #: sed/compile.c:182
 msgid "Unknown option to `s'"
-msgstr "Neznámy prepínaè pre `s'"
+msgstr "Neznï¿½ma voï¿½ba pre `s'"
 
 #: sed/compile.c:183
 msgid "multiple `p' options to `s' command"
-msgstr "viacnásobné pou¾itie prepínaèa `p' s príkazom `s'"
+msgstr "viacnï¿½sobnï¿½ pouï¿½itie voï¿½by `p' s prï¿½kazom `s'"
 
 #: sed/compile.c:184
 msgid "multiple `g' options to `s' command"
-msgstr "viacnásobné pou¾itie prepínaèa `g' s príkazom `s'"
+msgstr "viacnï¿½sobnï¿½ pouï¿½itie voï¿½by `g' s prï¿½kazom `s'"
 
 #: sed/compile.c:186
 msgid "multiple number options to `s' command"
-msgstr "príkaz `s' mô¾e ma» maximálne jednu èíselnú voµbu"
+msgstr "prï¿½kaz `s' mï¿½ï¿½e maï¿½ maximï¿½lne jednu ï¿½ï¿½selnï¿½ voï¿½bu"
 
 #: sed/compile.c:188
 msgid "number option to `s' command may not be zero"
-msgstr "èíselná voµba príkazu `s' nemô¾e by» nula"
+msgstr "ï¿½ï¿½selnï¿½ voï¿½ba prï¿½kazu `s' nemï¿½ï¿½e byï¿½ nula"
 
 #: sed/compile.c:190
 msgid "strings for y command are different lengths"
-msgstr "re»azce pre príkaz `y' musia by» rovnako dlhé"
+msgstr "reï¿½azce pre prï¿½kaz `y' majï¿½ rï¿½zne dï¿½ï¿½ky"
 
 #: sed/compile.c:233
 #, c-format
 msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "Bolo volané savchar() s neèakaným pushback (%x)"
+msgstr "Bolo volanï¿½ savchar() s neï¿½akanï¿½m pushback (%x)"
 
 #: sed/compile.c:1319
 msgid "Unknown command:"
-msgstr "Neznámy príkaz:"
+msgstr "Neznï¿½my prï¿½kaz:"
 
 #: sed/compile.c:1340
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
-msgstr "%s: súbor %s, riadok %lu: %s\n"
+msgstr "%s: sï¿½bor %s, riadok %lu: %s\n"
 
 #: sed/compile.c:1343
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
-msgstr "%s: -e výraz #%lu, znak %lu: %s\n"
+msgstr "%s: -e vï¿½raz #%lu, znak %lu: %s\n"
 
 #: sed/compile.c:1543
 #, c-format
 msgid "Can't find label for jump to `%s'"
-msgstr "Návestie pre skok na `%s' nie je mo¾né nájs»"
+msgstr "Nï¿½vestie pre skok na `%s' nie je moï¿½nï¿½ nï¿½js?"
 
 #: sed/execute.c:516
 #, c-format
 msgid "%s: can't read %s: %s\n"
-msgstr "%s: %s nie je mo¾né èíta»: %s\n"
+msgstr "%s: %s nie je moï¿½nï¿½ ï¿½ï¿½taï¿½: %s\n"
 
 #: sed/execute.c:722
 msgid "INTERNAL ERROR: bad address type"
-msgstr "INTERNÁ CHYBA: zlý typ adresy"
+msgstr "INTERNï¿½ CHYBA: zlï¿½ typ adresy"
 
 #: sed/execute.c:1003 sed/execute.c:1183
 msgid "error in subprocess"
-msgstr ""
+msgstr "chyba v podprocese"
 
 #: sed/execute.c:1005
 msgid "option `e' not supported"
-msgstr ""
+msgstr "voï¿½ba `e' nie je podporovanï¿½"
 
 #: sed/execute.c:1185
 msgid "`e' command not supported"
-msgstr ""
+msgstr "prï¿½kaz `e' nie je podporovanï¿½"
 
 #: sed/execute.c:1415
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
-msgstr "INTERNÁ CHYBA: zlý príkaz %c"
+msgstr "INTERNï¿½ CHYBA: zlï¿½ prï¿½kaz %c"
 
 #. XXX shouldn't this be (UCHAR_MAX+1)?
 #: lib/regcomp.c:658 sed/regex.c:47
-#, fuzzy
 msgid "No previous regular expression"
-msgstr "Regulérny výraz príli¹ veµký"
+msgstr "Bez predchï¿½dzajï¿½ceho regulï¿½rneho vï¿½razu"
 
 #: sed/regex.c:48
 msgid "Cannot specify modifiers on empty regexp"
 msgstr ""
+"Nie je moï¿½nï¿½ zadaï¿½ modifikï¿½tory pre prï¿½zdny regulï¿½rny vï¿½raz"
 
 #: sed/regex.c:146
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
-msgstr ""
+msgstr "Neplatnï¿½ odkaz \\%d na `s' prï¿½kazu RHS"
 
-#: sed/sed.c:95
+#: sed/sed.c:98
 msgid ""
 "  -R, --regexp-perl\n"
 "                 use Perl 5's regular expressions syntax in the script.\n"
 msgstr ""
+"  -R, --regexp-perl\n"
+"                 pouï¿½iï¿½ syntax regulï¿½rnych vï¿½razov z Perlu 5 v "
+"skripte.\n"
 
-#: sed/sed.c:100
-#, fuzzy, c-format
+#: sed/sed.c:103
+#, c-format
 msgid ""
 "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
 "\n"
@@ -214,57 +217,74 @@ msgid ""
 "specified, then the standard input is read.\n"
 "\n"
 msgstr ""
-"Pou¾itie: %s [PREPÍNAÈ]... {skript-iba-ak-nie-je-iný-skript} [vst.-"
-"súbor]...\n"
+"Pouï¿½itie: %s [VOï¿½BA]... {skript-iba-ak-nie-je-inï¿½-skript} [vst-"
+"sï¿½bor]...\n"
 "\n"
 "  -n, --quiet, --silent\n"
-"                 potlaèí obvyklý výstup.\n"
-"  -e script, --expression=SKRIPT\n"
-"                 pridá zoznam príkazov z re»azca SKRIPT na zoznam príkazov,\n"
-"                 ktoré majú by» vykonané\n"
-"  -f script-file, --file=SKRIPT-SÚBOR\n"
-"                 pridá príkazy zo SKRIPT-SÚBORu k zoznamu príkazov, ktoré "
-"majú\n"
-"                 by» vykonané\n"
-"      --help     vypí¹e túto nápovedu a skonèí\n"
-"  -V, --version  vypí¹e oznaèenie verzie a skonèí\n"
+"                 potlaï¿½iï¿½ automatickï¿½ vï¿½pis priestoru vzorov\n"
+"  -e skript, --expression=skript\n"
+"                 pridaï¿½ skript k prï¿½kazom, ktorï¿½ majï¿½ byï¿½ "
+"vykonanï¿½\n"
+"  -f skript-sï¿½bor, --file=skript-sï¿½bor\n"
+"                 pridaï¿½ obsah sï¿½boru skript-sï¿½bor k prï¿½kazom, "
+"ktorï¿½ majï¿½ byï¿½ vykonanï¿½\n"
+"  -i[prï¿½pona], --in-place[=prï¿½pona]\n"
+"                 upraviï¿½ sï¿½bory na mieste (vytvoria sa zï¿½lohy, ak je "
+"zadanï¿½ prï¿½pona)\n"
+"  -l N, --line-length=N\n"
+"                 nastaviï¿½ poï¿½adovanï¿½ dï¿½ï¿½ku pre zalomenie riadkov "
+"pre prï¿½kaz `l'\n"
+"  -r, --regexp-extended\n"
+"                 pouï¿½iï¿½ rozï¿½ï¿½renï¿½ regulï¿½rne vï¿½razy v skripte.\n"
+"%s  -s, --separate\n"
+"                 spracovaï¿½ sï¿½bory ako oddelenï¿½ a nie ako jeden "
+"spojitï¿½\n"
+"  -u, --unbuffered\n"
+"                 naï¿½ï¿½taï¿½ minimï¿½lne mnoï¿½stvï¿½ dï¿½t zo vstupnï¿½ch "
+"sï¿½borov a vyprï¿½zdï¿½ovaï¿½\n"
+"                 vï¿½stupnï¿½ vyrovnï¿½vacie pamï¿½te ï¿½astejï¿½ie\n"
+"      --help     vypï¿½saï¿½ tï¿½to pomoc a skonï¿½iï¿½\n"
+"  -V, --version  vypï¿½saï¿½ informï¿½ciu o verzii a skonï¿½iï¿½\n"
 "\n"
-"  Pokiaµ nebude ¾iadny z prepínaèov -e, --expression, -f, alebo --file "
-"zadaný,\n"
-"potom prvý argument, ktorý nie je prepínaèom, bude pova¾ovaný za sed "
+"Ak nie je zadanï¿½ ï¿½iadna z volieb -e, --expression, -f, alebo --file,\n"
+"potom prvï¿½ parameter, ktorï¿½ nie je voï¿½bou, bude povaï¿½ovanï¿½ za sed "
 "skript,\n"
-"ktorý má by» interpretovaný. V¹etky chýbajúce argumenty predstavujú mená\n"
-"vstupných súborov. Ak nebudú vstupné súbory zadané, bude èítaný ¹tandardný\n"
+"ktorï¿½ mï¿½ byï¿½ interpretovanï¿½. Vï¿½etky ostatnï¿½ parametre sï¿½ "
+"nï¿½zvy vstupnï¿½ch sï¿½borov.\n"
+"Ak nebudï¿½ vstupnï¿½ sï¿½bory zadanï¿½, bude ï¿½ï¿½tanï¿½ ï¿½tandardnï¿½ "
 "vstup.\n"
 "\n"
 
-#: sed/sed.c:129
+#: sed/sed.c:132
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
 "Be sure to include the word ``%s'' somewhere in the ``Subject:'' field.\n"
 msgstr ""
-"Chyby v programe oznamujte na adrese: %s (anglicky).\n"
-"Kdekoµvek do polo¾ky ``Subject:'' vlo¾te ``%s''.\n"
-"Pripomienky k prekladu zasielajte na adresu <sk@li.org> (slovensky).\n"
-
-#: sed/sed.c:254
-#, c-format
-msgid "super-sed version %s\n"
-msgstr ""
+"Sprï¿½vy o chybï¿½ch zasielajte na adresu %s (iba anglicky).\n"
+"Prosï¿½m vloï¿½te slovo ``%s'' niekde do poloï¿½ky ``Predmet:''\n"
+"Komentï¿½re k slovenskï¿½mu prekladu zasielajte na adresu <sk-i18n@lists."
+"linux.sk>.\n"
 
 #: sed/sed.c:255
+#, c-format
+msgid "super-sed version %s\n"
+msgstr "super-sed verzia %s\n"
+
+#: sed/sed.c:256
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
 msgstr ""
+"zaloï¿½enï¿½ na GNU sed verzia 3.02.80\n"
+"\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 #, c-format
 msgid "GNU sed version %s\n"
-msgstr ""
+msgstr "GNU sed verzia %s\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid ""
 "%s\n"
@@ -272,146 +292,96 @@ msgid ""
 "warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE,\n"
 "to the extent permitted by law.\n"
 msgstr ""
-"  %s\n"
-"  Toto je voµné programové vybavenie; podmienky pre kopírovanie a "
-"roz¹irovanie\n"
-"nájdete v zdrojových textoch. Toto programové vybavenie je celkom BEZ "
-"ZÁRUKY,\n"
-"a to aj bez záruky PREDAJNOSTI alebo VHODNOSTI PRE NEJAKÝ KONKRÉTNY ÚÈEL.\n"
+"%s\n"
+"Toto je voï¿½nï¿½ programovï¿½ vybavenie; podmienky pre kopï¿½rovanie a "
+"rozï¿½irovanie\n"
+"nï¿½jdete v zdrojovï¿½ch textoch. Toto programovï¿½ vybavenie je BEZ "
+"zï¿½ruky,\n"
+"a to aj bez zï¿½ruky PREDAJNOSTI alebo VHODNOSTI PRE NEJAKï¿½ KONKRï¿½TNY "
+"ï¿½ï¿½EL.\n"
 
 #: lib/utils.c:131
-#, fuzzy, c-format
+#, c-format
 msgid "Couldn't open file %s: %s"
-msgstr "Súbor %s nie je mo¾né otvori»"
+msgstr "Nebolo moï¿½nï¿½ otvoriï¿½ sï¿½bor %s: %s"
 
 #: lib/utils.c:161
-#, fuzzy, c-format
+#, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
-msgstr[0] "nemo¾no zapísa» %d polo¾ku%s na %s: %s"
+msgstr[0] "nebolo moï¿½nï¿½ zapï¿½saï¿½ %d poloï¿½iek do %s: %s"
+msgstr[1] "nebolo moï¿½nï¿½ zapï¿½saï¿½ %d poloï¿½ku do %s: %s"
+msgstr[2] "nebolo moï¿½nï¿½ zapï¿½saï¿½ %d poloï¿½ky do %s: %s"
 
-#: lib/utils.c:179
+#: lib/utils.c:176
 #, c-format
 msgid "read error on %s: %s"
-msgstr "chyba pri èítaní z %s: %s"
+msgstr "chyba pri ï¿½ï¿½tanï¿½ z %s: %s"
 
 #: lib/regcomp.c:179
 msgid "Success"
-msgstr ""
+msgstr "ï¿½spech"
 
 #: lib/regcomp.c:182
 msgid "No match"
-msgstr ""
+msgstr "Nezodpovedï¿½"
 
 #: lib/regcomp.c:185
-#, fuzzy
 msgid "Invalid regular expression"
-msgstr "Regulérny výraz príli¹ veµký"
+msgstr "Neplatnï¿½ regulï¿½rny vï¿½raz"
 
 #: lib/regcomp.c:188
 msgid "Invalid collation character"
-msgstr ""
+msgstr "Neplatnï¿½ znak pre porovnï¿½vanie"
 
 #: lib/regcomp.c:191
 msgid "Invalid character class name"
-msgstr ""
+msgstr "Neplatnï¿½ nï¿½zov triedy znakov"
 
 #: lib/regcomp.c:194
 msgid "Trailing backslash"
-msgstr ""
+msgstr "Ukonï¿½ovacie opaï¿½nï¿½ lomï¿½tko"
 
 #: lib/regcomp.c:197
 msgid "Invalid back reference"
-msgstr ""
+msgstr "Neplatnï¿½ spï¿½tnï¿½ odkaz"
 
 #: lib/regcomp.c:200
-#, fuzzy
 msgid "Unmatched [ or [^"
-msgstr "Nezodpovedajúca `{'"
+msgstr "Nezodpovedajï¿½ca [ alebo [^"
 
 #: lib/regcomp.c:203
-#, fuzzy
 msgid "Unmatched ( or \\("
-msgstr "Nezodpovedajúca `{'"
+msgstr "Nezodpovedajï¿½ca ( alebo \\("
 
 #: lib/regcomp.c:206
-#, fuzzy
 msgid "Unmatched \\{"
-msgstr "Nezodpovedajúca `{'"
+msgstr "Nezodpovedajï¿½ca \\{"
 
 #: lib/regcomp.c:209
-#, fuzzy
 msgid "Invalid content of \\{\\}"
-msgstr "Neprípustný obsah {}"
+msgstr "Neplatnï¿½ obsah \\{\\}"
 
 #: lib/regcomp.c:212
 msgid "Invalid range end"
-msgstr ""
+msgstr "Neplatnï¿½ koniec rozsahu"
 
 #: lib/regcomp.c:215
 msgid "Memory exhausted"
-msgstr ""
+msgstr "Vyï¿½erpanï¿½ pamï¿½ï¿½"
 
 #: lib/regcomp.c:218
-#, fuzzy
 msgid "Invalid preceding regular expression"
-msgstr "Regulérny výraz príli¹ veµký"
+msgstr "Neplatnï¿½ predchï¿½dzajï¿½ci regulï¿½rny vï¿½raz"
 
 #: lib/regcomp.c:221
-#, fuzzy
 msgid "Premature end of regular expression"
-msgstr "Regulérny výraz príli¹ veµký"
+msgstr "Neoï¿½akï¿½vanï¿½ koniec regulï¿½rneho vï¿½razu"
 
 #: lib/regcomp.c:224
-#, fuzzy
 msgid "Regular expression too big"
-msgstr "Regulérny výraz príli¹ veµký"
+msgstr "Regulï¿½rny vï¿½raz je prï¿½liï¿½ veï¿½kï¿½"
 
 #: lib/regcomp.c:227
-#, fuzzy
 msgid "Unmatched ) or \\)"
-msgstr "Nezodpovedajúca `{'"
-
-#~ msgid "\\ at end of pattern"
-#~ msgstr "Koncové spätné lomítko"
-
-#~ msgid "missing terminating ] for character class"
-#~ msgstr "Nepárová ["
-
-#~ msgid "range out of order in character class"
-#~ msgstr "Neprípustný koniec rozsahu"
-
-#~ msgid "nothing to repeat"
-#~ msgstr "Neprípustný predchádzajúci regulérny výraz"
-
-#, fuzzy
-#~ msgid "unused error"
-#~ msgstr "chyba pri èítaní: %s"
-
-#~ msgid "unmatched braces"
-#~ msgstr "Nepárová {"
-
-#~ msgid "failed to get memory"
-#~ msgstr "Pamä» vyèerpaná"
-
-#~ msgid "unmatched parentheses"
-#~ msgstr "Nepárová ( or )"
-
-#~ msgid "unknown POSIX class name"
-#~ msgstr "Neprípustný názov triedy znakov"
-
-#~ msgid "pattern error"
-#~ msgstr "Neprípustný regulérny výraz"
-
-#~ msgid "bad collating element"
-#~ msgstr "Neprípustný znak triedenia"
-
-#~ msgid "match failed"
-#~ msgstr "®iadna zhoda"
-
-#, fuzzy
-#~ msgid "couldn't write an item to %s: %s"
-#~ msgstr "nemo¾no zapísa» %d polo¾ku%s na %s: %s"
-
-#~ msgid "bad regexp: %s\n"
-#~ msgstr "zlý regulárny výraz: %s\n"
+msgstr "Nezodpovedajï¿½ca ) alebo \\)"

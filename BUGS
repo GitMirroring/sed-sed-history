@@ -28,8 +28,11 @@ for the bug, but that is not a very practical prospect.
 
 * KNOWN BUGS
 
-The regular expression routines provided must be checked more
-thoroughly against the POSIX.2 standard.
+The regular expression matcher chokes on some more complicated tests
+on some platforms.  This should be no problem for more common sed usages.
+It is unknown whether this is a bug in gcc or whatever, only failures
+seem more common on PowerPC and MIPS machines, and with recent versions
+of gcc.  Alpha, SPARC and x86 seem to be fine.
 
 
 * NON-BUGS
@@ -38,8 +41,8 @@ thoroughly against the POSIX.2 standard.
 
   Some versions of sed ignore the `p' (print) option of an `s' command
   unless the `-n' command switch has been specified.  Other versions
-  always honor the `p' option.  GNU sed (on which super-sed is based)
-  is the latter sort.  (Both approaches are allowed by POSIX.2.)
+  always honor the `p' option.  GNU sed is the latter sort.  (Both
+  approaches are allowed by POSIX.2.)
 
 
 regexp syntax clashes
@@ -58,10 +61,10 @@ regexp syntax clashes
   seds.  Some sed programs have been written with the assumption that
   `\|' and `\+' match the literal characters `|' and `+'.  Such scripts
   must be modified by removing the spurious backslashes if they are to
-  be used with GNU sed or with super-sed.
+  be used with GNU sed.
 
-  In addition, this version of sed supports several escape characters
-  (some of which are multi-character) to insert non-printable characters
+  In addition, GNU sed supports several escape characters (some of
+  which are multi-character) to insert non-printable characters
   in scripts (`\a', `\c', `\d', `\o', `\r', `\t', `\v', `\x').  These
   can cause similar problems with scripts written for other seds.
 

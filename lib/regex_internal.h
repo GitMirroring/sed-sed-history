@@ -211,9 +211,9 @@ typedef struct
 } re_token_t;
 
 #define IS_EPSILON_NODE(type) \
-  ((type) == OP_ALT || (type) == OP_DUP_ASTERISK || (type) == OP_DUP_PLUS \
-   || (type) == OP_DUP_QUESTION || (type) == ANCHOR \
-   || (type) == OP_OPEN_SUBEXP || (type) == OP_CLOSE_SUBEXP)
+  ((1 << (type)) & ((1 << OP_ALT) | (1 << OP_DUP_ASTERISK) | (1 << OP_DUP_PLUS) \
+   | (1 << OP_DUP_QUESTION) | (1 << ANCHOR) \
+   | (1 << OP_OPEN_SUBEXP) | (1 << OP_CLOSE_SUBEXP)))
 
 #define ACCEPT_MB_NODE(type) \
   ((type) == COMPLEX_BRACKET || (type) == OP_PERIOD)
