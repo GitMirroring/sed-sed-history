@@ -26,6 +26,12 @@ static char rx_version_string[] = "GNU Rx version 0.03";
 			/* ``Too hard!''
 			 *	    -- anon.
 			 */
+
+/* N.B.:
+ *
+ * I think Joe Keane thought of the clever name `superstate'.
+ */
+
 
 #include <stdio.h>
 #include <ctype.h>
@@ -871,167 +877,6 @@ print_cset (rx, cset, fp)
 
 
 
-/* This page: small object pools.
- */
-
-struct freelist
-{
-  struct freelist * next;
-};
-
-struct chunked_pool
-{
-  int size;
-  struct freelist * freelist;
-  char * chunk;
-  int num_left;
-#if RX_DEBUG
-  int leakiness;
-#endif
-};
-
-#define DEF_POOL(NAME,TYPE) \
-  struct chunked_pool NAME = { sizeof(TYPE), 0, 0, 0 }
-
-
-#ifdef __STDC__
-static char *
-chunk_malloc (struct chunked_pool * pool)
-#else
-static char *
-chunk_malloc (pool)
-     struct chunked_pool * pool;
-#endif
-{
-  struct freelist * it;
-  if (pool->freelist)
-    {
-      it = pool->freelist;
-      pool->freelist = it->next;
-    }
-  else
-    {
-      if (!pool->num_left)
-	{
-	  pool->chunk = (char *)malloc (pool->size * 128);
-	  if (!pool->chunk)
-	    return 0;
-	  pool->num_left = 128;
-	}
-      it = (struct freelist *)pool->chunk;
-      pool->chunk += pool->size;
-      --pool->num_left;
-    }
-#if RX_DEBUG
-  if (it)
-    ++pool->leakiness;
-#endif
-  return (char *)it;
-}
-
-
-#ifdef __STDC__
-static void
-chunk_free (struct chunked_pool * pool, char * mem)
-#else
-static void
-chunk_free (pool, mem)
-     struct chunked_pool * pool;
-     char * mem;
-#endif
-{
-  struct freelist * it = (struct freelist *)mem;
-  it->next = pool->freelist;
-  pool->freelist = it;
-#if RX_DEBUG
-  --pool->leakiness;
-#endif
-}
-
-/* This is for pools of variable size objects where there are only a few
- * sizes and where we tend to burst on one size at a time.
- */
-
-struct linked_chunk
-{
-  struct chunked_pool pool;
-  struct linked_chunk * next;
-};
-
-struct chunk_group
-{
-  struct linked_chunk * list;
-  struct linked_chunk * current;
-};
-
-
-#ifdef __STDC__
-static int
-cg_find_pool (struct chunk_group * group, int size)
-#else
-static int
-cg_find_pool (group, size)
-     struct chunk_group * group;
-     int size;
-#endif
-{
-  if (!(group->current && (group->current->pool.size == size)))
-    {
-      struct linked_chunk * lc = group->list;
-      while (lc)
-	if (lc->pool.size == size)
-	  {
-	    group->current = lc;
-	    return 1;
-	  }
-      else
-	lc = lc->next;
-      lc = (struct linked_chunk *)malloc (sizeof (*lc));
-      if (!lc)
-	return 0;
-      bzero (lc, sizeof (*lc));
-      lc->pool.size = size;
-      lc->next = group->list;
-      group->list = lc;
-      group->current = lc;
-    }
-  return 1;
-}
-
-
-#ifdef __STDC__
-static char *
-cg_malloc (struct chunk_group * group, int size)
-#else
-static char *
-cg_malloc (group, size)
-     struct chunk_group * group;
-     int size;
-#endif
-{
-  return (cg_find_pool (group, size)
-	  ?  chunk_malloc (&group->current->pool)
-	  : 0);
-}
-
-
-#ifdef __STDC__
-static void
-cg_free (struct chunk_group * group, int size, char * mem)
-#else
-static void
-cg_free (group, size, mem)
-     struct chunk_group * group;
-     int size;
-     char * mem;
-#endif
-{
-  if (cg_find_pool (group, size))
-    chunk_free (&group->current->pool, mem);
-}
-
-
-
 static unsigned long rx_hash_masks[4] =
 {
   0x12488421,
@@ -1257,8 +1102,6 @@ rx_free_hash_table (tab, freefn, rules)
 
 /* Utilities for manipulating bitset represntations of characters sets. */
 
-static struct chunk_group cset_chunks = {0, 0};
-
 #ifdef __STDC__
 RX_DECL rx_Bitset
 rx_cset (struct rx *rx)
@@ -1268,8 +1111,7 @@ rx_cset (rx)
      struct rx *rx;
 #endif
 {
-  rx_Bitset b = (rx_Bitset) cg_malloc (&cset_chunks,
-				       rx_sizeof_bitset (rx->local_cset_size));
+  rx_Bitset b = (rx_Bitset) malloc (rx_sizeof_bitset (rx->local_cset_size));
   if (b)
     rx_bitset_null (rx->local_cset_size, b);
   return b;
@@ -1306,14 +1148,11 @@ rx_free_cset (rx, c)
 #endif
 {
   if (c)
-    cg_free (&cset_chunks, rx_sizeof_bitset (rx->local_cset_size), (char *)c);
+    free ((char *)c);
 }
 
 
 /* Hash table memory allocation policy for the regexp compiler */
-
-static DEF_POOL(hash_tabs, struct rx_hash);
-static DEF_POOL(hash_items, struct rx_hash_item);
 
 #ifdef __STDC__
 struct rx_hash *
@@ -1324,7 +1163,7 @@ compiler_hash_alloc (rules)
      struct rx_hash_rules * rules;
 #endif
 {
-  return (struct rx_hash *)chunk_malloc (&hash_tabs);
+  return (struct rx_hash *)malloc (sizeof (struct rx_hash));
 }
 
 #ifdef __STDC__
@@ -1337,7 +1176,8 @@ compiler_hash_item_alloc (rules, value)
      void * value;
 #endif
 {
-  struct rx_hash_item * it = (struct rx_hash_item *)chunk_malloc (&hash_items);
+  struct rx_hash_item * it;
+  it = (struct rx_hash_item *)malloc (sizeof (*it));
   if (it)
     {
       it->data = value;
@@ -1357,7 +1197,7 @@ compiler_free_hash (tab, rules)
      struct rx_hash_rules * rules;
 #endif
 {
-  chunk_free (&hash_tabs, (char *)tab);
+  free ((char *)tab);
 }
 
 #ifdef __STDC__
@@ -1371,13 +1211,11 @@ compiler_free_hash_item (item, rules)
      struct rx_hash_rules * rules;
 #endif
 {
-  chunk_free (&hash_items, (char *)item);
+  free ((char *)item);
 }
 
 
 /* This page: REXP_NODE (expression tree) structures. */
-
-static DEF_POOL (rexp_pool, struct rexp_node);
 
 #ifdef __STDC__
 RX_DECL struct rexp_node *
@@ -1392,7 +1230,7 @@ rexp_node (rx, type)
 {
   struct rexp_node *n;
 
-  n = (struct rexp_node *)chunk_malloc (&rexp_pool);
+  n = (struct rexp_node *)malloc (sizeof (*n));
   bzero (n, sizeof (*n));
   if (n)
     n->type = type;
@@ -1609,7 +1447,7 @@ rx_free_rexp (rx, node)
 	  /* This shouldn't occur. */
 	  break;
 	}
-      chunk_free (&rexp_pool, (char *)node);
+      free ((char *)node);
     }
 }
 
@@ -1675,8 +1513,6 @@ rx_copy_rexp (rx, node)
 
 /* This page: functions to build and destroy graphs that describe nfa's */
 
-static DEF_POOL(state_pool, struct rx_nfa_state);
-
 /* Constructs a new nfa node. */
 #ifdef __STDC__
 RX_DECL struct rx_nfa_state *
@@ -1687,7 +1523,7 @@ rx_nfa_state (rx)
      struct rx *rx;
 #endif
 {
-  struct rx_nfa_state * n = (struct rx_nfa_state *)chunk_malloc (&state_pool);
+  struct rx_nfa_state * n = (struct rx_nfa_state *)malloc (sizeof (*n));
   if (!n)
     return 0;
   bzero (n, sizeof (*n));
@@ -1706,7 +1542,7 @@ rx_free_nfa_state (n)
   struct rx_nfa_state * n;
 #endif
 {
-  chunk_free (&state_pool, (char *)n);
+  free ((char *)n);
 }
 
 
@@ -1736,8 +1572,6 @@ rx_id_to_nfa_state (rx, id)
  * edge label.
  */
 
-static DEF_POOL(edge_pool, struct rx_nfa_edge);
-
 #ifdef __STDC__
 RX_DECL struct rx_nfa_edge * 
 rx_nfa_edge (struct rx *rx,
@@ -1753,7 +1587,8 @@ rx_nfa_edge (rx, type, start, dest)
      struct rx_nfa_state *dest;
 #endif
 {
-  struct rx_nfa_edge *e = (struct rx_nfa_edge *)chunk_malloc (&edge_pool);
+  struct rx_nfa_edge *e;
+  e = (struct rx_nfa_edge *)malloc (sizeof (*e));
   if (!e)
     return 0;
   e->next = start->edges;
@@ -1773,15 +1608,13 @@ rx_free_nfa_edge (e)
      struct rx_nfa_edge * e;
 #endif
 {
-  chunk_free (&edge_pool, (char *)e);
+  free ((char *)e);
 }
 
 
 /* This constructs a POSSIBLE_FUTURE, which is a kind epsilon-closure
  * of an NFA.  These are added to an nfa automaticly by eclose_nfa.
  */  
-
-static DEF_POOL(pf_pool, struct rx_possible_future);
 
 #ifdef __STDC__
 static struct rx_possible_future * 
@@ -1794,8 +1627,8 @@ rx_possible_future (rx, effects)
      struct rx_se_list * effects;
 #endif
 {
-  struct rx_possible_future *ec = ((struct rx_possible_future *)
-				chunk_malloc (&pf_pool));
+  struct rx_possible_future *ec;
+  ec = (struct rx_possible_future *) malloc (sizeof (*ec));
   if (!ec)
     return 0;
   ec->destset = 0;
@@ -1814,7 +1647,7 @@ rx_free_possible_future (pf)
      struct rx_possible_future * pf;
 #endif
 {
-  chunk_free (&pf_pool, (char *)pf);
+  free ((char *)pf);
 }
 
 
@@ -1913,7 +1746,7 @@ rx_build_nfa (rx, rexp, start, end)
     {
     case r_data:
       return 0;
-      break;
+
     case r_cset:
       edge = rx_nfa_edge (rx, ne_cset, *start, *end);
       if (!edge)
@@ -1997,7 +1830,10 @@ rx_build_nfa (rx, rexp, start, end)
 	return 0;
       edge->params.side_effect = rexp->params.side_effect;
       return 1;
-    };
+    }
+
+  /* this should never happen */
+  return 0;
 }
 
 
@@ -2120,7 +1956,6 @@ static struct rx_hash_rules se_list_hash_rules =
   compiler_free_hash_item
 };
 
-static DEF_POOL(sel_pool, struct rx_se_list);
 
 #ifdef __STDC__
 static struct rx_se_list * 
@@ -2134,8 +1969,8 @@ side_effect_cons (rx, se, list)
      struct rx_se_list * list;
 #endif
 {
-  struct rx_se_list * l = ((struct rx_se_list *)
-			   chunk_malloc (&sel_pool));
+  struct rx_se_list * l;
+  l = ((struct rx_se_list *) malloc (sizeof (*l)));
   if (!l)
     return 0;
   l->car = se;
@@ -2171,8 +2006,8 @@ hash_cons_se_prog (rx, memo, car, cdr)
       return 0;
     if (it->data == (void *)&template)
       {
-	struct rx_se_list * consed = ((struct rx_se_list *)
-				      chunk_malloc (&sel_pool));
+	struct rx_se_list * consed;
+	consed = (struct rx_se_list *) malloc (sizeof (*consed));
 	*consed = template;
 	it->data = (void *)consed;
       }
@@ -2259,8 +2094,6 @@ static struct rx_hash_rules nfa_set_hash_rules =
 
 /* CONS -- again, sets with == elements are ==. */
 
-static DEF_POOL(nfa_sets, struct rx_nfa_state_set);
-
 #ifdef __STDC__
 static struct rx_nfa_state_set * 
 nfa_set_cons (struct rx * rx,
@@ -2286,8 +2119,8 @@ nfa_set_cons (rx, memo, state, set)
     return 0;
   if (node->data == &template)
     {
-      struct rx_nfa_state_set * l = ((struct rx_nfa_state_set *)
-				  chunk_malloc (&nfa_sets));
+      struct rx_nfa_state_set * l;
+      l = (struct rx_nfa_state_set *) malloc (sizeof (*l));
       node->data = (void *) l;
       if (!l)
 	return 0;
@@ -2418,7 +2251,7 @@ eclose_node (rx, outnode, node, frame)
 	    {
 	      struct rx_se_list * dying = frame->prog_backwards;
 	      frame->prog_backwards = frame->prog_backwards->cdr;
-	      chunk_free (&sel_pool, (char *)dying);
+	      free ((char *)dying);
 	    }
 	    break;
 	  }
@@ -2563,7 +2396,7 @@ se_memo_freer (node)
      struct rx_hash_item * node;
 #endif
 {
-  chunk_free (&sel_pool, (char *)node->data);
+  free ((char *)node->data);
 }
 
 
@@ -2576,7 +2409,7 @@ nfa_set_freer (node)
      struct rx_hash_item * node;
 #endif
 {
-  chunk_free (&nfa_sets, (char *)node->data);
+  free ((char *)node->data);
 }
 
 
@@ -3107,6 +2940,20 @@ release_superset_low (cache, set)
     }
 }
 
+#ifdef __STDC__
+RX_DECL void 
+rx_release_superset (struct rx *rx,
+		     struct rx_superset *set)
+#else
+RX_DECL void 
+rx_release_superset (rx, set)
+     struct rx *rx;
+     struct rx_superset *set;
+#endif
+{
+  release_superset_low (rx->cache, set);
+}
+
 /* This tries to add a new superstate to the superstate freelist.
  * It might, as a result, free some edge pieces or hash tables.
  * If nothing can be freed because too many locks are being held, fail.
@@ -3345,6 +3192,8 @@ superset_allocator (rules, val)
        rx_cache_malloc_or_get (cache,
 			       &cache->free_supersets,
 			       sizeof (*template)));
+  if (!newset)
+    return 0;
   newset->refs = 0;
   newset->car = template->car;
   newset->id = template->car->id;
@@ -3571,35 +3420,43 @@ rx_superstate_eclosure_union (rx, set, ecl)
 {
   if (!ecl)
     return set;
+
   if (!set->car)
     return rx_superset_cons (rx, ecl->car,
-			    rx_superstate_eclosure_union (rx, set, ecl->cdr));
+			     rx_superstate_eclosure_union (rx, set, ecl->cdr));
+  if (set->car == ecl->car)
+    return rx_superstate_eclosure_union (rx, set, ecl->cdr);
+
   {
-    if (set->car == ecl->car)
-      return rx_superstate_eclosure_union (rx, set, ecl->cdr);
+    struct rx_superset * tail;
+    struct rx_nfa_state * first;
+
     if (set->car > ecl->car)
-      return rx_superset_cons (rx, set->car,
-			      rx_superstate_eclosure_union (rx,
-							    set->cdr, ecl));
-    return rx_superset_cons (rx, ecl->car,
-			    rx_superstate_eclosure_union (rx, set, ecl->cdr));
+      {
+	tail = rx_superstate_eclosure_union (rx, set->cdr, ecl);
+	first = set->car;
+      }
+    else
+      {
+	tail = rx_superstate_eclosure_union (rx, set, ecl->cdr);
+	first = ecl->car;
+      }
+    if (!tail)
+      return 0;
+    else
+      {
+	struct rx_superset * answer;
+	answer = rx_superset_cons (rx, first, tail);
+	if (!answer)
+	  {
+	    rx_protect_superset (rx, tail);
+	    rx_release_superset (rx, tail);
+	  }
+	return answer;
+      }
   }
 }
 
-
-#ifdef __STDC__
-RX_DECL void 
-rx_release_superset (struct rx *rx,
-		     struct rx_superset *set)
-#else
-RX_DECL void 
-rx_release_superset (rx, set)
-     struct rx *rx;
-     struct rx_superset *set;
-#endif
-{
-  release_superset_low (rx->cache, set);
-}
 
 
 
@@ -3839,6 +3696,7 @@ solve_destination (rx, df)
   struct rx_superset *solution = nil_set;
   struct rx_superstate *dest;
 
+  rx_protect_superset (rx, solution);
   /* Iterate over all NFA states in the state set of this superstate. */
   for (nfa_state = df->present->contents;
        nfa_state->car;
@@ -3864,12 +3722,13 @@ solve_destination (rx, df)
 	    for (pf = n->futures; pf; pf = pf->next)
 	      if (pf->effects == df->effects)
 		{
-		  struct rx_superset * old_sol = solution;
-		  rx_protect_superset (rx, solution);
-		  solution =
-		    rx_superstate_eclosure_union (rx, solution, pf->destset);
+		  struct rx_superset * old_sol;
+		  old_sol = solution;
+		  solution = rx_superstate_eclosure_union (rx, solution,
+							   pf->destset);
 		  if (!solution)
 		    return 0;
+		  rx_protect_superset (rx, solution);
 		  rx_release_superset (rx, old_sol);
 		}
 	  }
@@ -3885,7 +3744,6 @@ solve_destination (rx, df)
       df->future_frame.data_2 = 0;
       return 1;
     }
-  rx_protect_superset (rx, solution);
   dest = rx_superstate (rx, solution);
   rx_release_superset (rx, solution);
   if (!dest)
@@ -3960,9 +3818,36 @@ compute_super_edge (rx, dfout, csetout, superstate, chr)
 	    /* If we find an NFA edge that applies, we make sure there
 	     * are corresponding edges in the superstate NFA.
 	     */
-	    *dfout = include_futures (rx, *dfout, e->dest, superstate);
-	    if (!*dfout)
-	      return 0;
+	    {
+	      struct rx_distinct_future * saved;
+	      saved = *dfout;
+	      *dfout = include_futures (rx, *dfout, e->dest, superstate);
+	      if (!*dfout)
+		{
+		  struct rx_distinct_future * df;
+		  df = saved;
+		  df->next_same_super_edge[1]->next_same_super_edge[0] = 0;
+		  while (df)
+		    {
+		      struct rx_distinct_future *dft;
+		      dft = df;
+		      df = df->next_same_super_edge[0];
+
+		      if (dft->future && dft->future->transition_refs == dft)
+			{
+			  dft->future->transition_refs = dft->next_same_dest;
+			  if (dft->future->transition_refs == dft)
+			    dft->future->transition_refs = 0;
+			}
+		      dft->next_same_dest->prev_same_dest = dft->prev_same_dest;
+		      dft->prev_same_dest->next_same_dest = dft->next_same_dest;
+		      rx_cache_free (rx->cache,
+				     &rx->cache->free_discernable_futures,
+				     (char *)dft);
+		    }
+		  return 0;
+		}
+	    }
 	    /* We also trim the character set a bit. */
 	    rx_bitset_intersection (rx->local_cset_size,
 				    csetout, e->params.cset);
@@ -4109,10 +3994,14 @@ rx_handle_cache_miss (rx, super, chr, data)
 	  }
       /* Otherwise, it's a flushed or  newly encountered edge. */
       {
-	rx_Bitset trcset = rx_cset (rx);
+	char cset_space[1024];	/* this limit is far from unreasonable */
+	rx_Bitset trcset;
 	struct rx_inx *answer;
-	if (!trcset)
-	  return 0;
+
+	if (rx_sizeof_bitset (rx->local_cset_size) > sizeof (cset_space))
+	  return 0;		/* If the arbitrary limit is hit, always fail */
+				/* cleanly. */
+	trcset = (rx_Bitset)cset_space;
 	rx_lock_superstate (rx, super);
 	if (!compute_super_edge (rx, &df, trcset, super, chr))
 	  {
@@ -4141,7 +4030,6 @@ rx_handle_cache_miss (rx, super, chr, data)
 	  }
 	install_partial_transition (super, answer,
 				    trcset[offset], offset * 32);
-	rx_free_cset (rx, trcset);
 	rx_unlock_superstate (rx, super);
 	return answer;
       }
@@ -4367,7 +4255,7 @@ at_endline_loc_p (p, pend, syntax)
 }
 
 
-static char id_translation[256] =
+static unsigned char id_translation[256] =
 {
   0,  1,  2,  3,  4,  5,  6,  7,  8,  9,
  10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
@@ -4408,14 +4296,14 @@ static char id_translation[256] =
 static rx_Bitset
 inverse_translation (struct re_pattern_buffer * rxb,
 		     char * valid, rx_Bitset cache,
-		     char * translate, int c)
+		     unsigned char * translate, int c)
 #else
 static rx_Bitset
 inverse_translation (rxb, valid, cache, translate, c)
      struct re_pattern_buffer * rxb;
      char * valid;
      rx_Bitset cache;
-     char * translate;
+     unsigned char * translate;
      int c;
 #endif
 {
@@ -4482,7 +4370,7 @@ group_in_compile_stack (compile_stack, regnum)
 static reg_errcode_t
 compile_range (struct re_pattern_buffer * rxb, rx_Bitset cs,
 	       const char ** p_ptr, const char * pend,
-	       char * translate, reg_syntax_t syntax,
+	       unsigned char * translate, reg_syntax_t syntax,
 	       rx_Bitset inv_tr,  char * valid_inv_tr)
 #else
 static reg_errcode_t
@@ -4491,7 +4379,7 @@ compile_range (rxb, cs, p_ptr, pend, translate, syntax, inv_tr, valid_inv_tr)
      rx_Bitset cs;
      const char ** p_ptr;
      const char * pend;
-     char * translate;
+     unsigned char * translate;
      reg_syntax_t syntax;
      rx_Bitset inv_tr;
      char * valid_inv_tr;
@@ -4611,6 +4499,9 @@ compute_fastset (rxb, rexp)
     case r_side_effect:
       return 1;
     }
+
+  /* this should never happen */
+  return 0;
 }
 
 
@@ -4658,6 +4549,9 @@ is_anchored (rexp, se)
       return ((rexp->params.side_effect == se)
 	      ? 1 : 2);
     }
+
+  /* this should never happen */
+  return 0;
 }
 
 
@@ -4744,6 +4638,9 @@ remove_unecessary_side_effects (rx, needed, rexp, params)
 	    return rexp;
 	}
       }
+
+  /* this should never happen */
+  return 0;
 }
 
 
@@ -4857,6 +4754,9 @@ registers_on_stack (rxb, rexp, in_danger, params)
 	    return 0;
 	}
       }
+
+  /* this should never happen */
+  return 0;
 }
 
 
@@ -4927,6 +4827,9 @@ has_any_se (rx, rexp)
     case r_star:
       return has_any_se (rx, rexp->params.pair.left);
     }
+
+  /* this should never happen */
+  return 0;
 }
 
 
@@ -4981,6 +4884,8 @@ has_non_idempotent_epsilon_path (rx, rexp, params)
 					      rexp->params.pair.left, params);
     }
 
+  /* this should never happen */
+  return 0;
 }
 
 
@@ -5023,6 +4928,9 @@ begins_with_complex_se (rx, rexp)
     case r_2phase_star:
       return 0;
     }
+
+  /* this should never happen */
+  return 0;
 }
 
 
@@ -5146,7 +5054,9 @@ rx_compile (pattern, size, syntax, rxb)
   const char *pend = pattern + size;
   
   /* How to translate the characters in the pattern.  */
-  char *translate = rxb->translate ? rxb->translate : id_translation;
+  unsigned char *translate = (rxb->translate
+			      ? (unsigned char *)rxb->translate
+			      : (unsigned char *)id_translation);
 
   /* When parsing is done, this will hold the expression tree. */
   struct rexp_node * rexp = 0;
@@ -6124,7 +6034,8 @@ rx_compile (pattern, size, syntax, rxb)
 
               /* Can't back reference to a subexpression if inside of it.  */
               if (group_in_compile_stack (compile_stack, c1))
-                goto normal_char;
+		return REG_ESUBREG;
+
 	      {
 		int backref_se = paramc;
 		params = (params
@@ -6765,8 +6676,10 @@ RE_SEARCH_2_FN (rxb,
    * and goto fail.
    */
   {
-    const char * translate = rxb->translate ? rxb->translate : id_translation;
-
+    const unsigned char * translate = (rxb->translate
+				       ? (unsigned char *)rxb->translate
+				       : (unsigned char *)id_translation);
+    
     /** This is state associated with returning to the caller. */
 
     int ret_val = -1;
@@ -6775,7 +6688,7 @@ RE_SEARCH_2_FN (rxb,
      *   where so it can be removed before returning.
      */
     int fastmap_chr = -1;
-    int fastmap_val;
+    int fastmap_val = 0;
 
     /** End of state associated with returning to the caller. */
 
@@ -6946,7 +6859,10 @@ RE_SEARCH_2_FN (rxb,
 	fastmap[fastmap_chr] = 1;
       }
     else
-      fastmap_chr = -1;
+      {
+	fastmap_chr = -1;
+	fastmap_val = 0;
+      }
 
     do
       {
@@ -6992,17 +6908,29 @@ RE_SEARCH_2_FN (rxb,
 	    else
 	      {
 		const unsigned char * bound = string - 1;
-		for (;;)
+		if (fastmap_val)
 		  {
-		    while (!fastmap[*pos])
-		      --pos;
-		    if ((*pos != fastmap_chr) || fastmap_val)
-		      goto commence_a_matchin;
-		    else 
+		    for (;;)
 		      {
-			--pos;
-			if (pos == bound)
-			  goto fastmap_hit_bound;
+			while (!fastmap[*pos])
+			  --pos;
+			goto commence_a_matchin;
+		      }
+		  }
+		else
+		  {
+		    for (;;)
+		      {
+			while (!fastmap[*pos])
+			  --pos;
+			if ((*pos != fastmap_chr) || fastmap_val)
+			  goto commence_a_matchin;
+			else 
+			  {
+			    --pos;
+			    if (pos == bound)
+			      goto fastmap_hit_bound;
+			  }
 		      }
 		  }
 	      }

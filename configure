@@ -17,11 +17,10 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 
-# Usage: configure [--srcdir=DIR] [--host=HOST] [--gas] [--nfp] [--no-create]
-#        [--prefix=PREFIX] [--exec-prefix=PREFIX] [--with-PACKAGE] [TARGET]
-# Ignores all args except --srcdir, --prefix, --exec-prefix, --no-create, and
-# --with-PACKAGE unless this script has special code to handle it.
-
+# Usage: configure [--srcdir=DIR] [--host=HOST] [--gas] [--nfp]
+#        [--prefix=PREFIX] [--exec-prefix=PREFIX] [--with-PACKAGE[=VALUE]]
+# Ignores all args except --srcdir, --prefix, --exec-prefix, and
+# --with-PACKAGE[=VALUE] unless this script has special code to handle it.
 
 for arg
 do
@@ -35,7 +34,7 @@ do
   elif test x$next_srcdir = xyes; then srcdir=$arg; next_srcdir=
   else
     case $arg in
-     # For backward compatibility, also recognize exact --exec_prefix.
+     # For backward compatibility, recognize -exec-prefix and --exec_prefix.
      -exec-prefix=* | --exec_prefix=* | --exec-prefix=* | --exec-prefi=* | --exec-pref=* | --exec-pre=* | --exec-pr=* | --exec-p=* | --exec-=* | --exec=* | --exe=* | --ex=* | --e=*)
 	exec_prefix=`echo $arg | sed 's/[-a-z_]*=//'` ;;
      -exec-prefix | --exec_prefix | --exec-prefix | --exec-prefi | --exec-pref | --exec-pre | --exec-pr | --exec-p | --exec- | --exec | --exe | --ex | --e)
@@ -49,9 +48,6 @@ do
 
      -nfp | --nfp | --nf) ;;
 
-     -no-create | --no-create | --no-creat | --no-crea | --no-cre | --no-cr | --no-c | --no- | --no)
-        no_create=1 ;;
-
      -prefix=* | --prefix=* | --prefi=* | --pref=* | --pre=* | --pr=* | --p=*)
 	prefix=`echo $arg | sed 's/[-a-z_]*=//'` ;;
      -prefix | --prefix | --prefi | --pref | --pre | --pr | --p)
@@ -63,12 +59,17 @@ do
 	next_srcdir=yes ;;
 
      -with-* | --with-*)
-       package=`echo $arg|sed 's/-*with-//'`
-       # Delete all the valid chars; see if any are left.
-       if test -n "`echo $package|sed 's/[-a-zA-Z0-9_]*//g'`"; then
+       package=`echo $arg|sed -e 's/-*with-//' -e 's/=.*//'`
+       # Reject names that aren't valid shell variable names.
+       if test -n "`echo $package| sed 's/[-a-zA-Z0-9_]//g'`"; then
          echo "configure: $package: invalid package name" >&2; exit 1
        fi
-       eval "with_`echo $package|sed s/-/_/g`=1" ;;
+       package=`echo $package| sed 's/-/_/g'`
+       case "$arg" in
+         *=*) val="`echo $arg|sed 's/[^=]*=//'`" ;;
+         *) val=1 ;;
+       esac
+       eval "with_$package='$val'" ;;
 
      -v | -verbose | --verbose | --verbos | --verbo | --verb | --ver | --ve | --v)
        verbose=yes ;;
@@ -78,7 +79,8 @@ do
   fi
 done
 
-trap 'rm -fr conftest* core; exit 1' 1 3 15
+trap 'rm -fr conftest* confdefs* core; exit 1' 1 3 15
+trap 'rm -f confdefs*' 0
 
 # NLS nuisances.
 # These must not be set unconditionally because not all systems understand
@@ -86,8 +88,9 @@ trap 'rm -fr conftest* core; exit 1' 1 3 15
 if test "${LC_ALL+set}" = 'set' ; then LC_ALL=C; export LC_ALL; fi
 if test "${LANG+set}"   = 'set' ; then LANG=C;   export LANG;   fi
 
-rm -f conftest*
-compile='${CC-cc} $CFLAGS $DEFS conftest.c -o conftest $LIBS >/dev/null 2>&1'
+rm -f conftest* confdefs.h
+echo > confdefs.h
+compile='${CC-cc} $CFLAGS conftest.c -o conftest $LIBS >/dev/null 2>&1'
 
 # A filename unique to this package, relative to the directory that
 # configure is in, which we can look for to find out if srcdir is correct.
@@ -120,6 +123,7 @@ case $srcdir in
   *) srcdir=`cd $srcdir; pwd` ;; # Make relative path absolute.
 esac
 
+
 # Save the original args to write them into config.status later.
 configure_args="$*"
 
@@ -138,7 +142,7 @@ if test -z "$CC"; then
   IFS="$saveifs"
 fi
 test -z "$CC" && CC="cc"
-test -n "$CC" -a -n "$verbose" && echo "	setting CC to $CC"
+test -n "$CC" && test -n "$verbose" && echo "	setting CC to $CC"
 
 # Find out if we are using GNU C, under whatever name.
 cat > conftest.c <<EOF
@@ -159,13 +163,15 @@ if test -z "$CPP"; then
   # make.  It must be expanded now.
   CPP="${CC-cc} -E"
   cat > conftest.c <<EOF
+#include "confdefs.h"
 #include <stdio.h>
 Syntax Error
 EOF
-err=`eval "($CPP \$DEFS conftest.c >/dev/null) 2>&1"`
+err=`eval "($CPP conftest.c >/dev/null) 2>&1"`
 if test -z "$err"; then
   :
 else
+  rm -rf conftest*
   CPP=/lib/cpp
 fi
 rm -f conftest*
@@ -209,16 +215,22 @@ if test "z${INSTALL}" = "z" ; then
   IFS="$saveifs"
 fi
 INSTALL=${INSTALL-cp}
+test -n "$verbose" && echo "	setting INSTALL to $INSTALL"
 INSTALL_PROGRAM=${INSTALL_PROGRAM-'$(INSTALL)'}
+test -n "$verbose" && echo "	setting INSTALL_PROGRAM to $INSTALL_PROGRAM"
 INSTALL_DATA=${INSTALL_DATA-'$(INSTALL)'}
+test -n "$verbose" && echo "	setting INSTALL_DATA to $INSTALL_DATA"
 
 echo checking for minix/config.h
 cat > conftest.c <<EOF
+#include "confdefs.h"
 #include <minix/config.h>
 EOF
-err=`eval "($CPP \$DEFS conftest.c >/dev/null) 2>&1"`
+err=`eval "($CPP conftest.c >/dev/null) 2>&1"`
 if test -z "$err"; then
+  rm -rf conftest*
   MINIX=1
+
 fi
 rm -f conftest*
 
@@ -228,13 +240,15 @@ if test -n "$MINIX"; then
 {
 test -n "$verbose" && \
 echo "	defining _POSIX_SOURCE"
+echo "#define" _POSIX_SOURCE 1 >> confdefs.h
 DEFS="$DEFS -D_POSIX_SOURCE=1"
 }
 
   
 {
 test -n "$verbose" && \
-echo "	defining _POSIX_1_SOURCE to be 2"
+echo "	defining" _POSIX_1_SOURCE to be 2
+echo "#define" _POSIX_1_SOURCE 2 >> confdefs.h
 DEFS="$DEFS -D_POSIX_1_SOURCE=2"
 }
 
@@ -242,6 +256,7 @@ DEFS="$DEFS -D_POSIX_1_SOURCE=2"
 {
 test -n "$verbose" && \
 echo "	defining _MINIX"
+echo "#define" _MINIX 1 >> confdefs.h
 DEFS="$DEFS -D_MINIX=1"
 }
 
@@ -256,6 +271,7 @@ then
 {
 test -n "$verbose" && \
 echo "	defining _POSIX_SOURCE"
+echo "#define" _POSIX_SOURCE 1 >> confdefs.h
 DEFS="$DEFS -D_POSIX_SOURCE=1"
 }
 
@@ -268,19 +284,24 @@ fi
 
 echo checking for ANSI C header files
 cat > conftest.c <<EOF
+#include "confdefs.h"
 #include <stdlib.h>
 #include <stdarg.h>
 #include <string.h>
 #include <float.h>
 EOF
-err=`eval "($CPP \$DEFS conftest.c >/dev/null) 2>&1"`
+err=`eval "($CPP conftest.c >/dev/null) 2>&1"`
 if test -z "$err"; then
+  rm -rf conftest*
   # SunOS 4.x string.h does not declare mem*, contrary to ANSI.
-echo '#include <string.h>' > conftest.c
-eval "$CPP \$DEFS conftest.c > conftest.out 2>&1"
+echo '#include "confdefs.h"
+#include <string.h>' > conftest.c
+eval "$CPP conftest.c > conftest.out 2>&1"
 if egrep "memchr" conftest.out >/dev/null 2>&1; then
+  rm -rf conftest*
   # SGI's /bin/cc from Irix-4.0.5 gets non-ANSI ctype macros unless using -ansi.
 cat > conftest.c <<EOF
+#include "confdefs.h"
 #include <ctype.h>
 #define ISLOWER(c) ('a' <= (c) && (c) <= 'z')
 #define TOUPPER(c) (ISLOWER(c) ? 'A' + ((c) - 'a') : (c))
@@ -292,17 +313,22 @@ exit (0); }
 EOF
 eval $compile
 if test -s conftest && (./conftest; exit) 2>/dev/null; then
+  rm -rf conftest*
   
 {
 test -n "$verbose" && \
 echo "	defining STDC_HEADERS"
+echo "#define" STDC_HEADERS 1 >> confdefs.h
 DEFS="$DEFS -DSTDC_HEADERS=1"
 }
 
+
 fi
 rm -f conftest*
+
 fi
 rm -f conftest*
+
 
 fi
 rm -f conftest*
@@ -312,16 +338,20 @@ do
 trhdr=HAVE_`echo $hdr | tr '[a-z]./' '[A-Z]__'`
 echo checking for ${hdr}
 cat > conftest.c <<EOF
+#include "confdefs.h"
 #include <${hdr}>
 EOF
-err=`eval "($CPP \$DEFS conftest.c >/dev/null) 2>&1"`
+err=`eval "($CPP conftest.c >/dev/null) 2>&1"`
 if test -z "$err"; then
+  rm -rf conftest*
   
 {
 test -n "$verbose" && \
 echo "	defining ${trhdr}"
+echo "#define" ${trhdr} 1 >> confdefs.h
 DEFS="$DEFS -D${trhdr}=1"
 }
+
 
 fi
 rm -f conftest*
@@ -329,19 +359,24 @@ done
 
 echo checking for vprintf
 cat > conftest.c <<EOF
+#include "confdefs.h"
 
 int main() { exit(0); }
 int t() { vprintf(); }
 EOF
 if eval $compile; then
+  rm -rf conftest*
   
 {
 test -n "$verbose" && \
 echo "	defining HAVE_VPRINTF"
+echo "#define" HAVE_VPRINTF 1 >> confdefs.h
 DEFS="$DEFS -DHAVE_VPRINTF=1"
 }
 
+
 else
+  rm -rf conftest*
   vprintf_missing=1
 fi
 rm -f conftest*
@@ -349,17 +384,21 @@ rm -f conftest*
 if test -n "$vprintf_missing"; then
 echo checking for _doprnt
 cat > conftest.c <<EOF
+#include "confdefs.h"
 
 int main() { exit(0); }
 int t() { _doprnt(); }
 EOF
 if eval $compile; then
+  rm -rf conftest*
   
 {
 test -n "$verbose" && \
 echo "	defining HAVE_DOPRNT"
+echo "#define" HAVE_DOPRNT 1 >> confdefs.h
 DEFS="$DEFS -DHAVE_DOPRNT=1"
 }
+
 
 fi
 rm -f conftest*
@@ -371,6 +410,7 @@ do
 trfunc=HAVE_`echo $func | tr '[a-z]' '[A-Z]'`
 echo checking for ${func}
 cat > conftest.c <<EOF
+#include "confdefs.h"
 #include <ctype.h>
 int main() { exit(0); }
 int t() { 
@@ -386,11 +426,14 @@ extern char ${func}(); ${func}();
  }
 EOF
 if eval $compile; then
+  rm -rf conftest*
   {
 test -n "$verbose" && \
 echo "	defining ${trfunc}"
+echo "#define" ${trfunc} 1 >> confdefs.h
 DEFS="$DEFS -D${trfunc}=1"
 }
+
 
 fi
 rm -f conftest*
@@ -431,8 +474,9 @@ ccp = (char const *const *) p;
   struct s { int j; const int *ap[3]; };
   struct s *b; b->j = 5;
 }'
-echo checking for working const
+echo checking for lack of working const
 cat > conftest.c <<EOF
+#include "confdefs.h"
 
 int main() { exit(0); }
 int t() { $prog }
@@ -440,10 +484,12 @@ EOF
 if eval $compile; then
   :
 else
+  rm -rf conftest*
   
 {
 test -n "$verbose" && \
-echo "	defining const to be empty"
+echo "	defining" const to be empty
+echo "#define" const  >> confdefs.h
 DEFS="$DEFS -Dconst="
 }
 
@@ -454,17 +500,21 @@ rm -f conftest*
 # for constant arguments.  Useless!
 echo checking for working alloca.h
 cat > conftest.c <<EOF
+#include "confdefs.h"
 #include <alloca.h>
 int main() { exit(0); }
 int t() { char *p = alloca(2 * sizeof(int)); }
 EOF
 if eval $compile; then
+  rm -rf conftest*
   
 {
 test -n "$verbose" && \
 echo "	defining HAVE_ALLOCA_H"
+echo "#define" HAVE_ALLOCA_H 1 >> confdefs.h
 DEFS="$DEFS -DHAVE_ALLOCA_H=1"
 }
+
 
 fi
 rm -f conftest*
@@ -485,6 +535,7 @@ char *alloca ();
 "
 echo checking for alloca
 cat > conftest.c <<EOF
+#include "confdefs.h"
 $decl
 int main() { exit(0); }
 int t() { char *p = (char *) alloca(1); }
@@ -492,8 +543,10 @@ EOF
 if eval $compile; then
   :
 else
+  rm -rf conftest*
   alloca_missing=1
 cat > conftest.c <<EOF
+#include "confdefs.h"
 
 #if defined(CRAY) && ! defined(CRAY2)
 winnitude
@@ -502,10 +555,12 @@ lossage
 #endif
 
 EOF
-eval "$CPP \$DEFS conftest.c > conftest.out 2>&1"
+eval "$CPP conftest.c > conftest.out 2>&1"
 if egrep "winnitude" conftest.out >/dev/null 2>&1; then
+  rm -rf conftest*
   echo checking for _getb67
 cat > conftest.c <<EOF
+#include "confdefs.h"
 #include <ctype.h>
 int main() { exit(0); }
 int t() { 
@@ -521,15 +576,20 @@ extern char _getb67(); _getb67();
  }
 EOF
 if eval $compile; then
+  rm -rf conftest*
   {
 test -n "$verbose" && \
-echo "	defining CRAY_STACKSEG_END to be _getb67"
+echo "	defining" CRAY_STACKSEG_END to be _getb67
+echo "#define" CRAY_STACKSEG_END _getb67 >> confdefs.h
 DEFS="$DEFS -DCRAY_STACKSEG_END=_getb67"
 }
 
+
 else
+  rm -rf conftest*
   echo checking for GETB67
 cat > conftest.c <<EOF
+#include "confdefs.h"
 #include <ctype.h>
 int main() { exit(0); }
 int t() { 
@@ -545,15 +605,20 @@ extern char GETB67(); GETB67();
  }
 EOF
 if eval $compile; then
+  rm -rf conftest*
   {
 test -n "$verbose" && \
-echo "	defining CRAY_STACKSEG_END to be GETB67"
+echo "	defining" CRAY_STACKSEG_END to be GETB67
+echo "#define" CRAY_STACKSEG_END GETB67 >> confdefs.h
 DEFS="$DEFS -DCRAY_STACKSEG_END=GETB67"
 }
 
+
 else
+  rm -rf conftest*
   echo checking for getb67
 cat > conftest.c <<EOF
+#include "confdefs.h"
 #include <ctype.h>
 int main() { exit(0); }
 int t() { 
@@ -569,20 +634,24 @@ extern char getb67(); getb67();
  }
 EOF
 if eval $compile; then
+  rm -rf conftest*
   {
 test -n "$verbose" && \
-echo "	defining CRAY_STACKSEG_END to be getb67"
+echo "	defining" CRAY_STACKSEG_END to be getb67
+echo "#define" CRAY_STACKSEG_END getb67 >> confdefs.h
 DEFS="$DEFS -DCRAY_STACKSEG_END=getb67"
 }
 
-fi
-rm -f conftest*
 
 fi
 rm -f conftest*
 
 fi
 rm -f conftest*
+
+fi
+rm -f conftest*
+
 
 fi
 rm -f conftest*
@@ -597,17 +666,27 @@ if test -n "$alloca_missing"; then
   # contain a buggy version.  If you still want to use their alloca,
   # use ar to extract alloca.o from them instead of compiling alloca.c.
   ALLOCA=alloca.o
+  
+{
+test -n "$verbose" && \
+echo "	defining C_ALLOCA"
+echo "#define" C_ALLOCA 1 >> confdefs.h
+DEFS="$DEFS -DC_ALLOCA=1"
+}
+
 
   echo 'checking stack direction for C alloca'
   echo checking whether cross-compiling
 # If we cannot run a trivial program, we must be cross compiling.
 cat > conftest.c <<EOF
+#include "confdefs.h"
 main(){exit(0);}
 EOF
 eval $compile
 if test -s conftest && (./conftest; exit) 2>/dev/null; then
   :
 else
+  rm -rf conftest*
   cross_compiling=1
 fi
 rm -f conftest*
@@ -617,12 +696,14 @@ then
   
 {
 test -n "$verbose" && \
-echo "	defining STACK_DIRECTION to be 0"
+echo "	defining" STACK_DIRECTION to be 0
+echo "#define" STACK_DIRECTION 0 >> confdefs.h
 DEFS="$DEFS -DSTACK_DIRECTION=0"
 }
 
 else
 cat > conftest.c <<EOF
+#include "confdefs.h"
 find_stack_direction ()
 {
   static char *addr = 0;
@@ -642,18 +723,23 @@ main ()
 EOF
 eval $compile
 if test -s conftest && (./conftest; exit) 2>/dev/null; then
+  rm -rf conftest*
   
 {
 test -n "$verbose" && \
-echo "	defining STACK_DIRECTION to be 1"
+echo "	defining" STACK_DIRECTION to be 1
+echo "#define" STACK_DIRECTION 1 >> confdefs.h
 DEFS="$DEFS -DSTACK_DIRECTION=1"
 }
 
+
 else
+  rm -rf conftest*
   
 {
 test -n "$verbose" && \
-echo "	defining STACK_DIRECTION to be -1"
+echo "	defining" STACK_DIRECTION to be -1
+echo "#define" STACK_DIRECTION -1 >> confdefs.h
 DEFS="$DEFS -DSTACK_DIRECTION=-1"
 }
 
@@ -662,6 +748,7 @@ fi
 rm -f conftest*
 fi
 
+# Set default prefixes.
 if test -n "$prefix"; then
   test -z "$exec_prefix" && exec_prefix='${prefix}'
   prsub="s%^prefix\\([ 	]*\\)=\\([ 	]*\\).*$%prefix\\1=\\2$prefix%"
@@ -670,12 +757,14 @@ if test -n "$exec_prefix"; then
   prsub="$prsub
 s%^exec_prefix\\([ 	]*\\)=\\([ 	]*\\).*$%exec_prefix\\1=\\2$exec_prefix%"
 fi
+# Quote sed substitution magic chars in DEFS.
 cat >conftest.def <<EOF
 $DEFS
 EOF
 escape_ampersand_and_backslash='s%[&\\]%\\&%g'
 DEFS=`sed "$escape_ampersand_and_backslash" <conftest.def`
 rm -f conftest.def
+# Substitute for predefined variables.
 
 trap 'rm -f config.status; exit 1' 1 3 15
 echo creating config.status
@@ -693,7 +782,8 @@ for arg
 do
   case "\$arg" in
     -recheck | --recheck | --rechec | --reche | --rech | --rec | --re | --r)
-    exec /bin/sh $0 $configure_args ;;
+    echo running \${CONFIG_SHELL-/bin/sh} $0 $configure_args
+    exec \${CONFIG_SHELL-/bin/sh} $0 $configure_args ;;
     *) echo "Usage: config.status --recheck" 2>&1; exit 1 ;;
   esac
 done
@@ -711,15 +801,14 @@ DEFS='$DEFS'
 prefix='$prefix'
 exec_prefix='$exec_prefix'
 prsub='$prsub'
+extrasub='$extrasub'
 EOF
 cat >> config.status <<\EOF
 
 top_srcdir=$srcdir
 
-# Allow make-time overrides of the generated file list.
-test -n "$gen_files" || gen_files="Makefile"
-
-for file in .. $gen_files; do if [ "x$file" != "x.." ]; then
+CONFIG_FILES=${CONFIG_FILES-"Makefile"}
+for file in .. ${CONFIG_FILES}; do if test "x$file" != x..; then
   srcdir=$top_srcdir
   # Remove last slash and all that follows it.  Not all systems have dirname.
   dir=`echo $file|sed 's%/[^/][^/]*$%%'`
@@ -732,6 +821,7 @@ for file in .. $gen_files; do if [ "x$file" != "x.." ]; then
   echo "# Generated automatically from `echo $file|sed 's|.*/||'`.in by configure." > $file
   sed -e "
 $prsub
+$extrasub
 s%@CC@%$CC%g
 s%@CPP@%$CPP%g
 s%@INSTALL@%$INSTALL%g
@@ -744,8 +834,9 @@ s%@DEFS@%$DEFS%
 " $top_srcdir/${file}.in >> $file
 fi; done
 
+
 exit 0
 EOF
 chmod +x config.status
-test -n "$no_create" || ./config.status
+${CONFIG_SHELL-/bin/sh} config.status
 

@@ -58,7 +58,7 @@ objs = sed.o utils.o rx.o getopt.o getopt1.o
 srcs = sed.c utils.c rx.c getopt.c getopt1.c alloca.c
 
 distfiles = COPYING COPYING.LIB ChangeLog README ABOUT.RX INSTALL Makefile.in \
- ChangeLog.rx configure configure.in rx.h getopt.h $(srcs)
+  configure configure.in rx.h getopt.h $(srcs)
 
 all_objs= $(objs) $(extra_objs)
 all:	sed
@@ -97,7 +97,7 @@ dist:	$(distfiles)
 	rm -rf `cat .fname`
 	mkdir `cat .fname`
 	ln $(distfiles) `cat .fname`
-	tar chZf `cat .fname`.tar.Z `cat .fname`
+	tar chzf `cat .fname`.tar.Z `cat .fname`
 	rm -rf `cat .fname` .fname
 
 dist.afs: $(distfiles)

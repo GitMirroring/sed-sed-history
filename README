@@ -1,47 +1,52 @@
-This directory contains an experimental release of GNU sed and GNU rx.
-
-See the file INSTALL for compilation and installation instructions.
-
-* The reason for this release
-
-Older versions of GNU sed have used GNU regex, a featurful but slow
-text pattern matcher.  GNU rx is a reimplementation of the features in
-GNU regex.  Rx is much faster than its predecessor for many
-interesting patterns.  In (almost) no case should it be slower.
-
-See the file ABOUT.RX for more information...about Rx.
-
-* The status of GNU sed.
+* THE STATUS OF GNU SED
 
 It has long been noted that GNU sed is much slower than other
-implementations.  Profiling of reported performance problems revealed
-that the GNU regex was the first order bottle-neck.
-
-Now that that has been fixed, GNU sed is still somewhat slower than
-other implementations.  Replacing GNU regex with Rx revealed a
-second-order bottle-neck in the i/o habits of GNU sed (it reads input
-files using `getc').
-
-So, there will follow a new version of GNU sed with even more
-performance improvements.
+implementations.  The current bottleneck is the way sed reads and
+writes data files.  It should read large blocks at a time (or even map
+files, where that is supported).  When possible, it should avoid
+copying it's input from one place in memory to another.  Patches to
+make it do those things are welcome!
 
 
-ABOUT BUGS
+
+* ABOUT BUGS
 
 Before reporting a bug, please check the list of oft-reported non-bugs
 (below).
 
 Bugs and comments may be sent to bug-gnu-utils@prep.ai.mit.edu.
 
-NONBUGS
+Please do not send a bug report like this:
 
-* `sed -n' and `s/regex/replace/p'
+	[while building frobme-1.3.4] 
+	$ configure 
+	sed: file sedscr line 1: Unknown option to 's'
+	$ sed --version
+	GNU sed version 2.04
+
+If GNU sed doesn't configure your favorite package, take a few extra
+minutes to identify the specific problem and make a stand-alone test
+case.
+
+A stand-alone test case includes all the data necessary to perform the
+test, and the specific invocation of sed that causes the problem.  The
+smaller a stand-alone test case is, the better.  A test case should
+not involve something as far removed from sed as ``try to configure
+frobme-1.3.2''.  Yes, that is in principle enough information to look
+for the bug, but that is not a very practical prospect.
+
+
+
+& NONBUGS
+
+ `sed -n' and `s/regex/replace/p'
 
 Some versions of sed ignore the `p' (print) option of an `s' command
 unless the `-n' command switch has been specified.  Other versions
 always honor the `p' option.  GNU sed is the latter sort.
 
-* regexp syntax clashes
+
+ regexp syntax clashes
 
 GNU sed uses the Posix basic regular expression syntax.  According to
 the standard, the meaning of some escape sequences is undefined in

@@ -114,11 +114,11 @@ typedef struct rx_hash_item * (*rx_alloc_hash_item)();
 typedef void (*rx_free_hash_item)();
 #endif
 
-struct rx_hash_rules 
+struct rx_hash_rules
 {
   rx_hash_eq eq;
   rx_alloc_hash hash_alloc;
-  rx_free_hash free_hash;	/* oh, shut up don */
+  rx_free_hash free_hash;
   rx_alloc_hash_item hash_item_alloc;
   rx_free_hash_item free_hash_item;
 };
@@ -413,7 +413,7 @@ struct rx_superset
   /* If this is a starting state (as built by re_search_2)
    * this points to the `struct rx'.  The memory for these objects
    * is typed -- so even after they are freed it is safe to look
-   * at this field (to check, in fact, if this was freed. 
+   * at this field (to check, in fact, if this was freed.)
    */
   struct rx * starts_for;
 
@@ -438,6 +438,9 @@ struct rx_super_edge
 /* A superstate is a set of nfa states (RX_SUPERSET) along
  * with a transition table.  Superstates are built on demand and reclaimed
  * without warning.  To protect a superstate, use LOCK_SUPERSTATE.
+ *
+ * Joe Keane thought of calling these superstates and several people
+ * have commented on what a good name it is for what they do. 
  */
 struct rx_superstate
 {
