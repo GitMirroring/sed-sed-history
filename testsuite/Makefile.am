@@ -156,6 +156,6 @@ quiet::
 
 # automake won't cooperate with me and let me AC_OUTPUT() this,
 # so I need to special-case this:
-version.good: $(srcdir)/version.gin $(srcdir)/Makefile
+version.good: $(srcdir)/version.gin Makefile
 	$(SED) 's^@'VERSION'@^@VERSION@^' $(srcdir)/version.gin > tmp-$@
 	mv tmp-$@ $@

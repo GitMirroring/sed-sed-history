@@ -612,8 +612,11 @@ snarf_char_class(b)
 	    continue; /* bypass the add_then_next() call at bottom of loop */
 	  for (prev=ch=add_then_next(b, ch);
 		  !(ch==CLOSE_BRACKET && prev==delim); ch=add_then_next(b, ch))
-	    if (ch == EOF || ch == '\n')
-	      return EOF;
+	    {
+	      if (ch == EOF || ch == '\n')
+		return EOF;
+	      prev = ch;
+	    }
 	}
       else if (ch == '\\')
 	{

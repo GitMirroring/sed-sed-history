@@ -2,7 +2,7 @@ dnl Process this file with autoconf to produce a configure script.
 AC_INIT(sed/sed.c)
 AM_CONFIG_HEADER(config.h:config_h.in)
 AC_PREREQ(2.12)dnl (not tested with anything older)
-AM_INIT_AUTOMAKE(sed, 3.01)
+AM_INIT_AUTOMAKE(sed, 3.02)
 AC_PROG_CC
 AC_PROG_RANLIB
 

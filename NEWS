@@ -1,3 +1,10 @@
+Sed 3.02
+
+Fixed a bug in the parsing of character classes (e.g., /[[:space:]]/).
+Corrected an omission in djgpp/Makefile.am and an improper dependency
+in testsuite/Makefile.am.
+
+----------------------------------------------------------------------------
 Sed 3.01
 
 This version of sed mainly contains bug fixes and portablility

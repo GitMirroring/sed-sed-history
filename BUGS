@@ -30,7 +30,7 @@ for the bug, but that is not a very practical prospect.
 * KNOWN BUGS
 
 Regular expression evaluation performance sucks.  Fixing this is
-a high priority for the 3.02 release, but I did not want to open
+a high priority for the next release, but I did not want to open
 this can of worms for the 3.01 release because there were more
 important functional bugs which had been wanting fixing.  And
 another issue is that the regular expression routines provided

@@ -1,3 +1,27 @@
+------ sed 3.02 ------
+
+	* configure.in: Because of code change in 3.01a, bump the
+	  minor revision number for the release (now 3.02).
+
+------ sed 3.01a ------
+
+Sun Jul 26 16:07:55 PDT 1998  Ken Pizzini <ken@gnu.org>
+
+	* sed/compile.c(snarf_char_class):  the POSIX char-class
+	  recognition loop forgot to update its concept of "prev"
+	  as the loop progressed.
+
+	* testsuite/Makefile.am: The dependency of version.good
+	  on [testsuite/]Makefile introduced in the previous
+	  release was botched -- it referred to "Makefile"
+	  as "$(srcdir)/Makefile, which of course doesn't work
+	  if you aren't building in the source tree.
+
+	* djgpp/Makefile.am: add forgotten "config.btm" EXTRA_DIST
+	  member.
+
+	* configure.in: update version.
+
 ------ sed 3.01 ***RELEASE VERSION*** ------
 
 Tue Jul 21 06:04:42 PDT 1998  Ken Pizzini <ken@gnu.org>
