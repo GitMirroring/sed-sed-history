@@ -1,5 +1,5 @@
 dnl Process this file with -*- autoconf -*- to produce a configure script.
-AC_INIT(sed, 3.95, bonzini@gnu.org, sed)
+AC_INIT(sed, 3.96, bonzini@gnu.org, sed)
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_SRCDIR([sed/sed.c])
 AM_CONFIG_HEADER(config.h:config_h.in)
@@ -16,7 +16,8 @@ AC_CHECK_LIB(cposix,strerror)
 
 AC_HEADER_STDC
 AC_CHECK_HEADERS(string.h stdlib.h limits.h unistd.h memory.h sys/types.h \
-		 strings.h locale.h stdarg.h alloca.h stddef.h errno.h)
+		 strings.h locale.h stdarg.h alloca.h stddef.h errno.h \
+		 wctype.h wchar.h)
 AC_C_CONST
 AC_TYPE_SIZE_T
 AC_CHECK_TYPE(ssize_t, int)
@@ -27,7 +28,7 @@ AM_FUNC_GETLINE
 AC_FUNC_OBSTACK
 AC_REPLACE_FUNCS(memchr memcmp memmove strerror snprintf mkstemp)
 AC_CHECK_FUNCS(isatty bcopy bzero isascii memcpy memset strchr strtoul popen \
-		fchmod)
+		fchmod setlocale mbrtowc)
 
 AC_ARG_ENABLE(html, 
 [  --enable-html           build HTML documentation], ,
@@ -59,7 +60,7 @@ AM_CONDITIONAL(MAKEINFO_HTML, test "x$enable_html" = xmakeinfo)
 AM_CONDITIONAL(TEXI2HTML_HTML, test "x$enable_html" = xtexi2html)
 
 
-ALL_LINGUAS="nl fr ru de it el sk pt_BR sv"
+ALL_LINGUAS="nl fr ru de it ja el sk pt_BR sv"
 AM_GNU_GETTEXT
 
 AC_CONFIG_FILES([bootstrap.sh], chmod +x bootstrap.sh)

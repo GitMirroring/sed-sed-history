@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 3.02a\n"
-"POT-Creation-Date: 2002-10-01 22:56+0200\n"
+"POT-Creation-Date: 2002-10-16 15:26+0200\n"
 "PO-Revision-Date: 1998-12-21 02:01+0020\n"
 "Last-Translator: Walter Koch <walterk@dip.de>\n"
 "Language-Team: German <de@li.org>\n"
@@ -15,150 +15,150 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #. Various error messages we may want to print
-#: sed/compile.c:158
+#: sed/compile.c:165
 msgid "Invalid use of address modifier"
 msgstr "Ungültige Verwendung von \"address modifier\""
 
-#: sed/compile.c:159
+#: sed/compile.c:166
 msgid "Multiple `!'s"
 msgstr "Mehrfache `!'"
 
-#: sed/compile.c:160
+#: sed/compile.c:167
 msgid "Unexpected `,'"
 msgstr "Unerwartetes `,'"
 
-#: sed/compile.c:161
+#: sed/compile.c:168
 msgid "Unexpected End-of-file"
 msgstr "Unerwartetes Dateiende"
 
-#: sed/compile.c:162
+#: sed/compile.c:169
 msgid "Cannot use +N or ~N as first address"
 msgstr "+N oder ^N können nicht als erste Adresse benutzt werden"
 
-#: sed/compile.c:163
+#: sed/compile.c:170
 msgid "Unmatched `{'"
 msgstr "Überflüssiges `{'"
 
-#: sed/compile.c:164
+#: sed/compile.c:171
 msgid "Unexpected `}'"
 msgstr "Unerwartetes `}'"
 
-#: sed/compile.c:165
+#: sed/compile.c:172
 msgid "Extra characters after command"
 msgstr "Weiter Zeichen nach dem Befehl"
 
-#: sed/compile.c:166
+#: sed/compile.c:173
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr ""
 
-#: sed/compile.c:167
+#: sed/compile.c:174
 msgid "`}' doesn't want any addresses"
 msgstr "`}' erwartet keine Adressen"
 
-#: sed/compile.c:168
+#: sed/compile.c:175
 msgid ": doesn't want any addresses"
 msgstr "`:' erwartet keine Adressen"
 
-#: sed/compile.c:169
+#: sed/compile.c:176
 msgid "Comments don't accept any addresses"
 msgstr "Kommentare erlauben keine Adressen"
 
-#: sed/compile.c:170
+#: sed/compile.c:177
 msgid "Missing command"
 msgstr "Fehlender Befehl"
 
-#: sed/compile.c:171
+#: sed/compile.c:178
 msgid "Command only uses one address"
 msgstr "Befehl verwendet nur eine Adresse"
 
-#: sed/compile.c:172
+#: sed/compile.c:179
 msgid "Unterminated address regex"
 msgstr "Nicht beendeter regulärer Adress-Ausdruck"
 
-#: sed/compile.c:173
+#: sed/compile.c:180
 msgid "Unterminated `s' command"
 msgstr "Nicht beendeter `s'-Befehl"
 
-#: sed/compile.c:174
+#: sed/compile.c:181
 msgid "Unterminated `y' command"
 msgstr "Nicht beendeter `y'-Befehl"
 
-#: sed/compile.c:175
+#: sed/compile.c:182
 msgid "Unknown option to `s'"
 msgstr "Unbekannte Option betreffs `s'"
 
-#: sed/compile.c:176
+#: sed/compile.c:183
 msgid "multiple `p' options to `s' command"
 msgstr "Mehrere 'p'-Optionen am `s'-Befehl"
 
-#: sed/compile.c:177
+#: sed/compile.c:184
 msgid "multiple `g' options to `s' command"
 msgstr "Mehrere 'g'-Optionen am `s'-Befehl"
 
-#: sed/compile.c:179
+#: sed/compile.c:186
 msgid "multiple number options to `s' command"
 msgstr "Mehrere numerische Optionen am `s'-Befehl"
 
-#: sed/compile.c:181
+#: sed/compile.c:188
 msgid "number option to `s' command may not be zero"
 msgstr "Numerisch Option am `s'-Befehl darf nicht Null sein"
 
-#: sed/compile.c:183
+#: sed/compile.c:190
 msgid "strings for y command are different lengths"
 msgstr "Unterschiedliche Länge der Zeichenketten am `y'-Befehl"
 
-#: sed/compile.c:226
+#: sed/compile.c:233
 #, c-format
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "Aufruf von savchar() mit unerwartetem \"pushback\" (%x)"
 
-#: sed/compile.c:1236
+#: sed/compile.c:1318
 msgid "Unknown command:"
 msgstr "Unbekannter Befehl"
 
-#: sed/compile.c:1257
+#: sed/compile.c:1339
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: Datei %s Zeile %lu: %s\n"
 
-#: sed/compile.c:1260
+#: sed/compile.c:1342
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e Ausdruck #%lu, Zeichen %lu: %s\n"
 
-#: sed/compile.c:1460
+#: sed/compile.c:1542
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Kann das Ziel für den Sprung nach `%s' nicht finden"
 
-#: sed/execute.c:508
+#: sed/execute.c:516
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: kann %s nicht lesen: %s\n"
 
-#: sed/execute.c:714
+#: sed/execute.c:722
 msgid "INTERNAL ERROR: bad address type"
 msgstr "INTERNER FEHLER: Falsche Adressenart"
 
-#: sed/execute.c:995 sed/execute.c:1175
+#: sed/execute.c:1003 sed/execute.c:1183
 msgid "error in subprocess"
 msgstr ""
 
-#: sed/execute.c:997
+#: sed/execute.c:1005
 msgid "option `e' not supported"
 msgstr ""
 
-#: sed/execute.c:1177
+#: sed/execute.c:1185
 msgid "`e' command not supported"
 msgstr ""
 
-#: sed/execute.c:1335
+#: sed/execute.c:1416
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "INTERNER FEHLER: Falscher Befehl %c"
 
 #. XXX shouldn't this be (UCHAR_MAX+1)?
-#: lib/regcomp.c:671 sed/regex.c:47
+#: lib/regcomp.c:658 sed/regex.c:47
 #, fuzzy
 msgid "No previous regular expression"
 msgstr "Der reguläre Ausdruck ist zu groß"
@@ -265,8 +265,8 @@ msgstr ""
 "MARKTFÄHIGKEIT oder der ERFÜLLUNG EINES BESTIMMTEN ZWECKES.\n"
 
 #: lib/utils.c:131
-#, c-format
-msgid "Couldn't open file %s"
+#, fuzzy, c-format
+msgid "Couldn't open file %s: %s"
 msgstr "Datei %s kann nicht geöffnet werden"
 
 #: lib/utils.c:161
@@ -280,79 +280,79 @@ msgstr[0] "Kann %d Felder%s nicht auf %s schreiben: %s"
 msgid "read error on %s: %s"
 msgstr "Lesefehler in %s: %s"
 
-#: lib/regcomp.c:176
+#: lib/regcomp.c:179
 msgid "Success"
 msgstr ""
 
-#: lib/regcomp.c:179
+#: lib/regcomp.c:182
 msgid "No match"
 msgstr ""
 
-#: lib/regcomp.c:182
+#: lib/regcomp.c:185
 #, fuzzy
 msgid "Invalid regular expression"
 msgstr "Der reguläre Ausdruck ist zu groß"
 
-#: lib/regcomp.c:185
+#: lib/regcomp.c:188
 msgid "Invalid collation character"
 msgstr ""
 
-#: lib/regcomp.c:188
+#: lib/regcomp.c:191
 msgid "Invalid character class name"
 msgstr ""
 
-#: lib/regcomp.c:191
+#: lib/regcomp.c:194
 msgid "Trailing backslash"
 msgstr ""
 
-#: lib/regcomp.c:194
+#: lib/regcomp.c:197
 msgid "Invalid back reference"
 msgstr ""
 
-#: lib/regcomp.c:197
+#: lib/regcomp.c:200
 #, fuzzy
 msgid "Unmatched [ or [^"
 msgstr "Überflüssiges `{'"
 
-#: lib/regcomp.c:200
+#: lib/regcomp.c:203
 #, fuzzy
 msgid "Unmatched ( or \\("
 msgstr "Überflüssiges `{'"
 
-#: lib/regcomp.c:203
+#: lib/regcomp.c:206
 #, fuzzy
 msgid "Unmatched \\{"
 msgstr "Überflüssiges `{'"
 
-#: lib/regcomp.c:206
+#: lib/regcomp.c:209
 #, fuzzy
 msgid "Invalid content of \\{\\}"
 msgstr "Ungültiger Inhalt von »{}«"
 
-#: lib/regcomp.c:209
+#: lib/regcomp.c:212
 msgid "Invalid range end"
 msgstr ""
 
-#: lib/regcomp.c:212
+#: lib/regcomp.c:215
 msgid "Memory exhausted"
 msgstr ""
 
-#: lib/regcomp.c:215
+#: lib/regcomp.c:218
 #, fuzzy
 msgid "Invalid preceding regular expression"
 msgstr "Der reguläre Ausdruck ist zu groß"
 
-#: lib/regcomp.c:218
+#: lib/regcomp.c:221
 #, fuzzy
 msgid "Premature end of regular expression"
 msgstr "Der reguläre Ausdruck ist zu groß"
 
-#: lib/regcomp.c:221
+#: lib/regcomp.c:224
 #, fuzzy
 msgid "Regular expression too big"
 msgstr "Der reguläre Ausdruck ist zu groß"
 
-#: lib/regcomp.c:224
+#: lib/regcomp.c:227
 #, fuzzy
 msgid "Unmatched ) or \\)"
 msgstr "Überflüssiges `{'"

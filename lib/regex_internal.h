@@ -133,7 +133,6 @@ typedef enum
   OP_DUP_QUESTION,
   OP_BACK_REF,
   ANCHOR,
-  OP_CONTEXT_NODE,
 
   /* Dummy marker.  */
   END_OF_RE_TOKEN_T
@@ -191,25 +190,20 @@ typedef struct
 {
   union
   {
-    unsigned char c;		/* for CHARACTER */
-    re_bitset_ptr_t sbcset;	/* for SIMPLE_BRACKET */
+    unsigned char c;            /* for CHARACTER */
+    re_bitset_ptr_t sbcset;     /* for SIMPLE_BRACKET */
 #ifdef RE_ENABLE_I18N
-    re_charset_t *mbcset;	/* for COMPLEX_BRACKET */
+    re_charset_t *mbcset;       /* for COMPLEX_BRACKET */
 #endif /* RE_ENABLE_I18N */
-    int idx;			/* for BACK_REF */
-    re_context_type ctx_type;	/* for ANCHOR */
-    struct
-    {
-      int entity;		/* for OP_CONTEXT_NODE, index of the entity */
-      re_node_set *bkref_eclosure;
-    } *ctx_info;
+    int idx;                    /* for BACK_REF */
+    re_context_type ctx_type;   /* for ANCHOR */
   } opr;
 #if __GNUC__ >= 2
   re_token_type_t type : 8;
 #else
   re_token_type_t type;
 #endif
-  unsigned int constraint : 10;	/* context constraint */
+  unsigned int constraint : 10; /* context constraint */
   unsigned int duplicated : 1;
 #ifdef RE_ENABLE_I18N
   unsigned int mb_partial : 1;
@@ -298,7 +292,7 @@ static inline int re_string_char_size_at (const re_string_t *pstr, int idx);
 static inline wint_t re_string_wchar_at (const re_string_t *pstr, int idx);
 #endif /* RE_ENABLE_I18N */
 static unsigned int re_string_context_at (const re_string_t *input, int idx,
-					  int eflags, int newline_anchor);
+                                          int eflags, int newline_anchor);
 #define re_string_peek_byte(pstr, offset) \
   ((pstr)->mbs[(pstr)->cur_idx + offset])
 #define re_string_peek_byte_case(pstr, offset) \
@@ -474,7 +468,6 @@ struct re_dfa_t
   int nodes_alloc;
   int nodes_len;
   bin_tree_t *str_tree;
-  int *firsts;
   int *nexts;
   re_node_set *edests;
   re_node_set *eclosures;
@@ -519,6 +512,8 @@ static int re_node_set_compare (const re_node_set *set1,
                                 const re_node_set *set2);
 static int re_node_set_contains (const re_node_set *set, int elem);
 static void re_node_set_remove_at (re_node_set *set, int idx);
+#define re_node_set_remove(set,id) \
+  (re_node_set_remove_at (set, re_node_set_contains (set, id) - 1))
 #define re_node_set_empty(p) ((p)->nelem = 0)
 #define re_node_set_free(set) re_free ((set)->elems)
 static int re_dfa_add_node (re_dfa_t *dfa, re_token_t token, int mode);
@@ -625,7 +620,7 @@ re_string_elem_size_at (pstr, idx)
       extra = (const unsigned char *)
         _NL_CURRENT (LC_COLLATE, _NL_COLLATE_EXTRAMB);
       indirect = (const int32_t *) _NL_CURRENT (LC_COLLATE,
-						_NL_COLLATE_INDIRECTMB);
+                                                _NL_COLLATE_INDIRECTMB);
       p = pstr->mbs + idx;
       tmp = findidx (&p);
       return p - pstr->mbs - idx;
@@ -637,3 +632,4 @@ re_string_elem_size_at (pstr, idx)
 #endif /* RE_ENABLE_I18N */
 
 #endif /*  _REGEX_INTERNAL_H */
+

@@ -42,6 +42,13 @@
 # define EXIT_FAILURE 1
 #endif
 
+#if defined HAVE_WCTYPE_H && defined HAVE_WCHAR_H && defined HAVE_MBRTOWC
+/* We can handle multibyte string.  */
+# include <wchar.h>
+# include <wctype.h>
+# define MBS_SUPPORT
+#endif
+
 #ifdef HAVE_SYS_TYPES_H
 # include <sys/types.h>
 #endif
@@ -1194,37 +1201,112 @@ compile_program(vector)
 	    size_t len;
 	    int slash;
 
-	    ustring = OB_MALLOC(&obs, YMAP_LENGTH, unsigned char);
-	    for (len = 0; len < YMAP_LENGTH; len++)
-	      ustring[len] = len;
-	    cur_cmd->x.translate = ustring;
+#if defined MBS_SUPPORT && !defined (REG_PERL)
+	    if (MB_CUR_MAX == 1)
+#endif
+	      {
+	        ustring = OB_MALLOC(&obs, YMAP_LENGTH, unsigned char);
+	        for (len = 0; len < YMAP_LENGTH; len++)
+	          ustring[len] = len;
+	        cur_cmd->x.translate = ustring;
+	      }
 
 	    slash = inchar();
 	    if ( !(b = match_slash(slash, 0, 0)) )
 	      bad_prog(_(UNTERM_Y_CMD));
-	    ustring = CAST(unsigned char *)get_buffer(b);
-	    for (len = size_buffer(b); len; --len)
-	      {
-		ch = inchar();
-		if (ch == slash)
-		  bad_prog(_(Y_CMD_LEN));
-		if (ch == '\n')
-		  bad_prog(_(UNTERM_Y_CMD));
-		if (ch == '\\')
-		  ch = inchar();
-		if (ch == EOF)
-		  bad_prog(_(BAD_EOF));
-		cur_cmd->x.translate[*ustring++] = ch;
-	      }
-	    free_buffer(b);
 
-	    if (inchar() != slash)
-	      bad_prog(_(Y_CMD_LEN));
-	    ch = in_nonblank();
-	    if (ch == CLOSE_BRACE || ch == '#')
-	      savchar(ch);
-	    else if (ch != EOF && ch != '\n' && ch != ';')
-	      bad_prog(_(EXCESS_JUNK));
+#if defined MBS_SUPPORT && !defined (REG_PERL)
+            if (MB_CUR_MAX > 1)
+	      {
+                int i, j, idx, src_char_num, len = size_buffer(b);
+                size_t *src_lens = MALLOC(len, size_t);
+                char *src_buf, *dest_buf, **trans_pairs;
+                size_t mbclen;
+                mbstate_t cur_stat;
+
+                /* Enumerate how many character the source buffer has.  */
+                memset(&cur_stat, 0, sizeof(mbstate_t));
+                src_buf = get_buffer(b);
+                for (i = 0, j = 0; i < len;)
+                  {
+                    mbclen = mbrlen(src_buf + i, len - i, &cur_stat);
+                    /* An invalid sequence, or a truncated multibyte character.
+                       We treat it as a singlebyte character.  */
+                    if (mbclen == (size_t) -1 || mbclen == (size_t) -2
+                        || mbclen == 0)
+                      mbclen = 1;
+                    src_lens[j++] = mbclen;
+                    i += mbclen;
+                  }
+                src_char_num = j;
+
+                memset(&cur_stat, 0, sizeof(mbstate_t));
+                if ( !(b2 = match_slash(slash, 0, 0)) )
+ 		  bad_prog(_(UNTERM_Y_CMD));
+                dest_buf = get_buffer(b2);
+                idx = 0;
+                len = size_buffer(b2);
+
+                /* trans_pairs = {src(0), dest(0), src(1), dest(1), ..., NULL}
+                     src(i) : pointer to i-th source character.
+                     dest(i) : pointer to i-th destination character.
+                     NULL : terminator */
+                trans_pairs = MALLOC(2 * src_char_num + 1, char*);
+                cur_cmd->x.translatemb = trans_pairs;
+                for (i = 0; i < src_char_num; i++)
+                  {
+                    if (idx >= len)
+                      bad_prog(_(Y_CMD_LEN));
+
+                    /* Set the i-th source character.  */
+                    trans_pairs[2 * i] = MALLOC(src_lens[i] + 1, char);
+                    strncpy(trans_pairs[2 * i], src_buf, src_lens[i]);
+                    trans_pairs[2 * i][src_lens[i]] = '\0';
+                    src_buf += src_lens[i]; /* Forward to next character.  */
+
+                    /* Fetch the i-th destination character.  */
+                    mbclen = mbrlen(dest_buf + idx, len - idx, &cur_stat);
+                    /* An invalid sequence, or a truncated multibyte character.
+                       We treat it as a singlebyte character.  */
+                    if (mbclen == (size_t) -1 || mbclen == (size_t) -2
+                        || mbclen == 0)
+                      mbclen = 1;
+
+                    /* Set the i-th destination character.  */
+                    trans_pairs[2 * i + 1] = MALLOC(mbclen + 1, char);
+                    strncpy(trans_pairs[2 * i + 1], dest_buf + idx, mbclen);
+                    trans_pairs[2 * i + 1][mbclen] = '\0';
+                    idx += mbclen; /* Forward to next character.  */
+                  }
+                trans_pairs[2 * i] = NULL;
+                if (idx != len)
+                  bad_prog(_(Y_CMD_LEN));
+                free_buffer(b);
+                free_buffer(b2);
+              }
+            else
+#endif
+              {
+                ustring = CAST(unsigned char *)get_buffer(b);
+                for (len = size_buffer(b); len; --len)
+                  {
+                    ch = inchar();
+                    if (ch == slash)
+                      bad_prog(_(Y_CMD_LEN));
+                    if (ch == '\n')
+                      bad_prog(UNTERM_Y_CMD);
+                    if (ch == '\\')
+                      ch = inchar();
+                    if (ch == EOF)
+                      bad_prog(BAD_EOF);
+                    cur_cmd->x.translate[*ustring++] = ch;
+                  }
+                free_buffer(b);
+
+                if (inchar() != slash ||
+                    ((ch = in_nonblank()) != EOF && ch != '\n' && ch != ';'))
+                  bad_prog(_(EXCESS_JUNK));
+	      }
 	  }
 	break;
 

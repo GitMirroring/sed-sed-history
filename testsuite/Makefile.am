@@ -1,5 +1,6 @@
 CLEANFILES = tmp* core *.core $(EXTRA_PROGRAMS)
 
+XFAIL_TESTS = factor
 TESTS = $(SEDTESTS)
 
 SEDTESTS = enable sep inclib 8bit newjis xabcx dollar noeol \
@@ -7,8 +8,8 @@ SEDTESTS = enable sep inclib 8bit newjis xabcx dollar noeol \
 	fasts uniq manis khadafy linecnt eval distrib 8to7 \
 	allsub cv-vars middle spencer stdin flipcase \
 	subwrite writeout readin \
-	help version file quiet
-#	binary3 binary2 factor binary dc
+	help version file quiet \
+	factor binary3 binary2 binary dc
 
 TESTS_ENVIRONMENT = MAKE="$(MAKE)" VERSION="$(VERSION)" $(srcdir)/runtest
 

@@ -128,7 +128,7 @@ ck_fopen(name, mode)
   struct id *p;
 
   if ( ! (fp = fopen(name, mode)) )
-    panic(_("Couldn't open file %s"), name);
+    panic(_("Couldn't open file %s: %s"), name, strerror(errno));
   for (p=utils_id_s; p; p=p->link)
     {
       if (fp == p->fp)
@@ -189,7 +189,7 @@ ck_fflush(stream)
 {
   if (fflush(stream) == EOF)
     {
-      panic("Couldn't flush %s", utils_fp_name(stream));
+      panic("Couldn't flush %s: %s", utils_fp_name(stream), strerror(errno));
       clearerr(stream);
     }
 }
@@ -235,7 +235,7 @@ do_ck_fclose(stream)
 {
   ck_fflush(stream);
   if (fclose(stream) == EOF)
-    panic("Couldn't close %s", utils_fp_name(stream));
+    panic("Couldn't close %s: %s", utils_fp_name(stream), strerror(errno));
 }
 
 
