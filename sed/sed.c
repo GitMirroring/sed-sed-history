@@ -179,6 +179,7 @@ main(argc, argv)
 
   /* Tell program which translations to use and where to find.  */
   bindtextdomain (PACKAGE, LOCALEDIR);
+  textdomain (PACKAGE);
 #endif
 
   POSIXLY_CORRECT = (getenv("POSIXLY_CORRECT") != NULL);

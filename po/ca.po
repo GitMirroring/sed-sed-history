@@ -4,9 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 4.0.4\n"
-"POT-Creation-Date: 2003-03-15 08:24+0100\n"
-"PO-Revision-Date: 2003-02-14 19:47+0100\n"
+"Project-Id-Version: sed 4.0.6\n"
+"POT-Creation-Date: 2003-04-11 08:23+0200\n"
+"PO-Revision-Date: 2003-03-21 13:30+0100\n"
 "Last-Translator: Jordi Mallach <jordi@gnu.org>\n"
 "Language-Team: Catalan <ca@dodds.net>\n"
 "MIME-Version: 1.0\n"
@@ -100,7 +100,7 @@ msgstr "les cadenes per a l'ordre y són de longituds diferents"
 
 #: sed/compile.c:202
 msgid "expected newer version of sed"
-msgstr ""
+msgstr "s'esperava una versió més nova de sed"
 
 #: sed/compile.c:245
 #, c-format
@@ -135,19 +135,19 @@ msgstr "%s: no es pot llegir %s: %s\n"
 msgid "INTERNAL ERROR: bad address type"
 msgstr "ERROR INTERN: tipus d'adreça errònia"
 
-#: sed/execute.c:1006 sed/execute.c:1186
+#: sed/execute.c:1020 sed/execute.c:1200
 msgid "error in subprocess"
 msgstr "error en subprocés"
 
-#: sed/execute.c:1008
+#: sed/execute.c:1022
 msgid "option `e' not supported"
 msgstr "l'opció «e» no està suportada"
 
-#: sed/execute.c:1188
+#: sed/execute.c:1202
 msgid "`e' command not supported"
 msgstr "l'ordre «e» no està suportada"
 
-#: sed/execute.c:1418
+#: sed/execute.c:1432
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "ERROR INTERN: Ordre errònia %c"
@@ -253,12 +253,12 @@ msgstr ""
 "Assegureu-vos d'incloure la paraula «%s» en alguna part del camp "
 "«Assumpte:».\n"
 
-#: sed/sed.c:256
+#: sed/sed.c:257
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed versió %s\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
@@ -266,12 +266,12 @@ msgstr ""
 "basat en GNU sed versió 3.02.80\n"
 "\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed versió %s\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid ""
 "%s\n"
@@ -368,18 +368,3 @@ msgstr "La expressió regular és massa gran"
 #: lib/regcomp.c:177
 msgid "Unmatched ) or \\)"
 msgstr ") o \\) no emparellat"
-
-#~ msgid "Invalid use of address modifier"
-#~ msgstr "Ús del modificador d'adreça invàlid"
-
-#~ msgid "Unexpected End-of-file"
-#~ msgstr "Final-de-fitxer inesperat"
-
-#~ msgid "bad regexp: %s\n"
-#~ msgstr "expressió regular incorrecta: %s\n"
-
-#~ msgid "input read error: %s"
-#~ msgstr "error al llegir l'entrada: %s"
-
-#~ msgid "couldn't write an item to %s: %s"
-#~ msgstr "no s'ha pogut escriure un element a %s: %s"

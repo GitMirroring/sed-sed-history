@@ -4,9 +4,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 4.0\n"
-"POT-Creation-Date: 2003-03-15 08:24+0100\n"
-"PO-Revision-Date: 2002-10-25 11:00+03:00\n"
+"Project-Id-Version: sed 4.0.6\n"
+"POT-Creation-Date: 2003-04-11 08:23+0200\n"
+"PO-Revision-Date: 2003-03-21 10:36+0200\n"
 "Last-Translator: Toomas Soome <Toomas.Soome@microlink.ee>\n"
 "Language-Team: Estonian <et@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -100,7 +100,7 @@ msgstr "sõned y käsus on erineva pikkusega"
 
 #: sed/compile.c:202
 msgid "expected newer version of sed"
-msgstr ""
+msgstr "oodati sedi uuemat versiooni"
 
 #: sed/compile.c:245
 #, c-format
@@ -135,19 +135,19 @@ msgstr "%s: ei saa lugeda %s: %s\n"
 msgid "INTERNAL ERROR: bad address type"
 msgstr "SISEMINE VIGA: vigane aadressi tüüp"
 
-#: sed/execute.c:1006 sed/execute.c:1186
+#: sed/execute.c:1020 sed/execute.c:1200
 msgid "error in subprocess"
 msgstr "viga alamprotsessis"
 
-#: sed/execute.c:1008
+#: sed/execute.c:1022
 msgid "option `e' not supported"
 msgstr "võtit `e' ei toetata"
 
-#: sed/execute.c:1188
+#: sed/execute.c:1202
 msgid "`e' command not supported"
 msgstr "käsku `e' ei toetata"
 
-#: sed/execute.c:1418
+#: sed/execute.c:1432
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "SISEMINE VIGA: Halb käsk %c"
@@ -244,12 +244,12 @@ msgstr ""
 "Postitage teated vigadest: %s .\n"
 "Lisage kindlasti sõna ``%s'' ``Subject:'' reale.\n"
 
-#: sed/sed.c:256
+#: sed/sed.c:257
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed versioon %s\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
@@ -257,12 +257,12 @@ msgstr ""
 "põhineb GNU sed versioonil 3.02.80\n"
 "\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed versioon %s\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid ""
 "%s\n"
@@ -359,9 +359,3 @@ msgstr "Regulaaravaldis on liiga suur"
 #: lib/regcomp.c:177
 msgid "Unmatched ) or \\)"
 msgstr "Puudub ) või \\)"
-
-#~ msgid "Invalid use of address modifier"
-#~ msgstr "Vigane aadressimodifikaatori kasutamine"
-
-#~ msgid "Unexpected End-of-file"
-#~ msgstr "Ootamatu realõpp"

@@ -1,12 +1,12 @@
 # Swedish messages for sed.
-# Copyright (C) 1999, 2000, 2001, 2002 Free Software Foundation, Inc.
-# Christian Rose <menthos@menthos.com>, 1999, 2000, 2001, 2002.
+# Copyright (C) 1999, 2000, 2001, 2002, 2003 Free Software Foundation, Inc.
+# Christian Rose <menthos@menthos.com>, 1999, 2000, 2001, 2002, 2003.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 4.0\n"
-"POT-Creation-Date: 2003-03-15 08:24+0100\n"
-"PO-Revision-Date: 2002-10-25 19:18+0200\n"
+"Project-Id-Version: sed 4.0.6\n"
+"POT-Creation-Date: 2003-04-11 08:23+0200\n"
+"PO-Revision-Date: 2003-03-24 10:57+0100\n"
 "Last-Translator: Christian Rose <menthos@menthos.com>\n"
 "Language-Team: Swedish <sv@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -100,7 +100,7 @@ msgstr "strängarna för kommandot \"y\" är olika långa"
 
 #: sed/compile.c:202
 msgid "expected newer version of sed"
-msgstr ""
+msgstr "nyare version av sed förväntades"
 
 #: sed/compile.c:245
 #, c-format
@@ -135,19 +135,19 @@ msgstr "%s: kan inte läsa %s: %s\n"
 msgid "INTERNAL ERROR: bad address type"
 msgstr "INTERNT FEL: felaktig addresstyp"
 
-#: sed/execute.c:1006 sed/execute.c:1186
+#: sed/execute.c:1020 sed/execute.c:1200
 msgid "error in subprocess"
 msgstr "fel i underprocess"
 
-#: sed/execute.c:1008
+#: sed/execute.c:1022
 msgid "option `e' not supported"
 msgstr "flaggan \"e\" stöds inte"
 
-#: sed/execute.c:1188
+#: sed/execute.c:1202
 msgid "`e' command not supported"
 msgstr "kommandot \"e\" stöds inte"
 
-#: sed/execute.c:1418
+#: sed/execute.c:1432
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "INTERNT FEL: Felaktigt kommando %c"
@@ -249,12 +249,12 @@ msgstr ""
 "Ange ordet \"%s\" på något ställe i \"Ärende:\"-fältet.\n"
 "Skicka anmärkningar på översättningen till <sv@li.org>.\n"
 
-#: sed/sed.c:256
+#: sed/sed.c:257
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed version %s\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
@@ -262,12 +262,12 @@ msgstr ""
 "baserad på GNU sed version 3.02.80\n"
 "\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed version %s\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid ""
 "%s\n"

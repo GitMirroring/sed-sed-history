@@ -1,13 +1,13 @@
 # -*- mode:po; coding:iso-latin-2;-*- Slovenian message catalogue for GNU sed.
-# Copyright (C) 2000, 2001, 2002 Free Software Foundation, Inc.
-# Primo¾ Peterlin <primoz.peterlin@biofiz.mf.uni-lj.si>, 2000, 2001, 2002.
-# $Id: sed-4.0.sl.po,v 1.4 2002/10/25 13:17:36 peterlin Exp $
+# Copyright (C) 2000, 2001, 2002, 2003 Free Software Foundation, Inc.
+# Primo¾ Peterlin <primoz.peterlin@biofiz.mf.uni-lj.si>, 2000, 2001, 2002, 2003.
+# $Id: sed-4.0.6.sl.po,v 1.2 2003/04/02 15:20:33 peterlin Exp $
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 4.0\n"
-"POT-Creation-Date: 2003-03-15 08:24+0100\n"
-"PO-Revision-Date: 2002-10-25 15:17+0200\n"
+"Project-Id-Version: sed 4.0.6\n"
+"POT-Creation-Date: 2003-04-11 08:23+0200\n"
+"PO-Revision-Date: 2003-04-02 17:20+0200\n"
 "Last-Translator: Primo¾ Peterlin <primoz.peterlin@biofiz.mf.uni-lj.si>\n"
 "Language-Team: Slovenian <translation-team-sl@lists.sourceforge.net>\n"
 "MIME-Version: 1.0\n"
@@ -102,7 +102,7 @@ msgstr "niza pri ukazu \"y\" sta razlièno dolga"
 
 #: sed/compile.c:202
 msgid "expected newer version of sed"
-msgstr ""
+msgstr "prièakovana novej¹a izdaja programa sed"
 
 #: sed/compile.c:245
 #, c-format
@@ -137,19 +137,19 @@ msgstr "%s: %s ni mo¾no prebrati: %s\n"
 msgid "INTERNAL ERROR: bad address type"
 msgstr "INTERNA NAPAKA: pokvarjen tip naslova"
 
-#: sed/execute.c:1006 sed/execute.c:1186
+#: sed/execute.c:1020 sed/execute.c:1200
 msgid "error in subprocess"
 msgstr "Napaka v podprocesu"
 
-#: sed/execute.c:1008
+#: sed/execute.c:1022
 msgid "option `e' not supported"
 msgstr "Izbira ,e` ni podprta"
 
-#: sed/execute.c:1188
+#: sed/execute.c:1202
 msgid "`e' command not supported"
 msgstr "Ukaz ,e` ni podprt"
 
-#: sed/execute.c:1418
+#: sed/execute.c:1432
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "INTERNA NAPAKA: Pokvarjen ukaz %c"
@@ -249,12 +249,12 @@ msgstr ""
 "Sporoèila o napakah po¹ljite na %s .\n"
 "Poskrbite, da bo nekje v polju ,,Subject`` nastopal izraz ,,%s``.\n"
 
-#: sed/sed.c:256
+#: sed/sed.c:257
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed, razlièica %s\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
@@ -262,12 +262,12 @@ msgstr ""
 "na osnovi GNU sed, razlièica 3.02.80\n"
 "\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed, razlièica %s\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid ""
 "%s\n"

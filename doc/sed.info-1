@@ -6,7 +6,7 @@ START-INFO-DIR-ENTRY
 
 END-INFO-DIR-ENTRY
 
-This file documents version 4.0.6 of GNU `sed', a stream editor.
+This file documents version 4.0.7 of GNU `sed', a stream editor.
 
    Copyright (C) 1998, 1999, 2001, 2002 Free Software Foundation, Inc.
 
@@ -26,7 +26,7 @@ File: sed.info,  Node: Top,  Next: Introduction,  Up: (dir)
 
 
 
-This file documents version 4.0.6 of GNU `sed', a stream editor.
+This file documents version 4.0.7 of GNU `sed', a stream editor.
 
    Copyright (C) 1998, 1999, 2001, 2002 Free Software Foundation, Inc.
 

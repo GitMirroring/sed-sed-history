@@ -1,5 +1,5 @@
 # Japanese messages for GNU sed
-# Copyright (C) 1999, 2002 Free Software Foundation, Inc.
+# Copyright (C) 1999, 2002, 2003 Free Software Foundation, Inc.
 # IIDA Yosiaki <iida@gnu.org>, 1999, 2002, 2003.
 # This file is distributed under the same license as the GNU sed package.
 # Contributed by
@@ -8,9 +8,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: GNU sed 4.0.4\n"
-"POT-Creation-Date: 2003-03-15 08:24+0100\n"
-"PO-Revision-Date: 2003-01-18 17:02+0900\n"
+"Project-Id-Version: GNU sed 4.0.6\n"
+"POT-Creation-Date: 2003-04-11 08:23+0200\n"
+"PO-Revision-Date: 2003-03-25 21:22+0900\n"
 "Last-Translator: IIDA Yosiaki <iida@gnu.org>\n"
 "Language-Team: Japanese <translation-team-ja@lists.sourceforge.net>\n"
 "MIME-Version: 1.0\n"
@@ -32,11 +32,11 @@ msgstr "+Nや~Nを最初のアドレスに指定することはできません"
 
 #: sed/compile.c:184
 msgid "Unmatched `{'"
-msgstr "`{'が一致しません"
+msgstr "`{'が釣合いません"
 
 #: sed/compile.c:185
 msgid "Unexpected `}'"
-msgstr "`}'が一致しません"
+msgstr "予期されない`}'です"
 
 #: sed/compile.c:186
 msgid "Extra characters after command"
@@ -56,7 +56,7 @@ msgstr ":にアドレスはいりません"
 
 #: sed/compile.c:190
 msgid "Comments don't accept any addresses"
-msgstr "コメントはアドレス受け付けません"
+msgstr "コメントはアドレスを受け付けません"
 
 #: sed/compile.c:191
 msgid "Missing command"
@@ -104,7 +104,7 @@ msgstr "yコマンドへの文字列の長さが違います"
 
 #: sed/compile.c:202
 msgid "expected newer version of sed"
-msgstr ""
+msgstr "sedの新版が前提です"
 
 #: sed/compile.c:245
 #, c-format
@@ -139,19 +139,19 @@ msgstr "%s: %sを読み込めません: %s\n"
 msgid "INTERNAL ERROR: bad address type"
 msgstr "内部エラー: 不正アドレス型"
 
-#: sed/execute.c:1006 sed/execute.c:1186
+#: sed/execute.c:1020 sed/execute.c:1200
 msgid "error in subprocess"
 msgstr "子プロセスのエラー"
 
-#: sed/execute.c:1008
+#: sed/execute.c:1022
 msgid "option `e' not supported"
 msgstr "eオプションは、サポートされていません"
 
-#: sed/execute.c:1188
+#: sed/execute.c:1202
 msgid "`e' command not supported"
 msgstr "eコマンドは、サポートされていません"
 
-#: sed/execute.c:1418
+#: sed/execute.c:1432
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "内部エラー: 不正コマンド %c"
@@ -249,12 +249,12 @@ msgstr ""
 "電子メールによるバグ報告の宛先: %s\n"
 "報告する際には``Subject:''フィールドのどこかに``%s''を入れてください。\n"
 
-#: sed/sed.c:256
+#: sed/sed.c:257
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed %s版\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
@@ -262,14 +262,14 @@ msgstr ""
 "原作GNU sed 3.02.80版\n"
 "\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr ""
 "GNU sed %s版\n"
 "\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid ""
 "%s\n"
@@ -374,9 +374,3 @@ msgstr "大き過ぎる正規表現"
 #: lib/regcomp.c:177
 msgid "Unmatched ) or \\)"
 msgstr ")や\\)が一致しません"
-
-#~ msgid "Invalid use of address modifier"
-#~ msgstr "アドレス修飾子の使い方が誤っています"
-
-#~ msgid "Unexpected End-of-file"
-#~ msgstr "予期されないファイル終端(EOF)です"

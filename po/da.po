@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0\n"
-"POT-Creation-Date: 2003-03-15 08:24+0100\n"
+"POT-Creation-Date: 2003-04-11 08:23+0200\n"
 "PO-Revision-Date: 2002-10-25 22:28+0200\n"
 "Last-Translator: Byrial Ole Jensen <byrial@image.dk>\n"
 "Language-Team: Danish <dansk@klid.dk>\n"
@@ -135,19 +135,19 @@ msgstr "%s: kan ikke læse %s: %s\n"
 msgid "INTERNAL ERROR: bad address type"
 msgstr "INTERN FEJL: forkert adressetype"
 
-#: sed/execute.c:1006 sed/execute.c:1186
+#: sed/execute.c:1020 sed/execute.c:1200
 msgid "error in subprocess"
 msgstr "fejl i underproces"
 
-#: sed/execute.c:1008
+#: sed/execute.c:1022
 msgid "option `e' not supported"
 msgstr "tilvalg 'e' er ikke understøttet"
 
-#: sed/execute.c:1188
+#: sed/execute.c:1202
 msgid "`e' command not supported"
 msgstr "'e'-kommando er ikke understøttet"
 
-#: sed/execute.c:1418
+#: sed/execute.c:1432
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "INTERN FEJL: Forkert værdi af cmd %c"
@@ -248,12 +248,12 @@ msgstr ""
 "Send fejlrapporter på engelsk pr. e-post til %s.\n"
 "Sørg venligst for at skrive ordet \"%s\" et sted i \"Subject:\"-feltet.\n"
 
-#: sed/sed.c:256
+#: sed/sed.c:257
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed version %s\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
@@ -261,12 +261,12 @@ msgstr ""
 "baseret på GNU sed version 3.02.80\n"
 "\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed version %s\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid ""
 "%s\n"

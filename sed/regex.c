@@ -197,6 +197,7 @@ match_regex(regex, buf, buflen, buf_start_offset, regarray, regsize)
   struct re_registers *regarray;
   int regsize;
 {
+  int ret;
   static regex_t *regex_last;
 #ifdef REG_PERL
   regmatch_t *regmatch;
@@ -206,7 +207,7 @@ match_regex(regex, buf, buflen, buf_start_offset, regarray, regsize)
     regmatch = NULL;
 #endif
 
-  int ret;
+  /* printf ("Matching from %d/%d\n", buf_start_offset, buflen); */
 
   /* Keep track of the last regexp matched. */
   if (!regex)

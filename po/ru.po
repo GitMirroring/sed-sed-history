@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed-4.0.5\n"
-"POT-Creation-Date: 2003-03-15 08:24+0100\n"
+"POT-Creation-Date: 2003-04-11 08:23+0200\n"
 "PO-Revision-Date: 2003-01-15 18:51+0200\n"
 "Last-Translator: Andrew W. Nosenko <awn@bcs.zp.ua>\n"
 "Language-Team: Russian <ru@li.org>\n"
@@ -137,19 +137,19 @@ msgstr "%s: ошибка чтения %s: %s\n"
 msgid "INTERNAL ERROR: bad address type"
 msgstr "ВНУТРЕННЯЯ ОШИБКА: недопустимый тип адреса"
 
-#: sed/execute.c:1006 sed/execute.c:1186
+#: sed/execute.c:1020 sed/execute.c:1200
 msgid "error in subprocess"
 msgstr "ошибка в дочернем процессе"
 
-#: sed/execute.c:1008
+#: sed/execute.c:1022
 msgid "option `e' not supported"
 msgstr "параметр `e' не поддерживается"
 
-#: sed/execute.c:1188
+#: sed/execute.c:1202
 msgid "`e' command not supported"
 msgstr "команда `e' не поддерживается"
 
-#: sed/execute.c:1418
+#: sed/execute.c:1432
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "ВНУТРЕННЯЯ ОШИБКА: недопустимая команда `%c'"
@@ -251,23 +251,23 @@ msgstr ""
 "Посылайте сообщения об ошибках по адресу: %s .\n"
 "При этом убедитесь, что включили в поле темы слово ``%s''.\n"
 
-#: sed/sed.c:256
+#: sed/sed.c:257
 #, c-format
 msgid "super-sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
 msgstr ""
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid ""
 "%s\n"

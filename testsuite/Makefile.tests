@@ -11,7 +11,7 @@ CMP=cmp
 RM=rm -f
 
 enable sep inclib 8bit 8to7 newjis xabcx dollar noeol \
-numsub head madding mac-mf empty xbxcx recall xemacs \
+numsub head madding mac-mf empty xbxcx xbxcx3 recall xemacs \
 fasts uniq manis linecnt khadafy allsub flipcase::
 	$(TIME) $(SED) -f $(srcdir)/$@.sed \
 		< $(srcdir)/$@.inp > $@.out 
@@ -25,7 +25,7 @@ stdin::
 	$(CMP) $@.1out $@.2out 
 	@$(RM) $@.1out $@.2out 
 
-cv-vars classes middle dc distrib factor::
+cv-vars classes middle dc distrib factor numsub2 numsub3 numsub4 numsub5::
 	$(TIME) $(SED) -n -f $(srcdir)/$@.sed < $(srcdir)/$@.inp > $@.out 
 	$(CMP) $(srcdir)/$@.good $@.out 
 	@$(RM) $@.out 

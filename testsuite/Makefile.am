@@ -3,7 +3,8 @@ CLEANFILES = tmp* core *.core $(EXTRA_PROGRAMS)
 TESTS = $(SEDTESTS)
 
 SEDTESTS = enable sep inclib 8bit newjis xabcx dollar noeol \
-	numsub head madding mac-mf empty xbxcx recall xemacs \
+	numsub numsub2 numsub3 numsub4 numsub5 \
+	head madding mac-mf empty xbxcx xbxcx3 recall xemacs \
 	fasts uniq manis khadafy linecnt eval distrib 8to7 \
 	allsub cv-vars classes middle spencer stdin flipcase \
 	subwrite writeout readin \
@@ -40,6 +41,10 @@ EXTRA_DIST = \
 	newjis.good newjis.inp  newjis.sed \
 	noeol.good noeol.inp noeol.sed \
 	numsub.good numsub.inp numsub.sed \
+	numsub2.good numsub2.inp numsub2.sed \
+	numsub3.good numsub3.inp numsub3.sed \
+	numsub4.good numsub4.inp numsub4.sed \
+	numsub5.good numsub5.inp numsub5.sed \
 	readin.good readin.in2 readin.inp readin.sed \
 	recall.good recall.inp recall.sed \
 	sep.good sep.inp sep.sed \
@@ -50,10 +55,11 @@ EXTRA_DIST = \
 	writeout.inp writeout.sed wrtout1.good wrtout2.good \
 	xabcx.good xabcx.inp xabcx.sed \
 	xbxcx.good xbxcx.inp xbxcx.sed \
+	xbxcx3.good xbxcx3.inp xbxcx3.sed \
 	xemacs.good xemacs.inp xemacs.sed
 
 clean-local:
-	test x$(srcdir) = x. || rm readin.in2 eval.in2
+	test x$(srcdir) = x. || rm -f readin.in2 eval.in2
 
 # automake makes `check' depend on $(TESTS).  Declare
 # dummy targets for $(TESTS) so that make does not complain.

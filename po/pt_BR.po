@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.1\n"
-"POT-Creation-Date: 2003-03-15 08:24+0100\n"
+"POT-Creation-Date: 2003-04-11 08:23+0200\n"
 "PO-Revision-Date: 2002-11-08 17:44-0300\n"
 "Last-Translator: Aurélio Marinho Jargas <aurelio@verde666.org>\n"
 "Language-Team: Brazilian Portuguese <ldp-br@bazar.conectiva.com.br>\n"
@@ -138,19 +138,19 @@ msgstr "%s: não foi possível ler %s: %s\n"
 msgid "INTERNAL ERROR: bad address type"
 msgstr "ERRO INTERNO: tipo inválido de endereço"
 
-#: sed/execute.c:1006 sed/execute.c:1186
+#: sed/execute.c:1020 sed/execute.c:1200
 msgid "error in subprocess"
 msgstr "erro no subprocesso"
 
-#: sed/execute.c:1008
+#: sed/execute.c:1022
 msgid "option `e' not supported"
 msgstr "opção `e' não suportada"
 
-#: sed/execute.c:1188
+#: sed/execute.c:1202
 msgid "`e' command not supported"
 msgstr "comando `e' não suportado"
 
-#: sed/execute.c:1418
+#: sed/execute.c:1432
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "ERRO INTERNO: Comando inválido %c"
@@ -253,12 +253,12 @@ msgstr ""
 "Envie relatórios de erros (em inglês) para: %s .\n"
 "Inclua a palavra ``%s'' no campo ``Assunto:'' ou ``Subject:''.\n"
 
-#: sed/sed.c:256
+#: sed/sed.c:257
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed versão %s\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
@@ -266,12 +266,12 @@ msgstr ""
 "baseado no GNU sed versão 3.02.80\n"
 "\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed versão %s\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid ""
 "%s\n"

@@ -1,3 +1,24 @@
+2003-03-25  Paolo Bonzini  <bonzini@gnu.org>
+
+        * sed/execute.c (append_replacement): extract from
+        do_subst
+        (do_subst): don't update count when a match was
+        skipped.
+        * testsuite/xbxcx3.good, testsuite/xbxcx3.sed,
+        testsuite/xbxcx3.inp: regression tests
+
+2003-03-23  Paolo Bonzini  <bonzini@gnu.org>
+
+        * sed/execute.c (do_subst): fix several bugs with
+        numbered matches
+        * testsuite/numsub2.good, testsuite/numsub2.inp,
+        testsuite/numsub2.sed, testsuite/numsub3.good,
+        testsuite/numsub3.inp, testsuite/numsub3.sed,
+        testsuite/numsub4.good, testsuite/numsub4.inp,
+        testsuite/numsub4.sed, testsuite/numsub5.good,
+        testsuite/numsub5.inp, testsuite/numsub5.sed:
+        regression tests for the bugs
+
 2003-03-15  Paolo Bonzini  <bonzini@gnu.org>
 
 	*** Version 4.0.6 released

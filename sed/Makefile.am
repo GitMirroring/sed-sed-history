@@ -7,7 +7,7 @@ sed_SOURCES = sed.c compile.c execute.c regex.c fmt.c
 noinst_HEADERS = sed.h
 
 INCLUDES = -I$(top_srcdir)/lib -I$(top_srcdir)/intl \
-	-I$(top_srcdir)
+	-I$(top_srcdir) -I$(top_builddir)/lib
 
 AM_CPPFLAGS = -DLOCALEDIR=\"$(localedir)\"
 

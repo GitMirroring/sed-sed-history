@@ -1,12 +1,12 @@
 # sed german translation
-# Copyright (C) 2001, 2002 Free Software Foundation, Inc.
-# Walter Koch <koch@u32.de>, 2001, 2002
+# Copyright (C) 2001, 2002, 2003 Free Software Foundation, Inc.
+# Walter Koch <koch@u32.de>, 2001, 2002, 2003
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 4.0.1\n"
-"POT-Creation-Date: 2003-03-15 08:24+0100\n"
-"PO-Revision-Date: 2002-11-07 16:03:41+0100\n"
+"Project-Id-Version: sed 4.0.6\n"
+"POT-Creation-Date: 2003-04-11 08:23+0200\n"
+"PO-Revision-Date: 2003-03-21 22:03:41+0100\n"
 "Last-Translator: Walter Koch <koch@u32.de>\n"
 "Language-Team: German <de@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -100,7 +100,7 @@ msgstr "Unterschiedliche Länge der Zeichenketten am `y'-Befehl"
 
 #: sed/compile.c:202
 msgid "expected newer version of sed"
-msgstr ""
+msgstr "Neuere Version von sed erwartet"
 
 #: sed/compile.c:245
 #, c-format
@@ -135,19 +135,19 @@ msgstr "%s: kann %s nicht lesen: %s\n"
 msgid "INTERNAL ERROR: bad address type"
 msgstr "INTERNER FEHLER: Falsche Adressenart"
 
-#: sed/execute.c:1006 sed/execute.c:1186
+#: sed/execute.c:1020 sed/execute.c:1200
 msgid "error in subprocess"
 msgstr "Fehler im Subprozess"
 
-#: sed/execute.c:1008
+#: sed/execute.c:1022
 msgid "option `e' not supported"
 msgstr "Option `e' wird nicht unterstützt"
 
-#: sed/execute.c:1188
+#: sed/execute.c:1202
 msgid "`e' command not supported"
 msgstr "`e'-Kommando wird nicht unterstützt"
 
-#: sed/execute.c:1418
+#: sed/execute.c:1432
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "INTERNER FEHLER: Falscher Befehl %c"
@@ -252,12 +252,12 @@ msgstr ""
 "Fehlerberichte (in Englisch!) per E-Mail an: %s .\n"
 "Verwenden Sie dabei den Begriff ``%s'' irgendwo in der ``Betreff:''-Zeile.\n"
 
-#: sed/sed.c:256
+#: sed/sed.c:257
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "Super-sed version %s\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
@@ -265,12 +265,12 @@ msgstr ""
 "basiert auf GNU sed Version 3.02.80\n"
 "\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed Version %s\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid ""
 "%s\n"
@@ -372,18 +372,3 @@ msgstr "Regulärer Ausdruck ist zu groß"
 #: lib/regcomp.c:177
 msgid "Unmatched ) or \\)"
 msgstr "Nicht paarweises ) bzw. \\)"
-
-#~ msgid "Invalid use of address modifier"
-#~ msgstr "Ungültige Verwendung von \"address modifier\""
-
-#~ msgid "Unexpected End-of-file"
-#~ msgstr "Unerwartetes Dateiende"
-
-#~ msgid "bad regexp: %s\n"
-#~ msgstr "Falscher regulärer Ausdruck: %s\n"
-
-#~ msgid "input read error: %s"
-#~ msgstr "Eingabe-Lesefehler: %s"
-
-#~ msgid "couldn't write an item to %s: %s"
-#~ msgstr "Kann ein Feld nicht auf %s schreiben: %s"

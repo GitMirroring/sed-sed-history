@@ -1,12 +1,12 @@
 # Mensajes en español para GNU sed.
-# Copyright (C) 2001, 2002 Free Software Foundation, Inc.
-# Cristian Othón Martínez Vera <cfuga@itam.mx>, 2001, 2002.
+# Copyright (C) 2001, 2002, 2003 Free Software Foundation, Inc.
+# Cristian Othón Martínez Vera <cfuga@itam.mx>, 2001, 2002, 2003.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 4.0.2\n"
-"POT-Creation-Date: 2003-03-15 08:24+0100\n"
-"PO-Revision-Date: 2002-11-22 17:13-0600\n"
+"Project-Id-Version: sed 4.0.6\n"
+"POT-Creation-Date: 2003-04-11 08:23+0200\n"
+"PO-Revision-Date: 2003-03-22 21:47-0600\n"
 "Last-Translator: Cristian Othón Martínez Vera <cfuga@itam.mx>\n"
 "Language-Team: Spanish <es@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -64,7 +64,7 @@ msgstr "La orden solamente usa una dirección"
 
 #: sed/compile.c:193
 msgid "Unterminated address regex"
-msgstr "La dirección de expresión regular no está completa"
+msgstr "Dirección de expresión regular sin terminar"
 
 #: sed/compile.c:194
 msgid "Unterminated `s' command"
@@ -100,7 +100,7 @@ msgstr "las cadenas para la orden y son de longitudes diferentes"
 
 #: sed/compile.c:202
 msgid "expected newer version of sed"
-msgstr ""
+msgstr "se esperaba una versión más reciente de sed"
 
 # FUZZY: pushback -> empuje? cfuga
 #: sed/compile.c:245
@@ -125,7 +125,7 @@ msgstr "%s: -e expresión #%lu, carácter %lu: %s\n"
 #: sed/compile.c:1564
 #, c-format
 msgid "Can't find label for jump to `%s'"
-msgstr "No se puede encontra la etiqueta para saltar a `%s'"
+msgstr "No se puede encontrar la etiqueta para saltar a `%s'"
 
 #: sed/execute.c:517
 #, c-format
@@ -136,19 +136,19 @@ msgstr "%s: no se puede leer %s: %s\n"
 msgid "INTERNAL ERROR: bad address type"
 msgstr "ERROR INTERNO: tipo de dirección erróneo"
 
-#: sed/execute.c:1006 sed/execute.c:1186
+#: sed/execute.c:1020 sed/execute.c:1200
 msgid "error in subprocess"
 msgstr "error en el subproceso"
 
-#: sed/execute.c:1008
+#: sed/execute.c:1022
 msgid "option `e' not supported"
 msgstr "no hay soporte para la opción `e'"
 
-#: sed/execute.c:1188
+#: sed/execute.c:1202
 msgid "`e' command not supported"
 msgstr "no hay soporte para el comando `e'"
 
-#: sed/execute.c:1418
+#: sed/execute.c:1432
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "ERROR INTERNO: cmd %c erróneo"
@@ -256,16 +256,16 @@ msgid ""
 "E-mail bug reports to: %s .\n"
 "Be sure to include the word ``%s'' somewhere in the ``Subject:'' field.\n"
 msgstr ""
-"Envíe reportes de `bug' por e-mail a: %s .\n"
+"Envíe reportes de bichos por e-mail a: %s .\n"
 "Asegúrese de incluir la palabra ``%s'' en algún lugar en el campo "
 "``Subject:''.\n"
 
-#: sed/sed.c:256
+#: sed/sed.c:257
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed versión %s\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:258
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
@@ -273,12 +273,12 @@ msgstr ""
 "basado en GNU sed versión 3.02.80\n"
 "\n"
 
-#: sed/sed.c:259
+#: sed/sed.c:260
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed versión %s\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid ""
 "%s\n"
@@ -375,18 +375,3 @@ msgstr "Expresión regular demasiado grande"
 #: lib/regcomp.c:177
 msgid "Unmatched ) or \\)"
 msgstr ") ó \\) sin pareja"
-
-#~ msgid "Invalid use of address modifier"
-#~ msgstr "Uso no válido de modificador de dirección"
-
-#~ msgid "Unexpected End-of-file"
-#~ msgstr "Fin de fichero inesperado"
-
-#~ msgid "bad regexp: %s\n"
-#~ msgstr "expresión regular errónea: %s\n"
-
-#~ msgid "input read error: %s"
-#~ msgstr "error al leer la entrada: %s"
-
-#~ msgid "couldn't write an item to %s: %s"
-#~ msgstr "no se puede escribir un elemento elemento a %s: %s"

@@ -1,5 +1,5 @@
 dnl Process this file with -*- autoconf -*- to produce a configure script.
-AC_INIT(sed, 4.0.6, bonzini@gnu.org, sed)
+AC_INIT(sed, 4.0.7, bonzini@gnu.org, sed)
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_SRCDIR([sed/sed.c])
 AM_CONFIG_HEADER(config.h:config_h.in)
@@ -18,7 +18,6 @@ AC_AIX
 AC_MINIX
 AC_ISC_POSIX
 AC_SYS_LARGEFILE
-AC_CHECK_LIB(cposix,strerror)
 
 AC_MSG_CHECKING([whether -lcP is needed])
 AC_TRY_RUN([
@@ -107,7 +106,7 @@ AM_CONDITIONAL(MAKEINFO_HTML, test "x$enable_html" = xmakeinfo)
 AM_CONDITIONAL(TEXI2HTML_HTML, test "x$enable_html" = xtexi2html)
 
 
-ALL_LINGUAS="ca cs da de el eo es et fi fr gl he hr hu id it ja ko nl pt_BR ru sk sl sv tr zh_CN"
+ALL_LINGUAS="ca cs da de el eo es et fi fr gl he hr hu id it ja ko nl pt_BR ro ru sk sl sv tr zh_CN"
 AM_GNU_GETTEXT(, need-ngettext)
 
 AC_CONFIG_FILES([bootstrap.sh], chmod +x bootstrap.sh)
