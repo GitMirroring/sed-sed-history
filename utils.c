@@ -1,5 +1,5 @@
 /*  Functions from hack's utils library.
-    Copyright (C) 1989-1991 Free Software Foundation, Inc.
+    Copyright (C) 1989, 1990, 1991 Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -27,7 +27,6 @@
 #include <stdio.h>
 #if defined(USG) || defined(STDC_HEADERS)
 #include <string.h>
-#define bcopy(src, dst, len) memcpy((dst), (src), (len))
 #else
 #include <strings.h>
 #endif
@@ -53,10 +52,12 @@ panic(char *str, ...)
 
 	fprintf(stderr,"%s: ",myname);
 	va_start(iggy,str);
-#ifdef NO_VFPRINTF
-	_doprnt(str,&iggy,stderr);
-#else
+#ifdef HAVE_VPRINTF
 	vfprintf(stderr,str,iggy);
+#else
+#ifdef HAVE_DOPRNT
+	_doprnt(str,&iggy,stderr);
+#endif
 #endif
 	va_end(iggy);
 	putc('\n',stderr);
@@ -75,10 +76,12 @@ va_dcl
 
 	fprintf(stderr,"%s: ",myname);
 	va_start(iggy);
-#ifdef NO_VFPRINTF
-	_doprnt(str,&iggy,stderr);
-#else
+#ifdef HAVE_VPRINTF
 	vfprintf(stderr,str,iggy);
+#else
+#ifdef HAVE_DOPRNT
+	_doprnt(str,&iggy,stderr);
+#endif
 #endif
 	va_end(iggy);
 	putc('\n',stderr);
@@ -207,67 +210,6 @@ char *str;
 	return ret;
 }
 
-#if !defined(USG) && !defined(STDC_HEADERS)
-/*
- * memchr - search for a byte
- *
- */
-
-VOID *
-memchr(s, ucharwanted, size)
-VOID *s;
-int ucharwanted;
-int size;
-{
-	register char *scan;
-	register n;
-	register uc;
-
-	scan = (char *)s;
-	uc = (ucharwanted&0xFF);
-	for (n = size; n > 0; n--)
-		if (((*scan)&0xFF) == uc)
-			return((VOID *)scan);
-		else
-			scan++;
-
-	return 0;
-}
-#endif
-
-#if !defined(STDC_HEADERS)
-/*
- * memmove - copy bytes, being careful about overlap.
- */
-
-VOID *
-memmove(dst, src, size)
-VOID *dst;
-VOID *src;
-int size;
-{
-	register char *d;
-	register char *s;
-	register int n;
-
-	if (size <= 0)
-		return(dst);
-
-	s = (char *)src;
-	d = (char *)dst;
-	if (s <= d && s + (size-1) >= d) {
-		/* Overlap, must copy right-to-left. */
-		s += size-1;
-		d += size-1;
-		for (n = size; n > 0; n--)
-			*d-- = *s--;
-	} else
-		for (n = size; n > 0; n--)
-			*d++ = *s++;
-
-	return(dst);
-}
-#endif
 
 /* Implement a variable sized buffer of 'stuff'.  We don't know what it is,
    nor do we care, as long as it doesn't mind being aligned by malloc. */
@@ -323,13 +265,19 @@ char *p;
 int n;
 {
 	struct buffer *b;
+	int x;
+	char * cp;
 
 	b=(struct buffer *)bb;
 	if(b->length+n>b->allocated) {
 		b->allocated*=2;
 		b->b=(char *)ck_realloc(b->b,b->allocated);
 	}
-	bcopy(p,b->b+b->length,n);
+	
+	x = n;
+	cp = b->b + b->length;
+	while (x--)
+	  *cp++ = *p++;
 	b->length+=n;
 }
 

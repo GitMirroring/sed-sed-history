@@ -1,5 +1,5 @@
 # Makefile for GNU SED, a batch editor.
-# Copyright (C) 1987-1991 Free Software Foundation, Inc.
+# Copyright (C) 1987, 1991 Free Software Foundation, Inc.
 # 
 # This file is part of GNU SED.
 # 
@@ -22,37 +22,46 @@ SHELL = /bin/sh
 #### Start of system configuration section. ####
 
 srcdir = @srcdir@
-@VPATH@
+VPATH = @srcdir@
 
 CC = @CC@
 INSTALL = @INSTALL@
+INSTALL_PROGRAM = @INSTALL_PROGRAM@
 
 # Things you might add to DEFS:
 # -DSTDC_HEADERS	If you have ANSI C headers and libraries.
 # -DUSG			If you have System V/ANSI C string
 #			and memory functions and headers.
-# -DCHAR_UNSIGNED	If type `char' is unsigned.
+# -D__CHAR_UNSIGNED__	If type `char' is unsigned.
+#			gcc defines this automatically.
 # -DNO_VFPRINTF		If you lack vprintf function (but have _doprnt).
 
 DEFS = @DEFS@
 LIBS = @LIBS@
 
-CFLAGS = -g -I$(srcdir) $(DEFS)
+CFLAGS = -g -DREGEX_MALLOC=1
 LDFLAGS = -g
 
 prefix = /usr/local
+exec_prefix = $(prefix)
+
+# Prefix for each installed program, normally empty or `g'.
+binprefix = 
 
 # Where to install the executable.
-bindir = $(prefix)/gnubin
+bindir = $(exec_prefix)/bin
 
 #### End of system configuration section. ####
 
 OBJS = sed.o utils.o regex.o getopt.o getopt1.o
 SRCS = sed.c utils.c regex.c getopt.c getopt1.c
-DISTFILES = COPYING ChangeLog README Makefile.in configure \
-regex.h getopt.h $(SRCS)
+DISTFILES = COPYING COPYING.LIB ChangeLog README INSTALL Makefile.in \
+configure configure.in regex.h getopt.h $(SRCS)
 
 all:	sed
+
+.c.o:
+	$(CC) -c $(CFLAGS) $(CPPFLAGS) $(DEFS) -I$(srcdir) $<
 
 sed:	$(OBJS)
 	$(CC) -o $@ $(LDFLAGS) $(OBJS) $(LIBS)
@@ -61,18 +70,21 @@ sed.o regex.o: regex.h
 sed.o getopt1.o: getopt.h
 
 install:	all
-	$(INSTALL) sed $(bindir)
+	$(INSTALL_PROGRAM) sed $(bindir)/$(binprefix)sed
 
 TAGS:	$(SRCS)
 	etags $(SRCS)
 
 clean:
-	rm -f sed $(OBJS) core
+	rm -f sed *.o core
+
+mostlyclean: clean
 
 distclean: clean
-	rm -f TAGS Makefile config.status
+	rm -f Makefile config.status
 
 realclean: distclean
+	rm -f TAGS
 
 dist:	$(DISTFILES)
 	echo sed-`sed -e '/version_string/!d' -e 's/[^0-9.]*\([0-9.]*\).*/\1/' -e q sed.c` > .fname
@@ -80,4 +92,15 @@ dist:	$(DISTFILES)
 	mkdir `cat .fname`
 	ln $(DISTFILES) `cat .fname`
 	tar chZf `cat .fname`.tar.Z `cat .fname`
+	rm -rf `cat .fname` .fname
+
+dist.afs: $(DISTFILES)
+	echo sed-`sed -e '/version_string/!d' -e 's/[^0-9.]*\([0-9.]*\).*/\1/' -e q sed.c` > .fname
+	rm -rf `cat .fname`
+	mkdir `cat .fname`
+	cd `cat .fname`; \
+	for file in $(DISTFILES); do ln -s ../"$$file" .; done; \
+	cd ..
+	tar chf `cat .fname`.tar `cat .fname`
+	gzip `cat .fname`.tar
 	rm -rf `cat .fname` .fname
