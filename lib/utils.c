@@ -20,6 +20,14 @@
 
 #include <stdio.h>
 
+#if ENABLE_NLS
+# include <libintl.h>
+#else
+# define gettext(msgid) (msgid)
+# define ngettext(sing,plur,n) ((n)==1 ? (sing) : (plur))
+#endif
+#define _(String) gettext(String)
+
 #include <errno.h>
 #ifndef errno
   extern int errno;
@@ -35,7 +43,6 @@
 # include <stdlib.h>
 #endif /* HAVE_STDLIB_H */
 
-#include "basicdefs.h"
 #include "utils.h"
 
 const char *myname;
@@ -115,7 +122,7 @@ FILE *
 ck_fopen(name, mode, fail)
   const char *name;
   const char *mode;
-  flagT fail;
+  bool fail;
 {
   FILE *fp;
   struct id *p;
@@ -391,19 +398,21 @@ resize_buffer(b, newlen)
   b->b = try;
 }
 
-void
+char *
 add_buffer(b, p, n)
   struct buffer *b;
   const char *p;
   size_t n;
 {
+  char *result;
   if (b->allocated - b->length < n)
     resize_buffer(b, b->length+n);
-  memcpy(b->b + b->length, p, n);
+  result = memcpy(b->b + b->length, p, n);
   b->length += n;
+  return result;
 }
 
-void
+char *
 add1_buffer(b, c)
   struct buffer *b;
   int c;
@@ -416,10 +425,15 @@ add1_buffer(b, c)
    */
   if (c != EOF)
     {
+      char *result;
       if (b->allocated - b->length < 1)
 	resize_buffer(b, b->length+1);
-      b->b[b->length++] = c;
+      result = b->b + b->length++;
+      *result = c;
+      return result;
     }
+
+  return NULL;
 }
 
 void

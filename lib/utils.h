@@ -17,10 +17,13 @@
     Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA. */
 
 #include <stdio.h>
+#include <stdbool.h>
+
+#include "basicdefs.h"
 
 void panic P_((const char *str, ...));
 
-FILE *ck_fopen P_((const char *name, const char *mode, flagT fail));
+FILE *ck_fopen P_((const char *name, const char *mode, bool fail));
 void ck_fwrite P_((const VOID *ptr, size_t size, size_t nmemb, FILE *stream));
 size_t ck_fread P_((VOID *ptr, size_t size, size_t nmemb, FILE *stream));
 void ck_fflush P_((FILE *stream));
@@ -38,8 +41,8 @@ void ck_free P_((VOID *ptr));
 struct buffer *init_buffer P_((void));
 char *get_buffer P_((struct buffer *b));
 size_t size_buffer P_((struct buffer *b));
-void add_buffer P_((struct buffer *b, const char *p, size_t n));
-void add1_buffer P_((struct buffer *b, int ch));
+char *add_buffer P_((struct buffer *b, const char *p, size_t n));
+char *add1_buffer P_((struct buffer *b, int ch));
 void free_buffer P_((struct buffer *b));
 
 extern const char *myname;

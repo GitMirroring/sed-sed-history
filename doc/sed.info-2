@@ -1,10 +1,52 @@
-This is sed.info, produced by makeinfo version 4.2 from sed.texi.
+This is sed.info, produced by makeinfo version 4.5 from sed.texi.
 
 INFO-DIR-SECTION Text creation and manipulation
 START-INFO-DIR-ENTRY
 * sed: (sed).                   Stream EDitor.
 
 END-INFO-DIR-ENTRY
+
+This file documents version 4.0a of GNU `sed', a stream editor.
+
+   Copyright (C) 1998, 1999, 2001, 2002 Free Software Foundation, Inc.
+
+   This document is released under the terms of the GNU Free
+Documentation License as published by the Free Software Foundation;
+either version 1.1, or (at your option) any later version.
+
+   You should have received a copy of the GNU Free Documentation
+License along with GNU `sed'; see the file `COPYING.DOC'.  If not,
+write to the Free Software Foundation, 59 Temple Place - Suite 330,
+Boston, MA 02111-1307, USA.
+
+   There are no Cover Texts and no Invariant Sections; this text, along
+with its equivalent in the printed manual, constitutes the Title Page.
+
+File: sed.info,  Node: tac,  Next: cat -n,  Prev: Reverse chars of lines,  Up: Examples
+
+Reverse Lines of Files
+======================
+
+   This one begins a series of totally useless (yet interesting)
+scripts emulating various Unix commands.  This, in particular, is a
+`tac' workalike.
+
+   Note that on implementations other than GNU `sed' this script might
+easily overflow internal buffers.
+
+     #!/usr/bin/sed -nf
+     
+     # reverse all lines of input, i.e. first line became last, ...
+     
+     # from the second line, the buffer (which contains all previous lines)
+     # is *appended* to current line, so, the order will be reversed
+     1! G
+     
+     # on the last line we're done -- print everything
+     $ p
+     
+     # store everything on the buffer again
+     h
 
 
 File: sed.info,  Node: cat -n,  Next: cat -b,  Prev: tac,  Up: Examples
@@ -572,14 +614,6 @@ for the bug, but that is not a very practical prospect.
 
    Here are a few commonly reported bugs that are not bugs.
 
-`sed -n' and `s/REGEX/`replace'/p'
-     Some versions of `sed' ignore the `p' (print) option of an `s'
-     command unless the `-n' command-line option has been specified.
-     Other versions always honor the `p' option.  Both approaches are
-     allowed by POSIX and GNU `sed' is the better when you write
-     complex scripts and also more intuitive, but portable scripts
-     should be written to work correctly with either behavior.
-
 `N' command on the last line
      Most versions of `sed' exit without printing anything when the `N'
      command is issued on the last line of a file.  GNU `sed' prints
@@ -642,6 +676,15 @@ Regex syntax clashes
      reason, `sed' does not let you use `-i' on a writeable file in a
      read-only directory (but unbelievably nobody reports that as a
      bug...).
+
+`0a' does not work (gives an error)
+     There is no line 0.  0 is a special address that is only used to
+     treat addresses like `0,/RE/' as active when the script starts: if
+     you write `1,/abc/d' and the first line includes the word `abc',
+     then that match would be ignored because address ranges must span
+     at least two lines (barring the end of the file); but what you
+     probably wanted is to delete every line up to the first one
+     including `abc', and this is obtained with `0,/abc/d'.
 
    ---------- Footnotes ----------
 
@@ -708,7 +751,7 @@ the exception of the `sed' commands and command-line options.
 * Branch to a label, if s/// failed:     Extended Commands.
 * Branch to a label, if s/// succeeded:  Programming Commands.
 * Branch to a label, unconditionally:    Programming Commands.
-* Buffer spaces, pattern and hold:       Data Spaces.
+* Buffer spaces, pattern and hold:       Execution Cycle.
 * Bugs, reporting:                       Reporting Bugs.
 * Case-insensitive matching:             The "s" Command.
 * Caveat -- #n on first line:            Common Commands.
@@ -779,10 +822,11 @@ the exception of the `sed' commands and command-line options.
 * Hold space, appending to pattern space: Other Commands.
 * Hold space, copy into pattern space:   Other Commands.
 * Hold space, copying pattern space into: Other Commands.
-* Hold space, definition:                Data Spaces.
+* Hold space, definition:                Execution Cycle.
 * Hold space, exchange with pattern space: Other Commands.
-* In-place editing <1>:                  Reporting Bugs.
-* In-place editing:                      Invoking sed.
+* In-place editing:                      Reporting Bugs.
+* In-place editing, activating:          Invoking sed.
+* In-place editing, Perl-style backup file names: Invoking sed.
 * Inserting text before a line:          Other Commands.
 * Labels, in scripts:                    Programming Commands.
 * Last line, selecting:                  Addresses.
@@ -799,19 +843,15 @@ the exception of the `sed' commands and command-line options.
 * Next input line, replace pattern space with: Common Commands.
 * Non-bugs, in-place editing:            Reporting Bugs.
 * Non-bugs, N command on the last line:  Reporting Bugs.
-* Non-bugs, p command and -n flag <1>:   Reporting Bugs.
-* Non-bugs, p command and -n flag:       Common Commands.
 * Non-bugs, regex syntax clashes:        Reporting Bugs.
 * Parenthesized substrings:              The "s" Command.
-* Pattern space, definition:             Data Spaces.
+* Pattern space, definition:             Execution Cycle.
 * Perl-style regular expressions, multiline: Addresses.
 * Portability, comments:                 Common Commands.
 * Portability, line length limitations:  Limitations.
 * Portability, N command on the last line: Reporting Bugs.
-* Portability, p command and -n flag <1>: Reporting Bugs.
-* Portability, p command and -n flag:    Common Commands.
-* POSIXLY_CORRECT behavior, empty regular expression: Addresses.
-* POSIXLY_CORRECT behavior, escapes:     Escapes.
+* POSIXLY_CORRECT behavior, escapes <1>: Escapes.
+* POSIXLY_CORRECT behavior, escapes:     The "s" Command.
 * POSIXLY_CORRECT behavior, two addresses <1>: Extended Commands.
 * POSIXLY_CORRECT behavior, two addresses: Other Commands.
 * Print first line from pattern space:   Other Commands.
@@ -840,7 +880,7 @@ the exception of the `sed' commands and command-line options.
 * Selecting non-matching lines:          Addresses.
 * Several lines, selecting:              Addresses.
 * Slash character, in regular expressions: Addresses.
-* Spaces, pattern and hold:              Data Spaces.
+* Spaces, pattern and hold:              Execution Cycle.
 * Special addressing forms:              Addresses.
 * Standard input, processing as input:   Invoking sed.
 * Stream editor:                         Introduction.
@@ -886,14 +926,12 @@ options.
 * --version:                             Invoking sed.
 * -e:                                    Invoking sed.
 * -f:                                    Invoking sed.
-* -h:                                    Invoking sed.
 * -i:                                    Invoking sed.
 * -l:                                    Invoking sed.
 * -n:                                    Invoking sed.
 * -n, forcing from within a script:      Common Commands.
 * -r:                                    Invoking sed.
 * -u:                                    Invoking sed.
-* -V:                                    Invoking sed.
 * : (label) command:                     Programming Commands.
 * = (print line number) command:         Other Commands.
 * a (append text lines) command:         Other Commands.

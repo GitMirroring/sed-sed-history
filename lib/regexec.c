@@ -1,5 +1,5 @@
 /* Extended regular expression matching and search library.
-   Copyright (C) 2002 Free Software Foundation, Inc.
+   Copyright (C) 2002, 2003 Free Software Foundation, Inc.
    This file is part of the GNU C Library.
    Contributed by Isamu Hasegawa <isamu@yamato.ibm.com>.
 
@@ -20,11 +20,11 @@
 
 static reg_errcode_t match_ctx_init (re_match_context_t *cache, int eflags,
 				     re_string_t *input, int n);
+static void match_ctx_clean (re_match_context_t *mctx);
 static void match_ctx_free (re_match_context_t *cache);
+static void match_ctx_free_subtops (re_match_context_t *mctx);
 static reg_errcode_t match_ctx_add_entry (re_match_context_t *cache, int node,
-					  int str_idx, int from, int to,
-					  re_sub_match_top_t *top,
-					  re_sub_match_last_t *last);
+					  int str_idx, int from, int to);
 static int search_cur_bkref_entry (re_match_context_t *mctx, int str_idx);
 static void match_ctx_clear_flag (re_match_context_t *mctx);
 static reg_errcode_t match_ctx_add_subtop (re_match_context_t *mctx, int node,
@@ -34,6 +34,11 @@ static re_sub_match_last_t * match_ctx_add_sublast (re_sub_match_top_t *subtop,
 static void sift_ctx_init (re_sift_context_t *sctx, re_dfastate_t **sifted_sts,
 			   re_dfastate_t **limited_sts, int last_node,
 			   int last_str_idx, int check_subexp);
+static reg_errcode_t re_search_internal (const regex_t *preg,
+					 const char *string, int length,
+					 int start, int range, int stop,
+					 size_t nmatch, regmatch_t pmatch[],
+					 int eflags);
 static int re_search_2_stub (struct re_pattern_buffer *bufp,
 			     const char *string1, int length1,
 			     const char *string2, int length2,
@@ -45,10 +50,10 @@ static int re_search_stub (struct re_pattern_buffer *bufp,
 			   int ret_len);
 static unsigned re_copy_regs (struct re_registers *regs, regmatch_t *pmatch,
 			      int nregs, int regs_allocated);
-static inline re_dfastate_t *acquire_init_state_context (reg_errcode_t *err,
-							 const regex_t *preg,
-							 const re_match_context_t *mctx,
-							 int idx);
+static re_dfastate_t *acquire_init_state_context (reg_errcode_t *err,
+						  const regex_t *preg,
+						  const re_match_context_t *mctx,
+						  int idx);
 static reg_errcode_t prune_impossible_nodes (const regex_t *preg,
 					     re_match_context_t *mctx);
 static int check_matching (const regex_t *preg, re_match_context_t *mctx,
@@ -133,37 +138,39 @@ static reg_errcode_t transit_state_mb (const regex_t *preg,
 				       re_match_context_t *mctx);
 #endif /* RE_ENABLE_I18N */
 static reg_errcode_t transit_state_bkref (const regex_t *preg,
-					  re_dfastate_t *pstate,
+					  re_node_set *nodes,
 					  re_match_context_t *mctx);
-static reg_errcode_t transit_state_bkref_loop (const regex_t *preg,
-					       re_node_set *nodes,
-					       re_match_context_t *mctx);
 static reg_errcode_t get_subexp (const regex_t *preg, re_match_context_t *mctx,
-				 int bkref_node,
-				 int bkref_str_idx, int subexp_idx);
+				 int bkref_node, int bkref_str_idx);
 static reg_errcode_t get_subexp_sub (const regex_t *preg,
 				     re_match_context_t *mctx,
 				     re_sub_match_top_t *sub_top,
 				     re_sub_match_last_t *sub_last,
-				     int bkref_node, int bkref_str,
-				     int subexp_idx);
+				     int bkref_node, int bkref_str);
 static int find_subexp_node (re_dfa_t *dfa, re_node_set *nodes,
 			     int subexp_idx, int fl_open);
 static reg_errcode_t check_arrival (const regex_t *preg,
 				    re_match_context_t *mctx,
-				    re_sub_match_top_t *sub_top,
-				    re_sub_match_last_t *sub_last,
-				    int bkref_node, int bkref_str);
-static reg_errcode_t expand_eclosures (re_dfa_t *dfa, re_node_set *cur_nodes,
-				       int ex_subexp, int fl_open);
-static reg_errcode_t expand_eclosures_sub (re_dfa_t *dfa, re_node_set *dst_nodes,
-					   int target, int ex_subexp, int fl_open);
+				    state_array_t *path, int top_node,
+				    int top_str, int last_node, int last_str,
+				    int fl_open);
+static reg_errcode_t check_arrival_add_next_nodes (const regex_t *preg,
+						   re_dfa_t *dfa,
+						   re_match_context_t *mctx,
+						   int str_idx,
+						   re_node_set *cur_nodes,
+						   re_node_set *next_nodes);
+static reg_errcode_t check_arrival_expand_ecl (re_dfa_t *dfa,
+					       re_node_set *cur_nodes,
+					       int ex_subexp, int fl_open);
+static reg_errcode_t check_arrival_expand_ecl_sub (re_dfa_t *dfa,
+						   re_node_set *dst_nodes,
+						   int target, int ex_subexp,
+						   int fl_open);
 static reg_errcode_t expand_bkref_cache (const regex_t *preg,
 					 re_match_context_t *mctx,
-					 re_sub_match_top_t *sub_top,
-					 re_sub_match_last_t *sub_last,
 					 re_node_set *cur_nodes, int cur_str,
-					 int last_str, int ex_subexp,
+					 int last_str, int subexp_num,
 					 int fl_open);
 static re_dfastate_t **build_trtable (const regex_t *dfa,
 				      const re_dfastate_t *state,
@@ -183,7 +190,6 @@ static int group_nodes_into_DFAstates (const regex_t *dfa,
 static int check_node_accept (const regex_t *preg, const re_token_t *node,
 			      const re_match_context_t *mctx, int idx);
 static reg_errcode_t extend_buffers (re_match_context_t *mctx);
-static inline int my_memcmp (char *s1, char *s2, unsigned int l);
 
 /* Entry point for POSIX code.  */
 
@@ -567,7 +573,7 @@ static re_node_set empty_set;
    Note: We assume front end functions already check ranges.
    (START + RANGE >= 0 && START + RANGE <= LENGTH)  */
 
-reg_errcode_t
+static reg_errcode_t
 re_search_internal (preg, string, length, start, range, stop, nmatch, pmatch,
 		    eflags)
     const regex_t *preg;
@@ -765,6 +771,7 @@ re_search_internal (preg, string, length, start, range, stop, nmatch, pmatch,
 		    break; /* We found a matching.  */
 		}
 	    }
+	  match_ctx_clean (&mctx);
 	}
       /* Update counter.  */
       match_first += incr;
@@ -899,7 +906,7 @@ prune_impossible_nodes (preg, mctx)
    We must select appropriate initial state depending on the context,
    since initial states may have constraints like "\<", "^", etc..  */
 
-static inline re_dfastate_t *
+static re_dfastate_t *
 acquire_init_state_context (err, preg, mctx, idx)
      reg_errcode_t *err;
      const regex_t *preg;
@@ -976,7 +983,7 @@ check_matching (preg, mctx, fl_search, fl_longest_match)
 
   if (cur_state->has_backref)
     {
-      err = transit_state_bkref (preg, cur_state, mctx);
+      err = transit_state_bkref (preg, &cur_state->nodes, mctx);
       if (BE (err != REG_NOERROR, 0))
 	return err;
     }
@@ -1164,9 +1171,9 @@ proceed_next_node (preg, nregs, regs, mctx, pidx, node, eps_via_nodes, fs)
 		return -1;
 	      else if (naccepted)
 		{
-		  char *buf = re_string_get_buffer (mctx->input);
-		  if (my_memcmp (buf + regs[subexp_idx].rm_so, buf + *pidx,
-			         naccepted) != 0)
+		  char *buf = (char *) re_string_get_buffer (mctx->input);
+		  if (memcmp (buf + regs[subexp_idx].rm_so, buf + *pidx,
+			      naccepted) != 0)
 		    return -1;
 		}
 	    }
@@ -1380,7 +1387,7 @@ update_regs (dfa, pmatch, cur_node, cur_idx, nmatch)
 	   away the node `a'.
 	ii. If 'b' is in the STATE_LOG[STR_IDX+strlen('s')] but 'b' is
 	    throwed away, we throw away the node `a'.
-     3. When 0 <= STR_IDX < n and 'a' epsilon transit to 'b':
+     3. When 0 <= STR_IDX < MATCH_LAST and 'a' epsilon transit to 'b':
 	i. If 'b' isn't in the STATE_LOG[STR_IDX], we throw away the
 	   node `a'.
 	ii. If 'b' is in the STATE_LOG[STR_IDX] but 'b' is throwed away,
@@ -1500,7 +1507,7 @@ sift_states_backward (preg, mctx, sctx)
 
 /* Helper functions.  */
 
-static inline reg_errcode_t
+static reg_errcode_t
 clean_state_log_if_need (mctx, next_state_log_idx)
     re_match_context_t *mctx;
     int next_state_log_idx;
@@ -1717,60 +1724,98 @@ check_dst_limits (dfa, limits, mctx, dst_node, dst_idx, src_node, src_idx)
 }
 
 static int
-check_dst_limits_calc_pos (dfa, mctx, limit, eclosures, subexp_idx, node,
+check_dst_limits_calc_pos (dfa, mctx, limit, eclosures, subexp_idx, from_node,
 			   str_idx)
      re_dfa_t *dfa;
      re_match_context_t *mctx;
      re_node_set *eclosures;
-     int limit, subexp_idx, node, str_idx;
+     int limit, subexp_idx, from_node, str_idx;
 {
   struct re_backref_cache_entry *lim = mctx->bkref_ents + limit;
-  int pos = (str_idx < lim->subexp_from ? -1
-	     : (lim->subexp_to < str_idx ? 1 : 0));
-  if (pos == 0
-      && (str_idx == lim->subexp_from || str_idx == lim->subexp_to))
-    {
       int node_idx;
+
+  /* If we are outside the range of the subexpression, return -1 or 1.  */
+  if (str_idx < lim->subexp_from)
+    return -1;
+
+  if (lim->subexp_to < str_idx)
+    return 1;
+
+  /* If we are within the subexpression, return 0.  */
+  if (str_idx != lim->subexp_from && str_idx != lim->subexp_to)
+    return 0;
+
+  /* Else, we are on the boundary: examine the nodes on the epsilon
+     closure.  */
       for (node_idx = 0; node_idx < eclosures->nelem; ++node_idx)
 	{
 	  int node = eclosures->elems[node_idx];
-	  re_token_type_t type= dfa->nodes[node].type;
-	  if (type == OP_BACK_REF)
+      switch (dfa->nodes[node].type)
+	{
+	case OP_BACK_REF:
 	    {
 	      int bi = search_cur_bkref_entry (mctx, str_idx);
 	      for (; bi < mctx->nbkref_ents; ++bi)
 		{
 		  struct re_backref_cache_entry *ent = mctx->bkref_ents + bi;
+		int dst, cpos;
+		
+		/* If this backreference goes beyond the point we're
+		   examining, don't go any further.  */
 		  if (ent->str_idx > str_idx)
 		    break;
-		  if (ent->node == node && ent->subexp_from == ent->subexp_to)
-		    {
-		      int cpos, dst;
+
+		if (ent->node != node || ent->subexp_from != ent->subexp_to)
+		  continue;
+
+		/* Recurse trying to reach the OP_OPEN_SUBEXP and
+		   OP_CLOSE_SUBEXP cases below.  But, if the
+		   destination node is the same node as the source
+		   node, don't recurse because it would cause an
+		   infinite loop: a regex that exhibits this behavior
+		   is ()\1*\1*  */
 		      dst = dfa->edests[node].elems[0];
+		if (dst == from_node)
+		  {
+		    if (str_idx == lim->subexp_from)
+		      return -1;
+		    else /* if (str_idx == lim->subexp_to) */
+		      return 0;
+		  }
+
 		      cpos = check_dst_limits_calc_pos (dfa, mctx, limit,
 							dfa->eclosures + dst,
 							subexp_idx, dst,
 							str_idx);
-		      if ((str_idx == lim->subexp_from && cpos == -1)
-			  || (str_idx == lim->subexp_to && cpos == 0))
-			return cpos;
-		    }
-		}
+
+		if (cpos == -1 && str_idx == lim->subexp_from)
+		  return -1;
+
+		if (cpos == 0 /* && str_idx == lim->lim->subexp_to */)
+		  return 0;
 	    }
-	  if (type == OP_OPEN_SUBEXP && subexp_idx == dfa->nodes[node].opr.idx
-	      && str_idx == lim->subexp_from)
-	    {
-	      pos = -1;
 	      break;
 	    }
-	  if (type == OP_CLOSE_SUBEXP && subexp_idx == dfa->nodes[node].opr.idx
-	      && str_idx == lim->subexp_to)
+	  
+	case OP_OPEN_SUBEXP:
+	  if (str_idx == lim->subexp_from && subexp_idx == dfa->nodes[node].opr.idx)
+	    return -1;
+	  break;
+	  
+	case OP_CLOSE_SUBEXP:
+	  if (str_idx == lim->subexp_to && subexp_idx == dfa->nodes[node].opr.idx)
+	    return 0;
+	  break;
+
+	default:
 	    break;
 	}
-      if (node_idx == eclosures->nelem && str_idx == lim->subexp_to)
-	pos = 1;
     }
-  return pos;
+
+  if (str_idx == lim->subexp_to)
+    return 1;
+  else
+    return 0;
 }
 
 /* Check the limitations of sub expressions LIMITS, and remove the nodes
@@ -2152,7 +2197,7 @@ transit_state (err, preg, mctx, state, fl_search)
   /* If the next state has back references.  */
   if (next_state != NULL && next_state->has_backref)
     {
-      *err = transit_state_bkref (preg, next_state, mctx);
+      *err = transit_state_bkref (preg, &next_state->nodes, mctx);
       if (BE (*err != REG_NOERROR, 0))
 	return NULL;
       next_state = mctx->state_log[cur_idx];
@@ -2161,6 +2206,11 @@ transit_state (err, preg, mctx, state, fl_search)
 }
 
 /* Helper functions for transit_state.  */
+
+/* From the node set CUR_NODES, pick up the nodes whose types are
+   OP_OPEN_SUBEXP and which have corresponding back references in the regular
+   expression. And register them to use them later for evaluating the
+   correspoding back references.  */
 
 static reg_errcode_t
 check_subexp_matching_top (dfa, mctx, cur_nodes, str_idx)
@@ -2172,10 +2222,17 @@ check_subexp_matching_top (dfa, mctx, cur_nodes, str_idx)
   int node_idx;
   reg_errcode_t err;
 
+  /* TODO: This isn't efficient.
+	   Because there might be more than one nodes whose types are
+	   OP_OPEN_SUBEXP and whose index is SUBEXP_IDX, we must check all
+	   nodes.
+	   E.g. RE: (a){2}  */
   for (node_idx = 0; node_idx < cur_nodes->nelem; ++node_idx)
     {
       int node = cur_nodes->elems[node_idx];
-      if (dfa->nodes[node].type == OP_OPEN_SUBEXP)
+      if (dfa->nodes[node].type == OP_OPEN_SUBEXP
+	  && dfa->nodes[node].opr.idx < (8 * sizeof (dfa->used_bkref_map))
+	  && dfa->used_bkref_map & (1 << dfa->nodes[node].opr.idx))
 	{
 	  err = match_ctx_add_subtop (mctx, node, str_idx);
 	  if (BE (err != REG_NOERROR, 0))
@@ -2327,18 +2384,7 @@ transit_state_mb (preg, pstate, mctx)
 #endif /* RE_ENABLE_I18N */
 
 static reg_errcode_t
-transit_state_bkref (preg, pstate, mctx)
-    const regex_t *preg;
-    re_dfastate_t *pstate;
-    re_match_context_t *mctx;
-{
-  reg_errcode_t err;
-  err = transit_state_bkref_loop (preg, &pstate->nodes, mctx);
-  return err;
-}
-
-static reg_errcode_t
-transit_state_bkref_loop (preg, nodes, mctx)
+transit_state_bkref (preg, nodes, mctx)
     const regex_t *preg;
     re_node_set *nodes;
     re_match_context_t *mctx;
@@ -2346,23 +2392,18 @@ transit_state_bkref_loop (preg, nodes, mctx)
   reg_errcode_t err;
   re_dfa_t *dfa = (re_dfa_t *) preg->buffer;
   int i;
-  regmatch_t *cur_regs = re_malloc (regmatch_t, preg->re_nsub + 1);
   int cur_str_idx = re_string_cur_idx (mctx->input);
-  if (BE (cur_regs == NULL, 0))
-    return REG_ESPACE;
 
   for (i = 0; i < nodes->nelem; ++i)
     {
-      int dest_str_idx, subexp_idx, prev_nelem, bkc_idx;
+      int dest_str_idx, prev_nelem, bkc_idx;
       int node_idx = nodes->elems[i];
       unsigned int context;
       re_token_t *node = dfa->nodes + node_idx;
       re_node_set *new_dest_nodes;
 
       /* Check whether `node' is a backreference or not.  */
-      if (node->type == OP_BACK_REF)
-	subexp_idx = node->opr.idx;
-      else
+      if (node->type != OP_BACK_REF)
 	continue;
 
       if (node->constraint)
@@ -2375,7 +2416,8 @@ transit_state_bkref_loop (preg, nodes, mctx)
 
       /* `node' is a backreference.
 	 Check the substring which the substring matched.  */
-      err = get_subexp (preg, mctx, node_idx, cur_str_idx, subexp_idx - 1);
+      bkc_idx = mctx->nbkref_ents;
+      err = get_subexp (preg, mctx, node_idx, cur_str_idx);
       if (BE (err != REG_NOERROR, 0))
 	goto free_return;
 
@@ -2384,7 +2426,6 @@ transit_state_bkref_loop (preg, nodes, mctx)
 #ifdef DEBUG
       assert (dfa->nexts[node_idx] != -1);
 #endif
-      bkc_idx = search_cur_bkref_entry (mctx, cur_str_idx);
       for (; bkc_idx < mctx->nbkref_ents; ++bkc_idx)
 	{
 	  int subexp_len;
@@ -2441,7 +2482,7 @@ transit_state_bkref_loop (preg, nodes, mctx)
 					       cur_str_idx);
 	      if (BE (err != REG_NOERROR, 0))
 		goto free_return;
-	      err = transit_state_bkref_loop (preg, new_dest_nodes, mctx);
+	      err = transit_state_bkref (preg, new_dest_nodes, mctx);
 	      if (BE (err != REG_NOERROR, 0))
 		goto free_return;
 	    }
@@ -2449,20 +2490,37 @@ transit_state_bkref_loop (preg, nodes, mctx)
     }
   err = REG_NOERROR;
  free_return:
-  re_free (cur_regs);
   return err;
 }
 
+/* Enumerate all the candidates which the backreference BKREF_NODE can match
+   at BKREF_STR_IDX, and register them by match_ctx_add_entry().
+   Note that we might collect inappropriate candidates here.
+   However, the cost of checking them strictly here is too high, then we
+   delay these checking for prune_impossible_nodes().  */
+
 static reg_errcode_t
-get_subexp (preg, mctx, bkref_node, bkref_str_idx, subexp_idx)
+get_subexp (preg, mctx, bkref_node, bkref_str_idx)
      const regex_t *preg;
      re_match_context_t *mctx;
-     int bkref_node, bkref_str_idx, subexp_idx;
+     int bkref_node, bkref_str_idx;
 {
-  int sub_top_idx;
+  int subexp_num, sub_top_idx;
   re_dfa_t *dfa = (re_dfa_t *) preg->buffer;
-  char *buf = re_string_get_buffer (mctx->input);
-  /* For each sub expression...  */
+  char *buf = (char *) re_string_get_buffer (mctx->input);
+  /* Return if we have already checked BKREF_NODE at BKREF_STR_IDX.  */
+  int cache_idx = search_cur_bkref_entry (mctx, bkref_str_idx);
+  for (; cache_idx < mctx->nbkref_ents; ++cache_idx)
+    {
+      struct re_backref_cache_entry *entry = mctx->bkref_ents + cache_idx;
+      if (entry->str_idx > bkref_str_idx)
+	break;
+      if (entry->node == bkref_node)
+	return REG_NOERROR; /* We already checked it.  */
+    }
+  subexp_num = dfa->nodes[bkref_node].opr.idx - 1;
+
+  /* For each sub expression  */
   for (sub_top_idx = 0; sub_top_idx < mctx->nsub_tops; ++sub_top_idx)
     {
       reg_errcode_t err;
@@ -2471,7 +2529,7 @@ get_subexp (preg, mctx, bkref_node, bkref_str_idx, subexp_idx)
       int sub_last_idx, sl_str;
       char *bkref_str;
 
-      if (dfa->nodes[sub_top->node].opr.idx != subexp_idx)
+      if (dfa->nodes[sub_top->node].opr.idx != subexp_num)
 	continue; /* It isn't related.  */
 
       sl_str = sub_top->str_idx;
@@ -2486,12 +2544,12 @@ get_subexp (preg, mctx, bkref_node, bkref_str_idx, subexp_idx)
 	  /* The matched string by the sub expression match with the substring
 	     at the back reference?  */
 	  if (sl_str_diff > 0
-	      && my_memcmp (bkref_str, buf + sl_str, sl_str_diff) != 0)
+	      && memcmp (bkref_str, buf + sl_str, sl_str_diff) != 0)
 	    break; /* We don't need to search this sub expression any more.  */
 	  bkref_str += sl_str_diff;
 	  sl_str += sl_str_diff;
 	  err = get_subexp_sub (preg, mctx, sub_top, sub_last, bkref_node,
-				bkref_str_idx, subexp_idx);
+				bkref_str_idx);
 	  if (err == REG_NOMATCH)
 	    continue;
 	  if (BE (err != REG_NOERROR, 0))
@@ -2505,33 +2563,31 @@ get_subexp (preg, mctx, bkref_node, bkref_str_idx, subexp_idx)
       for (; sl_str <= bkref_str_idx; ++sl_str)
 	{
 	  int cls_node, sl_str_off;
-	  re_sub_match_last_t cur_last;
 	  re_node_set *nodes;
 	  sl_str_off = sl_str - sub_top->str_idx;
 	  /* The matched string by the sub expression match with the substring
 	     at the back reference?  */
 	  if (sl_str_off > 0
-	      && my_memcmp (bkref_str++, buf + sl_str - 1, 1) != 0)
+	      && memcmp (bkref_str++, buf + sl_str - 1, 1) != 0)
 	    break; /* We don't need to search this sub expression any more.  */
 	  if (mctx->state_log[sl_str] == NULL)
 	    continue;
 	  /* Does this state have a ')' of the sub expression?  */
 	  nodes = &mctx->state_log[sl_str]->nodes;
-	  cls_node = find_subexp_node (dfa, nodes, subexp_idx, 0);
+	  cls_node = find_subexp_node (dfa, nodes, subexp_num, 0);
 	  if (cls_node == -1)
 	    continue; /* No.  */
 	  if (sub_top->path == NULL)
 	    {
-	      sub_top->path = calloc (sizeof (state_array_t), 1);
+	      sub_top->path = calloc (sizeof (state_array_t),
+				      sl_str - sub_top->str_idx + 1);
 	      if (sub_top->path == NULL)
 		return REG_ESPACE;
 	    }
 	  /* Can the OP_OPEN_SUBEXP node arrive the OP_CLOSE_SUBEXP node
 	     in the current context?  */
-	  memset (&cur_last, '\0', sizeof (re_sub_match_last_t));
-	  cur_last.node = cls_node;
-	  cur_last.str_idx = sl_str;
-	  err = check_arrival (preg, mctx, sub_top, &cur_last, -1, -1);
+	  err = check_arrival (preg, mctx, sub_top->path, sub_top->node,
+			       sub_top->str_idx, cls_node, sl_str, 0);
 	  if (err == REG_NOMATCH)
 	      continue;
 	  if (BE (err != REG_NOERROR, 0))
@@ -2540,7 +2596,7 @@ get_subexp (preg, mctx, bkref_node, bkref_str_idx, subexp_idx)
 	  if (BE (sub_last == NULL, 0))
 	    return REG_ESPACE;
 	  err = get_subexp_sub (preg, mctx, sub_top, sub_last, bkref_node,
-				bkref_str_idx, subexp_idx);
+				bkref_str_idx);
 	  if (err == REG_NOMATCH)
 	    continue;
 	}
@@ -2548,23 +2604,29 @@ get_subexp (preg, mctx, bkref_node, bkref_str_idx, subexp_idx)
   return REG_NOERROR;
 }
 
+/* Helper functions for get_subexp().  */
+
+/* Check SUB_LAST can arrive to the back reference BKREF_NODE at BKREF_STR.
+   If it can arrive, register the sub expression expressed with SUB_TOP
+   and SUB_LAST.  */
+
 static reg_errcode_t
-get_subexp_sub (preg, mctx, sub_top, sub_last, bkref_node, bkref_str,
-		subexp_idx)
+get_subexp_sub (preg, mctx, sub_top, sub_last, bkref_node, bkref_str)
      const regex_t *preg;
      re_match_context_t *mctx;
      re_sub_match_top_t *sub_top;
      re_sub_match_last_t *sub_last;
-     int bkref_node, bkref_str, subexp_idx;
+     int bkref_node, bkref_str;
 {
   reg_errcode_t err;
   int to_idx;
   /* Can the subexpression arrive the back reference?  */
-  err = check_arrival (preg, mctx, sub_top, sub_last, bkref_node, bkref_str);
+  err = check_arrival (preg, mctx, &sub_last->path, sub_last->node,
+		       sub_last->str_idx, bkref_node, bkref_str, 1);
   if (err != REG_NOERROR)
     return err;
   err = match_ctx_add_entry (mctx, bkref_node, bkref_str, sub_top->str_idx,
-			     sub_last->str_idx, sub_top, sub_last);
+			     sub_last->str_idx);
   if (BE (err != REG_NOERROR, 0))
     return err;
   to_idx = bkref_str + sub_last->str_idx - sub_top->str_idx;
@@ -2572,8 +2634,13 @@ get_subexp_sub (preg, mctx, sub_top, sub_last, bkref_node, bkref_str,
   return REG_NOERROR;
 }
 
-/* Find the first node which is '(' or ')', and whose index is SUBEXP_IDX.
-   Search '(' if FL_OPEN, or search ')' otherwise.  */
+/* Find the first node which is '(' or ')' and whose index is SUBEXP_IDX.
+   Search '(' if FL_OPEN, or search ')' otherwise.
+   TODO: This function isn't efficient...
+	 Because there might be more than one nodes whose types are
+	 OP_OPEN_SUBEXP and whose index is SUBEXP_IDX, we must check all
+	 nodes.
+	 E.g. RE: (a){2}  */
 
 static int
 find_subexp_node (dfa, nodes, subexp_idx, fl_open)
@@ -2594,42 +2661,39 @@ find_subexp_node (dfa, nodes, subexp_idx, fl_open)
   return -1;
 }
 
+/* Check whether the node TOP_NODE at TOP_STR can arrive to the node
+   LAST_NODE at LAST_STR.  We record the path onto PATH since it will be
+   heavily reused.
+   Return REG_NOERROR if it can arrive, or REG_NOMATCH otherwise.  */
+
 static reg_errcode_t
-check_arrival (preg, mctx, sub_top, sub_last, bkref_node, bkref_str)
+check_arrival (preg, mctx, path, top_node, top_str, last_node, last_str,
+	       fl_open)
      const regex_t *preg;
      re_match_context_t *mctx;
-     re_sub_match_top_t *sub_top;
-     re_sub_match_last_t *sub_last;
-     int bkref_node, bkref_str;
+     state_array_t *path;
+     int top_node, top_str, last_node, last_str, fl_open;
 {
   re_dfa_t *dfa = (re_dfa_t *) preg->buffer;
   reg_errcode_t err;
-  int backup_cur_idx, str_idx, null_cnt;
+  int subexp_num, backup_cur_idx, str_idx, null_cnt;
   re_dfastate_t *cur_state = NULL;
-  re_node_set *cur_nodes;
+  re_node_set *cur_nodes, next_nodes;
   re_dfastate_t **backup_state_log;
+  unsigned int context;
 
-  state_array_t *path;
-  int top_node, top_str, ex_subexp, last_node, last_str, fl_open;
-
-  path = bkref_node < 0 ? sub_top->path : &sub_last->path;
-  top_node = bkref_node < 0 ? sub_top->node : sub_last->node;
-  top_str = bkref_node < 0 ? sub_top->str_idx : sub_last->str_idx;
-  last_node = bkref_node < 0 ? sub_last->node : bkref_node;
-  last_str = bkref_node < 0 ? sub_last->str_idx : bkref_str;
-
-  ex_subexp = dfa->nodes[sub_top->node].opr.idx;
-  fl_open = (bkref_node >= 0);
-
+  subexp_num = dfa->nodes[top_node].opr.idx;
   /* Extend the buffer if we need.  */
   if (path->alloc < last_str + mctx->max_mb_elem_len + 1)
     {
+      re_dfastate_t **new_array;
       int old_alloc = path->alloc;
-      path->alloc = last_str + mctx->max_mb_elem_len + 1;
-      path->array = re_realloc (path->array, re_dfastate_t *, path->alloc);
-      if (path->array == NULL)
+      path->alloc += last_str + mctx->max_mb_elem_len + 1;
+      new_array = re_realloc (path->array, re_dfastate_t *, path->alloc);
+      if (new_array == NULL)
 	return REG_ESPACE;
-      memset (path->array + old_alloc, '\0',
+      path->array = new_array;
+      memset (new_array + old_alloc, '\0',
 	      sizeof (re_dfastate_t *) * (path->alloc - old_alloc));
     }
 
@@ -2642,151 +2706,106 @@ check_arrival (preg, mctx, sub_top, sub_last, bkref_node, bkref_str)
   mctx->input->cur_idx = str_idx;
 
   /* Setup initial node set.  */
+  context = re_string_context_at (mctx->input, str_idx - 1, mctx->eflags,
+				  preg->newline_anchor);
   if (str_idx == top_str)
     {
-      unsigned int context;
-      re_node_set init_nodes;
-      context = re_string_context_at (mctx->input, str_idx - 1, mctx->eflags,
-				      preg->newline_anchor);
-      err = re_node_set_init_1 (&init_nodes, top_node);
+      err = re_node_set_init_1 (&next_nodes, top_node);
       if (BE (err != REG_NOERROR, 0))
 	return err;
-      err = expand_eclosures (dfa, &init_nodes, ex_subexp, fl_open);
+      err = check_arrival_expand_ecl (dfa, &next_nodes, subexp_num, fl_open);
       if (BE (err != REG_NOERROR, 0))
-	return err;
-
-      if (init_nodes.nelem)
 	{
-	  err = expand_bkref_cache (preg, mctx, sub_top, sub_last, &init_nodes,
-				    str_idx, last_str, ex_subexp, fl_open);
-	  if (BE ( err != REG_NOERROR, 0))
-	    return err;
+	  re_node_set_free (&next_nodes);
+	  return err;
 	}
-      cur_state = re_acquire_state_context (&err, dfa, &init_nodes, context);
-      if (BE (cur_state == NULL && err != REG_NOERROR, 0))
-	return err;
-      mctx->state_log[str_idx] = cur_state;
-      re_node_set_free (&init_nodes);
     }
   else
     {
       cur_state = mctx->state_log[str_idx];
       if (cur_state && cur_state->has_backref)
 	{
-	  unsigned int context;
-	  re_node_set init_nodes;
-	  context = re_string_context_at (mctx->input, str_idx - 1,
-					  mctx->eflags, preg->newline_anchor);
-	  err = re_node_set_init_copy (&init_nodes, &cur_state->nodes);
+	  err = re_node_set_init_copy (&next_nodes, &cur_state->nodes);
 	  if (BE ( err != REG_NOERROR, 0))
-	    return err;
-	  err = expand_bkref_cache (preg, mctx, sub_top, sub_last, &init_nodes,
-				    str_idx, last_str, ex_subexp, fl_open);
-	  if (BE ( err != REG_NOERROR, 0))
-	    return err;
-	  cur_state = re_acquire_state_context (&err, dfa, &init_nodes,
-						context);
-	  if (BE (cur_state == NULL && err != REG_NOERROR, 0))
-	    return err;
-	  mctx->state_log[str_idx] = cur_state;
-	  re_node_set_free (&init_nodes);
-	}
-    }
-
-  for (null_cnt = 0; str_idx < last_str && null_cnt <= mctx->max_mb_elem_len;)
-    {
-      int cur_idx;
-      unsigned int context;
-      re_node_set next_nodes;
-      if (mctx->state_log[str_idx + 1])
-	{
-	  err = re_node_set_init_copy (&next_nodes,
-				       &mctx->state_log[str_idx + 1]->nodes);
-	  if (BE (cur_state == NULL && err != REG_NOERROR, 0))
 	    return err;
 	}
       else
 	re_node_set_init_empty (&next_nodes);
-
-      cur_nodes = cur_state? &cur_state->nodes : &empty_set;
-      for (cur_idx = 0; cur_idx < cur_nodes->nelem; ++cur_idx)
+    }
+  if (str_idx == top_str || (cur_state && cur_state->has_backref))
+    {
+      if (next_nodes.nelem)
 	{
-	  int naccepted = 0;
-	  int cur_node = cur_nodes->elems[cur_idx];
-	  re_token_type_t type = dfa->nodes[cur_node].type;
-	  if (IS_EPSILON_NODE(type))
-	    continue;
-#ifdef RE_ENABLE_I18N
-	  /* If the node may accept `multi byte'.  */
-	  if (ACCEPT_MB_NODE (type))
+	  err = expand_bkref_cache (preg, mctx, &next_nodes, str_idx, last_str,
+				    subexp_num, fl_open);
+	  if (BE ( err != REG_NOERROR, 0))
 	    {
-	      naccepted = check_node_accept_bytes (preg, cur_node, mctx->input,
-						   str_idx);
-	      if (naccepted > 1)
-		{
-		  re_node_set union_set;
-		  re_dfastate_t *dest_state;
-		  int next_node = dfa->nexts[cur_node];
-		  int next_idx = str_idx + naccepted;
-		  dest_state = mctx->state_log[next_idx];
-		  if (dest_state)
-		    {
-		      err = re_node_set_init_copy (&union_set,
-						   &dest_state->nodes);
-		      if (BE (err != REG_NOERROR, 0))
-			return err;
-		      err = re_node_set_insert (&union_set, next_node);
-		      if (BE (err < 0, 0))
-			return REG_ESPACE;
-		    }
-		  else
-		    {
-		      err = re_node_set_init_1 (&union_set, next_node);
-		      if (BE (err != REG_NOERROR, 0))
-			return err;
-		    }
-		  mctx->state_log[next_idx] = re_acquire_state (&err, dfa,
-								&union_set);
-		  re_node_set_free (&union_set);
-		  if (BE (mctx->state_log[next_idx] == NULL
-			  && err != REG_NOERROR, 0))
-		    return err;
-		}
-	    }
-#endif /* RE_ENABLE_I18N */
-	  if (naccepted
-	      || check_node_accept (preg, dfa->nodes + cur_node, mctx,
-				    str_idx))
-	    {
-	      err = re_node_set_insert (&next_nodes, dfa->nexts[cur_node]);
-	      if (BE (err < 0, 0))
-		return REG_ESPACE;
+	      re_node_set_free (&next_nodes);
+	      return err;
 	    }
 	}
+      cur_state = re_acquire_state_context (&err, dfa, &next_nodes, context);
+      if (BE (cur_state == NULL && err != REG_NOERROR, 0))
+	{
+	  re_node_set_free (&next_nodes);
+	  return err;
+	}
+      mctx->state_log[str_idx] = cur_state;
+    }
 
+  for (null_cnt = 0; str_idx < last_str && null_cnt <= mctx->max_mb_elem_len;)
+    {
+      re_node_set_empty (&next_nodes);
+      if (mctx->state_log[str_idx + 1])
+	{
+	  err = re_node_set_merge (&next_nodes,
+				   &mctx->state_log[str_idx + 1]->nodes);
+	  if (BE (err != REG_NOERROR, 0))
+	    {
+	      re_node_set_free (&next_nodes);
+	      return err;
+	    }
+	}
+      if (cur_state)
+	{
+	  err = check_arrival_add_next_nodes(preg, dfa, mctx, str_idx,
+					     &cur_state->nodes, &next_nodes);
+	  if (BE (err != REG_NOERROR, 0))
+	    {
+	      re_node_set_free (&next_nodes);
+	      return err;
+	    }
+	}
       ++str_idx;
       if (next_nodes.nelem)
 	{
-	  err = expand_eclosures (dfa, &next_nodes, ex_subexp, fl_open);
+	  err = check_arrival_expand_ecl (dfa, &next_nodes, subexp_num,
+					  fl_open);
 	  if (BE (err != REG_NOERROR, 0))
-	    return err;
-	}
-      if (next_nodes.nelem)
-	{
-	  err = expand_bkref_cache (preg, mctx, sub_top, sub_last, &next_nodes,
-				    str_idx, last_str, ex_subexp, fl_open);
+	    {
+	      re_node_set_free (&next_nodes);
+	      return err;
+	    }
+	  err = expand_bkref_cache (preg, mctx, &next_nodes, str_idx, last_str,
+				    subexp_num, fl_open);
 	  if (BE ( err != REG_NOERROR, 0))
-	    return err;
+	    {
+	      re_node_set_free (&next_nodes);
+	      return err;
+	    }
 	}
       context = re_string_context_at (mctx->input, str_idx - 1, mctx->eflags,
 				      preg->newline_anchor);
       cur_state = re_acquire_state_context (&err, dfa, &next_nodes, context);
       if (BE (cur_state == NULL && err != REG_NOERROR, 0))
-	return err;
+	{
+	  re_node_set_free (&next_nodes);
+	  return err;
+	}
       mctx->state_log[str_idx] = cur_state;
-      re_node_set_free (&next_nodes);
       null_cnt = cur_state == NULL ? null_cnt + 1 : 0;
     }
+  re_node_set_free (&next_nodes);
   cur_nodes = (mctx->state_log[last_str] == NULL ? NULL
 	       : &mctx->state_log[last_str]->nodes);
   path->next_idx = str_idx;
@@ -2805,8 +2824,103 @@ check_arrival (preg, mctx, sub_top, sub_last, bkref_node, bkref_str)
 
 /* Helper functions for check_arrival.  */
 
+/* Calculate the destination nodes of CUR_NODES at STR_IDX, and append them
+   to NEXT_NODES.
+   TODO: This function is similar to the functions transit_state*(),
+	 however this function has many additional works.
+	 Can't we unify them?  */
+
 static reg_errcode_t
-expand_eclosures (dfa, cur_nodes, ex_subexp, fl_open)
+check_arrival_add_next_nodes (preg, dfa, mctx, str_idx, cur_nodes, next_nodes)
+     const regex_t *preg;
+     re_dfa_t *dfa;
+     re_match_context_t *mctx;
+     int str_idx;
+     re_node_set *cur_nodes, *next_nodes;
+{
+  int cur_idx;
+  reg_errcode_t err;
+  re_node_set union_set;
+  re_node_set_init_empty (&union_set);
+  for (cur_idx = 0; cur_idx < cur_nodes->nelem; ++cur_idx)
+    {
+      int naccepted = 0;
+      int cur_node = cur_nodes->elems[cur_idx];
+      re_token_type_t type = dfa->nodes[cur_node].type;
+      if (IS_EPSILON_NODE(type))
+	continue;
+#ifdef RE_ENABLE_I18N
+      /* If the node may accept `multi byte'.  */
+      if (ACCEPT_MB_NODE (type))
+	{
+	  naccepted = check_node_accept_bytes (preg, cur_node, mctx->input,
+					       str_idx);
+	  if (naccepted > 1)
+	    {
+	      re_dfastate_t *dest_state;
+	      int next_node = dfa->nexts[cur_node];
+	      int next_idx = str_idx + naccepted;
+	      dest_state = mctx->state_log[next_idx];
+	      re_node_set_empty (&union_set);
+	      if (dest_state)
+		{
+		  err = re_node_set_merge (&union_set, &dest_state->nodes);
+		  if (BE (err != REG_NOERROR, 0))
+		    {
+		      re_node_set_free (&union_set);
+		      return err;
+		    }
+		  err = re_node_set_insert (&union_set, next_node);
+		  if (BE (err < 0, 0))
+		    {
+		      re_node_set_free (&union_set);
+		      return REG_ESPACE;
+		    }
+		}
+	      else
+		{
+		  err = re_node_set_insert (&union_set, next_node);
+		  if (BE (err < 0, 0))
+		    {
+		      re_node_set_free (&union_set);
+		      return REG_ESPACE;
+		    }
+		}
+	      mctx->state_log[next_idx] = re_acquire_state (&err, dfa,
+							    &union_set);
+	      if (BE (mctx->state_log[next_idx] == NULL
+		      && err != REG_NOERROR, 0))
+		{
+		  re_node_set_free (&union_set);
+		  return err;
+		}
+	    }
+	}
+#endif /* RE_ENABLE_I18N */
+      if (naccepted
+	  || check_node_accept (preg, dfa->nodes + cur_node, mctx,
+				str_idx))
+	{
+	  err = re_node_set_insert (next_nodes, dfa->nexts[cur_node]);
+	  if (BE (err < 0, 0))
+	    {
+	      re_node_set_free (&union_set);
+	      return REG_ESPACE;
+	    }
+	}
+    }
+  re_node_set_free (&union_set);
+  return REG_NOERROR;
+}
+
+/* For all the nodes in CUR_NODES, add the epsilon closures of them to
+   CUR_NODES, however exclude the nodes which are:
+    - inside the sub expression whose number is EX_SUBEXP, if FL_OPEN.
+    - out of the sub expression whose number is EX_SUBEXP, if !FL_OPEN.
+*/
+
+static reg_errcode_t
+check_arrival_expand_ecl (dfa, cur_nodes, ex_subexp, fl_open)
      re_dfa_t *dfa;
      re_node_set *cur_nodes;
      int ex_subexp, fl_open;
@@ -2817,25 +2931,12 @@ expand_eclosures (dfa, cur_nodes, ex_subexp, fl_open)
 #ifdef DEBUG
   assert (cur_nodes->nelem);
 #endif
-  re_node_set_alloc (&new_nodes, cur_nodes->nelem);
-  /* Create a new node set with the nodes which are epsilon closures of
-     a node in cur_nodes.  */
-  for (idx = 0; idx < cur_nodes->nelem; ++idx)
-    {
-      int cur_node = cur_nodes->elems[idx];
-      err = re_node_set_merge (&new_nodes, dfa->eclosures + cur_node);
-      if (BE (err != REG_NOERROR, 0))
-	return err;
-    }
-  outside_node = find_subexp_node (dfa, &new_nodes, ex_subexp, fl_open);
-  if (outside_node == -1)
-    {
-      re_node_set_free (cur_nodes);
-      *cur_nodes = new_nodes;
-      return REG_NOERROR;
-    }
-  /* In this case, we have some nodes which are outside, remove them.  */
-  re_node_set_empty (&new_nodes);
+  err = re_node_set_alloc (&new_nodes, cur_nodes->nelem);
+  if (BE (err != REG_NOERROR, 0))
+    return err;
+  /* Create a new node set NEW_NODES with the nodes which are epsilon
+     closures of the node in CUR_NODES.  */
+
   for (idx = 0; idx < cur_nodes->nelem; ++idx)
     {
       int cur_node = cur_nodes->elems[idx];
@@ -2843,16 +2944,24 @@ expand_eclosures (dfa, cur_nodes, ex_subexp, fl_open)
       outside_node = find_subexp_node (dfa, eclosure, ex_subexp, fl_open);
       if (outside_node == -1)
 	{
+	  /* There are no problematic nodes, just merge them.  */
 	  err = re_node_set_merge (&new_nodes, eclosure);
 	  if (BE (err != REG_NOERROR, 0))
-	    return err;
+	    {
+	      re_node_set_free (&new_nodes);
+	      return err;
+	    }
 	}
       else
 	{
-	  err = expand_eclosures_sub (dfa, &new_nodes, cur_node, ex_subexp,
-				      fl_open);
+	  /* There are problematic nodes, re-calculate incrementally.  */
+	  err = check_arrival_expand_ecl_sub (dfa, &new_nodes, cur_node,
+					      ex_subexp, fl_open);
 	  if (BE (err != REG_NOERROR, 0))
-	    return err;
+	    {
+	      re_node_set_free (&new_nodes);
+	      return err;
+	    }
 	}
     }
   re_node_set_free (cur_nodes);
@@ -2860,8 +2969,12 @@ expand_eclosures (dfa, cur_nodes, ex_subexp, fl_open)
   return REG_NOERROR;
 }
 
+/* Helper function for check_arrival_expand_ecl.
+   Check incrementally the epsilon closure of TARGET, and if it isn't
+   problematic append it to DST_NODES.  */
+
 static reg_errcode_t
-expand_eclosures_sub (dfa, dst_nodes, target, ex_subexp, fl_open)
+check_arrival_expand_ecl_sub (dfa, dst_nodes, target, ex_subexp, fl_open)
      re_dfa_t *dfa;
      int target, ex_subexp, fl_open;
      re_node_set *dst_nodes;
@@ -2891,9 +3004,9 @@ expand_eclosures_sub (dfa, dst_nodes, target, ex_subexp, fl_open)
 	break;
       if (dfa->edests[cur_node].nelem == 2)
 	{
-	  err = expand_eclosures_sub (dfa, dst_nodes,
-				      dfa->edests[cur_node].elems[1],
-				      ex_subexp, fl_open);
+	  err = check_arrival_expand_ecl_sub (dfa, dst_nodes,
+					      dfa->edests[cur_node].elems[1],
+					      ex_subexp, fl_open);
 	  if (BE (err != REG_NOERROR, 0))
 	    return err;
 	}
@@ -2908,95 +3021,90 @@ expand_eclosures_sub (dfa, dst_nodes, target, ex_subexp, fl_open)
    in MCTX->BKREF_ENTS.  */
 
 static reg_errcode_t
-expand_bkref_cache (preg, mctx, sub_top, sub_last, cur_nodes, cur_str,
-		    last_str, ex_subexp, fl_open)
+expand_bkref_cache (preg, mctx, cur_nodes, cur_str, last_str, subexp_num,
+		    fl_open)
      const regex_t *preg;
      re_match_context_t *mctx;
-     re_sub_match_top_t *sub_top;
-     re_sub_match_last_t *sub_last;
-     int cur_str, last_str, ex_subexp, fl_open;
+     int cur_str, last_str, subexp_num, fl_open;
      re_node_set *cur_nodes;
 {
   reg_errcode_t err;
   re_dfa_t *dfa = (re_dfa_t *) preg->buffer;
-  re_node_set processed_nodes;
-  int node_idx, cache_idx, cur_subexp_idx;
+  int cache_idx, cache_idx_start;
   /* The current state.  */
-  cur_subexp_idx = dfa->nodes[sub_top->node].opr.idx;
-  re_node_set_init_empty (&processed_nodes);
-  for (node_idx = 0; node_idx < cur_nodes->nelem; ++node_idx)
+
+  cache_idx_start = search_cur_bkref_entry (mctx, cur_str);
+  for (cache_idx = cache_idx_start; cache_idx < mctx->nbkref_ents; ++cache_idx)
     {
-      int bkref_node = cur_nodes->elems[node_idx];
-      if (dfa->nodes[bkref_node].type != OP_BACK_REF
-	  || re_node_set_contains (&processed_nodes, bkref_node))
-	continue;
+      int to_idx, next_node;
+      struct re_backref_cache_entry *ent = mctx->bkref_ents + cache_idx;
+      if (ent->str_idx > cur_str)
+	break;
+      /* Is this entry ENT is appropriate?  */
+      if (!re_node_set_contains (cur_nodes, ent->node))
+	continue; /* No.  */
 
-      for (cache_idx = 0; cache_idx < mctx->nbkref_ents; ++cache_idx)
+      to_idx = cur_str + ent->subexp_to - ent->subexp_from;
+      /* Calculate the destination of the back reference, and append it
+	 to MCTX->STATE_LOG.  */
+      if (to_idx == cur_str)
 	{
-	  int to_idx, next_node;
-	  struct re_backref_cache_entry *ent = mctx->bkref_ents + cache_idx;
-	  /* Is this entry ENT is appropriate?  */
-	  if (ent->str_idx != cur_str
-	      || !re_node_set_contains (cur_nodes, ent->node))
-	    continue; /* No.  */
-
-	  to_idx = cur_str + ent->subexp_to - ent->subexp_from;
-	  /* Calculate the destination of the back reference, and append it
-	     to MCTX->STATE_LOG.  */
-	  if (to_idx == cur_str)
+	  /* The backreference did epsilon transit, we must re-check all the
+	     node in the current state.  */
+	  re_node_set new_dests;
+	  reg_errcode_t err2, err3;
+	  next_node = dfa->edests[ent->node].elems[0];
+	  if (re_node_set_contains (cur_nodes, next_node))
+	    continue;
+	  err = re_node_set_init_1 (&new_dests, next_node);
+	  err2 = check_arrival_expand_ecl (dfa, &new_dests, subexp_num,
+					   fl_open);
+	  err3 = re_node_set_merge (cur_nodes, &new_dests);
+	  re_node_set_free (&new_dests);
+	  if (BE (err != REG_NOERROR || err2 != REG_NOERROR
+		  || err3 != REG_NOERROR, 0))
 	    {
-	      re_node_set new_dests;
-	      next_node = dfa->edests[ent->node].elems[0];
-	      if (re_node_set_contains (cur_nodes, next_node))
+	      err = (err != REG_NOERROR ? err
+		     : (err2 != REG_NOERROR ? err2 : err3));
+	      return err;
+	    }
+	  /* TODO: It is still inefficient...  */
+	  cache_idx = cache_idx_start - 1;
+	  continue;
+	}
+      else
+	{
+	  re_node_set union_set;
+	  next_node = dfa->nexts[ent->node];
+	  if (mctx->state_log[to_idx])
+	    {
+	      int ret;
+	      if (re_node_set_contains (&mctx->state_log[to_idx]->nodes,
+					next_node))
 		continue;
-	      err = re_node_set_init_1 (&new_dests, next_node);
-	      if (BE (err != REG_NOERROR, 0))
-		return err;
-	      err = expand_eclosures (dfa, &new_dests, ex_subexp, fl_open);
-	      if (BE (err != REG_NOERROR, 0))
-		return err;
-	      err = re_node_set_merge (cur_nodes, &new_dests);
-	      if (BE (err != REG_NOERROR, 0))
-		return err;
-	      re_node_set_free (&new_dests);
-	      /* TODO: It is still inefficient...  */
-	      node_idx = -1;
-	      break;
+	      err = re_node_set_init_copy (&union_set,
+					   &mctx->state_log[to_idx]->nodes);
+	      ret = re_node_set_insert (&union_set, next_node);
+	      if (BE (err != REG_NOERROR || ret < 0, 0))
+		{
+		  re_node_set_free (&union_set);
+		  err = err != REG_NOERROR ? err : REG_ESPACE;
+		  return err;
+		}
 	    }
 	  else
 	    {
-	      re_node_set union_set;
-	      next_node = dfa->nexts[ent->node];
-	      if (mctx->state_log[to_idx])
-		{
-		  int ret;
-		  if (re_node_set_contains (&mctx->state_log[to_idx]->nodes,
-					    next_node))
-		    continue;
-		  err = re_node_set_init_copy (&union_set,
-					      &mctx->state_log[to_idx]->nodes);
-		  if (BE (err != REG_NOERROR, 0))
-		    return err;
-		  ret = re_node_set_insert (&union_set, next_node);
-		  if (BE (err < 0, 0))
-		    return REG_ESPACE;
-		}
-	      else
-		{
-		  err = re_node_set_init_1 (&union_set, next_node);
-		  if (BE (err != REG_NOERROR, 0))
-		    return err;
-		}
-	      mctx->state_log[to_idx] = re_acquire_state (&err, dfa,
-							  &union_set);
-	      re_node_set_free (&union_set);
-	      if (BE (mctx->state_log[to_idx] == NULL
-		      && err != REG_NOERROR, 0))
+	      err = re_node_set_init_1 (&union_set, next_node);
+	      if (BE (err != REG_NOERROR, 0))
 		return err;
 	    }
+	  mctx->state_log[to_idx] = re_acquire_state (&err, dfa, &union_set);
+	  re_node_set_free (&union_set);
+	  if (BE (mctx->state_log[to_idx] == NULL
+		  && err != REG_NOERROR, 0))
+	    return err;
 	}
     }
-  re_node_set_free (&processed_nodes);
   return REG_NOERROR;
 }
 
@@ -3265,12 +3373,6 @@ group_nodes_into_DFAstates (preg, state, dests_node, dests_ch)
 	 match it the context.  */
       if (constraint)
 	{
-	  if (constraint & NEXT_WORD_CONSTRAINT)
-	    for (j = 0; j < BITSET_UINTS; ++j)
-	      accepts[j] &= dfa->word_char[j];
-	  if (constraint & NEXT_NOTWORD_CONSTRAINT)
-	    for (j = 0; j < BITSET_UINTS; ++j)
-	      accepts[j] &= ~dfa->word_char[j];
 	  if (constraint & NEXT_NEWLINE_CONSTRAINT)
 	    {
 	      int accepts_newline = bitset_contain (accepts, NEWLINE_CHAR);
@@ -3280,6 +3382,17 @@ group_nodes_into_DFAstates (preg, state, dests_node, dests_ch)
 	      else
 		continue;
 	    }
+	  if (constraint & NEXT_ENDBUF_CONSTRAINT)
+	    {
+	      bitset_empty (accepts);
+	      continue;
+	    }
+	  if (constraint & NEXT_WORD_CONSTRAINT)
+	    for (j = 0; j < BITSET_UINTS; ++j)
+	      accepts[j] &= dfa->word_char[j];
+	  if (constraint & NEXT_NOTWORD_CONSTRAINT)
+	    for (j = 0; j < BITSET_UINTS; ++j)
+	      accepts[j] &= ~dfa->word_char[j];
 	}
 
       /* Then divide `accepts' into DFA states, or create a new
@@ -3390,7 +3503,8 @@ check_node_accept_bytes (preg, node_idx, input, str_idx)
     {
       const re_charset_t *cset = node->opr.mbcset;
 # ifdef _LIBC
-      const unsigned char *pin = re_string_get_buffer (input) + str_idx;
+      const unsigned char *pin = ((char *) re_string_get_buffer (input)
+				  + str_idx);
 # endif /* _LIBC */
       int match_len = 0;
       wchar_t wc = ((cset->nranges || cset->nchar_classes || cset->nmbchars)
@@ -3453,7 +3567,7 @@ check_node_accept_bytes (preg, node_idx, input, str_idx)
 	      if (elem_len <= char_len)
 		{
 		  collseqwc = _NL_CURRENT (LC_COLLATE, _NL_COLLATE_COLLSEQWC);
-		  in_collseq = collseq_table_lookup (collseqwc, wc);
+		  in_collseq = __collseq_table_lookup (collseqwc, wc);
 		}
 	      else
 		in_collseq = find_collation_sequence_value (pin, elem_len);
@@ -3684,6 +3798,8 @@ extend_buffers (mctx)
 
 /* Functions for matching context.  */
 
+/* Initialize MCTX.  */
+
 static reg_errcode_t
 match_ctx_init (mctx, eflags, input, n)
     re_match_context_t *mctx;
@@ -3710,9 +3826,35 @@ match_ctx_init (mctx, eflags, input, n)
   return REG_NOERROR;
 }
 
+/* Clean the entries which depend on the current input in MCTX.
+   This function must be invoked when the matcher changes the start index
+   of the input, or changes the input string.  */
+
+static void
+match_ctx_clean (mctx)
+    re_match_context_t *mctx;
+{
+  match_ctx_free_subtops (mctx);
+  mctx->nsub_tops = 0;
+  mctx->nbkref_ents = 0;
+}
+
+/* Free all the memory associated with MCTX.  */
+
 static void
 match_ctx_free (mctx)
     re_match_context_t *mctx;
+{
+  match_ctx_free_subtops (mctx);
+  re_free (mctx->sub_tops);
+  re_free (mctx->bkref_ents);
+}
+
+/* Free all the memory associated with MCTX->SUB_TOPS.  */
+
+static void
+match_ctx_free_subtops (mctx)
+     re_match_context_t *mctx;
 {
   int st_idx;
   for (st_idx = 0; st_idx < mctx->nsub_tops; ++st_idx)
@@ -3723,8 +3865,6 @@ match_ctx_free (mctx)
 	{
 	  re_sub_match_last_t *last = top->lasts[sl_idx];
 	  re_free (last->path.array);
-	  if (last->limits)
-	    re_node_set_free (last->limits);
 	  re_free (last);
 	}
       re_free (top->lasts);
@@ -3733,33 +3873,20 @@ match_ctx_free (mctx)
 	  re_free (top->path->array);
 	  re_free (top->path);
 	}
-      if (top->limits)
-	re_node_set_free (top->limits);
       free (top);
     }
-  re_free (mctx->sub_tops);
-  re_free (mctx->bkref_ents);
 }
 
-/* Add a new backreference entry to the cache.  */
+/* Add a new backreference entry to MCTX.
+   Note that we assume that caller never call this function with duplicate
+   entry, and call with STR_IDX which isn't smaller than any existing entry.
+*/
 
 static reg_errcode_t
-match_ctx_add_entry (mctx, node, str_idx, from, to, top, last)
+match_ctx_add_entry (mctx, node, str_idx, from, to)
      re_match_context_t *mctx;
      int node, str_idx, from, to;
-     re_sub_match_top_t *top;
-     re_sub_match_last_t *last;
 {
-  /* TODO: It can be more efficient.  */
-  int i;
-  for (i = 0; i < mctx->nbkref_ents; ++i)
-    {
-      struct re_backref_cache_entry *entry = mctx->bkref_ents + i;
-      if (entry->node == node && entry->str_idx == str_idx
-	  &&  entry->subexp_from == from &&  entry->subexp_to == to)
-	return REG_NOERROR;
-    }
-
   if (mctx->nbkref_ents >= mctx->abkref_ents)
     {
       struct re_backref_cache_entry* new_entry;
@@ -3779,13 +3906,14 @@ match_ctx_add_entry (mctx, node, str_idx, from, to, top, last)
   mctx->bkref_ents[mctx->nbkref_ents].str_idx = str_idx;
   mctx->bkref_ents[mctx->nbkref_ents].subexp_from = from;
   mctx->bkref_ents[mctx->nbkref_ents].subexp_to = to;
-  mctx->bkref_ents[mctx->nbkref_ents].top = top;
-  mctx->bkref_ents[mctx->nbkref_ents].last = last;
   mctx->bkref_ents[mctx->nbkref_ents++].flag = 0;
   if (mctx->max_mb_elem_len < to - from)
     mctx->max_mb_elem_len = to - from;
   return REG_NOERROR;
 }
+
+/* Search for the first entry which has the same str_idx.
+   Note that MCTX->BKREF_ENTS is already sorted by MCTX->STR_IDX.  */
 
 static int
 search_cur_bkref_entry (mctx, str_idx)
@@ -3816,6 +3944,9 @@ match_ctx_clear_flag (mctx)
     }
 }
 
+/* Register the node NODE, whose type is OP_OPEN_SUBEXP, and which matches
+   at STR_IDX.  */
+
 static reg_errcode_t
 match_ctx_add_subtop (mctx, node, str_idx)
      re_match_context_t *mctx;
@@ -3827,11 +3958,13 @@ match_ctx_add_subtop (mctx, node, str_idx)
 #endif
   if (mctx->nsub_tops == mctx->asub_tops)
     {
+      re_sub_match_top_t **new_array;
       mctx->asub_tops *= 2;
-      mctx->sub_tops = re_realloc (mctx->sub_tops, re_sub_match_top_t *,
-				   mctx->asub_tops);
-      if (BE (mctx->sub_tops == NULL, 0))
+      new_array = re_realloc (mctx->sub_tops, re_sub_match_top_t *,
+			      mctx->asub_tops);
+      if (BE (new_array == NULL, 0))
 	return REG_ESPACE;
+      mctx->sub_tops = new_array;
     }
   mctx->sub_tops[mctx->nsub_tops] = calloc (1, sizeof (re_sub_match_top_t));
   if (mctx->sub_tops[mctx->nsub_tops] == NULL)
@@ -3841,6 +3974,9 @@ match_ctx_add_subtop (mctx, node, str_idx)
   return REG_NOERROR;
 }
 
+/* Register the node NODE, whose type is OP_CLOSE_SUBEXP, and which matches
+   at STR_IDX, whose corresponding OP_OPEN_SUBEXP is SUB_TOP.  */
+
 static re_sub_match_last_t *
 match_ctx_add_sublast (subtop, node, str_idx)
      re_sub_match_top_t *subtop;
@@ -3849,17 +3985,20 @@ match_ctx_add_sublast (subtop, node, str_idx)
   re_sub_match_last_t *new_entry;
   if (subtop->nlasts == subtop->alasts)
     {
+      re_sub_match_last_t **new_array;
       subtop->alasts = 2 * subtop->alasts + 1;
-      subtop->lasts = re_realloc (subtop->lasts, re_sub_match_last_t *,
-				  subtop->alasts);
-      if (BE (subtop->lasts == NULL, 0))
+      new_array = re_realloc (subtop->lasts, re_sub_match_last_t *,
+			      subtop->alasts);
+      if (BE (new_array == NULL, 0))
 	return NULL;
+      subtop->lasts = new_array;
     }
   new_entry = calloc (1, sizeof (re_sub_match_last_t));
+  if (BE (new_entry == NULL, 0))
+    return NULL;
   subtop->lasts[subtop->nlasts] = new_entry;
   new_entry->node = node;
   new_entry->str_idx = str_idx;
-  new_entry->limits = NULL;
   ++subtop->nlasts;
   return new_entry;
 }
@@ -3879,15 +4018,4 @@ sift_ctx_init (sctx, sifted_sts, limited_sts, last_node, last_str_idx,
   sctx->cur_bkref = -1;
   sctx->cls_subexp_idx = -1;
   re_node_set_init_empty (&sctx->limits);
-}
-
-/* This function is optimized to compare for equality only.
-   It also tries to limit the startup time as much as possible.  */
-static int my_memcmp (char *s1, char *s2, unsigned int l)
-{
-  if (BE(l, 1) != 0)
-    while (BE(*s1 == *s2, 1) && BE(--l, 0) != 0)
-      s1++, s2++;
-
-  return l;
 }

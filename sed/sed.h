@@ -19,7 +19,20 @@
 #ifndef BOOTSTRAP
 #include <stdio.h>
 #endif
+#include "basicdefs.h"
 #include "regex.h"
+
+#if defined HAVE_WCTYPE_H && defined HAVE_WCHAR_H && defined HAVE_MBRTOWC
+
+/* We can handle multibyte string.  */
+# include <wchar.h>
+# include <wctype.h>
+# define MBS_SUPPORT
+# define MBSTATE_T mbstate_t
+#else
+# define MBSTATE_T int
+#endif
+
 
 /* Struct vector is used to describe a compiled sed program. */
 struct vector {
@@ -28,6 +41,16 @@ struct vector {
   size_t v_length;	/* ... number of slots in use */
 };
 
+/* This structure tracks files used by sed so that they may all be
+   closed cleanly at normal program termination.  A flag is kept that tells
+   if a missing newline was encountered, so that it is added on the
+   next line and the two lines are not concatenated.  */
+struct output {
+  char *name;
+  bool missing_newline;
+  FILE *fp;
+  struct output *link;
+};
 
 struct text_buf {
   char *text;
@@ -35,29 +58,29 @@ struct text_buf {
 };
 
 enum replacement_types {
-  repl_asis = 0,
-  repl_uppercase = 1,
-  repl_lowercase = 2,
-  repl_uppercase_first = 4,
-  repl_lowercase_first = 8,
-  repl_modifiers = repl_uppercase_first | repl_lowercase_first,
+  REPL_ASIS = 0,
+  REPL_UPPERCASE = 1,
+  REPL_LOWERCASE = 2,
+  REPL_UPPERCASE_FIRST = 4,
+  REPL_LOWERCASE_FIRST = 8,
+  REPL_MODIFIERS = REPL_UPPERCASE_FIRST | REPL_LOWERCASE_FIRST,
 
   /* These are given to aid in debugging */
-  repl_uppercase_uppercase = repl_uppercase_first | repl_uppercase,
-  repl_uppercase_lowercase = repl_uppercase_first | repl_lowercase,
-  repl_lowercase_uppercase = repl_lowercase_first | repl_uppercase,
-  repl_lowercase_lowercase = repl_lowercase_first | repl_lowercase,
+  REPL_UPPERCASE_UPPERCASE = REPL_UPPERCASE_FIRST | REPL_UPPERCASE,
+  REPL_UPPERCASE_LOWERCASE = REPL_UPPERCASE_FIRST | REPL_LOWERCASE,
+  REPL_LOWERCASE_UPPERCASE = REPL_LOWERCASE_FIRST | REPL_UPPERCASE,
+  REPL_LOWERCASE_LOWERCASE = REPL_LOWERCASE_FIRST | REPL_LOWERCASE,
 };
 
 enum addr_types {
-  addr_is_null,		/* null address */
-  addr_is_regex,	/* a.addr_regex is valid */
-  addr_is_num,		/* a.addr_number is valid */
-  addr_is_num_mod,	/* a.addr_number is valid, addr_step is modulo */
-  addr_is_num2,		/* a.addr_number is valid (only valid for addr2) */
-  addr_is_step,		/* address is +N (only valid for addr2) */
-  addr_is_step_mod,	/* address is ~N (only valid for addr2) */
-  addr_is_last		/* address is $ */
+  ADDR_IS_NULL,		/* null address */
+  ADDR_IS_REGEX,	/* a.addr_regex is valid */
+  ADDR_IS_NUM,		/* a.addr_number is valid */
+  ADDR_IS_NUM_MOD,	/* a.addr_number is valid, addr_step is modulo */
+  ADDR_IS_NUM2,		/* a.addr_number is valid (only valid for addr2) */
+  ADDR_IS_STEP,		/* address is +N (only valid for addr2) */
+  ADDR_IS_STEP_MOD,	/* address is ~N (only valid for addr2) */
+  ADDR_IS_LAST		/* address is $ */
 };
 
 struct addr {
@@ -80,7 +103,7 @@ struct subst {
   regex_t *regx;
   struct replacement *replacement;
   countT numb;		/* if >0, only substitute for match number "numb" */
-  FILE *fp;		/* 'w' option given */
+  struct output *outf;	/* 'w' option given */
   unsigned global : 1;	/* 'g' option given */
   unsigned print : 2;	/* 'p' option given (before/after eval) */
   unsigned eval : 1;	/* 'e' option given */
@@ -130,7 +153,10 @@ struct sed_cmd {
     /* This for the hairy s command */
     struct subst *cmd_subst;
 
-    /* This for R and w command */
+    /* This for the w command */
+    struct output *outf;
+
+    /* This for the R command */
     FILE *fp;
 
     /* This for the y command */
@@ -142,7 +168,7 @@ struct sed_cmd {
 
 
 void bad_prog P_((const char *why));
-size_t normalize_text P_((char *, size_t));
+size_t normalize_text P_((char *text, size_t len, bool eat_backwhack));
 struct vector *compile_string P_((struct vector *, char *str, size_t len));
 struct vector *compile_file P_((struct vector *, const char *cmdfile));
 void check_final_program P_((struct vector *));
@@ -161,24 +187,28 @@ int process_files P_((struct vector *, char **argv));
 
 int main P_((int, char **));
 
-extern void fmt P_ ((char *line, char *line_end, int max_length, FILE *output_file));
+extern void fmt P_ ((const char *line, const char *line_end, int max_length, FILE *output_file));
 
 extern int extended_regexp_flags;
 
 /* If set, fflush(stdout) on every line output. */
-extern flagT unbuffered_output;
+extern bool unbuffered_output;
 
 /* If set, don't write out the line unless explicitly told to. */
-extern flagT no_default_output;
+extern bool no_default_output;
 
 /* If set, reset line counts on every new file. */
-extern flagT separate_files;
+extern bool separate_files;
 
 /* Do we need to be pedantically POSIX compliant? */
-extern flagT POSIXLY_CORRECT;
+extern bool POSIXLY_CORRECT;
 
 /* How long should the `l' command's output line be? */
 extern countT lcmd_out_line_len;
 
 /* How do we edit files in-place? (we don't if NULL) */
 extern char *in_place_extension;
+
+/* Should we use EREs? */
+extern bool use_extended_syntax_p;
+

@@ -1,3 +1,61 @@
+Sed 4.0a
+
+* // matches the last regular expression even in POSIXLY_CORRECT mode.
+
+* change the way we treat lines which are not terminated by a newline.
+  Such lines are printed without the terminating newline (as before)
+  but as soon as more text is sent to the same output stream, the
+  missing newline is printed, so that the two lines don't concatenate.
+  The behavior is now independent from POSIXLY_CORRECT because POSIX
+  actually has undefined behavior in this case, and the new implementation
+  arguably gives the ``least expected surprise''.  Thanks to Stepan
+  Kasal for the implementation.
+
+* documentation improvements, with updated references to the POSIX.2
+  specification
+
+* escapes are accepted in the y command (for example: y/o/\n/ transforms
+  o's into newlines)
+
+* multibyte characters are taken in consideration to compute the
+  operands of s and y, provided you set LC_CTYPE correctly.  They are
+  also considered by \l, \L, \u, \U, \E.
+
+* options -h and -V are not supported anymore, use --help and --version.
+
+* POSIXLY_CORRECT behavior disables \l, \L, \u, \U, \E escapes
+
+* removed documentation for \s and \S which worked incorrectly
+
+* restored correct behavior for \w and \W: match [[:alnum:]_] and
+  [^[:alnum:]_] (they used to match [[:alpha:]_] and [^[:alpha:]_]
+
+* the `L' command is deprecated and will be removed in sed 4.2.
+
+* the special address 0 can only be used in 0,/RE/ or 0~STEP addresses;
+  other cases give an error (you are hindering portability for no reason
+  if specifying 0,N and you are giving a dead command if specifying 0
+  alone).
+
+* when a \ is used to escape the character that would terminate an operand
+  of the s or y commands, the character loses any meaning as a metacharacter.
+  This is left undefined by POSIX; this behavior makes `s+x\+++g' remove
+  occurrences of `x+', consistently with `s/x\///g'.
+
+----------------------------------------------------------------------------
+Sed 4.0.8
+
+* fix `sed n' printing the last line twice.
+
+* fix incorrect error message for invalid character classes.
+
+* fix segmentation violation with repeated empty subexpressions.
+
+* fix incorrect parsing of ^ after escaped (.
+
+* more comprehensive test suite (and with many expected failures...)
+
+----------------------------------------------------------------------------
 Sed 4.0.7
 
 * VPATH builds working on non-glibc machines
@@ -32,7 +90,7 @@ Sed 4.0.5
   lengths')
 
 * `a', `i', `l', `L', `r' accept two addresses except in POSIXLY_CORRECT
-  mode.  Only `q' and `Q' do not accept two address in standard (GNU) mode.
+  mode.  Only `q' and `Q' do not accept two addresses in standard (GNU) mode.
 
 ----------------------------------------------------------------------------
 Sed 4.0.4

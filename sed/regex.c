@@ -18,20 +18,13 @@
 #include "config.h"
 
 #include <ctype.h>
+#include <stdio.h>
 #ifdef HAVE_STDLIB_H
 # include <stdlib.h>
 #endif
-#ifndef NULL
-# include <stdio.h>
-#endif
 
-#include "basicdefs.h"
 #include "utils.h"
 #include "sed.h"
-#include "regex.h"
-#ifndef NULL
-# define NULL CAST(VOID *)0
-#endif
 
 #ifdef gettext_noop
 # define N_(String) gettext_noop(String)
@@ -39,7 +32,7 @@
 # define N_(String) (String)
 #endif
 
-extern flagT use_extended_syntax_p;
+extern bool use_extended_syntax_p;
 
 static const char errors[] =
   "No previous regular expression\0"
@@ -62,10 +55,8 @@ compile_regex(b, flags, needed_sub)
   char *last_re = NULL;
   size_t last_re_len;
 
-  /* My reading of IEEE Std 1003.2-1992 is that // means the empty RE.
-     But historical and common practice is that // "matches the last RE";
-     thus this use of POSIXLY_CORRECT. */
-  if (size_buffer(b) == 0 && !POSIXLY_CORRECT)
+  /* // matches the last RE */
+  if (size_buffer(b) == 0)
     {
       if (flags > 0)
 	bad_prog(_(BAD_MODIF));
@@ -112,8 +103,8 @@ compile_regex(b, flags, needed_sub)
         syntax |= RE_HAT_LISTS_NOT_NEWLINE;
       }
 
-    /* Only PCRE processes \t & co. */
-    last_re_len = normalize_text(last_re, last_re_len);
+    /* GNU regex does not process \t & co. */
+    last_re_len = normalize_text(last_re, last_re_len, false);
     re_set_syntax (syntax);
     error = re_compile_pattern (last_re, last_re_len, new_regex);
     new_regex->newline_anchor = (flags & REG_NEWLINE) != 0;

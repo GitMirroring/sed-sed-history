@@ -1,12 +1,12 @@
 dnl Process this file with -*- autoconf -*- to produce a configure script.
-AC_INIT(sed, 4.0.7, bonzini@gnu.org, sed)
+AC_INIT(sed, 4.0a, bonzini@gnu.org, sed)
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_SRCDIR([sed/sed.c])
 AM_CONFIG_HEADER(config.h:config_h.in)
 AC_PREREQ(2.53)
 AM_INIT_AUTOMAKE
 
-SED_FEATURE_VERSION=4.0
+SED_FEATURE_VERSION=4.1
 AC_DEFINE_UNQUOTED(SED_FEATURE_VERSION, "$SED_FEATURE_VERSION",
   [Define to the version of GNU sed whose features are supported by this sed.])
 AC_SUBST(SED_FEATURE_VERSION)
@@ -18,6 +18,7 @@ AC_AIX
 AC_MINIX
 AC_ISC_POSIX
 AC_SYS_LARGEFILE
+AC_SYS_LONG_FILE_NAMES
 
 AC_MSG_CHECKING([whether -lcP is needed])
 AC_TRY_RUN([
@@ -30,7 +31,7 @@ int main()
   int result;
   errno = 0;
   fp = fopen ("conftest.c", "r");
-  if (!fp) return 0;       /* error, assume not needed */
+  if (!fp) return 0;	   /* error, assume not needed */
   result = fflush (fp) == EOF && errno == 0;
   fclose (fp);
   return result;
@@ -41,12 +42,24 @@ int main()
 ])
 
 AC_HEADER_STDC
+AC_HEADER_DIRENT
 AC_CHECK_HEADERS(string.h strings.h stdlib.h unistd.h io.h \
 		 limits.h locale.h stdarg.h alloca.h stddef.h errno.h \
 		 wctype.h wchar.h sys/file.h)
 AC_C_CONST
 AC_TYPE_SIZE_T
 AC_CHECK_TYPE(ssize_t, int)
+
+AC_HEADER_STDBOOL
+if test "$ac_cv_type__Bool" = no; then
+  HAVE__BOOL=0
+else
+  HAVE__BOOL=1
+fi
+AC_SUBST(HAVE__BOOL)
+if test "$ac_cv_header_stdbool_h" = no; then
+  AC_CONFIG_FILES(lib/stdbool.h:lib/stdbool_.h)
+fi
 
 AC_FUNC_ALLOCA
 AC_FUNC_VPRINTF
@@ -55,7 +68,7 @@ AC_FUNC_OBSTACK
 gl_FUNC_STRVERSCMP
 AC_REPLACE_FUNCS(memchr memcmp memmove strerror mkstemp)
 AC_CHECK_FUNCS(isatty bcopy bzero isascii memcpy memset strchr strtoul popen \
-		isblank fchmod setlocale mbrtowc wcrtomb wcscoll)
+		pathconf isblank fchmod setlocale mbrtowc wcrtomb wcscoll)
 
 AC_ARG_WITH(included-regex, 
 [  --with-included-regex   use included regex matcher (default=yes)], ,
@@ -106,7 +119,7 @@ AM_CONDITIONAL(MAKEINFO_HTML, test "x$enable_html" = xmakeinfo)
 AM_CONDITIONAL(TEXI2HTML_HTML, test "x$enable_html" = xtexi2html)
 
 
-ALL_LINGUAS="ca cs da de el eo es et fi fr gl he hr hu id it ja ko nl pt_BR ro ru sk sl sv tr zh_CN"
+ALL_LINGUAS="ca cs da de el eo es et fi fr ga gl he hr hu id it ja ko nl pl pt_BR ro ru sk sl sv tr zh_CN"
 AM_GNU_GETTEXT(, need-ngettext)
 
 AC_CONFIG_FILES([bootstrap.sh], chmod +x bootstrap.sh)

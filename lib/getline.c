@@ -2,6 +2,8 @@
 #include "config.h"
 #endif
 
+#undef _GNU_SOURCE
+
 #include <stdio.h>
 
 #ifdef HAVE_STRINGS_H
@@ -23,10 +25,10 @@
    necessary.  Returns the number of characters read (not including the
    null terminator), or -1 on error or EOF.  */
 
-long
+ssize_t
 getline (lineptr, n, stream)
      char **lineptr;
-     long *n;
+     size_t *n;
      FILE *stream;
 {
   char *line, *p;
@@ -47,7 +49,10 @@ getline (lineptr, n, stream)
 #ifndef	MAX_CANON
 #define	MAX_CANON	256
 #endif
-      line = (char *) realloc (*lineptr, MAX_CANON);
+      if (!*lineptr)
+        line = (char *) malloc (MAX_CANON);
+      else
+        line = (char *) realloc (*lineptr, MAX_CANON);
       if (line == NULL)
 	return -1;
       *lineptr = line;

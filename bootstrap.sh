@@ -19,8 +19,8 @@ if test -f config.h; then :; else
 */
 
 #define PACKAGE "sed"
-#define VERSION "4.0.7-boot"
-#define SED_FEATURE_VERSION "4.0"
+#define VERSION "4.0a-boot"
+#define SED_FEATURE_VERSION "4.1"
 #define BOOTSTRAP 1
 
 /* Define if your compiler/headers don't support const. */

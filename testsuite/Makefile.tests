@@ -10,9 +10,11 @@ SED = LC_ALL=C ../sed/sed
 CMP=cmp
 RM=rm -f
 
+lvl-030323-1 lvl-030323-2 lvl-030323-3 lvl-030323-4 \
+lvl-030323-5 lvl-030323-6 lvl-030824 lvl-030912 \
 enable sep inclib 8bit 8to7 newjis xabcx dollar noeol \
 numsub head madding mac-mf empty xbxcx xbxcx3 recall xemacs \
-fasts uniq manis linecnt khadafy allsub flipcase::
+fasts uniq manis linecnt khadafy allsub flipcase space::
 	$(TIME) $(SED) -f $(srcdir)/$@.sed \
 		< $(srcdir)/$@.inp > $@.out 
 	$(CMP) $(srcdir)/$@.good $@.out 
@@ -68,25 +70,28 @@ binary binary2 binary3::
 	$(CMP) $(srcdir)/binary.good $@.out 
 	@$(RM) $@.out 
 
+noeolw::
+	$(TIME) $(SED) -n -f $(srcdir)/$@.sed $(srcdir)/noeol.inp $(srcdir)/noeol.inp >$@.out
+	$(CMP) $(srcdir)/$@.good $@.out 
+	$(CMP) $(srcdir)/$@.1good $@.1out 
+	$(CMP) $(srcdir)/$@.2good $@.2out 
+	@$(RM) $@.out $@.1out $@.2out
+
 #
 # cmdlines targets
 #
 
 help::
-	$(SED) --help | $(SED) '1s/ [^ ]* / sed /' > $@.1out 
-	$(SED) -h | $(SED) '1s/ [^ ]* / sed /' > $@.2out 
-	$(SED) 2>&1 | $(SED) '1s/ [^ ]* / sed /' > $@.3out || :
-	$(CMP) $@.1out $@.2out 
-	$(CMP) $@.2out $@.3out 
-	@$(RM) $@.1out $@.2out $@.3out 
+	$(SED) --help | $(SED) '1s/ [^ ]* / sed /' > $@.good 
+	$(SED) 2>&1 | $(SED) '1s/ [^ ]* / sed /' > $@.out || :
+	$(CMP) $@.good $@.out 
+	@$(RM) $@.good $@.out
 
 version::
-	sed 's^@'VERSION'@^$(VERSION)^' $(srcdir)/version.gin > $@.out 
-	$(SED) --version  > $@.1out 2>&1
-	$(SED) -V > $@.2out 2>&1
-	$(CMP) $@.out $@.1out 
-	$(CMP) $@.out $@.2out 
-	@$(RM) $@.out $@.1out $@.2out 
+	sed 's^@'VERSION'@^$(VERSION)^' $(srcdir)/version.gin > $@.good 
+	$(SED) --version  > $@.out 2>&1
+	$(CMP) $@.good $@.out 
+	@$(RM) $@.good $@.out
 
 file::
 	$(TIME) $(SED) --file=$(srcdir)/newjis.sed \

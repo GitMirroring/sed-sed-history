@@ -19,6 +19,8 @@
 
 #include "config.h"
 #include "basicdefs.h"
+#include "utils.h"
+#include "sed.h"
 
 #include <stdio.h>
 #include <ctype.h>
@@ -121,10 +123,10 @@ struct Word
     const char *text;		/* the text of the word */
     short length;		/* length of this word */
     short space;		/* the size of the following space */
-    flagT paren:1;		/* starts with open paren */
-    flagT period:1;		/* ends in [.?!])* */
-    flagT punct:1;		/* ends in punctuation */
-    flagT final:1;		/* end of sentence */
+    bool paren:1;		/* starts with open paren */
+    bool period:1;		/* ends in [.?!])* */
+    bool punct:1;		/* ends in punctuation */
+    bool final:1;		/* end of sentence */
 
     /* The remaining fields are computed during the optimization.  */
 
@@ -135,12 +137,11 @@ struct Word
 
 /* Forward declarations.  */
 
-extern void fmt P_ ((char *line, char *line_end, int max_length, FILE *output_file));
-static flagT get_paragraph P_ ((void));
+static bool get_paragraph P_ ((void));
 static int get_line P_ ((int c));
 static int get_space P_ ((int c));
 static int copy_rest P_ ((int c));
-static flagT same_para P_ ((int c));
+static bool same_para P_ ((int c));
 static void flush_paragraph P_ ((void));
 static void fmt_paragraph P_ ((void));
 static void check_punctuation P_ ((WORD *w));
@@ -159,10 +160,10 @@ static void put_space P_ ((int space));
 static int max_width;
 
 /* Space for the paragraph text.  */
-static char *parabuf;
+static const char *parabuf;
 
 /* End of space for the paragraph text.  */
-static char *end_of_parabuf;
+static const char *end_of_parabuf;
 
 /* The file on which we output */
 static FILE *outfile;
@@ -206,7 +207,7 @@ static int last_line_length;
 /* read file F and send formatted output to stdout.  */
 
 void
-fmt (char *line, char *line_end, int max_length, FILE *output_file)
+fmt (const char *line, const char *line_end, int max_length, FILE *output_file)
 {
   parabuf = line;
   end_of_parabuf = line_end;
@@ -229,10 +230,10 @@ fmt (char *line, char *line_end, int max_length, FILE *output_file)
    maximal number of non-blank (excluding any prefix) lines
    with the same indent.
 
-   Return FALSE if end-of-file was encountered before the start of a
-   paragraph, else TRUE.  */
+   Return false if end-of-file was encountered before the start of a
+   paragraph, else true.  */
 
-static flagT
+static bool
 get_paragraph ()
 {
   register int c;
@@ -248,7 +249,7 @@ get_paragraph ()
       if (c == EOF)
 	{
 	  next_char = EOF;
-	  return FALSE;
+	  return false;
 	}
       putc ('\n', outfile);
       c = GETC();
@@ -266,9 +267,9 @@ get_paragraph ()
   while (same_para (c) && in_column == other_indent)
     c = get_line (c);
 
-  (word_limit - 1)->period = (word_limit - 1)->final = TRUE;
+  (word_limit - 1)->period = (word_limit - 1)->final = true;
   next_char = c;
-  return TRUE;
+  return true;
 }
 
 /* Copy to the output a blank line.  In the latter, C is \n or EOF.
@@ -286,11 +287,11 @@ copy_rest (register int c)
   return c;
 }
 
-/* Return TRUE if a line whose first non-blank character after the
+/* Return true if a line whose first non-blank character after the
    prefix (if any) is C could belong to the current paragraph,
-   otherwise FALSE.  */
+   otherwise false.  */
 
-static flagT
+static bool
 same_para (register int c)
 {
   return (c != '\n' && c != EOF);

@@ -15,16 +15,16 @@
     along with this program; if not, write to the Free Software
     Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA. */
 
-/* some basic #defines to support pre-ANSI compilers */
-
 #ifndef BASICDEFS_H
 #define BASICDEFS_H
+
+#include <stdbool.h>
 
 #if ENABLE_NLS
 # include <libintl.h>
 #else
 # define gettext(msgid) (msgid)
-# define ngettext(sing, plur, n) ((n) == 1 ? (sing) : (plur))
+# define ngettext(n, sing, plur) ((n) == 1 ? (sing) : (plur))
 #endif
 #define _(String) gettext(String)
 
@@ -36,26 +36,6 @@
 
 /* type countT is used to keep track of line numbers, etc. */
 typedef unsigned long countT;
-
-/* type flagT is used for boolean values */
-#if defined FALSE && FALSE != 0
-#error Huh, FALSE is not false?
-#endif
-#if defined TRUE && TRUE != 1
-#error Huh, TRUE is not true?
-#endif
-#undef FALSE
-#undef TRUE
-
-#if __STDC__
-/* Define an enum for debugging */
-typedef enum { FALSE, TRUE } flagT;
-#else
-typedef int flagT;
-#endif
-
-#define FALSE 0
-#define TRUE 1
 
 /* Oftentimes casts are used as an ugly hack to silence warnings
  * from the compiler.  However, sometimes those warnings really

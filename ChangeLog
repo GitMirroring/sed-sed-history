@@ -1,36 +1,151 @@
+2003-09-21  Stepan Kasal  <kasal@ucw.cz>
+
+	* sed/execute.c (struct line): add mbstate field
+	(str_append): keep mbstate up to date.
+	(str_append_modified): likewise, and use towupper/towlower.
+	(line_init): initialize mbstate.
+	(line_copy): copy mbstate.
+	(line_append): copy mbstate.
+
+2003-07-15  Stepan Kasal  <kasal@ucw.cz>
+	    Paolo Bonzini  <bonzini@fnu.org>
+
+	Change the way we treat lines which are not terminated by a newline.
+	Such lines are printed without the terminating newline (as before)
+	but as soon as more text is sent to the same output stream, the
+	missing newline is printed, so that the two lines don't concatenate.
+
+	* sed/execute.c (output_file): Is now struct output; users adjusted
+	to access the fp field, call output_missing_newline before, and
+	call flush_output afterwards.
+	(read_file_line): Set line.chomped FALSE each time we encounter a
+	line without the newline terminator, no matter whether this is the
+	last input file or not, and no matter whether we are in
+	POSIXLY_CORRECT mode or not.
+	(output_missing_newline): New function which prints the suppressed
+	newline, if necessary.
+	(flush_output): New function for a common pattern.
+	(output_line): Use struct output, set its flag accordingly.
+	(dump_append_queue): Use `ck_fwrite' instead of output_line.
+	(do_list): Flush the output stream at the end.
+	(closedown): The code ``if(separate_files) rewind_read_files();''
+	(read_pattern_space): ... has been moved here.
+	(process_files): Don't do the default `p' at the end, ...
+	(execute_program): ... as this function is now reaposible for it;
+	add the code to the end of the function and to the command `q';
+	the commands `d', `D' and `Q' thus no longer have to forge an empty
+	line.
+	(execute_program): Commands `c' and `i' no longer call the
+	function output_line with chomped==FALSE; instead, they chomp
+	the text and call the function with chomped==TRUE.
+	(execute_program): Command `e' no longer uses output_line; it
+	calls ck_fwrite directly.  Commands `e', `L' and `=' flush
+	the output stream at the end.
+	* sed/compile.c (special_files): Use `struct output' instead of the
+	file name.
+	(get_openfile): ... special files are no longer copied to file_read
+	or file_write.
+	(fp_list): move to sed.h (users adjusted) and rename as...
+	* sed/sed.h (struct output): ...this.  New flag missing_newline
+	associated to the output stream.
+	(struct sed_cmd, struct subst): Use `struct output *' instead of mere
+	`FILE *'; adjust compile.c and execute.c.
+	* testsuite/noeolw.sed, testsuite/noeolw.good, testsuite/noeolw.1good,
+	testsuite/noeolw.2good: new tests
+
+2003-07-15  Stepan Kasal  <kasal@ucw.cz>
+
+        * lib/utils.h, sed/sed.h: #include "basicdefs.h",
+        don't include it from various *.c files.
+        * sed/regex.c: Don't include regex.h as it's included via sed.h.
+
+2003-06-11  Paolo Bonzini  <bonzini@gnu.org>
+
+	* lib/getline.c: don't realloc with first param = NULL.
+
+2003-05-07  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/execute.c: make treatment of ADDR_IS_NUM_MOD
+	simpler, and fix bugs in 0~5,+1
+	* sed/compile.c: complain about addresses like 0
+	and 0,3 which are sources of misunderstandings.
+	Reported by Akim Demaille <akim@epita.fr>
+
 2003-03-25  Paolo Bonzini  <bonzini@gnu.org>
 
-        * sed/execute.c (append_replacement): extract from
-        do_subst
-        (do_subst): don't update count when a match was
-        skipped.
-        * testsuite/xbxcx3.good, testsuite/xbxcx3.sed,
-        testsuite/xbxcx3.inp: regression tests
+	*** Version 4.0.7 released
+
+	* sed/execute.c (append_replacement): extract from
+	do_subst
+	(do_subst): don't update count when a match was
+	skipped.
+	* testsuite/xbxcx3.good, testsuite/xbxcx3.sed, 
+	testsuite/xbxcx3.inp: regression tests
 
 2003-03-23  Paolo Bonzini  <bonzini@gnu.org>
 
-        * sed/execute.c (do_subst): fix several bugs with
-        numbered matches
-        * testsuite/numsub2.good, testsuite/numsub2.inp,
-        testsuite/numsub2.sed, testsuite/numsub3.good,
-        testsuite/numsub3.inp, testsuite/numsub3.sed,
-        testsuite/numsub4.good, testsuite/numsub4.inp,
-        testsuite/numsub4.sed, testsuite/numsub5.good,
-        testsuite/numsub5.inp, testsuite/numsub5.sed:
-        regression tests for the bugs
+	* sed/execute.c (do_subst): fix several bugs with
+	numbered matches
+	* testsuite/numsub2.good, testsuite/numsub2.inp,
+	testsuite/numsub2.sed, testsuite/numsub3.good,
+	testsuite/numsub3.inp, testsuite/numsub3.sed,
+	testsuite/numsub4.good, testsuite/numsub4.inp,
+	testsuite/numsub4.sed, testsuite/numsub5.good,
+	testsuite/numsub5.inp, testsuite/numsub5.sed:
+	regression tests for the bugs
 
 2003-03-15  Paolo Bonzini  <bonzini@gnu.org>
 
 	*** Version 4.0.6 released
 
-	* basicdefs.h: undefine temporarily FALSE and TRUE
 	* lib/mkstemp.c: include sys/file.h if available for the
 	benefit of Ultrix
+
+2003-03-14  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c: replace flagT with bool
+	* sed/execute.c: replace flagT with bool
+	* sed/fmt.c: replace flagT with bool
+	* sed/sed.c: replace flagT with bool
+	* sed/regex.c: replace flagT with bool
 
 2003-03-13  Paolo Bonzini  <bonzini@gnu.org>
 
 	* sed/compile.c (compile_program): understand parameter
 	of `v'.
+
+	* sed/sed.c (usage): split help message into multiple
+	strings
+	(main): don't understand -h and -V
+
+2003-03-12  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c (match_slash, snarf_char_class):  More
+	multibyte character support
+	(brlen): New function
+	* testsuite/classes.good, testsuite/classes.inp,
+	testsuite/classes.sed: New files
+
+2003-03-10  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c (match_slash): strip the \ in front of
+	slashes (so that the matcher sees x/ for s/x\///).  Don't
+	match / and [ unless at the start of a character.
+
+2003-02-18  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/regex.c (compile_regex): // matches the last regular
+	expression even in POSIXLY_CORRECT mode.
+	* sed/compile.c (normalize_text): treat multibyte character
+	sets correctly
+	(read_text): don't swallow backslash sequences, run text
+	through normalize_text
+	(compile_program): ditto for y command
+
+	* sed/compile.c (normalize_text): add parameter that says
+	whether the text will be processed further to remove more
+	backslash escapes.  Callers adjusted
+	(match_slash): remove same parameter from here.  Callers adjusted.
 
 2003-02-15  Paolo Bonzini  <bonzini@gnu.org>
 
