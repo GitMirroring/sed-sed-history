@@ -7,14 +7,14 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.8\n"
-"POT-Creation-Date: 2004-03-26 19:48+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-07-01 18:32+0200\n"
 "PO-Revision-Date: 2003-11-22 12:00-0500\n"
 "Last-Translator: Laurentiu Buzdugan <buzdugan@voyager.net>\n"
 "Language-Team: Romanian <translation-team-ro@lists.sourceforge.net>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=ISO-8859-2\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Report-Msgid-Bugs-To: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: sed/compile.c:162
@@ -144,14 +144,9 @@ msgstr "%s: fiºierul %s linia %lu: %s\n"
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e expresia #%lu, caracterul %lu: %s\n"
 
-#: sed/compile.c:258
-#, c-format
-msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "savchar() a fost chemat cu pushback (%x) neaºteptat"
-
 #: sed/compile.c:1644
-#, c-format
-msgid "Can't find label for jump to `%s'"
+#, fuzzy, c-format
+msgid "can't find label for jump to `%s'"
 msgstr "Nu pot gãsi eticheta pentru saltul la `%s'"
 
 #: sed/execute.c:649
@@ -159,43 +154,46 @@ msgstr "Nu pot gãsi eticheta pentru saltul la `%s'"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: nu pot citi %s: %s\n"
 
-#: sed/execute.c:685 lib/utils.c:196
+#: sed/execute.c:672
+#, fuzzy, c-format
+msgid "couldn't edit %s: is a terminal"
+msgstr "Nu am putut deschide fiºierul %s: %s"
+
+#: sed/execute.c:676
 #, c-format
-msgid "Couldn't open temporary file %s: %s"
+msgid "couldn't edit %s: not a regular file"
+msgstr ""
+
+#: sed/execute.c:683 lib/utils.c:196
+#, fuzzy, c-format
+msgid "couldn't open temporary file %s: %s"
 msgstr "Nu am putut deschide fiºierul temporar %s: %s"
 
-#: sed/execute.c:863
-msgid "INTERNAL ERROR: bad address type"
-msgstr "EROARE INTERNÃ: tip de adresã incorect"
-
-#: sed/execute.c:1200 sed/execute.c:1381
+#: sed/execute.c:1207 sed/execute.c:1388
 msgid "error in subprocess"
 msgstr "eroare în subproces"
 
-#: sed/execute.c:1202
+#: sed/execute.c:1209
 msgid "option `e' not supported"
 msgstr "opþiunea `e' nu e suportatã"
 
-#: sed/execute.c:1383
+#: sed/execute.c:1390
 msgid "`e' command not supported"
 msgstr "comanda `e' nu e suportatã"
 
-#: sed/execute.c:1622
-#, c-format
-msgid "INTERNAL ERROR: Bad cmd %c"
-msgstr "EROARE INTERNÃ: comandã incorectã %c"
-
-#: sed/regexp.c:39 lib/regcomp.c:672
-msgid "No previous regular expression"
+#: sed/regexp.c:39
+#, fuzzy
+msgid "no previous regular expression"
 msgstr "Nici o expresie regularã anterioarã"
 
 #: sed/regexp.c:40
-msgid "Cannot specify modifiers on empty regexp"
+#, fuzzy
+msgid "cannot specify modifiers on empty regexp"
 msgstr "Nu se pot specifica modificatori pentru regexp vidã"
 
 #: sed/regexp.c:134
-#, c-format
-msgid "Invalid reference \\%d on `s' command's RHS"
+#, fuzzy, c-format
+msgid "invalid reference \\%d on `s' command's RHS"
 msgstr "Referinþã invalidã \\%d pentru RHS-ul comanzii `s'"
 
 #: sed/sed.c:96
@@ -343,8 +341,8 @@ msgid "cannot remove %s: %s"
 msgstr "%s: nu pot citi %s: %s\n"
 
 #: lib/utils.c:143
-#, c-format
-msgid "Couldn't open file %s: %s"
+#, fuzzy, c-format
+msgid "couldn't open file %s: %s"
 msgstr "Nu am putut deschide fiºierul %s: %s"
 
 #: lib/utils.c:220
@@ -431,6 +429,22 @@ msgstr "Expresie regularã prea mare"
 #: lib/regcomp.c:198
 msgid "Unmatched ) or \\)"
 msgstr ") sau \\) fãrã pereche"
+
+#: lib/regcomp.c:672
+msgid "No previous regular expression"
+msgstr "Nici o expresie regularã anterioarã"
+
+#~ msgid "Couldn't open temporary file %s: %s"
+#~ msgstr "Nu am putut deschide fiºierul temporar %s: %s"
+
+#~ msgid "Called savchar() with unexpected pushback (%x)"
+#~ msgstr "savchar() a fost chemat cu pushback (%x) neaºteptat"
+
+#~ msgid "INTERNAL ERROR: bad address type"
+#~ msgstr "EROARE INTERNÃ: tip de adresã incorect"
+
+#~ msgid "INTERNAL ERROR: Bad cmd %c"
+#~ msgstr "EROARE INTERNÃ: comandã incorectã %c"
 
 #~ msgid ""
 #~ "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"

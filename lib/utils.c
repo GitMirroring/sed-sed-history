@@ -140,7 +140,7 @@ ck_fopen(name, mode, fail)
   if (!fp)
     {
       if (fail)
-        panic(_("Couldn't open file %s: %s"), name, strerror(errno));
+        panic(_("couldn't open file %s: %s"), name, strerror(errno));
 
       return NULL;
     }
@@ -193,7 +193,7 @@ ck_mkstemp (p_filename, tmpdir, base)
 
   fd = mkstemp (template);
   if (fd == -1)
-    panic(_("Couldn't open temporary file %s: %s"), template, strerror(errno));
+    panic(_("couldn't open temporary file %s: %s"), template, strerror(errno));
 
   *p_filename = template;
   fp = fdopen (fd, "w");
@@ -260,7 +260,7 @@ ck_fflush(stream)
 {
   clearerr(stream);
   if (fflush(stream) == EOF && errno != EBADF)
-    panic("Couldn't flush %s: %s", utils_fp_name(stream), strerror(errno));
+    panic("couldn't flush %s: %s", utils_fp_name(stream), strerror(errno));
 }
 
 /* Panic on failing fclose */
@@ -311,7 +311,7 @@ do_ck_fclose(fp)
 
   /* We want to execute both arms, so use | not ||.  */
   if (fclose(fp) == EOF)
-    panic("Couldn't close %s: %s", utils_fp_name(fp), strerror(errno));
+    panic("couldn't close %s: %s", utils_fp_name(fp), strerror(errno));
 }
 
 
@@ -351,7 +351,7 @@ ck_malloc(size)
 {
   VOID *ret = calloc(1, size ? size : 1);
   if (!ret)
-    panic("Couldn't allocate memory");
+    panic("couldn't allocate memory");
   return ret;
 }
 
@@ -380,7 +380,7 @@ ck_realloc(ptr, size)
     return ck_malloc(size);
   ret = realloc(ptr, size);
   if (!ret)
-    panic("Couldn't re-allocate memory");
+    panic("couldn't re-allocate memory");
   return ret;
 }
 

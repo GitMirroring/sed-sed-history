@@ -5,14 +5,14 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.9\n"
-"POT-Creation-Date: 2004-03-26 19:48+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-07-01 18:32+0200\n"
 "PO-Revision-Date: 2004-01-13 22:51-0500\n"
 "Last-Translator: Aleksandar Jelenak <jelenak@netlinkplus.net>\n"
 "Language-Team: Serbian <sr@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Report-Msgid-Bugs-To: \n"
 "Plural-Forms: nplurals=3;    plural=n%10==1 && n%100!=11 ? 0 :  (n%10>=2 && n"
 "%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
@@ -143,15 +143,9 @@ msgstr "%s: датотека %s ред %lu: %s\n"
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e израз #%lu, знак %lu: %s\n"
 
-# Тражи се бољи превод за „pushback“.
-#: sed/compile.c:258
-#, c-format
-msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "Позван savchar() са неочекиваном вредношћу аргумента (%x)"
-
 #: sed/compile.c:1644
-#, c-format
-msgid "Can't find label for jump to `%s'"
+#, fuzzy, c-format
+msgid "can't find label for jump to `%s'"
 msgstr "Не могу да нађем ознаку за скок на „%s“"
 
 #: sed/execute.c:649
@@ -159,43 +153,46 @@ msgstr "Не могу да нађем ознаку за скок на „%s“"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: не може читати  %s: %s\n"
 
-#: sed/execute.c:685 lib/utils.c:196
+#: sed/execute.c:672
+#, fuzzy, c-format
+msgid "couldn't edit %s: is a terminal"
+msgstr "Не може се отворити датотека %s: %s"
+
+#: sed/execute.c:676
 #, c-format
-msgid "Couldn't open temporary file %s: %s"
+msgid "couldn't edit %s: not a regular file"
+msgstr ""
+
+#: sed/execute.c:683 lib/utils.c:196
+#, fuzzy, c-format
+msgid "couldn't open temporary file %s: %s"
 msgstr "Не могу отворити привремену датотеку %s: %s"
 
-#: sed/execute.c:863
-msgid "INTERNAL ERROR: bad address type"
-msgstr "УНУТРАШЊА ГРЕШКА: лоша врста адресе"
-
-#: sed/execute.c:1200 sed/execute.c:1381
+#: sed/execute.c:1207 sed/execute.c:1388
 msgid "error in subprocess"
 msgstr "грешка у потпроцесу"
 
-#: sed/execute.c:1202
+#: sed/execute.c:1209
 msgid "option `e' not supported"
 msgstr "опција „e“ није подржана"
 
-#: sed/execute.c:1383
+#: sed/execute.c:1390
 msgid "`e' command not supported"
 msgstr "наредба „e“ није подржана"
 
-#: sed/execute.c:1622
-#, c-format
-msgid "INTERNAL ERROR: Bad cmd %c"
-msgstr "УНУТРАШЊА ГРЕШКА: Лоша наредба %c"
-
-#: sed/regexp.c:39 lib/regcomp.c:672
-msgid "No previous regular expression"
+#: sed/regexp.c:39
+#, fuzzy
+msgid "no previous regular expression"
 msgstr "Без претходног регуларног израза"
 
 #: sed/regexp.c:40
-msgid "Cannot specify modifiers on empty regexp"
+#, fuzzy
+msgid "cannot specify modifiers on empty regexp"
 msgstr "Не може се навести измењивач празном рег. изразу"
 
 #: sed/regexp.c:134
-#, c-format
-msgid "Invalid reference \\%d on `s' command's RHS"
+#, fuzzy, c-format
+msgid "invalid reference \\%d on `s' command's RHS"
 msgstr "Неисправна референца \\%d на десној страни наредбе „s“"
 
 #: sed/sed.c:96
@@ -340,8 +337,8 @@ msgid "cannot remove %s: %s"
 msgstr "%s: не може читати  %s: %s\n"
 
 #: lib/utils.c:143
-#, c-format
-msgid "Couldn't open file %s: %s"
+#, fuzzy, c-format
+msgid "couldn't open file %s: %s"
 msgstr "Не може се отворити датотека %s: %s"
 
 #: lib/utils.c:220
@@ -429,6 +426,23 @@ msgstr "Регуларни израз сувише велик"
 #: lib/regcomp.c:198
 msgid "Unmatched ) or \\)"
 msgstr "Неспарено ) или \\)"
+
+#: lib/regcomp.c:672
+msgid "No previous regular expression"
+msgstr "Без претходног регуларног израза"
+
+#~ msgid "Couldn't open temporary file %s: %s"
+#~ msgstr "Не могу отворити привремену датотеку %s: %s"
+
+# Тражи се бољи превод за „pushback“.
+#~ msgid "Called savchar() with unexpected pushback (%x)"
+#~ msgstr "Позван savchar() са неочекиваном вредношћу аргумента (%x)"
+
+#~ msgid "INTERNAL ERROR: bad address type"
+#~ msgstr "УНУТРАШЊА ГРЕШКА: лоша врста адресе"
+
+#~ msgid "INTERNAL ERROR: Bad cmd %c"
+#~ msgstr "УНУТРАШЊА ГРЕШКА: Лоша наредба %c"
 
 #~ msgid ""
 #~ "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"

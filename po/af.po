@@ -6,14 +6,14 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.9\n"
-"POT-Creation-Date: 2004-03-26 19:48+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-07-01 18:32+0200\n"
 "PO-Revision-Date: 2004-01-11 21:06+0000\n"
 "Last-Translator: Ysbeer <ysbeer@af.org.za>\n"
 "Language-Team: Afrikaans <i18n@af.org.za>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Report-Msgid-Bugs-To: \n"
 "Plural-Forms: nplurals=2; plural=n!=1;\n"
 
 #: sed/compile.c:162
@@ -143,14 +143,9 @@ msgstr "%s: lêer %s lyn %lu: %s\n"
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e uitdrukking #%lu, karakter %lu: %s\n"
 
-#: sed/compile.c:258
-#, c-format
-msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "Het savchar() met onverwagte agterstoot (%x) geroep"
-
 #: sed/compile.c:1644
-#, c-format
-msgid "Can't find label for jump to `%s'"
+#, fuzzy, c-format
+msgid "can't find label for jump to `%s'"
 msgstr "Kan nie etiket vir sprong na `%s' kry nie"
 
 #: sed/execute.c:649
@@ -158,43 +153,46 @@ msgstr "Kan nie etiket vir sprong na `%s' kry nie"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: Kan nie %s lees nie: %s\n"
 
-#: sed/execute.c:685 lib/utils.c:196
+#: sed/execute.c:672
+#, fuzzy, c-format
+msgid "couldn't edit %s: is a terminal"
+msgstr "Kon nie die lêer %s oopmaak nie: %s"
+
+#: sed/execute.c:676
 #, c-format
-msgid "Couldn't open temporary file %s: %s"
+msgid "couldn't edit %s: not a regular file"
+msgstr ""
+
+#: sed/execute.c:683 lib/utils.c:196
+#, fuzzy, c-format
+msgid "couldn't open temporary file %s: %s"
 msgstr "Kon nie tydelike lêer %s oopmaak nie: %s"
 
-#: sed/execute.c:863
-msgid "INTERNAL ERROR: bad address type"
-msgstr "INTERNE FOUT: slegte adrestipe"
-
-#: sed/execute.c:1200 sed/execute.c:1381
+#: sed/execute.c:1207 sed/execute.c:1388
 msgid "error in subprocess"
 msgstr "fout in subproses"
 
-#: sed/execute.c:1202
+#: sed/execute.c:1209
 msgid "option `e' not supported"
 msgstr "opsie `e' word nie ondersteun nie"
 
-#: sed/execute.c:1383
+#: sed/execute.c:1390
 msgid "`e' command not supported"
 msgstr "`e' instruksie word nie ondersteun nie"
 
-#: sed/execute.c:1622
-#, c-format
-msgid "INTERNAL ERROR: Bad cmd %c"
-msgstr "INTERNE FOUT: Swak instruksie %c"
-
-#: sed/regexp.c:39 lib/regcomp.c:672
-msgid "No previous regular expression"
+#: sed/regexp.c:39
+#, fuzzy
+msgid "no previous regular expression"
 msgstr "Geen vorige regex nie"
 
 #: sed/regexp.c:40
-msgid "Cannot specify modifiers on empty regexp"
+#, fuzzy
+msgid "cannot specify modifiers on empty regexp"
 msgstr "Kan nie veranderaars vir leë regex spesifiseer nie"
 
 #: sed/regexp.c:134
-#, c-format
-msgid "Invalid reference \\%d on `s' command's RHS"
+#, fuzzy, c-format
+msgid "invalid reference \\%d on `s' command's RHS"
 msgstr "Ongeldige regterhandsverwysing \\%d vir `s' instruksie"
 
 #: sed/sed.c:96
@@ -341,8 +339,8 @@ msgid "cannot remove %s: %s"
 msgstr "%s: Kan nie %s lees nie: %s\n"
 
 #: lib/utils.c:143
-#, c-format
-msgid "Couldn't open file %s: %s"
+#, fuzzy, c-format
+msgid "couldn't open file %s: %s"
 msgstr "Kon nie die lêer %s oopmaak nie: %s"
 
 #: lib/utils.c:220
@@ -429,6 +427,22 @@ msgstr "Regex te groot"
 #: lib/regcomp.c:198
 msgid "Unmatched ) or \\)"
 msgstr "Ongepaarde ) of \\)"
+
+#: lib/regcomp.c:672
+msgid "No previous regular expression"
+msgstr "Geen vorige regex nie"
+
+#~ msgid "Couldn't open temporary file %s: %s"
+#~ msgstr "Kon nie tydelike lêer %s oopmaak nie: %s"
+
+#~ msgid "Called savchar() with unexpected pushback (%x)"
+#~ msgstr "Het savchar() met onverwagte agterstoot (%x) geroep"
+
+#~ msgid "INTERNAL ERROR: bad address type"
+#~ msgstr "INTERNE FOUT: slegte adrestipe"
+
+#~ msgid "INTERNAL ERROR: Bad cmd %c"
+#~ msgstr "INTERNE FOUT: Swak instruksie %c"
 
 #~ msgid ""
 #~ "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"

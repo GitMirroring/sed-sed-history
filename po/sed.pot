@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2004-03-26 19:48+0100\n"
+"POT-Creation-Date: 2004-07-01 18:32+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -127,14 +127,9 @@ msgstr ""
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr ""
 
-#: sed/compile.c:258
-#, c-format
-msgid "Called savchar() with unexpected pushback (%x)"
-msgstr ""
-
 #: sed/compile.c:1644
 #, c-format
-msgid "Can't find label for jump to `%s'"
+msgid "can't find label for jump to `%s'"
 msgstr ""
 
 #: sed/execute.c:649
@@ -142,43 +137,44 @@ msgstr ""
 msgid "%s: can't read %s: %s\n"
 msgstr ""
 
-#: sed/execute.c:685 lib/utils.c:196
+#: sed/execute.c:672
 #, c-format
-msgid "Couldn't open temporary file %s: %s"
+msgid "couldn't edit %s: is a terminal"
 msgstr ""
 
-#: sed/execute.c:863
-msgid "INTERNAL ERROR: bad address type"
+#: sed/execute.c:676
+#, c-format
+msgid "couldn't edit %s: not a regular file"
 msgstr ""
 
-#: sed/execute.c:1200 sed/execute.c:1381
+#: sed/execute.c:683 lib/utils.c:196
+#, c-format
+msgid "couldn't open temporary file %s: %s"
+msgstr ""
+
+#: sed/execute.c:1207 sed/execute.c:1388
 msgid "error in subprocess"
 msgstr ""
 
-#: sed/execute.c:1202
+#: sed/execute.c:1209
 msgid "option `e' not supported"
 msgstr ""
 
-#: sed/execute.c:1383
+#: sed/execute.c:1390
 msgid "`e' command not supported"
 msgstr ""
 
-#: sed/execute.c:1622
-#, c-format
-msgid "INTERNAL ERROR: Bad cmd %c"
-msgstr ""
-
-#: sed/regexp.c:39 lib/regcomp.c:672
-msgid "No previous regular expression"
+#: sed/regexp.c:39
+msgid "no previous regular expression"
 msgstr ""
 
 #: sed/regexp.c:40
-msgid "Cannot specify modifiers on empty regexp"
+msgid "cannot specify modifiers on empty regexp"
 msgstr ""
 
 #: sed/regexp.c:134
 #, c-format
-msgid "Invalid reference \\%d on `s' command's RHS"
+msgid "invalid reference \\%d on `s' command's RHS"
 msgstr ""
 
 #: sed/sed.c:96
@@ -311,7 +307,7 @@ msgstr ""
 
 #: lib/utils.c:143
 #, c-format
-msgid "Couldn't open file %s: %s"
+msgid "couldn't open file %s: %s"
 msgstr ""
 
 #: lib/utils.c:220
@@ -397,4 +393,8 @@ msgstr ""
 
 #: lib/regcomp.c:198
 msgid "Unmatched ) or \\)"
+msgstr ""
+
+#: lib/regcomp.c:672
+msgid "No previous regular expression"
 msgstr ""

@@ -5,14 +5,14 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.7\n"
-"POT-Creation-Date: 2004-03-26 19:48+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-07-01 18:32+0200\n"
 "PO-Revision-Date: 2003-07-12 13:05+0300\n"
 "Last-Translator: Deniz Akkus Kanca <deniz@arayan.com>\n"
 "Language-Team: Turkish <gnu-tr-u12a@lists.sourceforge.net>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Report-Msgid-Bugs-To: \n"
 "X-Generator: KBabel 1.0\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
@@ -143,14 +143,9 @@ msgstr "%s: dosya %s satır %lu: %s\n"
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e ifade #%lu, harf %lu: %s\n"
 
-#: sed/compile.c:258
-#, c-format
-msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "savchar() beklenmeyen geri itme (%x) ile çağrılmış"
-
 #: sed/compile.c:1644
-#, c-format
-msgid "Can't find label for jump to `%s'"
+#, fuzzy, c-format
+msgid "can't find label for jump to `%s'"
 msgstr "`%s'e atlamak için etiket bulunamıyor"
 
 #: sed/execute.c:649
@@ -158,43 +153,46 @@ msgstr "`%s'e atlamak için etiket bulunamıyor"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: %s okunamıyor: %s\n"
 
-#: sed/execute.c:685 lib/utils.c:196
+#: sed/execute.c:672
 #, fuzzy, c-format
-msgid "Couldn't open temporary file %s: %s"
+msgid "couldn't edit %s: is a terminal"
 msgstr "%s dosyası açılamadı: %s"
 
-#: sed/execute.c:863
-msgid "INTERNAL ERROR: bad address type"
-msgstr "İÇ HATA: Hatalı adres türü"
+#: sed/execute.c:676
+#, c-format
+msgid "couldn't edit %s: not a regular file"
+msgstr ""
 
-#: sed/execute.c:1200 sed/execute.c:1381
+#: sed/execute.c:683 lib/utils.c:196
+#, fuzzy, c-format
+msgid "couldn't open temporary file %s: %s"
+msgstr "%s dosyası açılamadı: %s"
+
+#: sed/execute.c:1207 sed/execute.c:1388
 msgid "error in subprocess"
 msgstr "altsüreçte hata"
 
-#: sed/execute.c:1202
+#: sed/execute.c:1209
 msgid "option `e' not supported"
 msgstr " e' seçeneği desteklenmiyor"
 
-#: sed/execute.c:1383
+#: sed/execute.c:1390
 msgid "`e' command not supported"
 msgstr "`e' komutu desteklenmiyor"
 
-#: sed/execute.c:1622
-#, c-format
-msgid "INTERNAL ERROR: Bad cmd %c"
-msgstr "İÇ HATA: Hatalı komut %c"
-
-#: sed/regexp.c:39 lib/regcomp.c:672
-msgid "No previous regular expression"
+#: sed/regexp.c:39
+#, fuzzy
+msgid "no previous regular expression"
 msgstr "Daha önce düzenli ifade yok"
 
 #: sed/regexp.c:40
-msgid "Cannot specify modifiers on empty regexp"
+#, fuzzy
+msgid "cannot specify modifiers on empty regexp"
 msgstr "Boş düzenli ifadeye değiştirici atanamaz"
 
 #: sed/regexp.c:134
-#, c-format
-msgid "Invalid reference \\%d on `s' command's RHS"
+#, fuzzy, c-format
+msgid "invalid reference \\%d on `s' command's RHS"
 msgstr "`s' komutunun RHS'sinde geçersiz \\%d referansı"
 
 #: sed/sed.c:96
@@ -340,8 +338,8 @@ msgid "cannot remove %s: %s"
 msgstr "%s: %s okunamıyor: %s\n"
 
 #: lib/utils.c:143
-#, c-format
-msgid "Couldn't open file %s: %s"
+#, fuzzy, c-format
+msgid "couldn't open file %s: %s"
 msgstr "%s dosyası açılamadı: %s"
 
 #: lib/utils.c:220
@@ -436,6 +434,23 @@ msgstr "Düzenli ifade fazla büyük"
 #: lib/regcomp.c:198
 msgid "Unmatched ) or \\)"
 msgstr "Eşleşmeyen ) or \\)"
+
+#: lib/regcomp.c:672
+msgid "No previous regular expression"
+msgstr "Daha önce düzenli ifade yok"
+
+#, fuzzy
+#~ msgid "Couldn't open temporary file %s: %s"
+#~ msgstr "%s dosyası açılamadı: %s"
+
+#~ msgid "Called savchar() with unexpected pushback (%x)"
+#~ msgstr "savchar() beklenmeyen geri itme (%x) ile çağrılmış"
+
+#~ msgid "INTERNAL ERROR: bad address type"
+#~ msgstr "İÇ HATA: Hatalı adres türü"
+
+#~ msgid "INTERNAL ERROR: Bad cmd %c"
+#~ msgstr "İÇ HATA: Hatalı komut %c"
 
 #~ msgid ""
 #~ "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"

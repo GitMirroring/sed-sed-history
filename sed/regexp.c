@@ -32,12 +32,12 @@
 extern bool use_extended_syntax_p;
 
 static const char errors[] =
-  "No previous regular expression\0"
-  "Cannot specify modifiers on empty regexp";
+  "no previous regular expression\0"
+  "cannot specify modifiers on empty regexp";
 
 #define NO_REGEX (errors)
-#define BAD_MODIF (NO_REGEX + sizeof(N_("No previous regular expression")))
-#define END_ERRORS (BAD_MODIF + sizeof(N_("Cannot specify modifiers on empty regexp")))
+#define BAD_MODIF (NO_REGEX + sizeof(N_("no previous regular expression")))
+#define END_ERRORS (BAD_MODIF + sizeof(N_("cannot specify modifiers on empty regexp")))
 
 
 
@@ -131,7 +131,7 @@ compile_regex(b, flags, needed_sub)
   if (new_regex->re_nsub < needed_sub && posixicity == POSIXLY_EXTENDED)
     {
       char buf[200];
-      sprintf(buf, _("Invalid reference \\%d on `s' command's RHS"),
+      sprintf(buf, _("invalid reference \\%d on `s' command's RHS"),
 	      needed_sub);
       bad_prog(buf);
     }

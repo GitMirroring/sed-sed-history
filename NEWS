@@ -1,4 +1,15 @@
-Sed 4.0f (first release candidate for Sed 4.1)
+Sed 4.1.1
+
+* preserve permissions of in-place edited files
+
+* yield an error when running -i on terminals or other non regular files
+
+* do not interpret - as stdin when running in in-place editing mode
+
+* fix bug that prevented 's' command modifiers from working
+
+----------------------------------------------------------------------------
+Sed 4.1
 
 * // matches the last regular expression even in POSIXLY_CORRECT mode.
 

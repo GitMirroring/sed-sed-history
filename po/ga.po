@@ -5,14 +5,14 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.8\n"
-"POT-Creation-Date: 2004-03-26 19:48+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-07-01 18:32+0200\n"
 "PO-Revision-Date: 2003-10-24 16:00-0600\n"
 "Last-Translator: Kevin Patrick Scannell <scannell@SLU.EDU>\n"
 "Language-Team: Irish <ga@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=ISO-8859-1\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Report-Msgid-Bugs-To: \n"
 "Plural-Forms: nplurals=4; plural=n==1 ? 0 : (n>1 && n<7) ? 1 : (n>6 && n "
 "<11) ? 2 : 3;\n"
 
@@ -143,15 +143,9 @@ msgstr "%s: comhad %s líne %lu: %s\n"
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e slonn #%lu, char %lu: %s\n"
 
-# pushback is in FARF - KPS
-#: sed/compile.c:258
-#, c-format
-msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "Glaodh savchar() le brú siar (%x) gan choinne"
-
 #: sed/compile.c:1644
-#, c-format
-msgid "Can't find label for jump to `%s'"
+#, fuzzy, c-format
+msgid "can't find label for jump to `%s'"
 msgstr "Níl aon fháil ar an lipéad `%s' don léim"
 
 #: sed/execute.c:649
@@ -159,44 +153,47 @@ msgstr "Níl aon fháil ar an lipéad `%s' don léim"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: ní féidir %s a léamh: %s\n"
 
-#: sed/execute.c:685 lib/utils.c:196
+#: sed/execute.c:672
+#, fuzzy, c-format
+msgid "couldn't edit %s: is a terminal"
+msgstr "Níorbh fhéidir an comhad %s a oscailt: %s"
+
+#: sed/execute.c:676
 #, c-format
-msgid "Couldn't open temporary file %s: %s"
+msgid "couldn't edit %s: not a regular file"
+msgstr ""
+
+#: sed/execute.c:683 lib/utils.c:196
+#, fuzzy, c-format
+msgid "couldn't open temporary file %s: %s"
 msgstr "Níorbh fhéidir an comhad sealadach %s a oscailt: %s"
 
-#: sed/execute.c:863
-msgid "INTERNAL ERROR: bad address type"
-msgstr "EARRÁID INMHEÁNACH: drochsheoladh"
-
-#: sed/execute.c:1200 sed/execute.c:1381
+#: sed/execute.c:1207 sed/execute.c:1388
 msgid "error in subprocess"
 msgstr "earráid i bhfo-phróiseas"
 
-#: sed/execute.c:1202
+#: sed/execute.c:1209
 msgid "option `e' not supported"
 msgstr "níl an rogha `e' ar fáil"
 
-#: sed/execute.c:1383
+#: sed/execute.c:1390
 msgid "`e' command not supported"
 msgstr "níl an t-ordú `e' ar fáil"
 
-#: sed/execute.c:1622
-#, c-format
-msgid "INTERNAL ERROR: Bad cmd %c"
-msgstr "EARRÁID INMHEÁNACH: Drochordú %c"
-
-#: sed/regexp.c:39 lib/regcomp.c:672
-msgid "No previous regular expression"
+#: sed/regexp.c:39
+#, fuzzy
+msgid "no previous regular expression"
 msgstr "Níl aon slonn ionadaíochta roimh seo"
 
 # bunathraitheoir is in FARF - KPS
 #: sed/regexp.c:40
-msgid "Cannot specify modifiers on empty regexp"
+#, fuzzy
+msgid "cannot specify modifiers on empty regexp"
 msgstr "Ní féidir bunathraitheoirí a chur le slonn bán"
 
 #: sed/regexp.c:134
-#, c-format
-msgid "Invalid reference \\%d on `s' command's RHS"
+#, fuzzy, c-format
+msgid "invalid reference \\%d on `s' command's RHS"
 msgstr "Tagairt neamhbhailí \\%d ar dheis ordú `s'"
 
 #: sed/sed.c:96
@@ -342,8 +339,8 @@ msgid "cannot remove %s: %s"
 msgstr "%s: ní féidir %s a léamh: %s\n"
 
 #: lib/utils.c:143
-#, c-format
-msgid "Couldn't open file %s: %s"
+#, fuzzy, c-format
+msgid "couldn't open file %s: %s"
 msgstr "Níorbh fhéidir an comhad %s a oscailt: %s"
 
 # Irish is nice this way, no initial mutation on 'rud'! -- KPS
@@ -435,6 +432,23 @@ msgstr "Slonn ionadaíochta rómhór"
 #: lib/regcomp.c:198
 msgid "Unmatched ) or \\)"
 msgstr ") nó \\) corr"
+
+#: lib/regcomp.c:672
+msgid "No previous regular expression"
+msgstr "Níl aon slonn ionadaíochta roimh seo"
+
+#~ msgid "Couldn't open temporary file %s: %s"
+#~ msgstr "Níorbh fhéidir an comhad sealadach %s a oscailt: %s"
+
+# pushback is in FARF - KPS
+#~ msgid "Called savchar() with unexpected pushback (%x)"
+#~ msgstr "Glaodh savchar() le brú siar (%x) gan choinne"
+
+#~ msgid "INTERNAL ERROR: bad address type"
+#~ msgstr "EARRÁID INMHEÁNACH: drochsheoladh"
+
+#~ msgid "INTERNAL ERROR: Bad cmd %c"
+#~ msgstr "EARRÁID INMHEÁNACH: Drochordú %c"
 
 #~ msgid ""
 #~ "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"

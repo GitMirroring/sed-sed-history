@@ -6,7 +6,7 @@ START-INFO-DIR-ENTRY
 
 END-INFO-DIR-ENTRY
 
-This file documents version 4.1 of GNU `sed', a stream editor.
+This file documents version 4.1.1 of GNU `sed', a stream editor.
 
    Copyright (C) 1998, 1999, 2001, 2002, 2003, 2004 Free Software
 Foundation, Inc.
@@ -24,57 +24,57 @@ Boston, MA 02111-1307, USA.
 with its equivalent in the printed manual, constitutes the Title Page.
 
 Indirect:
-sed.info-1: 913
-sed.info-2: 50373
+sed.info-1: 915
+sed.info-2: 50377
 
 Tag Table:
 (Indirect)
-Node: Top913
-Node: Introduction3792
-Node: Invoking sed4346
-Ref: Invoking sed-Footnote-19372
-Ref: Invoking sed-Footnote-29564
-Node: sed Programs9667
-Node: Execution Cycle10814
-Ref: Execution Cycle-Footnote-111987
-Node: Addresses12298
-Node: Regular Expressions17037
-Node: Common Commands24586
-Node: The "s" Command26584
-Ref: The "s" Command-Footnote-130916
-Node: Other Commands30988
-Ref: Other Commands-Footnote-136125
-Node: Programming Commands36197
-Node: Extended Commands37106
-Node: Escapes40681
-Ref: Escapes-Footnote-143687
-Node: Examples43878
-Node: Centering lines44973
-Node: Increment a number45885
-Ref: Increment a number-Footnote-147465
-Node: Rename files to lower case47585
-Node: Print bash environment50373
-Node: Reverse chars of lines51153
-Ref: Reverse chars of lines-Footnote-152170
-Node: tac52392
-Node: cat -n53174
-Node: cat -b55031
-Node: wc -c55783
-Ref: wc -c-Footnote-157724
-Node: wc -w57793
-Node: wc -l59265
-Node: head59502
-Node: tail59826
-Node: uniq61265
-Node: uniq -d62061
-Node: uniq -u62785
-Node: cat -s63509
-Node: Limitations65422
-Node: Other Resources66262
-Node: Reporting Bugs67188
-Ref: Reporting Bugs-Footnote-172085
-Node: Extended regexps72156
-Node: Concept Index73323
-Node: Command and Option Index83338
+Node: Top915
+Node: Introduction3796
+Node: Invoking sed4350
+Ref: Invoking sed-Footnote-19376
+Ref: Invoking sed-Footnote-29568
+Node: sed Programs9671
+Node: Execution Cycle10818
+Ref: Execution Cycle-Footnote-111991
+Node: Addresses12302
+Node: Regular Expressions17041
+Node: Common Commands24590
+Node: The "s" Command26588
+Ref: The "s" Command-Footnote-130920
+Node: Other Commands30992
+Ref: Other Commands-Footnote-136129
+Node: Programming Commands36201
+Node: Extended Commands37110
+Node: Escapes40685
+Ref: Escapes-Footnote-143691
+Node: Examples43882
+Node: Centering lines44977
+Node: Increment a number45889
+Ref: Increment a number-Footnote-147469
+Node: Rename files to lower case47589
+Node: Print bash environment50377
+Node: Reverse chars of lines51157
+Ref: Reverse chars of lines-Footnote-152174
+Node: tac52396
+Node: cat -n53178
+Node: cat -b55035
+Node: wc -c55787
+Ref: wc -c-Footnote-157728
+Node: wc -w57797
+Node: wc -l59269
+Node: head59506
+Node: tail59830
+Node: uniq61269
+Node: uniq -d62065
+Node: uniq -u62789
+Node: cat -s63513
+Node: Limitations65426
+Node: Other Resources66266
+Node: Reporting Bugs67192
+Ref: Reporting Bugs-Footnote-172089
+Node: Extended regexps72160
+Node: Concept Index73327
+Node: Command and Option Index83342
 
 End Tag Table

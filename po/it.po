@@ -5,57 +5,50 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0a\n"
-"POT-Creation-Date: 2004-03-26 19:48+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-07-01 18:32+0200\n"
 "PO-Revision-Date: 2002-11-26 12:44+0100\n"
 "Last-Translator: Paolo Bonzini <bonzini@gnu.org>\n"
 "Language-Team: Italian <tp@lists.linux.it>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=ISO-8859-1\n"
 "Content-Transfer-Encoding: 8-bit\n"
-"Report-Msgid-Bugs-To: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 # sed/compile.c:166
 #: sed/compile.c:162
-#, fuzzy
 msgid "multiple `!'s"
 msgstr "`!' multipli"
 
 # sed/compile.c:167
 #: sed/compile.c:163
-#, fuzzy
 msgid "unexpected `,'"
 msgstr "`,' inattesa"
 
 # sed/compile.c:169
 #: sed/compile.c:164
-#, fuzzy
 msgid "invalid usage of +N or ~N as first address"
-msgstr "Impossibile usare +N o ~N come primo indirizzo"
+msgstr "impossibile usare +N o ~N come primo indirizzo"
 
 # sed/compile.c:170
 #: sed/compile.c:165
-#, fuzzy
 msgid "unmatched `{'"
 msgstr "`{' non bilanciata"
 
 # sed/compile.c:171
 #: sed/compile.c:166
-#, fuzzy
 msgid "unexpected `}'"
 msgstr "`}' inattesa"
 
 # sed/compile.c:172
 #: sed/compile.c:167
-#, fuzzy
 msgid "extra characters after command"
-msgstr "Ci sono altri caratteri dopo il comando"
+msgstr "ci sono altri caratteri dopo il comando"
 
 # sed/compile.c:173
 #: sed/compile.c:168
-#, fuzzy
 msgid "expected \\ after `a', `c' or `i'"
-msgstr "Atteso \\ dopo `a', `c' o `i'"
+msgstr "atteso \\ dopo `a', `c' o `i'"
 
 # sed/compile.c:174
 #: sed/compile.c:169
@@ -69,45 +62,38 @@ msgstr ": non accetta indirizzi"
 
 # sed/compile.c:176
 #: sed/compile.c:171
-#, fuzzy
 msgid "comments don't accept any addresses"
-msgstr "I commenti non accettano indirizzi"
+msgstr "i commenti non accettano indirizzi"
 
 # sed/compile.c:177
 #: sed/compile.c:172
-#, fuzzy
 msgid "missing command"
-msgstr "Manca il comando"
+msgstr "manca il comando"
 
 # sed/compile.c:178
 #: sed/compile.c:173
-#, fuzzy
 msgid "command only uses one address"
-msgstr "Il comando usa solo un indirizzo"
+msgstr "il comando usa solo un indirizzo"
 
 # sed/compile.c:179
 #: sed/compile.c:174
-#, fuzzy
 msgid "unterminated address regex"
-msgstr "Indirizzo della regex non terminato"
+msgstr "espressione regolare non terminata nell'indirizzo"
 
 # sed/compile.c:180
 #: sed/compile.c:175
-#, fuzzy
 msgid "unterminated `s' command"
-msgstr "Comando `s' non terminato"
+msgstr "comando `s' non terminato"
 
 # sed/compile.c:181
 #: sed/compile.c:176
-#, fuzzy
 msgid "unterminated `y' command"
-msgstr "Comando `y' non terminato"
+msgstr "comando `y' non terminato"
 
 # sed/compile.c:182
 #: sed/compile.c:177
-#, fuzzy
 msgid "unknown option to `s'"
-msgstr "Opzione di `s' sconosciuta"
+msgstr "opzione di `s' sconosciuta"
 
 # sed/compile.c:183
 #: sed/compile.c:178
@@ -165,17 +151,11 @@ msgstr "%s: file %s riga %lu: %s\n"
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: espressione -e #%lu, carattere %lu: %s\n"
 
-# sed/compile.c:233
-#: sed/compile.c:258
-#, c-format
-msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "Chiamata savchar() con un pushback inatteso (%x)"
-
 # sed/compile.c:1543
 #: sed/compile.c:1644
 #, c-format
-msgid "Can't find label for jump to `%s'"
-msgstr "Impossibile trovare un'etichetta per il salto a `%s'"
+msgid "can't find label for jump to `%s'"
+msgstr "impossibile trovare un'etichetta per il salto a `%s'"
 
 # sed/execute.c:516
 #: sed/execute.c:649
@@ -183,53 +163,53 @@ msgstr "Impossibile trovare un'etichetta per il salto a `%s'"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: impossibile leggere %s: %s\n"
 
-# lib/utils.c:131
-#: sed/execute.c:685 lib/utils.c:196
+# sed/execute.c:675
+#: sed/execute.c:672
 #, c-format
-msgid "Couldn't open temporary file %s: %s"
-msgstr "Impossibile aprire il file temporaneo %s: %s"
+msgid "couldn't edit %s: is a terminal"
+msgstr "impossibile modificare %s: è un terminale"
 
-# sed/execute.c:722
-#: sed/execute.c:863
-msgid "INTERNAL ERROR: bad address type"
-msgstr "INTERNAL ERROR: bad address type"
+#: sed/execute.c:676
+#, c-format
+msgid "couldn't edit %s: not a regular file"
+msgstr "impossibile modificare %s: non è un file normale"
+
+# lib/utils.c:131
+#: sed/execute.c:683 lib/utils.c:196
+#, c-format
+msgid "couldn't open temporary file %s: %s"
+msgstr "impossibile aprire il file temporaneo %s: %s"
 
 # sed/execute.c:1003 sed/execute.c:1183
-#: sed/execute.c:1200 sed/execute.c:1381
+#: sed/execute.c:1207 sed/execute.c:1388
 msgid "error in subprocess"
 msgstr "errore in un sottoprocesso"
 
 # sed/execute.c:1005
-#: sed/execute.c:1202
+#: sed/execute.c:1209
 msgid "option `e' not supported"
 msgstr "opzione `e' non supportata"
 
 # sed/execute.c:1185
-#: sed/execute.c:1383
+#: sed/execute.c:1390
 msgid "`e' command not supported"
 msgstr "comando `e' non supportato"
 
-# sed/execute.c:1415
-#: sed/execute.c:1622
-#, c-format
-msgid "INTERNAL ERROR: Bad cmd %c"
-msgstr "INTERNAL ERROR: Bad cmd %c"
-
 # lib/regcomp.c:658 sed/regex.c:47
-#: sed/regexp.c:39 lib/regcomp.c:672
-msgid "No previous regular expression"
-msgstr "Occorre un'espressione regolare precedente"
+#: sed/regexp.c:39
+msgid "no previous regular expression"
+msgstr "occorre un'espressione regolare precedente"
 
 # sed/regex.c:48
 #: sed/regexp.c:40
-msgid "Cannot specify modifiers on empty regexp"
-msgstr "Non e' possibile specificare dei modificatori per l'espressione vuota"
+msgid "cannot specify modifiers on empty regexp"
+msgstr "non è possibile specificare dei modificatori per l'espressione vuota"
 
 # sed/regex.c:146
 #: sed/regexp.c:134
 #, c-format
-msgid "Invalid reference \\%d on `s' command's RHS"
-msgstr "Riferimento non valido \\%d nel secondo membro del comando `s'"
+msgid "invalid reference \\%d on `s' command's RHS"
+msgstr "riferimento non valido \\%d nel secondo membro del comando `s'"
 
 # sed/sed.c:98
 #: sed/sed.c:96
@@ -407,15 +387,15 @@ msgstr ""
 
 # sed/execute.c:516
 #: lib/utils.c:98 lib/utils.c:336
-#, fuzzy, c-format
+#, c-format
 msgid "cannot remove %s: %s"
-msgstr "%s: impossibile leggere %s: %s\n"
+msgstr "impossibile rimuovere %s: %s"
 
 # lib/utils.c:131
 #: lib/utils.c:143
 #, c-format
-msgid "Couldn't open file %s: %s"
-msgstr "Impossibile aprire il file %s: %s"
+msgid "couldn't open file %s: %s"
+msgstr "impossibile aprire il file %s: %s"
 
 # lib/utils.c:161
 #: lib/utils.c:220
@@ -433,9 +413,9 @@ msgstr "errore di lettura su %s: %s"
 
 # sed/execute.c:516
 #: lib/utils.c:341
-#, fuzzy, c-format
+#, c-format
 msgid "cannot rename %s: %s"
-msgstr "%s: impossibile leggere %s: %s\n"
+msgstr "impossibile rinominare %s: %s"
 
 # lib/regcomp.c:179
 #: lib/regcomp.c:150
@@ -521,3 +501,8 @@ msgstr "Espressione regolare troppo grande"
 #: lib/regcomp.c:198
 msgid "Unmatched ) or \\)"
 msgstr "`)' o `\\)' non bilanciata"
+
+# lib/regcomp.c:658 sed/regex.c:47
+#: lib/regcomp.c:672
+msgid "No previous regular expression"
+msgstr "Occorre un'espressione regolare precedente"

@@ -5,14 +5,14 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.8\n"
-"POT-Creation-Date: 2004-03-26 19:48+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-07-01 18:32+0200\n"
 "PO-Revision-Date: 2003-10-24 19:39+0300\n"
 "Last-Translator: Toomas Soome <Toomas.Soome@microlink.ee>\n"
 "Language-Team: Estonian <et@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=iso-8859-15\n"
 "Content-Transfer-Encoding: 8-bit\n"
-"Report-Msgid-Bugs-To: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: sed/compile.c:162
@@ -142,14 +142,9 @@ msgstr "%s: fail %s rida %lu: %s\n"
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e avaldis #%lu, sümbol %lu: %s\n"
 
-#: sed/compile.c:258
-#, c-format
-msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "kutsuti savchar() ootamatu pushback (%x)"
-
 #: sed/compile.c:1644
-#, c-format
-msgid "Can't find label for jump to `%s'"
+#, fuzzy, c-format
+msgid "can't find label for jump to `%s'"
 msgstr "Ei leia märgendit, et hüpata kohale `%s'"
 
 #: sed/execute.c:649
@@ -157,43 +152,46 @@ msgstr "Ei leia märgendit, et hüpata kohale `%s'"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: ei saa lugeda %s: %s\n"
 
-#: sed/execute.c:685 lib/utils.c:196
+#: sed/execute.c:672
+#, fuzzy, c-format
+msgid "couldn't edit %s: is a terminal"
+msgstr "Faili %s ei saa avada: %s"
+
+#: sed/execute.c:676
 #, c-format
-msgid "Couldn't open temporary file %s: %s"
+msgid "couldn't edit %s: not a regular file"
+msgstr ""
+
+#: sed/execute.c:683 lib/utils.c:196
+#, fuzzy, c-format
+msgid "couldn't open temporary file %s: %s"
 msgstr "Ajutist faili %s ei saa avada: %s"
 
-#: sed/execute.c:863
-msgid "INTERNAL ERROR: bad address type"
-msgstr "SISEMINE VIGA: vigane aadressi tüüp"
-
-#: sed/execute.c:1200 sed/execute.c:1381
+#: sed/execute.c:1207 sed/execute.c:1388
 msgid "error in subprocess"
 msgstr "viga alamprotsessis"
 
-#: sed/execute.c:1202
+#: sed/execute.c:1209
 msgid "option `e' not supported"
 msgstr "võtit `e' ei toetata"
 
-#: sed/execute.c:1383
+#: sed/execute.c:1390
 msgid "`e' command not supported"
 msgstr "käsku `e' ei toetata"
 
-#: sed/execute.c:1622
-#, c-format
-msgid "INTERNAL ERROR: Bad cmd %c"
-msgstr "SISEMINE VIGA: Halb käsk %c"
-
-#: sed/regexp.c:39 lib/regcomp.c:672
-msgid "No previous regular expression"
+#: sed/regexp.c:39
+#, fuzzy
+msgid "no previous regular expression"
 msgstr "Eelmist regulaaravaldist pole"
 
 #: sed/regexp.c:40
-msgid "Cannot specify modifiers on empty regexp"
+#, fuzzy
+msgid "cannot specify modifiers on empty regexp"
 msgstr "Muudatusi tühjale regulaaravaldisele ei saa määrata"
 
 #: sed/regexp.c:134
-#, c-format
-msgid "Invalid reference \\%d on `s' command's RHS"
+#, fuzzy, c-format
+msgid "invalid reference \\%d on `s' command's RHS"
 msgstr "Vigane viide \\%d käsu `s' paremas pooles"
 
 #: sed/sed.c:96
@@ -338,8 +336,8 @@ msgid "cannot remove %s: %s"
 msgstr "%s: ei saa lugeda %s: %s\n"
 
 #: lib/utils.c:143
-#, c-format
-msgid "Couldn't open file %s: %s"
+#, fuzzy, c-format
+msgid "couldn't open file %s: %s"
 msgstr "Faili %s ei saa avada: %s"
 
 #: lib/utils.c:220
@@ -426,6 +424,22 @@ msgstr "Regulaaravaldis on liiga suur"
 #: lib/regcomp.c:198
 msgid "Unmatched ) or \\)"
 msgstr "Puudub ) või \\)"
+
+#: lib/regcomp.c:672
+msgid "No previous regular expression"
+msgstr "Eelmist regulaaravaldist pole"
+
+#~ msgid "Couldn't open temporary file %s: %s"
+#~ msgstr "Ajutist faili %s ei saa avada: %s"
+
+#~ msgid "Called savchar() with unexpected pushback (%x)"
+#~ msgstr "kutsuti savchar() ootamatu pushback (%x)"
+
+#~ msgid "INTERNAL ERROR: bad address type"
+#~ msgstr "SISEMINE VIGA: vigane aadressi tüüp"
+
+#~ msgid "INTERNAL ERROR: Bad cmd %c"
+#~ msgstr "SISEMINE VIGA: Halb käsk %c"
 
 #~ msgid ""
 #~ "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
