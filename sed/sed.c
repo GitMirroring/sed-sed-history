@@ -1,5 +1,5 @@
 /*  GNU SED, a batch stream editor.
-    Copyright (C) 1989, 1990, 1991 Free Software Foundation, Inc.
+    Copyright (C) 1989, 1990, 1991, 1992, 1993, 1994, 1995 Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -13,7 +13,7 @@
 
     You should have received a copy of the GNU General Public License
     along with this program; if not, write to the Free Software
-    Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.  */
+    Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA. */
 
 #ifdef __STDC__
 #define VOID void
@@ -29,7 +29,7 @@
 #endif
 #include <stdio.h>
 #include <sys/types.h>
-#include "rx.h"
+#include "rxposix.h"
 #include "getopt.h"
 #if defined(STDC_HEADERS)
 #include <stdlib.h>
@@ -49,6 +49,10 @@
 #ifdef RX_MEMDBUG
 #include <malloc.h>
 #endif
+
+extern char * rx_error_msg[];
+
+static int rx_testing = 0;
 
 #ifndef HAVE_BCOPY
 #ifdef HAVE_MEMCPY
@@ -75,7 +79,7 @@ bcopy (from, to, len)
 #endif
 #endif
 
-char *version_string = "GNU sed version 2.05";
+char *version_string = "GNU sed version 3.00";
 
 /* Struct vector is used to describe a chunk of a compiled sed program.  
  * There is one vector for the main program, and one for each { } pair,
@@ -131,7 +135,7 @@ enum addr_types
 struct addr
 {
   int addr_type;
-  struct re_pattern_buffer *addr_regex;
+  struct rx_posix_regex * addr_regex;
   int addr_number;
   int modulo, offset;
 };
@@ -183,7 +187,7 @@ struct sed_cmd
       
       struct
 	{
-	  struct re_pattern_buffer *regx;
+	  struct rx_posix_regex *regx;
 	  char *replacement;
 	  int replace_length;
 	  int flags;
@@ -349,7 +353,7 @@ int bad_input = 0;
 /* 'an empty regular expression is equivalent to the last regular
    expression read' so we have to keep track of the last regex used.
    Here's where we store a pointer to it (it is only malloc()'d once) */
-struct re_pattern_buffer *last_regex;
+struct rx_posix_regex *last_regex;
 
 /* Various error messages we may want to print */
 static char ONE_ADDR[] = "Command only uses one address";
@@ -361,6 +365,7 @@ static char NO_COMMAND[] = "Missing command";
 
 static struct option longopts[] =
 {
+  {"rxtest", 0, NULL, 'r'},
   {"expression", 1, NULL, 'e'},
   {"file", 1, NULL, 'f'},
   {"quiet", 0, NULL, 'n'},
@@ -370,6 +375,9 @@ static struct option longopts[] =
   {NULL, 0, NULL, 0}
 };
 
+static int use_extended_syntax_p = 0;
+extern void (*print_rexp)();
+extern int rx_basic_unfaniverse_delay;
 void
 main (argc, argv)
      int argc;
@@ -380,16 +388,24 @@ main (argc, argv)
   int compiled = 0;
   struct sed_label *go, *lbl;
 
-  /* see regex.h */
-  re_set_syntax (RE_SYNTAX_POSIX_BASIC);
-  rx_cache_bound = 4096;	/* Consume memory rampantly. */
+  if (!rx_default_cache)
+    print_rexp ();
+
+  /* Allow roughly a megabyte of cache space. */
+  rx_default_cache->bytes_allowed = 1048576 * 4;
+  rx_basic_unfaniverse_delay = 512 * 4;
+
 
   myname = argv[0];
-  while ((opt = getopt_long (argc, argv, "hne:f:V", longopts, (int *) 0))
+  while ((opt = getopt_long (argc, argv, "hne:f:rV", longopts, (int *) 0))
 	 != EOF)
     {
       switch (opt)
 	{
+	case 'r':
+	  use_extended_syntax_p = 1;
+	  rx_testing = 1;
+	  break;
 	case 'n':
 	  no_default_output = 1;
 	  break;
@@ -1034,6 +1050,7 @@ buffer_regex (slash)
     {
       if (ch == '^')
 	{
+#if 0
 	  if (size_buffer (b) == 0)
 	    {
 	      add1_buffer (b, '\\');
@@ -1041,10 +1058,14 @@ buffer_regex (slash)
 	    }
 	  else
 	    add1_buffer (b, ch);
+#else
+	  add1_buffer (b, ch);
+#endif
 	  continue;
 	}
       else if (ch == '$')
 	{
+#if 0
 	  ch = inchar ();
 	  savchar (ch);
 	  if (ch == slash)
@@ -1054,6 +1075,9 @@ buffer_regex (slash)
 	    }
 	  else
 	    add1_buffer (b, '$');
+#else
+	  add1_buffer (b, '$');
+#endif
 	  continue;
 	}
       else if (ch == '[')
@@ -1110,6 +1134,17 @@ buffer_regex (slash)
 	  break;
 	}
     }
+  if ((ch == EOF) && rx_testing)
+    {
+      /* This is slightly bogus.  Sed is noticing
+       * an illformed regexp, but rx is getting
+       * the credit.  Fortunately, this only effects
+       * a few spencer tests.
+       */
+      add1_buffer (b, 0);
+      printf ("bad regexp: %s\n", b);
+      exit (0);
+    }
   if (ch == EOF)
     bad_prog (BAD_EOF);
   if (size_buffer (b))
@@ -1130,15 +1165,30 @@ buffer_regex (slash)
 void
 compile_regex ()
 {
-  const char * error;
-  last_regex = ((struct re_pattern_buffer *)
-		ck_malloc (sizeof (struct re_pattern_buffer)));
+  int cflags;
+  int error;
+
+  last_regex = ((struct rx_posix_regex *)
+		ck_malloc (sizeof (struct rx_posix_regex)));
   bzero (last_regex, sizeof (*last_regex));
+  cflags = (use_extended_syntax_p
+	    ? REG_EXTENDED
+	    : 0);
+#if 0
   last_regex->fastmap = ck_malloc (256);
-  error = re_compile_pattern (last_regex_string,
-			      strlen (last_regex_string), last_regex);
+#endif
+  error = regcomp (last_regex,
+		   last_regex_string,
+		   cflags);
+
+  if (error && rx_testing)
+    {
+      printf ("bad regexp: %s\n", last_regex_string);
+      exit(0);
+    }
+
   if (error)
-    bad_prog ((char *)error);
+    bad_prog ((char *)rx_error_msg[error]);
 }
 
 /* Store a label (or label reference) created by a ':', 'b', or 't'
@@ -1285,8 +1335,8 @@ chr_copy (dest, src, len)
 }
 
 /* Execute the program 'vec' on the current input line. */
-static struct re_registers regs =
-{0, 0, 0};
+/* fixme */
+static struct rx_registers regs[256];
 
 void
 execute_program (vec)
@@ -1297,21 +1347,12 @@ execute_program (vec)
   int addr_matched;
   static int end_cycle;
 
-  int start;
-  int remain;
-  int offset;
-
   static struct line tmp;
   struct line t;
-  char *rep, *rep_end, *rep_next, *rep_cur;
-
-  int count;
   struct vector *restart_vec = vec;
 
 restart:
   vec = restart_vec;
-  count = 0;
-
   end_cycle = 0;
 
   for (cur_cmd = vec->v, n = vec->v_length; n; cur_cmd++, n--)
@@ -1583,85 +1624,163 @@ restart:
 
 	case 's':
 	  {
-	    int trail_nl_p = line.text [line.length - 1] == '\n';
+	    int start;		/* where to start scan for match in LINE */
+	    int remain;		/* length after START, sans trailing newline */
+	    int offset;		/* where in LINE a match was found */
+	    int trail_nl_p;	/* does line have a trailing newline? */
+	    char *rep;		/* the replacement string */
+	    char *rep_end;	/* end of the replacement string */
+	    int count;		/* number of matches found */
+
+	    trail_nl_p = (line.text [line.length - 1] == '\n');
+
+	    /* tmp will accumulate the result of the s command. */
 	    if (!tmp.alloc)
 	      {
 		tmp.alloc = 50;
 		tmp.text = ck_malloc (50);
 	      }
+	    tmp.length = 0;
+
 	    count = 0;
 	    start = 0;
 	    remain = line.length - trail_nl_p;
-	    tmp.length = 0;
 	    rep = cur_cmd->x.cmd_regex.replacement;
 	    rep_end = rep + cur_cmd->x.cmd_regex.replace_length;
 	    
-	    while ((offset = re_search (cur_cmd->x.cmd_regex.regx,
-					line.text,
-					line.length - trail_nl_p,
-					start,
-					remain,
-					&regs)) >= 0)
+	    while (!regnexec (cur_cmd->x.cmd_regex.regx,
+			      remain,
+			      line.text + start,
+			      sizeof (regs) / sizeof (regs[0]),
+			      regs,
+			      0))
 	      {
 		count++;
+		offset = regs[0].rm_so + start;
+
+		/*
+		 *  +- line.text   +-[offset]
+		 *  V              V
+		 * "blah blah blah xyzzy blah blah blah blah"
+		 *       ^             ^                    ^
+		 *       +-[start]     +-[end]              +-[start + remain]
+		 *
+		 *
+		 * regs[0].rm_so == offset - start
+		 * regs[0].rm_eo == end - start
+		 */
+
+		/* Copy stuff to the left of the next match into the output
+		 * string.
+		 */
 		if (offset - start)
 		  str_append (&tmp, line.text + start, offset - start);
 		
-		if (cur_cmd->x.cmd_regex.flags & S_NUM_BIT)
+		/* If we're counting up to the Nth match, are we there yet? */
+		if (   (cur_cmd->x.cmd_regex.flags & S_NUM_BIT)
+		    && (count != cur_cmd->x.cmd_regex.numb))
 		  {
-		    if (count != cur_cmd->x.cmd_regex.numb)
-		      {
-			int matched = regs.end[0] - regs.start[0];
-			if (!matched) matched = 1;
-			str_append (&tmp, line.text + regs.start[0], matched);
-			start = (offset == regs.end[0]
-				 ? offset + 1 : regs.end[0]);
-			remain = (line.length - trail_nl_p) - start;
-			continue;
-		      }
+		    /* Not there yet...so skip this match. */
+		    int matched; /* n characters matched */
+
+		    matched = regs[0].rm_eo - regs[0].rm_so;
+
+		    /* If the match was vacuous, skip ahead one character
+		     * anyway.   It isn't at all obvious to me that this is
+		     * the right behavior for this case.    -t
+		     */
+		    if (!matched)
+		      matched = 1;
+
+		    str_append (&tmp, line.text + offset, matched);
+		    start = offset + matched;
+		    remain = (line.length - trail_nl_p) - start;
+		    continue;
+		  }
+
+		/* Expand the replacement string into the output string. */
+		{
+		  char *rep_cur;	/* next burst being processed in replacement */
+		  char *rep_next;	/* end of burst in replacement */
+		  
+		  /* Replacement strings can be viewed as a sequence of variable
+		   * length commands.  A command can be a literal string or a 
+		   * backreference (either numeric or "&").
+		   *
+		   * This loop measures off the next command between
+		   * REP_CUR and REP_NEXT, handles that command, and loops.
+		   */
+		  for (rep_next = rep_cur = rep;
+		       rep_next < rep_end;
+		       rep_next++)
+		    {
+		      if (*rep_next == '\\')
+			{
+			  /* Preceding the backslash may be some literal
+			   * text:
+			   */
+			  if (rep_next - rep_cur)
+			    str_append (&tmp,
+					rep_cur,
+					rep_next - rep_cur);
+
+			  /* Skip the backslash itself and look for
+			   * a numeric back-reference:
+			   */
+			  rep_next++;
+			  if (   (rep_next != rep_end)
+			      && (*rep_next >= '0' && *rep_next <= '9'))
+			    {
+			      int n;
+			      n = *rep_next - '0';
+			      str_append (&tmp,
+					  line.text + start + regs[n].rm_so,
+					  regs[n].rm_eo - regs[n].rm_so);
+			    }
+			  else
+			    str_append (&tmp, rep_next, 1);
+			  rep_cur = rep_next + 1;
+			}
+		      else if (*rep_next == '&')
+			{
+			  /* Preceding the ampersand may be some literal
+			   * text:
+			   */
+			  if (rep_next - rep_cur)
+			    str_append (&tmp,
+					rep_cur,
+					rep_next - rep_cur);
+			  str_append (&tmp,
+				      line.text + start + regs[0].rm_so,
+				      regs[0].rm_eo - regs[0].rm_so);
+			  rep_cur = rep_next + 1;
+			}
+		    }
+
+		  /* There may be a trailing literal in the replacement string. */
+		  if (rep_next - rep_cur)
+		    str_append (&tmp, rep_cur, rep_next - rep_cur);
+		}
+		
+		/* If the match was vacuous, skip over one character
+		 * and add that character to the output.
+		 */
+
+		if (regs[0].rm_so == regs[0].rm_eo)
+		  {
+		    str_append (&tmp,
+				line.text + offset,
+				1);
+		    ++(regs[0].rm_eo);
 		  }
 		
-		for (rep_next = rep_cur = rep; rep_next < rep_end; rep_next++)
-		  {
-		    if (*rep_next == '&')
-		      {
-			if (rep_next - rep_cur)
-			  str_append (&tmp, rep_cur, rep_next - rep_cur);
-			str_append (&tmp, line.text + regs.start[0], regs.end[0] - regs.start[0]);
-			rep_cur = rep_next + 1;
-		      }
-		    else if (*rep_next == '\\')
-		      {
-			if (rep_next - rep_cur)
-			  str_append (&tmp, rep_cur, rep_next - rep_cur);
-			rep_next++;
-			if (rep_next != rep_end)
-			  {
-			    int n;
-			    
-			    if (*rep_next >= '0' && *rep_next <= '9')
-			      {
-				n = *rep_next - '0';
-				str_append (&tmp, line.text + regs.start[n], regs.end[n] - regs.start[n]);
-			      }
-			    else
-			      str_append (&tmp, rep_next, 1);
-			  }
-			rep_cur = rep_next + 1;
-		      }
-		  }
-		if (rep_next - rep_cur)
-		  str_append (&tmp, rep_cur, rep_next - rep_cur);
-		if (offset == regs.end[0])
-		  {
-		    str_append (&tmp, line.text + offset, 1);
-		    ++regs.end[0];
-		  }
-		start = regs.end[0];
-		
+
+		start = start + regs[0].rm_eo;
 		remain = (line.length - trail_nl_p) - start;
+
 		if (remain < 0)
 		  break;
+
 		if (!(cur_cmd->x.cmd_regex.flags & S_GLOBAL_BIT))
 		  break;
 	      }
@@ -1761,13 +1880,16 @@ match_address (addr)
 
     case addr_is_regex:
       {
-	int trail_nl_p = line.text [line.length - 1] == '\n';
-	return (re_search (addr->addr_regex,
+	int trail_nl_p;
+	int match;
+	trail_nl_p = line.text [line.length - 1] == '\n';
+	match = !regnexec (addr->addr_regex,
+			   line.length - trail_nl_p,
 			   line.text,
-			   line.length - trail_nl_p,
 			   0,
-			   line.length - trail_nl_p,
-			   (struct re_registers *) 0) >= 0) ? 1 : 0;
+			   0,
+			   0);
+	return match;
       }
     case addr_is_last:
       return (input_EOF) ? 1 : 0;

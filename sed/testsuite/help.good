@@ -1,0 +1,2 @@
+Usage: ../sed [-nV] [--quiet] [--silent] [--version] [-e script]
+        [-f script-file] [--expression=script] [--file=script-file] [file...]

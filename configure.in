@@ -1,14 +1,45 @@
-dnl Process this file with autoconf to produce a configure script.
-AC_INIT(sed.c)
-AC_PROG_CC
-AC_PROG_CPP
-AC_PROG_INSTALL
-AC_MINIX
-AC_ISC_POSIX
-AC_STDC_HEADERS
-AC_HAVE_HEADERS(string.h)
-AC_VPRINTF
-AC_HAVE_FUNCS(bcopy memcpy)
-AC_CONST
-AC_ALLOCA
+AC_INIT(Makefile.in)
+
+all_subdirs=`cat $srcdir/*/PLUGIN/REQ $srcdir/*/PLUGIN/OPT /dev/null | tsort | xargs echo`
+req_subdirs=`cat $srcdir/*/PLUGIN/REQ /dev/null | tsort | xargs echo`
+opt_subdirs=`cat $srcdir/*/PLUGIN/OPT /dev/null | tsort | xargs echo`
+AC_CONFIG_SUBDIRS($all_subdirs)
+existingdirs=
+for d in $all_subdirs; do
+  if test -d $srcdir/$d ; then
+    existingdirs="$existingdirs $d"
+    if test -f $srcdir/$d/PLUGIN/greet ; then
+      cat $srcdir/$d/PLUGIN/greet
+    else
+      echo ===
+      echo === Configuring plug-in component $d
+      echo ===
+    fi
+  fi
+done
+
+for d in $req_subdirs; do
+  if test ! -d $srcdir/$d ; then
+    echo "*******"
+    echo "*******"
+    echo "**\+/**"
+    echo "**=*=**" ERROR: Missing required package: $d
+    echo "**/+\**"
+    echo "*******"
+    echo "*******"
+    exit 1
+  fi
+done
+
+for d in $opt_subdirs; do
+  if test ! -d $srcdir/$d ; then
+    echo "*****"
+    echo "*===*"
+    echo "*=*=*" WARNING: Missing suggested package: $d
+    echo "*===*"
+    echo "*****"
+  fi
+done
+
+AC_SUBST(existingdirs)
 AC_OUTPUT(Makefile)

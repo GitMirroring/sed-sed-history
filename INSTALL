@@ -1,6 +1,32 @@
-This is a generic INSTALL file for utilities distributions.
-If this package does not come with, e.g., installable documentation or
-data files, please ignore the references to them below.
+Recommended short-cut when using a generic make(1) program.
+
+	% tar -zxvf <this-dist>.tar.gz
+	% cd <this-dist>
+	% mkdir =inst
+	% ./configure --prefix=`pwd`/=inst
+	% make install
+
+That will compile everything and install under ./=inst.  For example,
+`pwd`/=inst/bin will contain the executables.
+
+
+Recommended short-cut when using GNU Make.  This uses the VPATH
+feature to keep the intermediate files apart from the source files.
+
+	% tar -zxvf <this-dist>.tar.gz
+	% cd <this-dist>
+	% mkdir =inst
+	% mkdir =build
+	% cd =build
+	% ../configure --prefix=`pwd`/../=inst
+	% make install
+
+That will also install everything in =inst, but the object
+files will all be contained under =build.
+
+
+The rest of this file is generic INSTALL documentation for utilities
+distributions.
 
 To compile this package:
 

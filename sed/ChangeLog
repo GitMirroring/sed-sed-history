@@ -1,3 +1,15 @@
+------ sed 3.00 ------
+
+Sat Dec 30 20:16:59 1995  Tom Lord  <lord@beehive>
+
+	* sed.c: Use posix entry points to regexp functions.
+	Fix enough bugs to pass the test-suite.
+
+....... Jason Molenda  <crash@cygnus.com>
+
+	* testsuite/: trippy test suite.
+
+
 ------ sed 2.05 ------
 
 Wed May 11 07:46:24 1994  Chip Salzenberg  (chip@fin.uucp)
