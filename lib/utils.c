@@ -20,14 +20,6 @@
 
 #include <stdio.h>
 
-#if ENABLE_NLS
-# include <libintl.h>
-#else
-# define gettext(msgid) (msgid)
-# define ngettext(sing,plur,n) ((n)==1 ? (sing) : (plur))
-#endif
-#define _(String) gettext(String)
-
 #include <errno.h>
 #ifndef errno
   extern int errno;

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.8\n"
-"POT-Creation-Date: 2004-01-07 16:15+0100\n"
+"POT-Creation-Date: 2004-01-10 08:45+0100\n"
 "PO-Revision-Date: 2003-10-24 19:39+0300\n"
 "Last-Translator: Toomas Soome <Toomas.Soome@microlink.ee>\n"
 "Language-Team: Estonian <et@li.org>\n"
@@ -15,124 +15,125 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: sed/compile.c:161
+#: sed/compile.c:162
 msgid "Multiple `!'s"
 msgstr "Korduv `!'"
 
-#: sed/compile.c:162
+#: sed/compile.c:163
 msgid "Unexpected `,'"
 msgstr "Ootamatu `,'"
 
-#: sed/compile.c:163
+#: sed/compile.c:164
 msgid "Cannot use +N or ~N as first address"
 msgstr "+N või ~N ei või kasutada esimese aadressina"
 
-#: sed/compile.c:164
+#: sed/compile.c:165
 msgid "Unmatched `{'"
 msgstr "Liigne `{'"
 
-#: sed/compile.c:165
+#: sed/compile.c:166
 msgid "Unexpected `}'"
 msgstr "Ootamatu `}'"
 
-#: sed/compile.c:166
+#: sed/compile.c:167
 msgid "Extra characters after command"
 msgstr "Lisasümbolid peale käsku"
 
-#: sed/compile.c:167
+#: sed/compile.c:168
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr "Peale `a', `c' või `i' peab olema \\"
 
-#: sed/compile.c:168
+#: sed/compile.c:169
 msgid "`}' doesn't want any addresses"
 msgstr "`}' ei vaja aadresse"
 
-#: sed/compile.c:169
+#: sed/compile.c:170
 msgid ": doesn't want any addresses"
 msgstr ": ei vaja aadresse"
 
-#: sed/compile.c:170
+#: sed/compile.c:171
 msgid "Comments don't accept any addresses"
 msgstr "Kommentaarid ei vaja aadresse"
 
-#: sed/compile.c:171
+#: sed/compile.c:172
 msgid "Missing command"
 msgstr "Käsk puudub"
 
-#: sed/compile.c:172
+#: sed/compile.c:173
 msgid "Command only uses one address"
 msgstr "Käsk kasutab vaid üht aadressi"
 
-#: sed/compile.c:173
+#: sed/compile.c:174
 msgid "Unterminated address regex"
 msgstr "Lõpetamata aadressi avaldis"
 
-#: sed/compile.c:174
+#: sed/compile.c:175
 msgid "Unterminated `s' command"
 msgstr "Lõpetamata `s' käsk"
 
-#: sed/compile.c:175
+#: sed/compile.c:176
 msgid "Unterminated `y' command"
 msgstr "Lõpetamata `y' käsk"
 
-#: sed/compile.c:176
+#: sed/compile.c:177
 msgid "Unknown option to `s'"
 msgstr "Tundmatu võti `s' käsule"
 
-#: sed/compile.c:177
+#: sed/compile.c:178
 msgid "multiple `p' options to `s' command"
 msgstr "korduv `p' võti `s' käsus"
 
-#: sed/compile.c:178
+#: sed/compile.c:179
 msgid "multiple `g' options to `s' command"
 msgstr "korduv `g' võti `s' käsus"
 
-#: sed/compile.c:179
+#: sed/compile.c:180
 msgid "multiple number options to `s' command"
 msgstr "korduvad numbrivõtmed `s' käsus"
 
-#: sed/compile.c:180
+#: sed/compile.c:181
 msgid "number option to `s' command may not be zero"
 msgstr "numbrivõti `s' käsus ei või olla null"
 
-#: sed/compile.c:181
+#: sed/compile.c:182
 #, fuzzy
 msgid "strings for `y' command are different lengths"
 msgstr "sõned y käsus on erineva pikkusega"
 
-#: sed/compile.c:182
+#: sed/compile.c:183
 msgid "delimiter character is not a single-byte character"
 msgstr ""
 
-#: sed/compile.c:183
+#: sed/compile.c:184
 msgid "expected newer version of sed"
 msgstr "oodati sedi uuemat versiooni"
 
-#: sed/compile.c:184
+#: sed/compile.c:185
 #, fuzzy
 msgid "invalid usage of line address 0"
 msgstr "Käsk kasutab vaid üht aadressi"
 
-#: sed/compile.c:227
-#, c-format
-msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "kutsuti savchar() ootamatu pushback (%x)"
-
-#: sed/compile.c:1350
-msgid "Unknown command:"
+#: sed/compile.c:186
+#, fuzzy, c-format
+msgid "unknown command: `%c'"
 msgstr "Tundmatu käsk:"
 
-#: sed/compile.c:1371
+#: sed/compile.c:209
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: fail %s rida %lu: %s\n"
 
-#: sed/compile.c:1374
+#: sed/compile.c:212
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e avaldis #%lu, sümbol %lu: %s\n"
 
-#: sed/compile.c:1638
+#: sed/compile.c:258
+#, c-format
+msgid "Called savchar() with unexpected pushback (%x)"
+msgstr "kutsuti savchar() ootamatu pushback (%x)"
+
+#: sed/compile.c:1650
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Ei leia märgendit, et hüpata kohale `%s'"
@@ -142,28 +143,28 @@ msgstr "Ei leia märgendit, et hüpata kohale `%s'"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: ei saa lugeda %s: %s\n"
 
-#: sed/execute.c:663 sed/execute.c:677
+#: sed/execute.c:664 sed/execute.c:679
 #, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Ajutist faili %s ei saa avada: %s"
 
-#: sed/execute.c:858
+#: sed/execute.c:860
 msgid "INTERNAL ERROR: bad address type"
 msgstr "SISEMINE VIGA: vigane aadressi tüüp"
 
-#: sed/execute.c:1159 sed/execute.c:1339
+#: sed/execute.c:1161 sed/execute.c:1341
 msgid "error in subprocess"
 msgstr "viga alamprotsessis"
 
-#: sed/execute.c:1161
+#: sed/execute.c:1163
 msgid "option `e' not supported"
 msgstr "võtit `e' ei toetata"
 
-#: sed/execute.c:1341
+#: sed/execute.c:1343
 msgid "`e' command not supported"
 msgstr "käsku `e' ei toetata"
 
-#: sed/execute.c:1581
+#: sed/execute.c:1583
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "SISEMINE VIGA: Halb käsk %c"
@@ -228,6 +229,12 @@ msgid ""
 msgstr ""
 
 #: sed/sed.c:115
+msgid ""
+"  --posix\n"
+"                 disable all GNU extensions.\n"
+msgstr ""
+
+#: sed/sed.c:117
 #, fuzzy
 msgid ""
 "  -r, --regexp-extended\n"
@@ -236,7 +243,7 @@ msgstr ""
 "  -R, --regexp-perl\n"
 "                 kasuta skriptis Perl 5 regulaaravaldiste süntaksit.\n"
 
-#: sed/sed.c:118
+#: sed/sed.c:120
 msgid ""
 "  -s, --separate\n"
 "                 consider files as separate rather than as a single "
@@ -244,7 +251,7 @@ msgid ""
 "                 long stream.\n"
 msgstr ""
 
-#: sed/sed.c:121
+#: sed/sed.c:123
 msgid ""
 "  -u, --unbuffered\n"
 "                 load minimal amounts of data from the input files and "
@@ -252,15 +259,15 @@ msgid ""
 "                 the output buffers more often\n"
 msgstr ""
 
-#: sed/sed.c:124
+#: sed/sed.c:126
 msgid "      --help     display this help and exit\n"
 msgstr ""
 
-#: sed/sed.c:125
+#: sed/sed.c:127
 msgid "      --version  output version information and exit\n"
 msgstr ""
 
-#: sed/sed.c:126
+#: sed/sed.c:128
 msgid ""
 "\n"
 "If no -e, --expression, -f, or --file option is given, then the first\n"
@@ -270,7 +277,7 @@ msgid ""
 "\n"
 msgstr ""
 
-#: sed/sed.c:132
+#: sed/sed.c:134
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
@@ -279,12 +286,12 @@ msgstr ""
 "Postitage teated vigadest: %s .\n"
 "Lisage kindlasti sõna ``%s'' ``Subject:'' reale.\n"
 
-#: sed/sed.c:260
+#: sed/sed.c:271
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed versioon %s\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:272
 #, fuzzy, c-format
 msgid ""
 "based on GNU sed version %s\n"
@@ -293,12 +300,12 @@ msgstr ""
 "põhineb GNU sed versioonil 3.02.80\n"
 "\n"
 
-#: sed/sed.c:263
+#: sed/sed.c:274
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed versioon %s\n"
 
-#: sed/sed.c:265
+#: sed/sed.c:276
 #, c-format
 msgid ""
 "%s\n"
@@ -311,19 +318,19 @@ msgstr ""
 "PUUDUB; ka müügiks või mingil eesmärgil kasutamiseks, vastavalt seadustega\n"
 "lubatud piiridele.\n"
 
-#: lib/utils.c:134
+#: lib/utils.c:126
 #, c-format
 msgid "Couldn't open file %s: %s"
 msgstr "Faili %s ei saa avada: %s"
 
-#: lib/utils.c:168
+#: lib/utils.c:160
 #, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
 msgstr[0] "%d elemendi faili %s kirjutamine ebaõnnestus: %s"
 msgstr[1] "%d elemendi faili %s kirjutamine ebaõnnestus: %s"
 
-#: lib/utils.c:183
+#: lib/utils.c:175
 #, c-format
 msgid "read error on %s: %s"
 msgstr "lugemisviga %s: %s"

@@ -647,6 +647,7 @@ open_next_file(name, input)
     {
       int output_fd;
       char *tmpdir = ck_strdup(name), *p;
+      struct stat st;
 
       /* get the base name */
       if (p = strrchr(tmpdir, '/'))
@@ -662,12 +663,13 @@ open_next_file(name, input)
       if (output_fd == -1)
         panic(_("Couldn't open temporary file %s: %s"), input->out_file_name, strerror(errno));
 
+      fstat (fileno (input->fp), &st);
 #ifdef HAVE_FCHMOD
-      {
-        struct stat st;
-        fstat (fileno (input->fp), &st);
-        fchmod (output_fd, st.st_mode);
-      }
+      fchmod (output_fd, st.st_mode);
+#endif
+#ifdef HAVE_FCHOWN
+      if (fchown (output_fd, st.st_uid, st.st_gid) == -1)
+        fchown (output_fd, -1, st.st_gid);
 #endif
 
       output_file.fp = fdopen (output_fd, "w");
@@ -1394,7 +1396,7 @@ execute_program(vec, input)
               if (test_eof(input) || !read_pattern_space(input, vec, true))
                 {
                   line.length--;
-                   if (!POSIXLY_CORRECT && !no_default_output)
+                  if (posixicity == POSIXLY_EXTENDED && !no_default_output)
                      output_line(line.active, line.length, line.chomped,
                                  &output_file);
                   return -1;

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.8\n"
-"POT-Creation-Date: 2004-01-07 16:15+0100\n"
+"POT-Creation-Date: 2004-01-10 08:45+0100\n"
 "PO-Revision-Date: 2003-10-26 09:28+0100\n"
 "Last-Translator: Mihály Gyulai <gyulai@fbi.hu>\n"
 "Language-Team: Hungarian <translation-team-hu@lists.sourceforge.net>\n"
@@ -15,124 +15,125 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: sed/compile.c:161
+#: sed/compile.c:162
 msgid "Multiple `!'s"
 msgstr "Több `!'"
 
-#: sed/compile.c:162
+#: sed/compile.c:163
 msgid "Unexpected `,'"
 msgstr "Váratlan `,'"
 
-#: sed/compile.c:163
+#: sed/compile.c:164
 msgid "Cannot use +N or ~N as first address"
 msgstr "Nem lehet használni a +N-t vagy ~N-t elso címként"
 
-#: sed/compile.c:164
+#: sed/compile.c:165
 msgid "Unmatched `{'"
 msgstr "Nincs párban `{'"
 
-#: sed/compile.c:165
+#: sed/compile.c:166
 msgid "Unexpected `}'"
 msgstr "Nincs párban `}'"
 
-#: sed/compile.c:166
+#: sed/compile.c:167
 msgid "Extra characters after command"
 msgstr "Extra karakterek a parancs után "
 
-#: sed/compile.c:167
+#: sed/compile.c:168
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr "`a', `c' vagy `i' parancs után \\ szükséges"
 
-#: sed/compile.c:168
+#: sed/compile.c:169
 msgid "`}' doesn't want any addresses"
 msgstr "`}' nem igényel címzést"
 
-#: sed/compile.c:169
+#: sed/compile.c:170
 msgid ": doesn't want any addresses"
 msgstr ": nem igényel címzést"
 
-#: sed/compile.c:170
+#: sed/compile.c:171
 msgid "Comments don't accept any addresses"
 msgstr "Megjegyzésben nem lehet címzés"
 
-#: sed/compile.c:171
+#: sed/compile.c:172
 msgid "Missing command"
 msgstr "Hiányzó parancs"
 
-#: sed/compile.c:172
+#: sed/compile.c:173
 msgid "Command only uses one address"
 msgstr "A parancs csak egy címzést használ"
 
-#: sed/compile.c:173
+#: sed/compile.c:174
 msgid "Unterminated address regex"
 msgstr "Befejezetlen regex cím"
 
-#: sed/compile.c:174
+#: sed/compile.c:175
 msgid "Unterminated `s' command"
 msgstr "Befejezetlen `s' parancs"
 
-#: sed/compile.c:175
+#: sed/compile.c:176
 msgid "Unterminated `y' command"
 msgstr "Befejezetlen `y' parancs"
 
-#: sed/compile.c:176
+#: sed/compile.c:177
 msgid "Unknown option to `s'"
 msgstr "Ismeretlen `s' opció"
 
-#: sed/compile.c:177
+#: sed/compile.c:178
 msgid "multiple `p' options to `s' command"
 msgstr "többszörös `p' opció, `s' parancs mellett"
 
-#: sed/compile.c:178
+#: sed/compile.c:179
 msgid "multiple `g' options to `s' command"
 msgstr "többszörös `g' opció, `s' parancs mellett"
 
-#: sed/compile.c:179
+#: sed/compile.c:180
 msgid "multiple number options to `s' command"
 msgstr "többszörös szám opció, `s' parancs mellett"
 
-#: sed/compile.c:180
+#: sed/compile.c:181
 msgid "number option to `s' command may not be zero"
 msgstr "a(z) `s' parancs szám opciója nem lehet nulla"
 
-#: sed/compile.c:181
+#: sed/compile.c:182
 #, fuzzy
 msgid "strings for `y' command are different lengths"
 msgstr "a(z) `y' parancs szövegeinek hossza különbözõ"
 
-#: sed/compile.c:182
+#: sed/compile.c:183
 msgid "delimiter character is not a single-byte character"
 msgstr ""
 
-#: sed/compile.c:183
+#: sed/compile.c:184
 msgid "expected newer version of sed"
 msgstr "a 'sed' program újabb verziójára van szükség"
 
-#: sed/compile.c:184
+#: sed/compile.c:185
 #, fuzzy
 msgid "invalid usage of line address 0"
 msgstr "A parancs csak egy címzést használ"
 
-#: sed/compile.c:227
-#, c-format
-msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "A meghívott savchar() egy váratlan értékkel tért vissza (%x)"
-
-#: sed/compile.c:1350
-msgid "Unknown command:"
+#: sed/compile.c:186
+#, fuzzy, c-format
+msgid "unknown command: `%c'"
 msgstr "Ismeretlen parancs:"
 
-#: sed/compile.c:1371
+#: sed/compile.c:209
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: fájl %s sor %lu: %s\n"
 
-#: sed/compile.c:1374
+#: sed/compile.c:212
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e kifejezés #%lu, karakter %lu: %s\n"
 
-#: sed/compile.c:1638
+#: sed/compile.c:258
+#, c-format
+msgid "Called savchar() with unexpected pushback (%x)"
+msgstr "A meghívott savchar() egy váratlan értékkel tért vissza (%x)"
+
+#: sed/compile.c:1650
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Az ugráshoz (`%s') nem találom a címkét"
@@ -142,28 +143,28 @@ msgstr "Az ugráshoz (`%s') nem találom a címkét"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: nem lehet olvasni %s: %s\n"
 
-#: sed/execute.c:663 sed/execute.c:677
+#: sed/execute.c:664 sed/execute.c:679
 #, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Nem lehet megnyitni az átmeneti fájlt: %s: %s"
 
-#: sed/execute.c:858
+#: sed/execute.c:860
 msgid "INTERNAL ERROR: bad address type"
 msgstr "BELSÕ HIBA: rossz cím típus"
 
-#: sed/execute.c:1159 sed/execute.c:1339
+#: sed/execute.c:1161 sed/execute.c:1341
 msgid "error in subprocess"
 msgstr "hiba az alfolyamatban"
 
-#: sed/execute.c:1161
+#: sed/execute.c:1163
 msgid "option `e' not supported"
 msgstr "az `e' opció nincs támogatva"
 
-#: sed/execute.c:1341
+#: sed/execute.c:1343
 msgid "`e' command not supported"
 msgstr "az `e' parancs nincs támogatva"
 
-#: sed/execute.c:1581
+#: sed/execute.c:1583
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "BELSÕ HIBA: Rossz parancs %c"
@@ -228,6 +229,12 @@ msgid ""
 msgstr ""
 
 #: sed/sed.c:115
+msgid ""
+"  --posix\n"
+"                 disable all GNU extensions.\n"
+msgstr ""
+
+#: sed/sed.c:117
 #, fuzzy
 msgid ""
 "  -r, --regexp-extended\n"
@@ -236,7 +243,7 @@ msgstr ""
 "  -R --regexp-perl\n"
 "                Perl 5 reguláris kifejezés nyelvtanának használata.\n"
 
-#: sed/sed.c:118
+#: sed/sed.c:120
 msgid ""
 "  -s, --separate\n"
 "                 consider files as separate rather than as a single "
@@ -244,7 +251,7 @@ msgid ""
 "                 long stream.\n"
 msgstr ""
 
-#: sed/sed.c:121
+#: sed/sed.c:123
 msgid ""
 "  -u, --unbuffered\n"
 "                 load minimal amounts of data from the input files and "
@@ -252,15 +259,15 @@ msgid ""
 "                 the output buffers more often\n"
 msgstr ""
 
-#: sed/sed.c:124
+#: sed/sed.c:126
 msgid "      --help     display this help and exit\n"
 msgstr ""
 
-#: sed/sed.c:125
+#: sed/sed.c:127
 msgid "      --version  output version information and exit\n"
 msgstr ""
 
-#: sed/sed.c:126
+#: sed/sed.c:128
 msgid ""
 "\n"
 "If no -e, --expression, -f, or --file option is given, then the first\n"
@@ -270,7 +277,7 @@ msgid ""
 "\n"
 msgstr ""
 
-#: sed/sed.c:132
+#: sed/sed.c:134
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
@@ -279,12 +286,12 @@ msgstr ""
 "A fordítási hibákat kérem a gyulai@fbi.hu címre küldeni. \n"
 "Angolul ide: %s . A levél Tárgy mezejében legyen ott a `%s' szó.\n"
 
-#: sed/sed.c:260
+#: sed/sed.c:271
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed verzió %s\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:272
 #, fuzzy, c-format
 msgid ""
 "based on GNU sed version %s\n"
@@ -293,12 +300,12 @@ msgstr ""
 "A GNU 3.02.80-as sed verzión alapszik\n"
 "\n"
 
-#: sed/sed.c:263
+#: sed/sed.c:274
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed verzió %s\n"
 
-#: sed/sed.c:265
+#: sed/sed.c:276
 #, c-format
 msgid ""
 "%s\n"
@@ -312,19 +319,19 @@ msgstr ""
 "SEMMILYEN garanciát nem vállalunk, még azt sem állítjuk, hogy ez a program\n"
 "KERESKEDELMI CÉLOKRA ALKALMAS vagy HASZNÁLHATÓ EGY ADOTT FELADATRA.\n"
 
-#: lib/utils.c:134
+#: lib/utils.c:126
 #, c-format
 msgid "Couldn't open file %s: %s"
 msgstr "Nem lehet megnyitni a(z) %s fájlt: %s"
 
-#: lib/utils.c:168
+#: lib/utils.c:160
 #, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
 msgstr[0] "nem tudom a(z) %d elemet ide írni %s: %s"
 msgstr[1] "nem tudom a(z) %d elemeket ide írni %s: %s"
 
-#: lib/utils.c:183
+#: lib/utils.c:175
 #, c-format
 msgid "read error on %s: %s"
 msgstr "olvasási hiba %s: %s"

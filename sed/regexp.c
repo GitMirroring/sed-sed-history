@@ -128,7 +128,7 @@ compile_regex(b, flags, needed_sub)
   FREE(last_re);
 
   /* Just to be sure, I mark this as not POSIXLY_CORRECT behavior */
-  if (new_regex->re_nsub < needed_sub && !POSIXLY_CORRECT)
+  if (new_regex->re_nsub < needed_sub && posixicity == POSIXLY_EXTENDED)
     {
       char buf[200];
       sprintf(buf, _("Invalid reference \\%d on `s' command's RHS"),

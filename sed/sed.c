@@ -77,7 +77,7 @@ bool separate_files = false;
 char *in_place_extension = NULL;
 
 /* Do we need to be pedantically POSIX compliant? */
-bool POSIXLY_CORRECT;
+enum posixicity_types posixicity;
 
 /* How long should the `l' command's output line be? */
 countT lcmd_out_line_len = 70;
@@ -112,6 +112,8 @@ Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n\
                  edit files in place (makes backup if extension supplied)\n"));
   fprintf(out, _("  -l N, --line-length=N\n\
                  specify the desired line-wrap length for the `l' command\n"));
+  fprintf(out, _("  --posix\n\
+                 disable all GNU extensions.\n"));
   fprintf(out, _("  -r, --regexp-extended\n\
                  use extended regular expressions in the script.\n"));
   fprintf(out, PERL_HELP);
@@ -158,6 +160,7 @@ main(argc, argv)
     {"in-place", 2, NULL, 'i'},
     {"line-length", 1, NULL, 'l'},
     {"quiet", 0, NULL, 'n'},
+    {"posix", 0, NULL, 'p'},
     {"silent", 0, NULL, 'n'},
     {"separate", 0, NULL, 's'},
     {"unbuffered", 0, NULL, 'u'},
@@ -184,7 +187,10 @@ main(argc, argv)
   textdomain (PACKAGE);
 #endif
 
-  POSIXLY_CORRECT = (getenv("POSIXLY_CORRECT") != NULL);
+  if (getenv("POSIXLY_CORRECT") != NULL)
+    posixicity = POSIXLY_CORRECT;
+  else
+    posixicity = POSIXLY_EXTENDED;
 
   /* If environment variable `COLS' is set, use its value for
      the baseline setting of `lcmd_out_line_len'.  The "-1"
@@ -233,6 +239,11 @@ main(argc, argv)
 	case 'l':
 	  lcmd_out_line_len = ATOI(optarg);
 	  break;
+
+	case 'p':
+	  posixicity = POSIXLY_BASIC;
+	  break;
+
 	case 'r':
 	  if (extended_regexp_flags)
 	    usage(4);

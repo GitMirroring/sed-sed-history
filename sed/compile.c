@@ -155,7 +155,8 @@ static const char errors[] =
   "strings for `y' command are different lengths\0"
   "delimiter character is not a single-byte character\0"
   "expected newer version of sed\0"
-  "invalid usage of line address 0";
+  "invalid usage of line address 0\0"
+  "unknown command: `%c'";
 
 #define BAD_BANG (errors)
 #define BAD_COMMA (BAD_BANG + sizeof(N_("Multiple `!'s")))
@@ -181,10 +182,40 @@ static const char errors[] =
 #define BAD_DELIM (Y_CMD_LEN + sizeof(N_("strings for `y' command are different lengths")))
 #define ANCIENT_VERSION (BAD_DELIM + sizeof(N_("delimiter character is not a single-byte character")))
 #define INVALID_LINE_0 (ANCIENT_VERSION + sizeof(N_("expected newer version of sed")))
-#define END_ERRORS (INVALID_LINE_0 + sizeof(N_("invalid usage of line address 0")))
+#define UNKNOWN_CMD (INVALID_LINE_0 + sizeof(N_("invalid usage of line address 0")))
+#define END_ERRORS (UNKNOWN_CMD + sizeof(N_("unknown command: `%c'")))
 
 static struct output *file_read = NULL;
 static struct output *file_write = NULL;
+
+
+/* Complain about an unknown command and exit. */
+void
+bad_command(ch)
+  char ch;
+{
+  const char *msg = _(UNKNOWN_CMD);
+  char *unknown_cmd = xmalloc(strlen(msg) - 1);
+  sprintf(unknown_cmd, msg, ch);
+  bad_prog(unknown_cmd);
+}
+
+/* Complain about a programming error and exit. */
+void
+bad_prog(why)
+  const char *why;
+{
+  if (cur_input.name)
+    fprintf(stderr, _("%s: file %s line %lu: %s\n"),
+	    myname, cur_input.name, CAST(unsigned long)cur_input.line, why);
+  else
+    fprintf(stderr, _("%s: -e expression #%lu, char %lu: %s\n"),
+	    myname,
+	    CAST(unsigned long)cur_input.string_expr_count,
+	    CAST(unsigned long)(prog.cur-prog.base),
+	    why);
+  exit(EXIT_FAILURE);
+}
 
 
 /* Read the next character from the program.  Return EOF if there isn't
@@ -330,7 +361,7 @@ read_filename()
   while (ch != EOF && ch != '\n')
     {
 #if 0 /*XXX ZZZ 1998-09-12 kpp: added, then had second thoughts*/
-      if (!POSIXLY_CORRECT)
+      if (posixicity == POSIXLY_EXTENDED)
 	if (ch == ';' || ch == '#')
 	  {
 	    savchar(ch);
@@ -361,7 +392,7 @@ get_openfile(file_ptrs, mode, fail)
     if (strcmp(p->name, file_name) == 0)
       break;
 
-  if (!POSIXLY_CORRECT)
+  if (posixicity == POSIXLY_EXTENDED)
     {
       /* Check whether it is a special file (stdin, stdout or stderr) */
       struct special_files *special = special_files;
@@ -764,9 +795,9 @@ setup_replacement(sub, text, length)
 	  repl_type = save_type;
 
 	  /* Skip the backslash and look for a numeric back-reference,
-	     or a case-munging escape if not in POSIXLY_CORRECT mode: */
+	     or a case-munging escape if not in POSIX mode: */
 	  ++p;
-	  if (p<text_end && (!POSIXLY_CORRECT || ISDIGIT (*p)))
+	  if (p < text_end && (posixicity != POSIXLY_BASIC || ISDIGIT (*p)))
 	    switch (*p)
 	      {
 	      case '0': case '1': case '2': case '3': case '4': 
@@ -1050,6 +1081,21 @@ compile_program(vector)
 	    bad_prog(_(BAD_BANG));
 	}
 
+      /* Do not accept extended commands in --posix mode.  Also,
+	 a few commands only accept one address in that mode.  */
+      if (posixicity == POSIXLY_BASIC)
+	switch (ch)
+	  {
+	    case 'v': case 'L': case 'Q': case 'T':
+	    case 'R': case 'W':
+	      bad_command(ch);
+
+	    case 'a': case 'i': case 'l':
+	    case '=': case 'r':
+	      if (cur_cmd->a2)
+	        bad_prog(_(ONE_ADDR));
+	  }
+
       cur_cmd->cmd = ch;
       switch (ch)
 	{
@@ -1068,7 +1114,7 @@ compile_program(vector)
 	case 'v':
 	  /* This is an extension.  Programs needing GNU sed might start
 	   * with a `v' command so that other seds will stop.
-	   * We compare the version ignore it.
+	   * We compare the version and ignore POSIXLY_CORRECT.
 	   */
 	  {
 	    char *version = read_label ();
@@ -1078,7 +1124,7 @@ compile_program(vector)
 	      bad_prog(_(ANCIENT_VERSION));
 
 	    free (version);
-	    POSIXLY_CORRECT = 0;
+	    posixicity = POSIXLY_EXTENDED;
 	  }
 	  continue;
 
@@ -1114,10 +1160,6 @@ compile_program(vector)
 
 	case 'a':
 	case 'i':
-	  if (POSIXLY_CORRECT && cur_cmd->a2)
-	    bad_prog(_(ONE_ADDR));
-	  /* Fall Through */
-
 	case 'c':
 	  ch = in_nonblank();
 
@@ -1142,23 +1184,20 @@ compile_program(vector)
 	  labels = setup_label(labels, vector->v_length, read_label(), NULL);
 	  break;
 	
+	case 'T':
 	case 'b':
 	case 't':
-	case 'T':
 	  jumps = setup_label(jumps, vector->v_length, read_label(), NULL);
 	  break;
 
-	case 'q':
 	case 'Q':
+	case 'q':
 	  if (cur_cmd->a2)
 	    bad_prog(_(ONE_ADDR));
 	  /* Fall through */
 
-	case 'l':
 	case 'L':
-	  if (POSIXLY_CORRECT && cur_cmd->a2)
-	    bad_prog(_(ONE_ADDR));
-
+	case 'l':
 	  ch = in_nonblank();
 	  if (ISDIGIT(ch)) 
 	    {
@@ -1176,9 +1215,6 @@ compile_program(vector)
 	  break;
 
 	case '=':
-	  if (POSIXLY_CORRECT && cur_cmd->a2)
-	    bad_prog(_(ONE_ADDR));
-	  /* Fall Through */
 	case 'd':
 	case 'D':
 	case 'g':
@@ -1198,8 +1234,6 @@ compile_program(vector)
 	  break;
 
 	case 'r':
-	  if (POSIXLY_CORRECT && cur_cmd->a2)
-	    bad_prog(_(ONE_ADDR));
 	  b = read_filename();
 	  cur_cmd->x.fname = ck_strdup(get_buffer(b));
 	  free_buffer(b);
@@ -1209,8 +1243,8 @@ compile_program(vector)
 	  cur_cmd->x.fp = get_openfile(&file_read, "r", false)->fp;
 	  break;
 
-	case 'w':
         case 'W':
+	case 'w':
 	  cur_cmd->x.outf = get_openfile(&file_write, "w", true);
 	  break;
 
@@ -1345,14 +1379,10 @@ compile_program(vector)
 	case EOF:
 	  bad_prog(_(NO_COMMAND));
 	  /*NOTREACHED*/
+
 	default:
-	  {
-	    const char *msg = _("Unknown command:");
-	    char *unknown_cmd = xmalloc(strlen(msg) + 5);
-	    sprintf(unknown_cmd, "%s `%c'", msg, ch);
-	    bad_prog(unknown_cmd);
-	    /*NOTREACHED*/
-	  }
+	  bad_command (ch);
+	  /*NOTREACHED*/
 	}
 
       /* this is buried down here so that "continue" statements will miss it */
@@ -1362,24 +1392,6 @@ compile_program(vector)
 }
 
 
-/* Complain about a programming error and exit. */
-void
-bad_prog(why)
-  const char *why;
-{
-  if (cur_input.name)
-    fprintf(stderr, _("%s: file %s line %lu: %s\n"),
-	    myname, cur_input.name, CAST(unsigned long)cur_input.line, why);
-  else
-    fprintf(stderr, _("%s: -e expression #%lu, char %lu: %s\n"),
-	    myname,
-	    CAST(unsigned long)cur_input.string_expr_count,
-	    CAST(unsigned long)(prog.cur-prog.base),
-	    why);
-  exit(EXIT_FAILURE);
-}
-
-
 /* deal with \X escapes */
 size_t
 normalize_text(buf, len, buftype)
@@ -1507,7 +1519,7 @@ normalize_text(buf, len, buftype)
 	      *q++ = '\\';
 	    break;
 	  }
-      else if (buftype == TEXT_REGEX && POSIXLY_CORRECT)
+      else if (buftype == TEXT_REGEX && posixicity != POSIXLY_EXTENDED)
         switch (*p)
           {
           case '[':

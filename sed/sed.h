@@ -103,6 +103,12 @@ enum text_types {
   TEXT_REGEX
 };
 
+enum posixicity_types {
+  POSIXLY_EXTENDED,	/* with GNU extensions */
+  POSIXLY_CORRECT,	/* with POSIX-compatible GNU extensions */
+  POSIXLY_BASIC		/* pedantically POSIX */
+};
+
 enum addr_types {
   ADDR_IS_NULL,		/* null address */
   ADDR_IS_REGEX,	/* a.addr_regex is valid */
@@ -232,7 +238,7 @@ extern bool no_default_output;
 extern bool separate_files;
 
 /* Do we need to be pedantically POSIX compliant? */
-extern bool POSIXLY_CORRECT;
+extern enum posixicity_types posixicity;
 
 /* How long should the `l' command's output line be? */
 extern countT lcmd_out_line_len;

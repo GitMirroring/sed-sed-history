@@ -1,3 +1,12 @@
+Sed 4.0d
+
+* new option --posix, disables all GNU extensions.  POSIXLY_CORRECT only
+  disables GNU extensions that violate the POSIX standard.
+
+* the -i option tries to set the owner and group to the same as the input
+  file
+
+----------------------------------------------------------------------------
 Sed 4.0c
 
 * fix bug in \\\n occurring in RHS of s command.

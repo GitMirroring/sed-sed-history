@@ -1,4 +1,4 @@
-This is sed.info, produced by makeinfo version 4.3 from sed.texi.
+This is sed.info, produced by makeinfo version 4.5 from sed.texi.
 
 INFO-DIR-SECTION Text creation and manipulation
 START-INFO-DIR-ENTRY
@@ -6,6 +6,22 @@ START-INFO-DIR-ENTRY
 
 END-INFO-DIR-ENTRY
 
+This file documents version 4.0d of GNU `sed', a stream editor.
+
+   Copyright (C) 1998, 1999, 2001, 2002, 2003, 2004 Free Software
+Foundation, Inc.
+
+   This document is released under the terms of the GNU Free
+Documentation License as published by the Free Software Foundation;
+either version 1.1, or (at your option) any later version.
+
+   You should have received a copy of the GNU Free Documentation
+License along with GNU `sed'; see the file `COPYING.DOC'.  If not,
+write to the Free Software Foundation, 59 Temple Place - Suite 330,
+Boston, MA 02111-1307, USA.
+
+   There are no Cover Texts and no Invariant Sections; this text, along
+with its equivalent in the printed manual, constitutes the Title Page.
 
 File: sed.info,  Node: Print bash environment,  Next: Reverse chars of lines,  Prev: Rename files to lower case,  Up: Examples
 
@@ -853,6 +869,7 @@ the exception of the `sed' commands and command-line options.
 * GNU extensions, branch if s/// failed: Extended Commands.
 * GNU extensions, case modifiers in s commands: The "s" Command.
 * GNU extensions, checking for their presence: Extended Commands.
+* GNU extensions, disabling:             Invoking sed.
 * GNU extensions, evaluating Bourne-shell commands <1>: Extended Commands.
 * GNU extensions, evaluating Bourne-shell commands: The "s" Command.
 * GNU extensions, extended regular expressions: Invoking sed.
@@ -879,6 +896,7 @@ the exception of the `sed' commands and command-line options.
 * GNU extensions, subprocesses:          The "s" Command.
 * GNU extensions, to basic regular expressions <1>: Reporting Bugs.
 * GNU extensions, to basic regular expressions: Regular Expressions.
+* GNU extensions, two addresses supported by most commands: Other Commands.
 * GNU extensions, unlimited line length: Limitations.
 * GNU extensions, writing first line to a file: Extended Commands.
 * Goto, in scripts:                      Programming Commands.
@@ -917,11 +935,9 @@ the exception of the `sed' commands and command-line options.
 * Portability, line length limitations:  Limitations.
 * Portability, N command on the last line: Reporting Bugs.
 * POSIXLY_CORRECT behavior, bracket expressions: Regular Expressions.
-* POSIXLY_CORRECT behavior, escapes <1>: Escapes.
-* POSIXLY_CORRECT behavior, escapes:     The "s" Command.
+* POSIXLY_CORRECT behavior, enabling:    Invoking sed.
+* POSIXLY_CORRECT behavior, escapes:     Escapes.
 * POSIXLY_CORRECT behavior, N command:   Reporting Bugs.
-* POSIXLY_CORRECT behavior, two addresses <1>: Extended Commands.
-* POSIXLY_CORRECT behavior, two addresses: Other Commands.
 * Print first line from pattern space:   Other Commands.
 * Printing line number:                  Other Commands.
 * Printing text unambiguously:           Other Commands.

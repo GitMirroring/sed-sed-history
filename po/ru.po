@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed-4.0.5\n"
-"POT-Creation-Date: 2004-01-07 16:15+0100\n"
+"POT-Creation-Date: 2004-01-10 08:45+0100\n"
 "PO-Revision-Date: 2003-01-15 18:51+0200\n"
 "Last-Translator: Andrew W. Nosenko <awn@bcs.zp.ua>\n"
 "Language-Team: Russian <ru@li.org>\n"
@@ -17,124 +17,125 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%"
 "10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: sed/compile.c:161
+#: sed/compile.c:162
 msgid "Multiple `!'s"
 msgstr "Несколько символов `!'"
 
-#: sed/compile.c:162
+#: sed/compile.c:163
 msgid "Unexpected `,'"
 msgstr "Непредвиденный символ `,'"
 
-#: sed/compile.c:163
+#: sed/compile.c:164
 msgid "Cannot use +N or ~N as first address"
 msgstr "Использование +N или ~N в качестве первого адреса недопустимо"
 
-#: sed/compile.c:164
+#: sed/compile.c:165
 msgid "Unmatched `{'"
 msgstr "Непарный символ `{'"
 
-#: sed/compile.c:165
+#: sed/compile.c:166
 msgid "Unexpected `}'"
 msgstr "Лишний символ `}'"
 
-#: sed/compile.c:166
+#: sed/compile.c:167
 msgid "Extra characters after command"
 msgstr "Излишние символы после команды"
 
-#: sed/compile.c:167
+#: sed/compile.c:168
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr "После `a', `c' или `i' ожидается `\\'"
 
-#: sed/compile.c:168
+#: sed/compile.c:169
 msgid "`}' doesn't want any addresses"
 msgstr "`}' не допускает указания каких-либо адресов"
 
-#: sed/compile.c:169
+#: sed/compile.c:170
 msgid ": doesn't want any addresses"
 msgstr "`:' не допускает указания каких-либо адресов"
 
-#: sed/compile.c:170
+#: sed/compile.c:171
 msgid "Comments don't accept any addresses"
 msgstr "Комментарии не допускают указания каких-либо адресов"
 
-#: sed/compile.c:171
+#: sed/compile.c:172
 msgid "Missing command"
 msgstr "Отсутствует команда"
 
-#: sed/compile.c:172
+#: sed/compile.c:173
 msgid "Command only uses one address"
 msgstr "Команда использует только один адрес"
 
-#: sed/compile.c:173
+#: sed/compile.c:174
 msgid "Unterminated address regex"
 msgstr "Незавершенное адресное регулярное выражение"
 
-#: sed/compile.c:174
+#: sed/compile.c:175
 msgid "Unterminated `s' command"
 msgstr "Незавершенная команда `s'"
 
-#: sed/compile.c:175
+#: sed/compile.c:176
 msgid "Unterminated `y' command"
 msgstr "Незавершенная команда `y'"
 
-#: sed/compile.c:176
+#: sed/compile.c:177
 msgid "Unknown option to `s'"
 msgstr "Неизвестный модификатор к `s'"
 
-#: sed/compile.c:177
+#: sed/compile.c:178
 msgid "multiple `p' options to `s' command"
 msgstr "несколько модификаторов `p' с командой `s'"
 
-#: sed/compile.c:178
+#: sed/compile.c:179
 msgid "multiple `g' options to `s' command"
 msgstr "несколько модификаторов `g' с командой `s'"
 
-#: sed/compile.c:179
+#: sed/compile.c:180
 msgid "multiple number options to `s' command"
 msgstr "несколько числовых модификаторов с командой `s'"
 
-#: sed/compile.c:180
+#: sed/compile.c:181
 msgid "number option to `s' command may not be zero"
 msgstr "числовой модификатор для команды `s' не может быть нулевым"
 
-#: sed/compile.c:181
+#: sed/compile.c:182
 #, fuzzy
 msgid "strings for `y' command are different lengths"
 msgstr "длины строк для команды `y' не совпадают"
 
-#: sed/compile.c:182
+#: sed/compile.c:183
 msgid "delimiter character is not a single-byte character"
 msgstr ""
 
-#: sed/compile.c:183
+#: sed/compile.c:184
 msgid "expected newer version of sed"
 msgstr ""
 
-#: sed/compile.c:184
+#: sed/compile.c:185
 #, fuzzy
 msgid "invalid usage of line address 0"
 msgstr "Команда использует только один адрес"
 
-#: sed/compile.c:227
-#, c-format
-msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "Функции savchar() не удалось возвратить символ (%x) во входной поток"
-
-#: sed/compile.c:1350
-msgid "Unknown command:"
+#: sed/compile.c:186
+#, fuzzy, c-format
+msgid "unknown command: `%c'"
 msgstr "Неизвестная команда:"
 
-#: sed/compile.c:1371
+#: sed/compile.c:209
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: файл %s строка %lu: %s\n"
 
-#: sed/compile.c:1374
+#: sed/compile.c:212
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e выражение #%lu, символ %lu: %s\n"
 
-#: sed/compile.c:1638
+#: sed/compile.c:258
+#, c-format
+msgid "Called savchar() with unexpected pushback (%x)"
+msgstr "Функции savchar() не удалось возвратить символ (%x) во входной поток"
+
+#: sed/compile.c:1650
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Не найдена метка для перехода к `%s'"
@@ -144,28 +145,28 @@ msgstr "Не найдена метка для перехода к `%s'"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: ошибка чтения %s: %s\n"
 
-#: sed/execute.c:663 sed/execute.c:677
+#: sed/execute.c:664 sed/execute.c:679
 #, fuzzy, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Не удалось открыть файл %s: %s"
 
-#: sed/execute.c:858
+#: sed/execute.c:860
 msgid "INTERNAL ERROR: bad address type"
 msgstr "ВНУТРЕННЯЯ ОШИБКА: недопустимый тип адреса"
 
-#: sed/execute.c:1159 sed/execute.c:1339
+#: sed/execute.c:1161 sed/execute.c:1341
 msgid "error in subprocess"
 msgstr "ошибка в дочернем процессе"
 
-#: sed/execute.c:1161
+#: sed/execute.c:1163
 msgid "option `e' not supported"
 msgstr "параметр `e' не поддерживается"
 
-#: sed/execute.c:1341
+#: sed/execute.c:1343
 msgid "`e' command not supported"
 msgstr "команда `e' не поддерживается"
 
-#: sed/execute.c:1581
+#: sed/execute.c:1583
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "ВНУТРЕННЯЯ ОШИБКА: недопустимая команда `%c'"
@@ -229,11 +230,17 @@ msgstr ""
 
 #: sed/sed.c:115
 msgid ""
+"  --posix\n"
+"                 disable all GNU extensions.\n"
+msgstr ""
+
+#: sed/sed.c:117
+msgid ""
 "  -r, --regexp-extended\n"
 "                 use extended regular expressions in the script.\n"
 msgstr ""
 
-#: sed/sed.c:118
+#: sed/sed.c:120
 msgid ""
 "  -s, --separate\n"
 "                 consider files as separate rather than as a single "
@@ -241,7 +248,7 @@ msgid ""
 "                 long stream.\n"
 msgstr ""
 
-#: sed/sed.c:121
+#: sed/sed.c:123
 msgid ""
 "  -u, --unbuffered\n"
 "                 load minimal amounts of data from the input files and "
@@ -249,15 +256,15 @@ msgid ""
 "                 the output buffers more often\n"
 msgstr ""
 
-#: sed/sed.c:124
+#: sed/sed.c:126
 msgid "      --help     display this help and exit\n"
 msgstr ""
 
-#: sed/sed.c:125
+#: sed/sed.c:127
 msgid "      --version  output version information and exit\n"
 msgstr ""
 
-#: sed/sed.c:126
+#: sed/sed.c:128
 msgid ""
 "\n"
 "If no -e, --expression, -f, or --file option is given, then the first\n"
@@ -267,7 +274,7 @@ msgid ""
 "\n"
 msgstr ""
 
-#: sed/sed.c:132
+#: sed/sed.c:134
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
@@ -276,24 +283,24 @@ msgstr ""
 "Посылайте сообщения об ошибках по адресу: %s .\n"
 "При этом убедитесь, что включили в поле темы слово ``%s''.\n"
 
-#: sed/sed.c:260
+#: sed/sed.c:271
 #, c-format
 msgid "super-sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:261
+#: sed/sed.c:272
 #, c-format
 msgid ""
 "based on GNU sed version %s\n"
 "\n"
 msgstr ""
 
-#: sed/sed.c:263
+#: sed/sed.c:274
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:265
+#: sed/sed.c:276
 #, c-format
 msgid ""
 "%s\n"
@@ -307,12 +314,12 @@ msgstr ""
 "подразумеваемых гарантий ПОЛЕЗНОСТИ или ПРИГОДНОСТИ ДЛЯ КОНКРЕТНОЙ ЦЕЛИ,\n"
 "в той мере, в которой это может быть допущено законодательством.\n"
 
-#: lib/utils.c:134
+#: lib/utils.c:126
 #, c-format
 msgid "Couldn't open file %s: %s"
 msgstr "Не удалось открыть файл %s: %s"
 
-#: lib/utils.c:168
+#: lib/utils.c:160
 #, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
@@ -320,7 +327,7 @@ msgstr[0] "не удалось записать %d элемент в %s: %s"
 msgstr[1] "не удалось записать %d элемента в %s: %s"
 msgstr[2] "не удалось записать %d элементов в %s: %s"
 
-#: lib/utils.c:183
+#: lib/utils.c:175
 #, c-format
 msgid "read error on %s: %s"
 msgstr "ошибка чтения %s: %s"

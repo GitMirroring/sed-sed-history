@@ -261,6 +261,21 @@ Specify the default line-wrap length for the @code{l} command.
 A length of 0 (zero) means to never wrap long lines.  If
 not specified, it is taken to be 70.
 
+@item --posix
+@cindex @value{SSEDEXT}, disabling
+@value{SSED} includes several extensions to @acronym{POSIX}
+sed.  In order to simplify writing portable scripts, this
+option disables all the extensions that this manual documents,
+including additional commands.
+@cindex @code{POSIXLY_CORRECT} behavior, enabling
+Most of the extensions accept @command{sed} programs that
+are outside the syntax mandated by @acronym{POSIX}, but some
+of them (such as the behavior of the @command{N} command
+described in @pxref{Reporting Bugs}) actually violate the
+standard.  If you want to disable only the latter kind of
+extension, you can set the @code{POSIXLY_CORRECT} variable
+to a non-empty value.
+
 @item -r
 @itemx --regexp-extended
 @opindex -r
@@ -933,9 +948,7 @@ Also, the @var{replacement} can contain unescaped @code{&}
 characters which reference the whole matched portion
 of the pattern space.
 @cindex @value{SSEDEXT}, case modifiers in @code{s} commands
-@cindex @code{POSIXLY_CORRECT} behavior, escapes
-Finally (this is a @value{SSED} extension which is disabled
-in @env{POSIXLY_CORRECT} mode) you can include a
+Finally, as a @value{SSED} extension, you can include a
 special sequence made of a backslash and one of the letters
 @code{L}, @code{l}, @code{U}, @code{u}, or @code{E}.
 The meaning is as follows:
@@ -1114,9 +1127,8 @@ contain the same number of characters (after de-escaping).
 
 @item a\
 @itemx @var{text}
-@cindex @code{POSIXLY_CORRECT} behavior, two addresses
-In @code{POSIXLY_CORRECT} mode, this command only accepts a single
-address.
+@cindex @value{SSEDEXT}, two addresses supported by most commands
+As a @acronym{GNU} extension, this command accepts two addresses.
 
 @findex a (append text lines) command
 @cindex Appending text after a line
@@ -1139,9 +1151,8 @@ This extension also works with the @code{i} and @code{c} commands.
 
 @item i\
 @itemx @var{text}
-@cindex @code{POSIXLY_CORRECT} behavior, two addresses
-In @code{POSIXLY_CORRECT} mode, this command only accepts a single
-address.
+@cindex @value{SSEDEXT}, two addresses supported by most commands
+As a @acronym{GNU} extension, this command accepts two addresses.
 
 @findex i (insert text lines) command
 @cindex Inserting text before a line
@@ -1164,9 +1175,8 @@ A new cycle is started after this command is done,
 since the pattern space will have been deleted.
 
 @item =
-@cindex @code{POSIXLY_CORRECT} behavior, two addresses
-In @code{POSIXLY_CORRECT} mode, this command only accepts a single
-address.
+@cindex @value{SSEDEXT}, two addresses supported by most commands
+As a @acronym{GNU} extension, this command accepts two addresses.
 
 @findex = (print line number) command
 @cindex Printing line number
@@ -1191,9 +1201,8 @@ the default as specified on the command line is used.  The @var{n}
 parameter is a @value{SSED} extension.
 
 @item r @var{filename}
-@cindex @code{POSIXLY_CORRECT} behavior, two addresses
-In @code{POSIXLY_CORRECT} mode, this command only accepts a single
-address.
+@cindex @value{SSEDEXT}, two addresses supported by most commands
+As a @acronym{GNU} extension, this command accepts two addresses.
 
 @findex r (read file) command
 @cindex Read text from a file
@@ -1352,10 +1361,6 @@ In both cases, the results are undefined if the command to be
 executed contains a @sc{nul} character.
 
 @item L @var{n}
-@cindex @code{POSIXLY_CORRECT} behavior, two addresses
-In @code{POSIXLY_CORRECT} mode, this command only accepts a single
-address.
-
 @findex L (fLow paragraphs) command
 @cindex Reformat pattern space
 @cindex Reformatting paragraphs
@@ -1444,8 +1449,8 @@ can specify the version of @command{sed} that your script
 requires, such as @code{4.0.5}.  The default is @code{4.0}
 because that is the first version that implemented this command.
 
-This commands also enables @value{SSEDEXT} unconditionally, even
-if @env{POSIXLY_CORRECT} is set in the environment.
+This command enables all @value{SSEDEXT} even if
+@env{POSIXLY_CORRECT} is set in the environment.
 
 @item W @var{filename}
 @findex W (write first line) command

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.8\n"
-"POT-Creation-Date: 2004-01-07 16:15+0100\n"
+"POT-Creation-Date: 2004-01-10 08:45+0100\n"
 "PO-Revision-Date: 2003-10-24 19:21+0200\n"
 "Last-Translator: Christian Rose <menthos@menthos.com>\n"
 "Language-Team: Swedish <sv@li.org>\n"
@@ -15,124 +15,125 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: sed/compile.c:161
+#: sed/compile.c:162
 msgid "Multiple `!'s"
 msgstr "Flera \"!\""
 
-#: sed/compile.c:162
+#: sed/compile.c:163
 msgid "Unexpected `,'"
 msgstr "Oväntat \",\""
 
-#: sed/compile.c:163
+#: sed/compile.c:164
 msgid "Cannot use +N or ~N as first address"
 msgstr "+N eller ~N kan inte användas som första adress"
 
-#: sed/compile.c:164
+#: sed/compile.c:165
 msgid "Unmatched `{'"
 msgstr "Ensamt \"{\""
 
-#: sed/compile.c:165
+#: sed/compile.c:166
 msgid "Unexpected `}'"
 msgstr "Oväntat \"}\""
 
-#: sed/compile.c:166
+#: sed/compile.c:167
 msgid "Extra characters after command"
 msgstr "Extra tecken efter kommandot"
 
-#: sed/compile.c:167
+#: sed/compile.c:168
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr "\\ förväntades efter \"a\", \"c\" eller \"i\""
 
-#: sed/compile.c:168
+#: sed/compile.c:169
 msgid "`}' doesn't want any addresses"
 msgstr "\"}\" vill inte ha några adresser"
 
-#: sed/compile.c:169
+#: sed/compile.c:170
 msgid ": doesn't want any addresses"
 msgstr ": vill inte ha några adresser"
 
-#: sed/compile.c:170
+#: sed/compile.c:171
 msgid "Comments don't accept any addresses"
 msgstr "Kommentarer accepterar inga adresser"
 
-#: sed/compile.c:171
+#: sed/compile.c:172
 msgid "Missing command"
 msgstr "Kommando saknas"
 
-#: sed/compile.c:172
+#: sed/compile.c:173
 msgid "Command only uses one address"
 msgstr "Kommandot använder endast en adress"
 
-#: sed/compile.c:173
+#: sed/compile.c:174
 msgid "Unterminated address regex"
 msgstr "Oavslutat reguljärt uttryck för adress"
 
-#: sed/compile.c:174
+#: sed/compile.c:175
 msgid "Unterminated `s' command"
 msgstr "Oavslutat \"s\"-kommando"
 
-#: sed/compile.c:175
+#: sed/compile.c:176
 msgid "Unterminated `y' command"
 msgstr "Oavslutat \"y\"-kommando"
 
-#: sed/compile.c:176
+#: sed/compile.c:177
 msgid "Unknown option to `s'"
 msgstr "Flaggan okänd för \"s\""
 
-#: sed/compile.c:177
+#: sed/compile.c:178
 msgid "multiple `p' options to `s' command"
 msgstr "flera \"p\"-flaggor till \"s\"-kommandot"
 
-#: sed/compile.c:178
+#: sed/compile.c:179
 msgid "multiple `g' options to `s' command"
 msgstr "flera \"g\"-flaggor till \"s\"-kommandot"
 
-#: sed/compile.c:179
+#: sed/compile.c:180
 msgid "multiple number options to `s' command"
 msgstr "flera sifferflaggor till \"s\"-kommandot"
 
-#: sed/compile.c:180
+#: sed/compile.c:181
 msgid "number option to `s' command may not be zero"
 msgstr "sifferflagga till kommandot \"s\" får inte vara noll"
 
-#: sed/compile.c:181
+#: sed/compile.c:182
 #, fuzzy
 msgid "strings for `y' command are different lengths"
 msgstr "strängarna för kommandot \"y\" är olika långa"
 
-#: sed/compile.c:182
+#: sed/compile.c:183
 msgid "delimiter character is not a single-byte character"
 msgstr ""
 
-#: sed/compile.c:183
+#: sed/compile.c:184
 msgid "expected newer version of sed"
 msgstr "nyare version av sed förväntades"
 
-#: sed/compile.c:184
+#: sed/compile.c:185
 #, fuzzy
 msgid "invalid usage of line address 0"
 msgstr "Felaktig användning av adressmodifierare"
 
-#: sed/compile.c:227
-#, c-format
-msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "Anropade savchar() med oväntat returtecken (%x)"
-
-#: sed/compile.c:1350
-msgid "Unknown command:"
+#: sed/compile.c:186
+#, fuzzy, c-format
+msgid "unknown command: `%c'"
 msgstr "Okänt kommando:"
 
-#: sed/compile.c:1371
+#: sed/compile.c:209
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: fil %s rad %lu: %s\n"
 
-#: sed/compile.c:1374
+#: sed/compile.c:212
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e uttryck #%lu, tecken %lu: %s\n"
 
-#: sed/compile.c:1638
+#: sed/compile.c:258
+#, c-format
+msgid "Called savchar() with unexpected pushback (%x)"
+msgstr "Anropade savchar() med oväntat returtecken (%x)"
+
+#: sed/compile.c:1650
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Kan inte hitta etiketten för hopp till \"%s\""
@@ -142,28 +143,28 @@ msgstr "Kan inte hitta etiketten för hopp till \"%s\""
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: kan inte läsa %s: %s\n"
 
-#: sed/execute.c:663 sed/execute.c:677
+#: sed/execute.c:664 sed/execute.c:679
 #, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Kunde inte öppna temporära filen %s: %s"
 
-#: sed/execute.c:858
+#: sed/execute.c:860
 msgid "INTERNAL ERROR: bad address type"
 msgstr "INTERNT FEL: felaktig addresstyp"
 
-#: sed/execute.c:1159 sed/execute.c:1339
+#: sed/execute.c:1161 sed/execute.c:1341
 msgid "error in subprocess"
 msgstr "fel i underprocess"
 
-#: sed/execute.c:1161
+#: sed/execute.c:1163
 msgid "option `e' not supported"
 msgstr "flaggan \"e\" stöds inte"
 
-#: sed/execute.c:1341
+#: sed/execute.c:1343
 msgid "`e' command not supported"
 msgstr "kommandot \"e\" stöds inte"
 
-#: sed/execute.c:1581
+#: sed/execute.c:1583
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "INTERNT FEL: Felaktigt kommando %c"
@@ -228,6 +229,12 @@ msgid ""
 msgstr ""
 
 #: sed/sed.c:115
+msgid ""
+"  --posix\n"
+"                 disable all GNU extensions.\n"
+msgstr ""
+
+#: sed/sed.c:117
 #, fuzzy
 msgid ""
 "  -r, --regexp-extended\n"
@@ -236,7 +243,7 @@ msgstr ""
 "  -R, --regexp-perl\n"
 "                 använd Perl 5:s syntax för reguljära uttryck i skriptet.\n"
 
-#: sed/sed.c:118
+#: sed/sed.c:120
 msgid ""
 "  -s, --separate\n"
 "                 consider files as separate rather than as a single "
@@ -244,7 +251,7 @@ msgid ""
 "                 long stream.\n"
 msgstr ""
 
-#: sed/sed.c:121
+#: sed/sed.c:123
 msgid ""
 "  -u, --unbuffered\n"
 "                 load minimal amounts of data from the input files and "
@@ -252,15 +259,15 @@ msgid ""
 "                 the output buffers more often\n"
 msgstr ""
 
-#: sed/sed.c:124
+#: sed/sed.c:126
 msgid "      --help     display this help and exit\n"
 msgstr ""
 
-#: sed/sed.c:125
+#: sed/sed.c:127
 msgid "      --version  output version information and exit\n"
 msgstr ""
 
-#: sed/sed.c:126
+#: sed/sed.c:128
 msgid ""
 "\n"
 "If no -e, --expression, -f, or --file option is given, then the first\n"
@@ -270,7 +277,7 @@ msgid ""
 "\n"
 msgstr ""
 
-#: sed/sed.c:132
+#: sed/sed.c:134
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
@@ -280,12 +287,12 @@ msgstr ""
 "Ange ordet \"%s\" på något ställe i \"Ärende:\"-fältet.\n"
 "Skicka anmärkningar på översättningen till <sv@li.org>.\n"
 
-#: sed/sed.c:260
+#: sed/sed.c:271
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed version %s\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:272
 #, fuzzy, c-format
 msgid ""
 "based on GNU sed version %s\n"
@@ -294,12 +301,12 @@ msgstr ""
 "baserad på GNU sed version 3.02.80\n"
 "\n"
 
-#: sed/sed.c:263
+#: sed/sed.c:274
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed version %s\n"
 
-#: sed/sed.c:265
+#: sed/sed.c:276
 #, c-format
 msgid ""
 "%s\n"
@@ -315,19 +322,19 @@ msgstr ""
 "Det finns INGEN garanti; inte ens för SÄLJBARHET eller LÄMPLIGHET FÖR NÅGOT\n"
 "SPECIELLT ÄNDAMÅL, i den omfattning som medges av gällande lag.\n"
 
-#: lib/utils.c:134
+#: lib/utils.c:126
 #, c-format
 msgid "Couldn't open file %s: %s"
 msgstr "Kunde inte öppna filen %s: %s"
 
-#: lib/utils.c:168
+#: lib/utils.c:160
 #, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
 msgstr[0] "kunde inte skriva %d objekt till %s: %s"
 msgstr[1] "kunde inte skriva %d objekt till %s: %s"
 
-#: lib/utils.c:183
+#: lib/utils.c:175
 #, c-format
 msgid "read error on %s: %s"
 msgstr "läsfel vid %s: %s"

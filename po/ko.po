@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GNU sed 3.02.80\n"
-"POT-Creation-Date: 2004-01-07 16:15+0100\n"
+"POT-Creation-Date: 2004-01-10 08:45+0100\n"
 "PO-Revision-Date: 2001-10-12 17:26+0900\n"
 "Last-Translator: Jong-Hoon Ryu <redhat4u@netian.com>\n"
 "Language-Team: Korean <ko@li.org>\n"
@@ -14,124 +14,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Report-Msgid-Bugs-To: \n"
 
-#: sed/compile.c:161
+#: sed/compile.c:162
 msgid "Multiple `!'s"
 msgstr "`!' 가 중복되었습니다"
 
-#: sed/compile.c:162
+#: sed/compile.c:163
 msgid "Unexpected `,'"
 msgstr "불필요한 `,' 가 사용되고 있습니다"
 
-#: sed/compile.c:163
+#: sed/compile.c:164
 msgid "Cannot use +N or ~N as first address"
 msgstr "첫번째 주소로 '+N' 또는 '~N' 을 사용할 수 없습니다"
 
-#: sed/compile.c:164
+#: sed/compile.c:165
 msgid "Unmatched `{'"
 msgstr "`{' 가 일치하지 않습니다"
 
-#: sed/compile.c:165
+#: sed/compile.c:166
 msgid "Unexpected `}'"
 msgstr "불필요한 `}' 가 사용되고 있습니다"
 
-#: sed/compile.c:166
+#: sed/compile.c:167
 msgid "Extra characters after command"
 msgstr "명령뒤에 필요없는 문자들이 있습니다"
 
-#: sed/compile.c:167
+#: sed/compile.c:168
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr ""
 
-#: sed/compile.c:168
+#: sed/compile.c:169
 msgid "`}' doesn't want any addresses"
 msgstr "`}' 에 어떠한 주소도 필요치 않습니다"
 
-#: sed/compile.c:169
+#: sed/compile.c:170
 msgid ": doesn't want any addresses"
 msgstr ": 에 어떠한 주소도 필요치 않습니다"
 
-#: sed/compile.c:170
+#: sed/compile.c:171
 msgid "Comments don't accept any addresses"
 msgstr "코멘트에 어떠한 주소도 사용할 수 없습니다"
 
-#: sed/compile.c:171
+#: sed/compile.c:172
 msgid "Missing command"
 msgstr "명령이 지정되지 않았습니다"
 
-#: sed/compile.c:172
+#: sed/compile.c:173
 msgid "Command only uses one address"
 msgstr "명령에 하나의 주소만 사용할 수 있습니다"
 
-#: sed/compile.c:173
+#: sed/compile.c:174
 msgid "Unterminated address regex"
 msgstr "주소 정규표현식 종료되지 않았습니다"
 
-#: sed/compile.c:174
+#: sed/compile.c:175
 msgid "Unterminated `s' command"
 msgstr "`s' 명령이 종료되지 않았습니다"
 
-#: sed/compile.c:175
+#: sed/compile.c:176
 msgid "Unterminated `y' command"
 msgstr "`y' 명령이 종료되지 않았습니다"
 
-#: sed/compile.c:176
+#: sed/compile.c:177
 msgid "Unknown option to `s'"
 msgstr "`s' 에 알 수 없는 옵션이 있습니다"
 
-#: sed/compile.c:177
+#: sed/compile.c:178
 msgid "multiple `p' options to `s' command"
 msgstr "`s' 명령에 `p' 옵션이 중복되어 있습니다"
 
-#: sed/compile.c:178
+#: sed/compile.c:179
 msgid "multiple `g' options to `s' command"
 msgstr "`s' 명령에 `g' 옵션이 중복되어 있습니다"
 
-#: sed/compile.c:179
+#: sed/compile.c:180
 msgid "multiple number options to `s' command"
 msgstr "`s' 명령에 숫자 옵션이 중복되어 있습니다"
 
-#: sed/compile.c:180
+#: sed/compile.c:181
 msgid "number option to `s' command may not be zero"
 msgstr "`s' 명령의 숫자 옵션에 '0' 을 지정할 수 없습니다"
 
-#: sed/compile.c:181
+#: sed/compile.c:182
 #, fuzzy
 msgid "strings for `y' command are different lengths"
 msgstr "`y' 명령의 문자열이 길이가 다릅니다"
 
-#: sed/compile.c:182
+#: sed/compile.c:183
 msgid "delimiter character is not a single-byte character"
 msgstr ""
 
-#: sed/compile.c:183
+#: sed/compile.c:184
 msgid "expected newer version of sed"
 msgstr ""
 
-#: sed/compile.c:184
+#: sed/compile.c:185
 #, fuzzy
 msgid "invalid usage of line address 0"
 msgstr "주소 변경자(modifier)의 사용이 올바르지 않습니다"
 
-#: sed/compile.c:227
-#, c-format
-msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "예상치 못한 pushback (%x) 과 함께 savchar() 가 호출되었습니다"
-
-#: sed/compile.c:1350
-msgid "Unknown command:"
+#: sed/compile.c:186
+#, fuzzy, c-format
+msgid "unknown command: `%c'"
 msgstr "알 수 없는 명령:"
 
-#: sed/compile.c:1371
+#: sed/compile.c:209
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: %s 파일의 %lu 번째 줄: %s\n"
 
-#: sed/compile.c:1374
+#: sed/compile.c:212
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e expression #%lu, char %lu: %s\n"
 
-#: sed/compile.c:1638
+#: sed/compile.c:258
+#, c-format
+msgid "Called savchar() with unexpected pushback (%x)"
+msgstr "예상치 못한 pushback (%x) 과 함께 savchar() 가 호출되었습니다"
+
+#: sed/compile.c:1650
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "`%s' (으)로 점프할 레이블을 찾을 수 없습니다"
@@ -141,28 +142,28 @@ msgstr "`%s' (으)로 점프할 레이블을 찾을 수 없습니다"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: %s (을)를 읽을 수 없음: %s\n"
 
-#: sed/execute.c:663 sed/execute.c:677
+#: sed/execute.c:664 sed/execute.c:679
 #, fuzzy, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "%s 파일을 열 수 없습니다"
 
-#: sed/execute.c:858
+#: sed/execute.c:860
 msgid "INTERNAL ERROR: bad address type"
 msgstr "내부 오류: 잘못된 주소 유형입니다"
 
-#: sed/execute.c:1159 sed/execute.c:1339
+#: sed/execute.c:1161 sed/execute.c:1341
 msgid "error in subprocess"
 msgstr ""
 
-#: sed/execute.c:1161
+#: sed/execute.c:1163
 msgid "option `e' not supported"
 msgstr ""
 
-#: sed/execute.c:1341
+#: sed/execute.c:1343
 msgid "`e' command not supported"
 msgstr ""
 
-#: sed/execute.c:1581
+#: sed/execute.c:1583
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "내부 오류: %c (은)는 잘못된 명령입니다"
@@ -226,11 +227,17 @@ msgstr ""
 
 #: sed/sed.c:115
 msgid ""
+"  --posix\n"
+"                 disable all GNU extensions.\n"
+msgstr ""
+
+#: sed/sed.c:117
+msgid ""
 "  -r, --regexp-extended\n"
 "                 use extended regular expressions in the script.\n"
 msgstr ""
 
-#: sed/sed.c:118
+#: sed/sed.c:120
 msgid ""
 "  -s, --separate\n"
 "                 consider files as separate rather than as a single "
@@ -238,7 +245,7 @@ msgid ""
 "                 long stream.\n"
 msgstr ""
 
-#: sed/sed.c:121
+#: sed/sed.c:123
 msgid ""
 "  -u, --unbuffered\n"
 "                 load minimal amounts of data from the input files and "
@@ -246,15 +253,15 @@ msgid ""
 "                 the output buffers more often\n"
 msgstr ""
 
-#: sed/sed.c:124
+#: sed/sed.c:126
 msgid "      --help     display this help and exit\n"
 msgstr ""
 
-#: sed/sed.c:125
+#: sed/sed.c:127
 msgid "      --version  output version information and exit\n"
 msgstr ""
 
-#: sed/sed.c:126
+#: sed/sed.c:128
 msgid ""
 "\n"
 "If no -e, --expression, -f, or --file option is given, then the first\n"
@@ -264,7 +271,7 @@ msgid ""
 "\n"
 msgstr ""
 
-#: sed/sed.c:132
+#: sed/sed.c:134
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
@@ -273,24 +280,24 @@ msgstr ""
 "버그를 보고할 E-mail 주소: %s .\n"
 "``Subject:'' 항목에 반드시 ``%s'' 단어를 포함해 주시기 바랍니다.\n"
 
-#: sed/sed.c:260
+#: sed/sed.c:271
 #, c-format
 msgid "super-sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:261
+#: sed/sed.c:272
 #, c-format
 msgid ""
 "based on GNU sed version %s\n"
 "\n"
 msgstr ""
 
-#: sed/sed.c:263
+#: sed/sed.c:274
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:265
+#: sed/sed.c:276
 #, c-format
 msgid ""
 "%s\n"
@@ -303,19 +310,19 @@ msgstr ""
 "참고하시기 바랍니다.  이 프로그램은 법에 저촉되지 않는 범위에서 상업적이나\n"
 "특수 목적으로 사용될 경우를 포함한 어떠한 경우에도 보증하지 않습니다.\n"
 
-#: lib/utils.c:134
+#: lib/utils.c:126
 #, fuzzy, c-format
 msgid "Couldn't open file %s: %s"
 msgstr "%s 파일을 열 수 없습니다"
 
-#: lib/utils.c:168
+#: lib/utils.c:160
 #, fuzzy, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
 msgstr[0] "%2$s 에 %1$d 항목(item)을 기록할 수 없습니다: %3$s"
 msgstr[1] "%2$s 에 %1$d 항목(item)을 기록할 수 없습니다: %3$s"
 
-#: lib/utils.c:183
+#: lib/utils.c:175
 #, c-format
 msgid "read error on %s: %s"
 msgstr "%s 의 내용 읽기 오류: %s"

@@ -1,5 +1,5 @@
 dnl Process this file with -*- autoconf -*- to produce a configure script.
-AC_INIT(sed, 4.0c, bonzini@gnu.org, sed)
+AC_INIT(sed, 4.0d, bonzini@gnu.org, sed)
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_SRCDIR([sed/sed.c])
 AM_CONFIG_HEADER(config.h:config_h.in)
@@ -68,7 +68,7 @@ AC_TYPE_MBSTATE_T
 gl_FUNC_STRVERSCMP
 AC_REPLACE_FUNCS(memchr memcmp memmove strerror mkstemp)
 AC_CHECK_FUNCS(isatty bcopy bzero isascii memcpy memset strchr strtoul popen \
-		pathconf isblank fchmod setlocale wcrtomb wcscoll btowc)
+		pathconf isblank fchown fchmod setlocale wcrtomb wcscoll btowc)
 
 AC_ARG_WITH(included-regex, 
 [  --with-included-regex   use included regex matcher (default=yes)], ,
