@@ -1,3 +1,9 @@
+Fri Jul 16 01:12:08 1993  Tom Lord  (lord@unix8.andrew.cmu.edu)
+
+	* rx.[ch], sed.c: rx replaces regex.
+
+------ sed 2.0 ------
+
 Thu May 27 11:13:03 1993  Tom Lord  (lord@unix3.andrew.cmu.edu)
 
 	* sed.c (execute_program, match_addr): caught more cases

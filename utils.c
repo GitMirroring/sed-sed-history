@@ -33,13 +33,19 @@
 #if defined(STDC_HEADERS)
 #include <stdlib.h>
 #else
+#ifdef RX_MEMDBUG
+#include <sys/types.h>
+#include <malloc.h>
+#else
 VOID *malloc();
 VOID *realloc();
+#endif /* ndef RX_MEMDBUG  */
 #endif
 
 VOID *ck_malloc();
 
 char *myname;
+
 
 #ifdef __STDC__
 #include <stdarg.h>
@@ -200,6 +206,8 @@ int size;
 {
 	VOID *ret;
 
+	if (!ptr)
+	  return ck_malloc (size);
 	ret=realloc(ptr,size);
 	if(ret==(VOID *)0)
 		panic("Couldn't re-allocate memory");
@@ -278,7 +286,7 @@ int n;
 
 	b=(struct buffer *)bb;
 	if(b->length+n>b->allocated) {
-		b->allocated*=2;
+		b->allocated = (b->length + n) * 2;
 		b->b=(char *)ck_realloc(b->b,b->allocated);
 	}
 	

@@ -1,13 +1,33 @@
-This directory contains GNU sed.
-
-This sed may run slower than some UN*X seds but it supports a richer
-regular expression language than many seds, and has fewer arbitrary
-limits (for example, the hold space can grow arbitrarily).
-
-A faster version of sed (and of the GNU regex library) is in the
-works.
+This directory contains an experimental release of GNU sed and GNU rx.
 
 See the file INSTALL for compilation and installation instructions.
+
+* The reason for this release
+
+Older versions of GNU sed have used GNU regex, a featurful but slow
+text pattern matcher.  GNU rx is a reimplementation of the features in
+GNU regex.  Rx is much faster than its predecessor for many
+interesting patterns.  In no case should it be slower.
+
+Rx has been extensively tested, but this is its first public release.
+I (the GNU sed maintainer) am making this release in hopes of catching
+any remaining bugs before Rx becomes a part of GNU Emacs.
+
+See the file ABOUT.RX for more information...about Rx.
+
+* The status of GNU sed.
+
+It has long been noted that GNU sed is much slower than other
+implementations.  Profiling of reported performance problems revealed
+that the GNU regex was the first order bottle-neck.
+
+Now that that has been fixed, GNU sed is still somewhat slower than
+other implementations.  Replacing GNU regex with Rx revealed a
+second-order bottle-neck in the i/o habits of GNU sed (it reads input
+files using `getc').
+
+So, there will follow a new version of GNU sed with even more
+performance improvements.
 
 
 ABOUT BUGS

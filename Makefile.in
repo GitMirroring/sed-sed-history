@@ -39,7 +39,7 @@ INSTALL_PROGRAM = @INSTALL_PROGRAM@
 DEFS = @DEFS@
 LIBS = @LIBS@
 
-CFLAGS = -g -DREGEX_MALLOC=1
+CFLAGS = -g 
 LDFLAGS = -g
 extra_objs =@ALLOCA@
 
@@ -54,11 +54,11 @@ bindir = $(exec_prefix)/bin
 
 #### End of system configuration section. ####
 
-objs = sed.o utils.o regex.o getopt.o getopt1.o
-srcs = sed.c utils.c regex.c getopt.c getopt1.c alloca.c
+objs = sed.o utils.o rx.o getopt.o getopt1.o
+srcs = sed.c utils.c rx.c getopt.c getopt1.c alloca.c
 
-distfiles = COPYING COPYING.LIB ChangeLog README INSTALL Makefile.in \
- configure configure.in regex.h getopt.h $(srcs)
+distfiles = COPYING COPYING.LIB ChangeLog README ABOUT.RX INSTALL Makefile.in \
+ configure configure.in rx.h getopt.h $(srcs)
 
 all_objs= $(objs) $(extra_objs)
 all:	sed
@@ -69,7 +69,7 @@ all:	sed
 sed:	$(all_objs)
 	$(CC) -o $@ $(LDFLAGS) $(all_objs) $(LIBS)
 
-sed.o regex.o: regex.h
+sed.o rx.o: rx.h 
 sed.o getopt1.o: getopt.h
 
 install:	all
