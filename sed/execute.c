@@ -220,9 +220,12 @@ str_append(to, string, length)
   to->length = new_length;
 
 #ifdef MBS_SUPPORT
+  if (mb_cur_max == 1)
+    return;
+
   while (length)
     {
-      int n = mbrtowc (NULL, string, length, &to->mbstate);
+      int n = MBRLEN (string, length, &to->mbstate);
 
       /* An invalid sequence is treated like a singlebyte character. */
       if (n == -1)
@@ -264,14 +267,14 @@ str_append_modified(to, string, length, type)
         return;
       }
 
-    if (to->alloc - to->length < length * MB_CUR_MAX)
-      resize_line(to, to->length + length * MB_CUR_MAX);
+    if (to->alloc - to->length < length * mb_cur_max)
+      resize_line(to, to->length + length * mb_cur_max);
 
     MEMCPY (&from_stat, &to->mbstate, sizeof(MBSTATE_T));
     while (length)
       {
 	wchar_t wc;
-        int n = mbrtowc (&wc, string, length, &from_stat);
+        int n = MBRTOWC (&wc, string, length, &from_stat);
 
         /* An invalid sequence is treated like a singlebyte character. */
         if (n == -1)
@@ -722,7 +725,11 @@ reset_addresses(vec)
   int n;
 
   for (cur_cmd = vec->v, n = vec->v_length; n--; cur_cmd++)
-    cur_cmd->a1_matched = false;
+    {
+      enum addr_types type = cur_cmd->a1->addr_type;
+      cur_cmd->a1_matched = (type == ADDR_IS_NUM || type == ADDR_IS_NUM_MOD)
+			    && cur_cmd->a1->addr_number == 0;
+    }
 }
 
 /* Read in the next line of input, and store it in the pattern space.
@@ -1479,7 +1486,7 @@ execute_program(vec, input)
 	    case 'y':
 	      {
 #ifdef MBS_SUPPORT
-               if (MB_CUR_MAX > 1)
+               if (mb_cur_max > 1)
                  {
                    int idx, prev_idx; /* index in the input line.  */
                    char **trans;
@@ -1488,8 +1495,8 @@ execute_program(vec, input)
                    for (idx = 0; idx < line.length;)
                      {
                        int mbclen, i;
-                       mbclen = mbrlen(line.active + idx, line.length - idx,
-                                       &mbstate);
+                       mbclen = MBRLEN (line.active + idx, line.length - idx,
+                                          &mbstate);
                        /* An invalid sequence, or a truncated multibyte
                           character.  We treat it as a singlebyte character.
                        */

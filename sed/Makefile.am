@@ -3,7 +3,7 @@ bin_PROGRAMS = sed
 
 localedir = $(datadir)/locale
 
-sed_SOURCES = sed.c compile.c execute.c regex.c fmt.c
+sed_SOURCES = sed.c compile.c execute.c regexp.c fmt.c mbcs.c
 noinst_HEADERS = sed.h
 
 AM_CPPFLAGS = -I$(top_srcdir)/lib -I$(top_srcdir)/intl \

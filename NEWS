@@ -1,3 +1,10 @@
+Sed 4.0b
+
+* 0 address behaves correctly in single-file (-i and -s) mode.
+
+* Updated regex matcher from upstream.
+
+----------------------------------------------------------------------------
 Sed 4.0a
 
 * // matches the last regular expression even in POSIXLY_CORRECT mode.

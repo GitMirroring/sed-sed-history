@@ -4,9 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 4.0.6\n"
-"POT-Creation-Date: 2003-10-14 19:29+0200\n"
-"PO-Revision-Date: 2003-03-22 21:47-0600\n"
+"Project-Id-Version: sed 4.0.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2003-12-18 15:27+0100\n"
+"PO-Revision-Date: 2003-10-24 12:38-0500\n"
 "Last-Translator: Cristian Othón Martínez Vera <cfuga@itam.mx>\n"
 "Language-Team: Spanish <es@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -110,7 +111,7 @@ msgstr "se esperaba una versión más reciente de sed"
 #: sed/compile.c:187
 #, fuzzy
 msgid "invalid usage of line address 0"
-msgstr "La orden solamente usa una dirección"
+msgstr "Uso inválido de un modificador de dirección"
 
 # FUZZY: pushback -> empuje? cfuga
 #: sed/compile.c:230
@@ -118,65 +119,65 @@ msgstr "La orden solamente usa una dirección"
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "savchar() llamado con empuje inesperado (%x)"
 
-#: sed/compile.c:1398
+#: sed/compile.c:1373
 msgid "Unknown command:"
 msgstr "Orden desconocida:"
 
-#: sed/compile.c:1419
+#: sed/compile.c:1394
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: fichero %s línea %lu: %s\n"
 
-#: sed/compile.c:1422
+#: sed/compile.c:1397
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e expresión #%lu, carácter %lu: %s\n"
 
-#: sed/compile.c:1672
+#: sed/compile.c:1650
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "No se puede encontrar la etiqueta para saltar a `%s'"
 
-#: sed/execute.c:638
+#: sed/execute.c:641
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: no se puede leer %s: %s\n"
 
-#: sed/execute.c:663 sed/execute.c:677
-#, fuzzy, c-format
+#: sed/execute.c:666 sed/execute.c:680
+#, c-format
 msgid "Couldn't open temporary file %s: %s"
-msgstr "No se puede abrir el fichero %s: %s"
+msgstr "No se puede abrir el fichero temporal %s: %s"
 
-#: sed/execute.c:851
+#: sed/execute.c:858
 msgid "INTERNAL ERROR: bad address type"
 msgstr "ERROR INTERNO: tipo de dirección erróneo"
 
-#: sed/execute.c:1152 sed/execute.c:1332
+#: sed/execute.c:1159 sed/execute.c:1339
 msgid "error in subprocess"
 msgstr "error en el subproceso"
 
-#: sed/execute.c:1154
+#: sed/execute.c:1161
 msgid "option `e' not supported"
 msgstr "no hay soporte para la opción `e'"
 
-#: sed/execute.c:1334
+#: sed/execute.c:1341
 msgid "`e' command not supported"
 msgstr "no hay soporte para el comando `e'"
 
-#: sed/execute.c:1567
+#: sed/execute.c:1574
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "ERROR INTERNO: cmd %c erróneo"
 
-#: sed/regex.c:42 lib/regcomp.c:621
+#: sed/regexp.c:42 lib/regcomp.c:664
 msgid "No previous regular expression"
 msgstr "No hay una expresión regular previa"
 
-#: sed/regex.c:43
+#: sed/regexp.c:43
 msgid "Cannot specify modifiers on empty regexp"
 msgstr "No se pueden especificar modificadores en expresiones regulares vacías"
 
-#: sed/regex.c:136
+#: sed/regexp.c:137
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr "Referencia \\%d inválida en el lado derecho del comando `s'"
@@ -282,12 +283,12 @@ msgstr ""
 "Asegúrese de incluir la palabra ``%s'' en algún lugar en el campo "
 "``Subject:''.\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed versión %s\n"
 
-#: sed/sed.c:262
+#: sed/sed.c:263
 #, fuzzy, c-format
 msgid ""
 "based on GNU sed version %s\n"
@@ -296,12 +297,12 @@ msgstr ""
 "basado en GNU sed versión 3.02.80\n"
 "\n"
 
-#: sed/sed.c:264
+#: sed/sed.c:265
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed versión %s\n"
 
-#: sed/sed.c:266
+#: sed/sed.c:267
 #, c-format
 msgid ""
 "%s\n"
@@ -331,71 +332,71 @@ msgstr[1] "no se pueden escribir %d elementos a %s: %s"
 msgid "read error on %s: %s"
 msgstr "error al leer de %s: %s"
 
-#: lib/regcomp.c:138
+#: lib/regcomp.c:147
 msgid "Success"
 msgstr "Éxito"
 
-#: lib/regcomp.c:141
+#: lib/regcomp.c:150
 msgid "No match"
 msgstr "No hay coincidencia"
 
-#: lib/regcomp.c:144
+#: lib/regcomp.c:153
 msgid "Invalid regular expression"
 msgstr "Expresion regular inválida"
 
-#: lib/regcomp.c:147
+#: lib/regcomp.c:156
 msgid "Invalid collation character"
 msgstr "Carácter de ordenamiento inválido"
 
-#: lib/regcomp.c:150
+#: lib/regcomp.c:159
 msgid "Invalid character class name"
 msgstr "Carácter de nombre de clase inválido"
 
-#: lib/regcomp.c:153
+#: lib/regcomp.c:162
 msgid "Trailing backslash"
 msgstr "Diagonal invertida al final"
 
-#: lib/regcomp.c:156
+#: lib/regcomp.c:165
 msgid "Invalid back reference"
 msgstr "Referencia hacia atrás inválida"
 
-#: lib/regcomp.c:159
+#: lib/regcomp.c:168
 msgid "Unmatched [ or [^"
 msgstr "[ ó [^ sin pareja"
 
-#: lib/regcomp.c:162
+#: lib/regcomp.c:171
 msgid "Unmatched ( or \\("
 msgstr "( ó \\( sin pareja"
 
-#: lib/regcomp.c:165
+#: lib/regcomp.c:174
 msgid "Unmatched \\{"
 msgstr "\\{ sin pareja"
 
-#: lib/regcomp.c:168
+#: lib/regcomp.c:177
 msgid "Invalid content of \\{\\}"
 msgstr "Contenido inválido de \\{\\}"
 
-#: lib/regcomp.c:171
+#: lib/regcomp.c:180
 msgid "Invalid range end"
 msgstr "Final de rango inválido"
 
-#: lib/regcomp.c:174
+#: lib/regcomp.c:183
 msgid "Memory exhausted"
 msgstr "Memoria agotada"
 
-#: lib/regcomp.c:177
+#: lib/regcomp.c:186
 msgid "Invalid preceding regular expression"
 msgstr "Expresión regular precedente inválida"
 
-#: lib/regcomp.c:180
+#: lib/regcomp.c:189
 msgid "Premature end of regular expression"
 msgstr "Final prematuro de la expresión regular"
 
-#: lib/regcomp.c:183
+#: lib/regcomp.c:192
 msgid "Regular expression too big"
 msgstr "Expresión regular demasiado grande"
 
-#: lib/regcomp.c:186
+#: lib/regcomp.c:195
 msgid "Unmatched ) or \\)"
 msgstr ") ó \\) sin pareja"
 
@@ -475,3 +476,15 @@ msgstr ") ó \\) sin pareja"
 #~ "especifican nombres de fichero de entrada, entonces se lee la entrada "
 #~ "estándard.\n"
 #~ "\n"
+
+#~ msgid "Unexpected End-of-file"
+#~ msgstr "Fin de fichero inesperado"
+
+#~ msgid "bad regexp: %s\n"
+#~ msgstr "expresión regular errónea: %s\n"
+
+#~ msgid "input read error: %s"
+#~ msgstr "error al leer la entrada: %s"
+
+#~ msgid "couldn't write an item to %s: %s"
+#~ msgstr "no se puede escribir un elemento elemento a %s: %s"

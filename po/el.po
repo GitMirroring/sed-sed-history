@@ -5,7 +5,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GNU sed 3.02.80\n"
-"POT-Creation-Date: 2003-10-14 19:29+0200\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2003-12-18 15:27+0100\n"
 "PO-Revision-Date: 2002-03-08 12:57+0000\n"
 "Last-Translator: Simos Xenitellis <simos@hellug.gr>\n"
 "Language-Team: Greek <nls@tux.hellug.gr>\n"
@@ -116,65 +117,65 @@ msgstr "Ακατάλληλη χρήση του διαμορφωτή διεύθυνσης"
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "Κλήση της savchar() με μη αναμενόμενο pushback (%x)"
 
-#: sed/compile.c:1398
+#: sed/compile.c:1373
 msgid "Unknown command:"
 msgstr "¶γνωστη εντολή:"
 
-#: sed/compile.c:1419
+#: sed/compile.c:1394
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: αρχείο %s γραμμή %lu: %s\n"
 
-#: sed/compile.c:1422
+#: sed/compile.c:1397
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e έκφραση #%lu, χαρακτήρας %lu: %s\n"
 
-#: sed/compile.c:1672
+#: sed/compile.c:1650
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Δεν ήταν δυνατή η εύρεση ετικέττας για μετάβαση στο `%s'"
 
-#: sed/execute.c:638
+#: sed/execute.c:641
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: αδυναμία στην ανάγνωση %s: %s\n"
 
-#: sed/execute.c:663 sed/execute.c:677
+#: sed/execute.c:666 sed/execute.c:680
 #, fuzzy, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Δεν μπόρεσα να ανοίξω το αρχείο %s"
 
-#: sed/execute.c:851
+#: sed/execute.c:858
 msgid "INTERNAL ERROR: bad address type"
 msgstr "ΕΣΩΤΕΡΙΚΟ ΣΦΑΛΜΑ: κακή μορφή διεύθυνσης"
 
-#: sed/execute.c:1152 sed/execute.c:1332
+#: sed/execute.c:1159 sed/execute.c:1339
 msgid "error in subprocess"
 msgstr "σφάλμα στη υποδιαδικασία"
 
-#: sed/execute.c:1154
+#: sed/execute.c:1161
 msgid "option `e' not supported"
 msgstr "δεν υποστηρίζεται η επιλογή `e'"
 
-#: sed/execute.c:1334
+#: sed/execute.c:1341
 msgid "`e' command not supported"
 msgstr "δεν υποστηρίζεται η εντολή `e'"
 
-#: sed/execute.c:1567
+#: sed/execute.c:1574
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "ΕΣΩΤΕΡΙΚΟ ΣΦΑΛΜΑ: Κακή εντολή %c"
 
-#: sed/regex.c:42 lib/regcomp.c:621
+#: sed/regexp.c:42 lib/regcomp.c:664
 msgid "No previous regular expression"
 msgstr "Δεν βρέθηκε προηγούμενη κανονική έκφραση"
 
-#: sed/regex.c:43
+#: sed/regexp.c:43
 msgid "Cannot specify modifiers on empty regexp"
 msgstr "δεν επιτρέπεται ο ορισμός διαμορφωτών σε κενή κανονική έκφραση"
 
-#: sed/regex.c:136
+#: sed/regexp.c:137
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr "Μη έγκυρη αναφορά \\%d στο δεξί τμήμα της εντολής `s'"
@@ -272,24 +273,24 @@ msgstr ""
 "Αναφορές σφαλμάτων μέσω ηλεκτρονικού ταχυδρομείου στο: %s .\n"
 "Προσέξτε να συμπεριλάβετε τη λέξη ``%s'' κάπου στο πεδίο ``Subject:''.\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid "super-sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:262
+#: sed/sed.c:263
 #, c-format
 msgid ""
 "based on GNU sed version %s\n"
 "\n"
 msgstr ""
 
-#: sed/sed.c:264
+#: sed/sed.c:265
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:266
+#: sed/sed.c:267
 #, c-format
 msgid ""
 "%s\n"
@@ -321,81 +322,81 @@ msgstr[1] "αδύνατη η εγγραφή %d στοιχείων στο %s: %s"
 msgid "read error on %s: %s"
 msgstr "σφάλμα ανάγνωσης στο %s: %s"
 
-#: lib/regcomp.c:138
+#: lib/regcomp.c:147
 msgid "Success"
 msgstr ""
 
-#: lib/regcomp.c:141
+#: lib/regcomp.c:150
 msgid "No match"
 msgstr ""
 
-#: lib/regcomp.c:144
+#: lib/regcomp.c:153
 #, fuzzy
 msgid "Invalid regular expression"
 msgstr "Δεν βρέθηκε προηγούμενη κανονική έκφραση"
 
-#: lib/regcomp.c:147
+#: lib/regcomp.c:156
 #, fuzzy
 msgid "Invalid collation character"
 msgstr "μη έγκυρο ακολουθία διαφυγής σε κλάση χαρακτήρων"
 
-#: lib/regcomp.c:150
+#: lib/regcomp.c:159
 #, fuzzy
 msgid "Invalid character class name"
 msgstr "μη έγκυρο ακολουθία διαφυγής σε κλάση χαρακτήρων"
 
-#: lib/regcomp.c:153
+#: lib/regcomp.c:162
 msgid "Trailing backslash"
 msgstr ""
 
-#: lib/regcomp.c:156
+#: lib/regcomp.c:165
 msgid "Invalid back reference"
 msgstr ""
 
-#: lib/regcomp.c:159
+#: lib/regcomp.c:168
 #, fuzzy
 msgid "Unmatched [ or [^"
 msgstr "Αταίριαστο `{'"
 
-#: lib/regcomp.c:162
+#: lib/regcomp.c:171
 #, fuzzy
 msgid "Unmatched ( or \\("
 msgstr "Αταίριαστο `{'"
 
-#: lib/regcomp.c:165
+#: lib/regcomp.c:174
 #, fuzzy
 msgid "Unmatched \\{"
 msgstr "Αταίριαστο `{'"
 
-#: lib/regcomp.c:168
+#: lib/regcomp.c:177
 #, fuzzy
 msgid "Invalid content of \\{\\}"
 msgstr "μη έγκυρο περιεχόμενο δεικτών επανάληψης {}"
 
-#: lib/regcomp.c:171
+#: lib/regcomp.c:180
 msgid "Invalid range end"
 msgstr ""
 
-#: lib/regcomp.c:174
+#: lib/regcomp.c:183
 msgid "Memory exhausted"
 msgstr ""
 
-#: lib/regcomp.c:177
+#: lib/regcomp.c:186
 #, fuzzy
 msgid "Invalid preceding regular expression"
 msgstr "Δεν βρέθηκε προηγούμενη κανονική έκφραση"
 
-#: lib/regcomp.c:180
+#: lib/regcomp.c:189
 #, fuzzy
 msgid "Premature end of regular expression"
 msgstr "Δεν βρέθηκε προηγούμενη κανονική έκφραση"
 
-#: lib/regcomp.c:183
+#: lib/regcomp.c:192
 #, fuzzy
 msgid "Regular expression too big"
 msgstr "πολύ μεγάλη κανονική έκφραση"
 
-#: lib/regcomp.c:186
+#: lib/regcomp.c:195
 #, fuzzy
 msgid "Unmatched ) or \\)"
 msgstr "Αταίριαστο `{'"

@@ -84,6 +84,7 @@ compile_regex(b, flags, needed_sub)
       }
   }
 #else
+  new_regex->fastmap = malloc (1 << (sizeof (char) * 8));
   {
     const char *error;
     int syntax = ((extended_regexp_flags & REG_EXTENDED)
@@ -220,6 +221,7 @@ match_regex(regex, buf, buflen, buf_start_offset, regarray, regsize)
 
   return (ret == 0);
 #else
+  regex->regs_allocated = REGS_REALLOCATE;
   ret = re_search(regex, buf, buflen, buf_start_offset,
 		  buflen - buf_start_offset,
 		  regsize ? regarray : NULL);

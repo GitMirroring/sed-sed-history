@@ -4,9 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 4.0.6\n"
-"POT-Creation-Date: 2003-10-14 19:29+0200\n"
-"PO-Revision-Date: 2003-03-24 10:57+0100\n"
+"Project-Id-Version: sed 4.0.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2003-12-18 15:27+0100\n"
+"PO-Revision-Date: 2003-10-24 19:21+0200\n"
 "Last-Translator: Christian Rose <menthos@menthos.com>\n"
 "Language-Team: Swedish <sv@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -117,65 +118,65 @@ msgstr "Felaktig användning av adressmodifierare"
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "Anropade savchar() med oväntat returtecken (%x)"
 
-#: sed/compile.c:1398
+#: sed/compile.c:1373
 msgid "Unknown command:"
 msgstr "Okänt kommando:"
 
-#: sed/compile.c:1419
+#: sed/compile.c:1394
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: fil %s rad %lu: %s\n"
 
-#: sed/compile.c:1422
+#: sed/compile.c:1397
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e uttryck #%lu, tecken %lu: %s\n"
 
-#: sed/compile.c:1672
+#: sed/compile.c:1650
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Kan inte hitta etiketten för hopp till \"%s\""
 
-#: sed/execute.c:638
+#: sed/execute.c:641
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: kan inte läsa %s: %s\n"
 
-#: sed/execute.c:663 sed/execute.c:677
-#, fuzzy, c-format
+#: sed/execute.c:666 sed/execute.c:680
+#, c-format
 msgid "Couldn't open temporary file %s: %s"
-msgstr "Kunde inte öppna filen %s: %s"
+msgstr "Kunde inte öppna temporära filen %s: %s"
 
-#: sed/execute.c:851
+#: sed/execute.c:858
 msgid "INTERNAL ERROR: bad address type"
 msgstr "INTERNT FEL: felaktig addresstyp"
 
-#: sed/execute.c:1152 sed/execute.c:1332
+#: sed/execute.c:1159 sed/execute.c:1339
 msgid "error in subprocess"
 msgstr "fel i underprocess"
 
-#: sed/execute.c:1154
+#: sed/execute.c:1161
 msgid "option `e' not supported"
 msgstr "flaggan \"e\" stöds inte"
 
-#: sed/execute.c:1334
+#: sed/execute.c:1341
 msgid "`e' command not supported"
 msgstr "kommandot \"e\" stöds inte"
 
-#: sed/execute.c:1567
+#: sed/execute.c:1574
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "INTERNT FEL: Felaktigt kommando %c"
 
-#: sed/regex.c:42 lib/regcomp.c:621
+#: sed/regexp.c:42 lib/regcomp.c:664
 msgid "No previous regular expression"
 msgstr "Inget tidigare reguljärt uttryck"
 
-#: sed/regex.c:43
+#: sed/regexp.c:43
 msgid "Cannot specify modifiers on empty regexp"
 msgstr "Kan inte ange modifierare på tomt reguljärt uttryck"
 
-#: sed/regex.c:136
+#: sed/regexp.c:137
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr "Ogiltig referens \\%d på \"s\"-kommandots RHS"
@@ -279,12 +280,12 @@ msgstr ""
 "Ange ordet \"%s\" på något ställe i \"Ärende:\"-fältet.\n"
 "Skicka anmärkningar på översättningen till <sv@li.org>.\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed version %s\n"
 
-#: sed/sed.c:262
+#: sed/sed.c:263
 #, fuzzy, c-format
 msgid ""
 "based on GNU sed version %s\n"
@@ -293,12 +294,12 @@ msgstr ""
 "baserad på GNU sed version 3.02.80\n"
 "\n"
 
-#: sed/sed.c:264
+#: sed/sed.c:265
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed version %s\n"
 
-#: sed/sed.c:266
+#: sed/sed.c:267
 #, c-format
 msgid ""
 "%s\n"
@@ -331,71 +332,71 @@ msgstr[1] "kunde inte skriva %d objekt till %s: %s"
 msgid "read error on %s: %s"
 msgstr "läsfel vid %s: %s"
 
-#: lib/regcomp.c:138
+#: lib/regcomp.c:147
 msgid "Success"
 msgstr "Lyckades"
 
-#: lib/regcomp.c:141
+#: lib/regcomp.c:150
 msgid "No match"
 msgstr "Ingen träff"
 
-#: lib/regcomp.c:144
+#: lib/regcomp.c:153
 msgid "Invalid regular expression"
 msgstr "Ogiltigt reguljärt uttryck"
 
-#: lib/regcomp.c:147
+#: lib/regcomp.c:156
 msgid "Invalid collation character"
 msgstr "Ogiltigt sorteringstecken"
 
-#: lib/regcomp.c:150
+#: lib/regcomp.c:159
 msgid "Invalid character class name"
 msgstr "Ogiltigt teckenklassnamn"
 
-#: lib/regcomp.c:153
+#: lib/regcomp.c:162
 msgid "Trailing backslash"
 msgstr "Eftersläpande omvänt snedstreck"
 
-#: lib/regcomp.c:156
+#: lib/regcomp.c:165
 msgid "Invalid back reference"
 msgstr "Ogiltig bakåtreferens"
 
-#: lib/regcomp.c:159
+#: lib/regcomp.c:168
 msgid "Unmatched [ or [^"
 msgstr "Ensamt [ eller [^"
 
-#: lib/regcomp.c:162
+#: lib/regcomp.c:171
 msgid "Unmatched ( or \\("
 msgstr "Ensamt ( eller \\("
 
-#: lib/regcomp.c:165
+#: lib/regcomp.c:174
 msgid "Unmatched \\{"
 msgstr "Ensamt \\{"
 
-#: lib/regcomp.c:168
+#: lib/regcomp.c:177
 msgid "Invalid content of \\{\\}"
 msgstr "Ogiltigt innehåll i \\{\\}"
 
-#: lib/regcomp.c:171
+#: lib/regcomp.c:180
 msgid "Invalid range end"
 msgstr "Ogiltigt intervallslut"
 
-#: lib/regcomp.c:174
+#: lib/regcomp.c:183
 msgid "Memory exhausted"
 msgstr "Minnet slut"
 
-#: lib/regcomp.c:177
+#: lib/regcomp.c:186
 msgid "Invalid preceding regular expression"
 msgstr "Ogiltigt föregående reguljärt uttryck"
 
-#: lib/regcomp.c:180
+#: lib/regcomp.c:189
 msgid "Premature end of regular expression"
 msgstr "För tidigt slut på reguljärt uttryck"
 
-#: lib/regcomp.c:183
+#: lib/regcomp.c:192
 msgid "Regular expression too big"
 msgstr "Reguljärt uttryck för stort"
 
-#: lib/regcomp.c:186
+#: lib/regcomp.c:195
 msgid "Unmatched ) or \\)"
 msgstr "Ensamt ) eller \\)"
 

@@ -212,3 +212,23 @@ extern char *in_place_extension;
 /* Should we use EREs? */
 extern bool use_extended_syntax_p;
 
+/* Declarations for multibyte character sets.  */
+#ifdef MBS_SUPPORT
+extern int mb_cur_max;
+#define MBRTOWC(pwc, s, n, ps) \
+  (mb_cur_max == 1 ? \
+   (*(pwc) = btowc (*(unsigned char *) (s)), 1) : \
+   mbrtowc ((pwc), (s), (n), (ps)))
+
+#define MBRLEN(s, n, ps) \
+  (mb_cur_max == 1 ? 1 : mbrtowc (NULL, s, n, ps))
+
+#define BRLEN(ch, ps) \
+  (mb_cur_max == 1 ? 1 : brlen (ch, ps))
+
+#else
+#define BRLEN(ch, ps) 1
+#endif
+
+extern int brlen P_ ((int ch, MBSTATE_T *ps));
+

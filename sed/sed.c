@@ -172,13 +172,14 @@ main(argc, argv)
   int return_code;
   const char *cols = getenv("COLS");
 
-  initialize_main(&argc, &argv);
-
-#if ENABLE_NLS
+  initialize_main (&argc, &argv);
 #if HAVE_SETLOCALE
   /* Set locale according to user's wishes.  */
   setlocale (LC_ALL, "");
 #endif
+  initialize_mbcs ();
+
+#if ENABLE_NLS
 
   /* Tell program which translations to use and where to find.  */
   bindtextdomain (PACKAGE, LOCALEDIR);

@@ -4,9 +4,10 @@
 # Mihály Gyulai <gyulai@fbi.hu>, 2003.
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 4.0.7\n"
-"POT-Creation-Date: 2003-10-14 19:29+0200\n"
-"PO-Revision-Date: 2003-05-10 11:13+0200\n"
+"Project-Id-Version: sed 4.0.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2003-12-18 15:27+0100\n"
+"PO-Revision-Date: 2003-10-26 09:28+0100\n"
 "Last-Translator: Mihály Gyulai <gyulai@fbi.hu>\n"
 "Language-Team: Hungarian <translation-team-hu@lists.sourceforge.net>\n"
 "MIME-Version: 1.0\n"
@@ -16,23 +17,23 @@ msgstr ""
 
 #: sed/compile.c:164
 msgid "Multiple `!'s"
-msgstr "Több '!'"
+msgstr "Több `!'"
 
 #: sed/compile.c:165
 msgid "Unexpected `,'"
-msgstr "Váratlan ','"
+msgstr "Váratlan `,'"
 
 #: sed/compile.c:166
 msgid "Cannot use +N or ~N as first address"
-msgstr "Nem lehet használni a +N-t vagy ~N-t elsõ címként"
+msgstr "Nem lehet használni a +N-t vagy ~N-t elso címként"
 
 #: sed/compile.c:167
 msgid "Unmatched `{'"
-msgstr "Nincs párban '{'"
+msgstr "Nincs párban `{'"
 
 #: sed/compile.c:168
 msgid "Unexpected `}'"
-msgstr "Nincs párban '}'"
+msgstr "Nincs párban `}'"
 
 #: sed/compile.c:169
 msgid "Extra characters after command"
@@ -40,11 +41,11 @@ msgstr "Extra karakterek a parancs után "
 
 #: sed/compile.c:170
 msgid "Expected \\ after `a', `c' or `i'"
-msgstr "'a', 'c' vagy 'i' parancs után \\ szükséges"
+msgstr "`a', `c' vagy `i' parancs után \\ szükséges"
 
 #: sed/compile.c:171
 msgid "`}' doesn't want any addresses"
-msgstr "'}' nem igényel címzést"
+msgstr "`}' nem igényel címzést"
 
 #: sed/compile.c:172
 msgid ": doesn't want any addresses"
@@ -117,65 +118,65 @@ msgstr "A parancs csak egy címzést használ"
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "A meghívott savchar() egy váratlan értékkel tért vissza (%x)"
 
-#: sed/compile.c:1398
+#: sed/compile.c:1373
 msgid "Unknown command:"
 msgstr "Ismeretlen parancs:"
 
-#: sed/compile.c:1419
+#: sed/compile.c:1394
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: fájl %s sor %lu: %s\n"
 
-#: sed/compile.c:1422
+#: sed/compile.c:1397
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e kifejezés #%lu, karakter %lu: %s\n"
 
-#: sed/compile.c:1672
+#: sed/compile.c:1650
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Az ugráshoz (`%s') nem találom a címkét"
 
-#: sed/execute.c:638
+#: sed/execute.c:641
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: nem lehet olvasni %s: %s\n"
 
-#: sed/execute.c:663 sed/execute.c:677
-#, fuzzy, c-format
+#: sed/execute.c:666 sed/execute.c:680
+#, c-format
 msgid "Couldn't open temporary file %s: %s"
-msgstr "Nem lehet megnyitni a(z) %s fájlt: %s"
+msgstr "Nem lehet megnyitni az átmeneti fájlt: %s: %s"
 
-#: sed/execute.c:851
+#: sed/execute.c:858
 msgid "INTERNAL ERROR: bad address type"
 msgstr "BELSÕ HIBA: rossz cím típus"
 
-#: sed/execute.c:1152 sed/execute.c:1332
+#: sed/execute.c:1159 sed/execute.c:1339
 msgid "error in subprocess"
 msgstr "hiba az alfolyamatban"
 
-#: sed/execute.c:1154
+#: sed/execute.c:1161
 msgid "option `e' not supported"
 msgstr "az `e' opció nincs támogatva"
 
-#: sed/execute.c:1334
+#: sed/execute.c:1341
 msgid "`e' command not supported"
 msgstr "az `e' parancs nincs támogatva"
 
-#: sed/execute.c:1567
+#: sed/execute.c:1574
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "BELSÕ HIBA: Rossz parancs %c"
 
-#: sed/regex.c:42 lib/regcomp.c:621
+#: sed/regexp.c:42 lib/regcomp.c:664
 msgid "No previous regular expression"
 msgstr "Nincsen elõzõ reguláris kifejezés"
 
-#: sed/regex.c:43
+#: sed/regexp.c:43
 msgid "Cannot specify modifiers on empty regexp"
 msgstr "Nem lehet módosítót megadni üres reguláris kifejezéshez"
 
-#: sed/regex.c:136
+#: sed/regexp.c:137
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr "Hibás hivatkozás (\\%d) a(z) `s' parancs RHS-ére"
@@ -278,12 +279,12 @@ msgstr ""
 "A fordítási hibákat kérem a gyulai@fbi.hu címre küldeni. \n"
 "Angolul ide: %s . A levél Tárgy mezejében legyen ott a `%s' szó.\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed verzió %s\n"
 
-#: sed/sed.c:262
+#: sed/sed.c:263
 #, fuzzy, c-format
 msgid ""
 "based on GNU sed version %s\n"
@@ -292,12 +293,12 @@ msgstr ""
 "A GNU 3.02.80-as sed verzión alapszik\n"
 "\n"
 
-#: sed/sed.c:264
+#: sed/sed.c:265
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed verzió %s\n"
 
-#: sed/sed.c:266
+#: sed/sed.c:267
 #, c-format
 msgid ""
 "%s\n"
@@ -306,6 +307,8 @@ msgid ""
 "to the extent permitted by law.\n"
 msgstr ""
 "%s\n"
+"Ez egy ingyenes számítógépes program. A forrásban megtalálhatók a másolás "
+"feltételei.\n"
 "SEMMILYEN garanciát nem vállalunk, még azt sem állítjuk, hogy ez a program\n"
 "KERESKEDELMI CÉLOKRA ALKALMAS vagy HASZNÁLHATÓ EGY ADOTT FELADATRA.\n"
 
@@ -326,71 +329,71 @@ msgstr[1] "nem tudom a(z) %d elemeket ide írni %s: %s"
 msgid "read error on %s: %s"
 msgstr "olvasási hiba %s: %s"
 
-#: lib/regcomp.c:138
+#: lib/regcomp.c:147
 msgid "Success"
-msgstr "Siker"
+msgstr "Sikeres"
 
-#: lib/regcomp.c:141
+#: lib/regcomp.c:150
 msgid "No match"
 msgstr "Nincs találat"
 
-#: lib/regcomp.c:144
+#: lib/regcomp.c:153
 msgid "Invalid regular expression"
 msgstr "Hibás reguláris kifejezés"
 
-#: lib/regcomp.c:147
+#: lib/regcomp.c:156
 msgid "Invalid collation character"
 msgstr "Érvénytelen összehasonlító karakter"
 
-#: lib/regcomp.c:150
+#: lib/regcomp.c:159
 msgid "Invalid character class name"
 msgstr "Érvénytelen karakterosztály-név"
 
-#: lib/regcomp.c:153
+#: lib/regcomp.c:162
 msgid "Trailing backslash"
 msgstr "Lezáró visszaperjel"
 
-#: lib/regcomp.c:156
+#: lib/regcomp.c:165
 msgid "Invalid back reference"
 msgstr "Érvénytelen vissza-hivatkozás"
 
-#: lib/regcomp.c:159
+#: lib/regcomp.c:168
 msgid "Unmatched [ or [^"
 msgstr "Nincs párban [ vagy [^"
 
-#: lib/regcomp.c:162
+#: lib/regcomp.c:171
 msgid "Unmatched ( or \\("
 msgstr "Nincs párban ( vagy \\("
 
-#: lib/regcomp.c:165
+#: lib/regcomp.c:174
 msgid "Unmatched \\{"
 msgstr "Nincs párban \\{"
 
-#: lib/regcomp.c:168
+#: lib/regcomp.c:177
 msgid "Invalid content of \\{\\}"
 msgstr "\\{\\}-nak érvénytelen a tartalma"
 
-#: lib/regcomp.c:171
+#: lib/regcomp.c:180
 msgid "Invalid range end"
 msgstr "Sorozat érvénytelen vége"
 
-#: lib/regcomp.c:174
+#: lib/regcomp.c:183
 msgid "Memory exhausted"
-msgstr "Kevés memória"
+msgstr "Kevés a memória"
 
-#: lib/regcomp.c:177
+#: lib/regcomp.c:186
 msgid "Invalid preceding regular expression"
 msgstr "Érvénytelen megelõzõ reguláris kifejezés"
 
-#: lib/regcomp.c:180
+#: lib/regcomp.c:189
 msgid "Premature end of regular expression"
 msgstr "Reguláris kifejezés túl korai vége"
 
-#: lib/regcomp.c:183
+#: lib/regcomp.c:192
 msgid "Regular expression too big"
 msgstr "Túl nagy reguláris kifejezés"
 
-#: lib/regcomp.c:186
+#: lib/regcomp.c:195
 msgid "Unmatched ) or \\)"
 msgstr "Nincs párban ) vagy \\)"
 
@@ -438,8 +441,7 @@ msgstr "Nincs párban ) vagy \\)"
 #~ "-f héjprogram-fájl, --file=héjprogram-fájl\n"
 #~ "        hozzáadja a héjprogram fájlt a végrehajtandó parancsokhoz\n"
 #~ "-i[végzõdés], --in-place[=végzõdés]\n"
-#~ "    a megadott fájl szerkesztése (ha a végzõdés szerepel, akkor mentést "
-#~ "készít)\n"
+#~ "\n"
 #~ "-l N, --line-length=N\n"
 #~ "        meghatározza az 'l' parancshoz a sortörés értékét\n"
 #~ "-r, --regexp-extended\n"
@@ -447,8 +449,6 @@ msgstr "Nincs párban ) vagy \\)"
 #~ "%s -s, --separate\n"
 #~ "        a fájlokat különállóknak tekinti\n"
 #~ "-u, --unbuffered\n"
-#~ "       kevés adatot tölt be a bemeneti fájlokból és gyakrabban üríti a "
-#~ "kimeneti puffereket\n"
 #~ "    --help     megjeleníti ezt a segítséget és kilép\n"
 #~ "-V, --version  kiírja a verzió adatokat és kilép\n"
 #~ "\n"

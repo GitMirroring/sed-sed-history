@@ -273,34 +273,6 @@ add_then_next(b, ch)
   return inchar();
 }
 
-/* Add a byte to the multibyte character represented by the state
-   CUR_STAT, and answer its length if a character is completed,
-   or -2 if it is yet to be completed.  */
-static int brlen P_((int ch, MBSTATE_T *cur_stat));
-static int brlen (ch, cur_stat)
-     int ch;
-     MBSTATE_T *cur_stat;
-{
-#ifdef MBS_SUPPORT
-  char c = ch;
-
-  /* Calling mbrtowc with the first parameter = NULL is the same
-     as mbrlen.  */
-  int result = mbrtowc(NULL, &c, 1, cur_stat);
-
-  /* An invalid sequence is treated like a singlebyte character. */
-  if (result == -1)
-    {
-      memset (cur_stat, 0, sizeof (MBSTATE_T));
-      return 1;
-    }
-
-  return result;
-#else
-  return 1;
-#endif
-}
-
 static char * convert_number P_((char *, char *, const char *, int, int, int));
 static char *
 convert_number(result, buf, bufend, base, maxdigits, default_char)
@@ -474,7 +446,8 @@ snarf_char_class(b, cur_stat)
 
   for (;; ch = add_then_next (b, ch))
     {
-      pending_mb = brlen (ch, cur_stat) != 1;
+      pending_mb = BRLEN (ch, cur_stat) != 1;
+      pending_mb = BRLEN (ch, cur_stat) != 1;
 
       switch (ch)
 	{
@@ -559,7 +532,8 @@ match_slash(slash, regex)
 
   memset (&cur_stat, 0, sizeof (MBSTATE_T));
 
-  if (brlen (slash, &cur_stat) == -2)
+  if (BRLEN (slash, &cur_stat) == -2)
+  if (BRLEN (slash, &cur_stat) == -2)
     bad_prog (BAD_DELIM);
 
   memset (&cur_stat, 0, sizeof (MBSTATE_T));
@@ -567,7 +541,8 @@ match_slash(slash, regex)
   b = init_buffer();
   while ((ch = inchar()) != EOF && ch != '\n')
     {
-      pending_mb = brlen (ch, &cur_stat) != 1;
+      pending_mb = BRLEN (ch, &cur_stat) != 1;
+      pending_mb = BRLEN (ch, &cur_stat) != 1;
 
       if (!pending_mb)
 	{
@@ -1303,7 +1278,7 @@ compile_program(vector)
 	    dest_len = normalize_text(dest_buf, size_buffer (b2), true);
 
 #ifdef MBS_SUPPORT
-            if (MB_CUR_MAX > 1)
+            if (mb_cur_max > 1)
 	      {
                 int i, j, idx, src_char_num;
                 size_t *src_lens = MALLOC(len, size_t);
@@ -1315,7 +1290,7 @@ compile_program(vector)
                 memset(&cur_stat, 0, sizeof(mbstate_t));
                 for (i = 0, j = 0; i < len;)
                   {
-                    mbclen = mbrlen(src_buf + i, len - i, &cur_stat);
+                    mbclen = MBRLEN (src_buf + i, len - i, &cur_stat);
                     /* An invalid sequence, or a truncated multibyte character.
                        We treat it as a singlebyte character.  */
                     if (mbclen == (size_t) -1 || mbclen == (size_t) -2
@@ -1347,7 +1322,7 @@ compile_program(vector)
                     src_buf += src_lens[i]; /* Forward to next character.  */
 
                     /* Fetch the i-th destination character.  */
-                    mbclen = mbrlen(dest_buf + idx, len - idx, &cur_stat);
+                    mbclen = MBRLEN (dest_buf + idx, len - idx, &cur_stat);
                     /* An invalid sequence, or a truncated multibyte character.
                        We treat it as a singlebyte character.  */
                     if (mbclen == (size_t) -1 || mbclen == (size_t) -2
@@ -1463,7 +1438,7 @@ normalize_text(buf, len, eat_backwhack)
 	        /* we just pass the \ up one level for interpretation */
 	        if (!eat_backwhack)
 		  *q++ = '\\';
-	        break;
+	        continue;
 	      }
           else
 	    switch ( (c = *++p) )
@@ -1494,7 +1469,9 @@ normalize_text(buf, len, eat_backwhack)
 #ifdef REG_PERL
 	      case '0': case '1': case '2': case '3':
 	      case '4': case '5': case '6': case '7':
-	        if ((extended_regexp_flags & REG_PERL) && p+1 < bufend && isdigit(p[1]))
+	        if ((extended_regexp_flags & REG_PERL)
+		    && p+1 < bufend
+		    && p[1] >= '0' && p[1] <= '9')
 	          {
 		    p = convert_number(q, p, bufend, 8, 3, *p);
 		    q++;
@@ -1504,7 +1481,6 @@ normalize_text(buf, len, eat_backwhack)
 		    /* we just pass the \ up one level for interpretation */
 	            if (!eat_backwhack)
 		      *q++ = '\\';
-		    break;
 	          }
 
 	        continue;
@@ -1520,7 +1496,6 @@ normalize_text(buf, len, eat_backwhack)
 	            /* we just pass the \ up one level for interpretation */
 	            if (!eat_backwhack)
 		      *q++ = '\\';
-	            break;
 	          }
 	    
 	        continue;
@@ -1543,30 +1518,33 @@ normalize_text(buf, len, eat_backwhack)
 	            /* we just pass the \ up one level for interpretation */
 	            if (!eat_backwhack)
 		      *q++ = '\\';
-	            break;
+	            continue;
 	          }
 
 	      default:
 	        /* we just pass the \ up one level for interpretation */
 	        if (!eat_backwhack)
 		  *q++ = '\\';
-	        break;
+	        continue;
 	      }
 	  }
 
 #ifdef MBS_SUPPORT
-      mbclen = mbrlen(p, bufend - p, &cur_stat);
-      /* An invalid sequence, or a truncated multibyte character.
-         We treat it as a singlebyte character.  */
-      if (mbclen == (size_t) -1 || mbclen == (size_t) -2 || mbclen == 0)
-        mbclen = 1;
+      mbclen = MBRLEN (p, bufend - p, &cur_stat);
+      if (mbclen != 1)
+	{
+          /* An invalid sequence, or a truncated multibyte character.
+             We treat it as a singlebyte character.  */
+          if (mbclen == (size_t) -1 || mbclen == (size_t) -2 || mbclen == 0)
+            mbclen = 1;
 
-      memmove (q, p, mbclen);
-      q += mbclen;
-      p += mbclen;
-#else
-      *q++ = *p++;
+          memmove (q, p, mbclen);
+          q += mbclen;
+          p += mbclen;
+	}
+      else
 #endif
+        *q++ = *p++;
     }
     return (size_t)(q - buf);
 }

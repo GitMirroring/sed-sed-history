@@ -4,9 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: GNU sed 4.0.6\n"
-"POT-Creation-Date: 2003-10-14 19:29+0200\n"
-"PO-Revision-Date: 2003-03-23 19:34+0000\n"
+"Project-Id-Version: GNU sed 4.0.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2003-12-18 15:27+0100\n"
+"PO-Revision-Date: 2003-10-26 20:57+0000\n"
 "Last-Translator: Edmund GRIMLEY EVANS <edmundo@rano.org>\n"
 "Language-Team: Esperanto <translation-team-eo@lists.sourceforge.net>\n"
 "MIME-Version: 1.0\n"
@@ -117,65 +118,65 @@ msgstr "Nevalida uzo de adresmodifilo"
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "Vokis savchar() kun neatendita pushback (%x)"
 
-#: sed/compile.c:1398
+#: sed/compile.c:1373
 msgid "Unknown command:"
 msgstr "Nekonata komando:"
 
-#: sed/compile.c:1419
+#: sed/compile.c:1394
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: dosiero %s linio %lu: %s\n"
 
-#: sed/compile.c:1422
+#: sed/compile.c:1397
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e esprimo #%lu, signo %lu: %s\n"
 
-#: sed/compile.c:1672
+#: sed/compile.c:1650
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Ne povas trovi etikedon por salto al '%s'"
 
-#: sed/execute.c:638
+#: sed/execute.c:641
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: ne povas legi %s: %s\n"
 
-#: sed/execute.c:663 sed/execute.c:677
-#, fuzzy, c-format
+#: sed/execute.c:666 sed/execute.c:680
+#, c-format
 msgid "Couldn't open temporary file %s: %s"
-msgstr "Ne povis malfermi dosieron %s: %s"
+msgstr "Ne povis malfermi dumtempan dosieron %s: %s"
 
-#: sed/execute.c:851
+#: sed/execute.c:858
 msgid "INTERNAL ERROR: bad address type"
 msgstr "INTERNA ERARO: malbona adresspeco"
 
-#: sed/execute.c:1152 sed/execute.c:1332
+#: sed/execute.c:1159 sed/execute.c:1339
 msgid "error in subprocess"
 msgstr "eraro en subprocezo"
 
-#: sed/execute.c:1154
+#: sed/execute.c:1161
 msgid "option `e' not supported"
 msgstr "opcio 'e' ne realigita"
 
-#: sed/execute.c:1334
+#: sed/execute.c:1341
 msgid "`e' command not supported"
 msgstr "komando 'e' ne realigita"
 
-#: sed/execute.c:1567
+#: sed/execute.c:1574
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "INTERNA ERARO: Malbona komando %c"
 
-#: sed/regex.c:42 lib/regcomp.c:621
+#: sed/regexp.c:42 lib/regcomp.c:664
 msgid "No previous regular expression"
 msgstr "Mankas antaŭa regula esprimo"
 
-#: sed/regex.c:43
+#: sed/regexp.c:43
 msgid "Cannot specify modifiers on empty regexp"
 msgstr "Ne eblas specifi modifilojn ĉe malplena regula esprimo"
 
-#: sed/regex.c:136
+#: sed/regexp.c:137
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr "Nevalida referenco \\%d ĉe dekstra flanko de komando 's'"
@@ -278,12 +279,12 @@ msgstr ""
 "Retpoŝtu cimo-raportojn al: %s .\n"
 "Nepre menciu la vorton '%s' ie en la temlinio.\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed versio %s\n"
 
-#: sed/sed.c:262
+#: sed/sed.c:263
 #, fuzzy, c-format
 msgid ""
 "based on GNU sed version %s\n"
@@ -292,12 +293,12 @@ msgstr ""
 "bazita sur \"GNU sed\" versio 3.02.80\n"
 "\n"
 
-#: sed/sed.c:264
+#: sed/sed.c:265
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed versio %s\n"
 
-#: sed/sed.c:266
+#: sed/sed.c:267
 #, c-format
 msgid ""
 "%s\n"
@@ -327,71 +328,71 @@ msgstr[1] "ne povis skribi %d erojn al %s: %s"
 msgid "read error on %s: %s"
 msgstr "legeraro ĉe %s: %s"
 
-#: lib/regcomp.c:138
+#: lib/regcomp.c:147
 msgid "Success"
 msgstr "Sukceso"
 
-#: lib/regcomp.c:141
+#: lib/regcomp.c:150
 msgid "No match"
 msgstr "Maltrafo"
 
-#: lib/regcomp.c:144
+#: lib/regcomp.c:153
 msgid "Invalid regular expression"
 msgstr "Nevalida regula esprimo"
 
-#: lib/regcomp.c:147
+#: lib/regcomp.c:156
 msgid "Invalid collation character"
 msgstr "Nevalida kunfanda signo"
 
-#: lib/regcomp.c:150
+#: lib/regcomp.c:159
 msgid "Invalid character class name"
 msgstr "Nevalida nomo de signoklaso"
 
-#: lib/regcomp.c:153
+#: lib/regcomp.c:162
 msgid "Trailing backslash"
 msgstr "Malsuprenstreko ĉe fino"
 
-#: lib/regcomp.c:156
+#: lib/regcomp.c:165
 msgid "Invalid back reference"
 msgstr "Nevalida retroreferenco"
 
-#: lib/regcomp.c:159
+#: lib/regcomp.c:168
 msgid "Unmatched [ or [^"
 msgstr "Neparigita [ aŭ [^"
 
-#: lib/regcomp.c:162
+#: lib/regcomp.c:171
 msgid "Unmatched ( or \\("
 msgstr "Neparigita ( aŭ \\("
 
-#: lib/regcomp.c:165
+#: lib/regcomp.c:174
 msgid "Unmatched \\{"
 msgstr "Neparigita \\{"
 
-#: lib/regcomp.c:168
+#: lib/regcomp.c:177
 msgid "Invalid content of \\{\\}"
 msgstr "Nevalida enhavo de \\{\\}"
 
-#: lib/regcomp.c:171
+#: lib/regcomp.c:180
 msgid "Invalid range end"
 msgstr "Nevalida fino de gamo"
 
-#: lib/regcomp.c:174
+#: lib/regcomp.c:183
 msgid "Memory exhausted"
 msgstr "Mankas memoro"
 
-#: lib/regcomp.c:177
+#: lib/regcomp.c:186
 msgid "Invalid preceding regular expression"
 msgstr "Nevalida antaŭa regula esprimo"
 
-#: lib/regcomp.c:180
+#: lib/regcomp.c:189
 msgid "Premature end of regular expression"
 msgstr "Neatendita fino de regula esprimo"
 
-#: lib/regcomp.c:183
+#: lib/regcomp.c:192
 msgid "Regular expression too big"
 msgstr "Regula esprimo tro granda"
 
-#: lib/regcomp.c:186
+#: lib/regcomp.c:195
 msgid "Unmatched ) or \\)"
 msgstr "Neparigita ) aŭ \\)"
 

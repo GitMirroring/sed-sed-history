@@ -4,14 +4,16 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed-4.0.7\n"
-"POT-Creation-Date: 2003-10-14 19:29+0200\n"
-"PO-Revision-Date: 2003-05-19 14:25+0200\n"
+"Project-Id-Version: sed-4.0.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2003-12-18 15:27+0100\n"
+"PO-Revision-Date: 2003-12-07 09:35+0200\n"
 "Last-Translator: Sami J. Laine <sami.laine@iki.fi>\n"
 "Language-Team: Finnish <translation-team-fi@lists.sourceforge.net>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=ISO-8859-15\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: sed/compile.c:164
 msgid "Multiple `!'s"
@@ -39,7 +41,7 @@ msgstr "Ylimääräisiä merkkejä komennon jälkeen"
 
 #: sed/compile.c:170
 msgid "Expected \\ after `a', `c' or `i'"
-msgstr "Odotettiin \\ merkkien `a', `c' tai `i' jälkeen"
+msgstr "\\ odotettiin merkkien `a', `c' tai `i' jälkeen"
 
 #: sed/compile.c:171
 msgid "`}' doesn't want any addresses"
@@ -109,72 +111,72 @@ msgstr "odotettiin uudempaa versiota sed:stä"
 #: sed/compile.c:187
 #, fuzzy
 msgid "invalid usage of line address 0"
-msgstr "Virheellinen osoitemuunnoksen käyttö"
+msgstr "Komento käyttää vain yhtä osoitetta"
 
 #: sed/compile.c:230
 #, c-format
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "Kutsuttiin funktiota savchar() odottamattomalla taaksepainannalla (%x)"
 
-#: sed/compile.c:1398
+#: sed/compile.c:1373
 msgid "Unknown command:"
 msgstr "Tuntematon komento:"
 
-#: sed/compile.c:1419
+#: sed/compile.c:1394
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: tiedosto %s rivi %lu: %s\n"
 
-#: sed/compile.c:1422
+#: sed/compile.c:1397
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e lauseke #%lu, merkki %lu: %s\n"
 
-#: sed/compile.c:1672
+#: sed/compile.c:1650
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Nimikettä hypylle kohteeseen \"%s\" ei löydy"
 
-#: sed/execute.c:638
+#: sed/execute.c:641
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: ei voida lukea syötettä %s: %s\n"
 
-#: sed/execute.c:663 sed/execute.c:677
-#, fuzzy, c-format
+#: sed/execute.c:666 sed/execute.c:680
+#, c-format
 msgid "Couldn't open temporary file %s: %s"
-msgstr "Tiedostoa %s ei voitu avata"
+msgstr "Väliaikaistiedostoa %s ei voitu avata: %s"
 
-#: sed/execute.c:851
+#: sed/execute.c:858
 msgid "INTERNAL ERROR: bad address type"
 msgstr "SISÄINEN VIRHE: virheellinen osoitetyyppi"
 
-#: sed/execute.c:1152 sed/execute.c:1332
+#: sed/execute.c:1159 sed/execute.c:1339
 msgid "error in subprocess"
 msgstr "virhe lapsiprosessissa"
 
-#: sed/execute.c:1154
+#: sed/execute.c:1161
 msgid "option `e' not supported"
 msgstr "valitsin `e' ei ole tuettu"
 
-#: sed/execute.c:1334
+#: sed/execute.c:1341
 msgid "`e' command not supported"
 msgstr "komento `e' ei ole tuettu"
 
-#: sed/execute.c:1567
+#: sed/execute.c:1574
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "SISÄINEN VIRHE: Virheellinen komento %c"
 
-#: sed/regex.c:42 lib/regcomp.c:621
+#: sed/regexp.c:42 lib/regcomp.c:664
 msgid "No previous regular expression"
 msgstr "Ei aikaisempaa säännöllistä lausetta"
 
-#: sed/regex.c:43
+#: sed/regexp.c:43
 msgid "Cannot specify modifiers on empty regexp"
 msgstr "Muuttajia ei voida määritellä tyhjään säännöliseen lausekkeeseen"
 
-#: sed/regex.c:136
+#: sed/regexp.c:137
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr "Virheellinen viittaus \\%d komennon `s' oikealla puolella"
@@ -279,24 +281,26 @@ msgstr ""
 "Lähetä virheraportit osoitteeseen %s .\n"
 "Sisällytä sana \"%s\" viestin aihekenttään (\"Subject\"-kenttään).\n"
 
-#: sed/sed.c:261
+#: sed/sed.c:262
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed versio %s\n"
 
-#: sed/sed.c:262
+#: sed/sed.c:263
 #, fuzzy, c-format
 msgid ""
 "based on GNU sed version %s\n"
 "\n"
-msgstr "perustuu GNU sed versioon 3.02.80\n"
+msgstr ""
+"perustuu GNU sed versioon 3.02.80\n"
+"\n"
 
-#: sed/sed.c:264
+#: sed/sed.c:265
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed versio %s\n"
 
-#: sed/sed.c:266
+#: sed/sed.c:267
 #, c-format
 msgid ""
 "%s\n"
@@ -311,12 +315,12 @@ msgstr ""
 "tarkoitukseen.\n"
 
 #: lib/utils.c:134
-#, fuzzy, c-format
+#, c-format
 msgid "Couldn't open file %s: %s"
-msgstr "Tiedostoa %s ei voitu avata"
+msgstr "Tiedostoa %s ei voitu avata: %s"
 
 #: lib/utils.c:168
-#, fuzzy, c-format
+#, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
 msgstr[0] "%d kohdetta ei voitu kirjoittaa tulosteeseen %s: %s"
@@ -327,79 +331,74 @@ msgstr[1] "%d kohdetta ei voitu kirjoittaa tulosteeseen %s: %s"
 msgid "read error on %s: %s"
 msgstr "lukuvirhe syötteessä %s: %s"
 
-#: lib/regcomp.c:138
+#: lib/regcomp.c:147
 msgid "Success"
-msgstr "Onnistuminen"
+msgstr "Onnistui"
 
-#: lib/regcomp.c:141
+#: lib/regcomp.c:150
 msgid "No match"
 msgstr "Ei osumaa"
 
-#: lib/regcomp.c:144
+#: lib/regcomp.c:153
 msgid "Invalid regular expression"
 msgstr "Virheellinen säännöllinen lauseke"
 
-#: lib/regcomp.c:147
+#: lib/regcomp.c:156
 msgid "Invalid collation character"
 msgstr "Virheellinen vertailumerkki"
 
-#: lib/regcomp.c:150
+#: lib/regcomp.c:159
 msgid "Invalid character class name"
 msgstr "Virhellinen merkkiluokan nimi"
 
-#: lib/regcomp.c:153
+#: lib/regcomp.c:162
 msgid "Trailing backslash"
 msgstr "Seuraava kenoviiva"
 
-#: lib/regcomp.c:156
+#: lib/regcomp.c:165
 msgid "Invalid back reference"
 msgstr "Virheellinen takaisinviittaus"
 
-#: lib/regcomp.c:159
-#, fuzzy
-msgid "Unmatched [ or [^"
-msgstr "Pariton \"{\""
-
-#: lib/regcomp.c:162
-#, fuzzy
-msgid "Unmatched ( or \\("
-msgstr "Pariton \"{\""
-
-#: lib/regcomp.c:165
-#, fuzzy
-msgid "Unmatched \\{"
-msgstr "Pariton \"{\""
-
 #: lib/regcomp.c:168
+msgid "Unmatched [ or [^"
+msgstr "Pariton \"[\" tai \"[^\""
+
+#: lib/regcomp.c:171
+msgid "Unmatched ( or \\("
+msgstr "Pariton \"(\" tai \"\\(\""
+
+#: lib/regcomp.c:174
+msgid "Unmatched \\{"
+msgstr "Pariton \"\\{\""
+
+#: lib/regcomp.c:177
 msgid "Invalid content of \\{\\}"
 msgstr "Virheellinen sisältö \\{\\}:ssä"
 
-#: lib/regcomp.c:171
+#: lib/regcomp.c:180
 msgid "Invalid range end"
 msgstr "Virheellinen välin loppu"
 
-#: lib/regcomp.c:174
+#: lib/regcomp.c:183
 msgid "Memory exhausted"
 msgstr "Muisti loppu"
 
-#: lib/regcomp.c:177
+#: lib/regcomp.c:186
 msgid "Invalid preceding regular expression"
 msgstr "Virheellinen edeltävä säännöllinen lauseke"
 
-#: lib/regcomp.c:180
+#: lib/regcomp.c:189
 msgid "Premature end of regular expression"
 msgstr "Ennenaikainen säännöllisen lausekkeen loppu"
 
-#: lib/regcomp.c:183
+#: lib/regcomp.c:192
 msgid "Regular expression too big"
 msgstr "Säännöllinen lauseke on liian suuri"
 
-#: lib/regcomp.c:186
-#, fuzzy
+#: lib/regcomp.c:195
 msgid "Unmatched ) or \\)"
-msgstr "Pariton \"{\""
+msgstr "Pariton \")\" tai \"\\)\""
 
-#, fuzzy
 #~ msgid ""
 #~ "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
 #~ "\n"
@@ -435,7 +434,7 @@ msgstr "Pariton \"{\""
 #~ "specified, then the standard input is read.\n"
 #~ "\n"
 #~ msgstr ""
-#~ "Käyttö: %s [VALITSIN]... {skripti-jos-ei-muuta-skriptiä} "
+#~ "Käyttö: %s [VALITSIN]... {skripti-vain-jos-ei-muuta-skriptiä} "
 #~ "[syötetiedosto]...\n"
 #~ "\n"
 #~ "  -n, --quiet, --silent\n"
@@ -447,9 +446,18 @@ msgstr "Pariton \"{\""
 #~ "                  lisää skriptitiedoston sisältö suoritettavien "
 #~ "komentojen\n"
 #~ "                  joukkoon\n"
+#~ "  -i[tarkenne], --in-place[=tarkenne]\n"
+#~ "                  muokkaa tiedostoja suoraan (mikäli tarkenne on annettu\n"
+#~ "                  tekee varmuuskopio alkuperäisestä)\n"
 #~ "  -l N, --line-lenght=N\n"
 #~ "                  määrittele haluttu rivinkatkaisupituus komennolle \"l"
 #~ "\"\n"
+#~ "  -r, --regexp-extended\n"
+#~ "                  käyttää laajennettuja säännöllisiä lausekkeita "
+#~ "skriptissä\n"
+#~ "%s -s, --separate\n"
+#~ "                  käsittelee tiedostoja erillisinä yhtenäisen jatkuvan\n"
+#~ "                  tietovuon sijaan\n"
 #~ "  -u, --unbuffered\n"
 #~ "                  puskuroitu tila\n"
 #~ "      --help      tulosta tämä ohje ja lopeta ohjelman suoritus\n"
@@ -462,15 +470,3 @@ msgstr "Pariton \"{\""
 #~ "Kaikki loput argumentit käsitetään syötetiedostojen nimiksi; mikäli\n"
 #~ "yhtään syötetiedostoa ei ole määritelty, luetaan vakiosyöttöä.\n"
 #~ "\n"
-
-#~ msgid "bad regexp: %s\n"
-#~ msgstr "virhe säännöllisessä lausekkeessa: %s\n"
-
-#~ msgid "Unexpected End-of-file"
-#~ msgstr "Odottamaton tiedoston loppu"
-
-#~ msgid "input read error: %s"
-#~ msgstr "syötteen lukuvirhe: %s"
-
-#~ msgid "couldn't write an item to %s: %s"
-#~ msgstr "kohdetta ei voitu kirjoittaa tulosteeseen %s: %s"

@@ -4,6 +4,7 @@
 
 #undef _GNU_SOURCE
 
+#include <sys/types.h>
 #include <stdio.h>
 
 #ifdef HAVE_STRINGS_H
@@ -16,6 +17,10 @@
 # include <stdlib.h>
 #endif /* HAVE_STDLIB_H */
 
+#ifdef HAVE_UNISTD_H
+# include <unistd.h>
+#endif /* HAVE_UNISTD_H */
+
 #include <limits.h>
 #include <errno.h>
 
@@ -25,7 +30,7 @@
    necessary.  Returns the number of characters read (not including the
    null terminator), or -1 on error or EOF.  */
 
-ssize_t
+size_t
 getline (lineptr, n, stream)
      char **lineptr;
      size_t *n;
@@ -37,11 +42,11 @@ getline (lineptr, n, stream)
   if (lineptr == NULL || n == NULL)
     {
       errno = EINVAL;
-      return -1;
+      return (size_t) -1;
     }
 
   if (ferror (stream))
-    return -1;
+    return (size_t) -1;
 
   /* Make sure we have a line buffer to start with.  */
   if (*lineptr == NULL || *n < 2) /* !seen and no buf yet need 2 chars.  */
@@ -54,7 +59,7 @@ getline (lineptr, n, stream)
       else
         line = (char *) realloc (*lineptr, MAX_CANON);
       if (line == NULL)
-	return -1;
+	return (size_t) -1;
       *lineptr = line;
       *n = MAX_CANON;
     }
@@ -92,7 +97,7 @@ getline (lineptr, n, stream)
 
  lose:
   if (p == *lineptr)
-    return -1;
+    return (size_t) -1;
 
   /* Return a partial line since we got an error in the middle.  */
  win:
