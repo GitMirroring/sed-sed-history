@@ -1,7 +1,7 @@
 .\"
 .\" sed.1 - the *roff document processor source for the sed manual
 .\"
-.\" This file is part of GNU sed.
+.\" This file is part of super-sed.
 .\" Copyright (C) 1998, 1999 Free Software Foundation, Inc.
 .\"
 .\" This program is free software; you can redistribute it and/or modify
@@ -26,6 +26,7 @@ sed \- a Stream EDitor
 .nf
 sed [-V] [--version] [--help] [-n] [--quiet] [--silent]
     [-l N] [--line-length=N] [-u] [--unbuffered]
+    [-r] [--regexp-extended] [-R] [--regexp-perl]
     [-e script] [--expression=script]
     [-f script-file] [--file=script-file]
     [script-if-no-other-script]
@@ -79,9 +80,21 @@ command.
 Specify the desired line-wrap length for the 'l' command.
 A length of 0 (zero) means to never wrap long lines.
 .TP
--u
+.B -r
 .TP
---unbuffered
+.B --regexp-extended
+Specify that the script uses POSIX.2 extended regular
+expressions.
+.TP
+.B -R
+.TP
+.B --regexp-perl
+Specify that the script uses Perl 5.005 regular
+expressions.
+.TP
+.B -u
+.TP
+.B --unbuffered
 Buffer both input and output as minimally as practical.
 (This is particularly useful if the input is coming from
 the likes of "tail -f", and you wish to see the transformed
@@ -168,6 +181,10 @@ any more input,
 except that if auto-print is not disabled
 the current pattern space will be printed.
 .TP
+Q
+Immediately quit the \*(sd script without processing
+any more input.
+.TP
 .RI r\  filename
 Append text read from
 .IR filename .
@@ -186,8 +203,17 @@ is omitted, branch to end of script.
 .TP
 .RI t\  label
 If a s/// has done a successful substitution since the
-last input line was read and since the last t command,
-then branch to
+last input line was read and since the last t or T
+command, then branch to
+.IR label ;
+if
+.I label
+is omitted, branch to end of script.
+.TP
+.RI T\  label
+If no s/// has done a successful substitution since the
+last input line was read and since the last t or T
+command, then branch to
 .IR label ;
 if
 .I label
@@ -306,8 +332,7 @@ line starting with line
 .IR first .
 For example, ``sed -n 1~2p'' will print all the odd-numbered lines in
 the input stream, and the address 2~5 will match every fifth line,
-starting with the second.
-(This is a GNU extension.)
+starting with the second. (This is an extension.)
 .TP
 $
 Match the last line.
@@ -323,7 +348,7 @@ The
 .B c
 may be any character.
 .PP
-GNU \*(sd also supports some special 2-address forms:
+super-\*(sd also supports some special 2-address forms:
 .TP
 .RI 0, addr2
 Start out in "matched first address" state, until
@@ -358,50 +383,32 @@ until the next line whose input line number is a multiple of
 Regular expressions
 POSIX.2 BREs
 .I should
-be supported, but they aren't completely yet.
+be supported, but they aren't completely because of performance
+problems.
 The
 .B \en
 sequence in a regular expression matches the newline character.
-There are also some GNU extensions.
-[XXX FIXME: more needs to be said.
-At the very least, a reference to another document which
-describes what is supported should be given.]
 .SH
 Miscellaneous notes
-This version of \*(sd supports a
-.RB \e <newline>
-sequence in
-all regular expressions, the
-.I replacement
-part of a substitute (s) command, and in the
-.I source
-and
-.I dest
-parts of a transliterate (y) command.
-The \e is stripped, and the newline is kept.
+This version of \*(sd supports several other extensions, documented
+in the Texinfo documentation.
 .SH
 SEE ALSO
 .BR awk (1),
 .BR ed (1),
-.BR expr (1),
-.BR emacs (1),
-.BR perl (1),
+.BR grep (1),
 .BR tr (1),
-.BR vi (1),
-.BR regex (5)
-[well, one
-.I ought
-to be written... XXX],
+.BR perlre (1)
 sed.info,
 any of various books on \*(sd,
 .na
-the \*(sd FAQ (http://www.cornerstonemag.com/sed/sedfaq.html),
-http://seders.icheme.org/.
+the \*(sd FAQ (http://spazioweb.inwind.it/seders/tutorials/sedfaq.html),
+http://spazioweb.inwind.it/seders/.
 .SH
 BUGS
 .PP
 E-mail bug reports to
-.BR bug-gnu-utils@gnu.org .
+.BR bonzini@gnu.org .
 Be sure to include the word ``sed'' somewhere in the ``Subject:'' field.
 Also, please include the output of ``sed --version'' in the body
 of your report if at all possible.

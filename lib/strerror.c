@@ -24,7 +24,9 @@
 
 #ifndef HAVE_STRERROR
 
-# include <stdio.h>
+# ifndef BOOTSTRAP
+#  include <stdio.h>
+# endif
 # ifdef HAVE_STRING_H
 #  include <string.h>
 # endif

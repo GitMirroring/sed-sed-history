@@ -1,4 +1,5 @@
-GNU sed version @VERSION@
+super-sed version @VERSION@
+based on GNU sed version 3.02.80
 
 Copyright (C) 1999 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO

@@ -1,11 +1,15 @@
 ## Process this file with automake to produce Makefile.in
 bin_PROGRAMS = sed
 
-sed_SOURCES = sed.c compile.c execute.c regex.c utils.c
-noinst_HEADERS = basicdefs.h regex-sed.h sed.h utils.h
+sed_SOURCES = sed.c compile.c execute.c regex.c fmt.c
+noinst_HEADERS = sed.h
 
-INCLUDES = -I$(top_srcdir)/lib -I$(top_srcdir)/intl -I../intl
+INCLUDES = -I$(top_srcdir)/lib -I$(top_srcdir)/intl \
+	-I$(top_srcdir)
 
-LDADD = ../lib/libsed.a @INTLLIBS@
+sed_LDADD = ../lib/libsed.a @INTLLIBS@
+sed_DEPENDENCIES = ../lib/libsed.a
 
 $(PROGRAMS): $(LDADD)
+
+

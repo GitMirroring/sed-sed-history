@@ -1,4 +1,22 @@
 ## Process this file with automake to produce Makefile.in
-SUBDIRS = djgpp doc lib intl po sed testsuite
 
-EXTRA_DIST = ANNOUNCE BUGS THANKS README.boot bootstrap.sh dc.sed
+# Automake requirements
+AUTOMAKE_OPTIONS = gnu 1.4
+ACLOCAL_AMFLAGS = -I config
+
+PACKAGE = sed
+
+SUBDIRS = doc lib intl po sed testsuite
+
+noinst_DATA = bootstrap.sh
+noinst_HEADERS = basicdefs.h
+
+EXTRA_DIST = BUGS THANKS COPYING.DOC README.boot bootstrap.sh 	      \
+	config/codeset.m4  config/gettext.m4   config/iconv.m4        \
+	config/getline.m4  config/glibc21.m4   config/isc-posix.m4    \
+	config/lcmessage.m4 config/progtest.m4 config/texi2dvi
+
+html:
+	cd doc && make html
+
+

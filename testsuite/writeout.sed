@@ -1,1 +1,1 @@
-/^Facts ar/w tmp.writeout-w
+/^Facts ar/w writeout.wout

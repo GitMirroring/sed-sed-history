@@ -26,14 +26,14 @@
 #endif
 #include <ctype.h>
 
-#ifndef HAVE_STRING_H
+#ifdef HAVE_STRINGS_H
 # include <strings.h>
 # ifdef HAVE_MEMORY_H
 #  include <memory.h>
 # endif
 #else
 # include <string.h>
-#endif /* HAVE_STRING_H */
+#endif /* HAVE_STRINGS_H */
 
 #ifdef HAVE_STDLIB_H
 # include <stdlib.h>
@@ -45,6 +45,7 @@
 #ifdef HAVE_SYS_TYPES_H
 # include <sys/types.h>
 #endif
+#include <obstack.h>
 #include "basicdefs.h"
 #include "utils.h"
 #include "sed.h"
@@ -73,8 +74,7 @@ struct prog_info {
      points to the first character in the string, 'prog.cur' points
      to the current character in the string, and 'prog.end' points
      to the end of the string.  This allows us to compile script
-     strings that contain nulls, which might happen if we're mmap'ing
-     a file. */
+     strings that contain nulls. */
   const unsigned char *base;
   const unsigned char *cur;
   const unsigned char *end;
@@ -106,10 +106,25 @@ struct sed_label {
   struct sed_label *next;	/* linked list (stack) */
 };
 
+struct special_files {
+  char *name;
+  FILE **pfp;
+};
+
+FILE *my_stdin, *my_stdout, *my_stderr;
+struct special_files special_files[] = {
+  { "/dev/stdin", &my_stdin },
+  { "/dev/stdout", &my_stdout },
+  { "/dev/stderr", &my_stderr },
+  { NULL, NULL }
+};
+
 /* This structure tracks files opened by the `w' and `s///w' commands
-   so that they may all be closed cleanly at normal program termination.  */
+   so that they may all be closed cleanly at normal program termination.
+   Those marked as `special' are not closed. */
 struct fp_list {
     char *name;
+    int special;
     FILE *fp;
     struct fp_list *link;
   };
@@ -136,8 +151,10 @@ static struct text_buf *old_text_buf = NULL;
    block end positions. */
 static struct sed_label *blocks = NULL;
 
+/* Use an obstack for compilation. */
+static struct obstack obs;
+
 /* Various error messages we may want to print */
-static const char BAD_REGEX_FMT[] = N_("bad regexp: %s\n");
 static const char BAD_ADDR_MOD[] = N_("Invalid use of address modifier");
 static const char BAD_BANG[] = N_("Multiple `!'s");
 static const char BAD_COMMA[] = N_("Unexpected `,'");
@@ -146,6 +163,7 @@ static const char BAD_PLUS[] = N_("Cannot use +N or ~N as first address");
 static const char EXCESS_OPEN_BRACE[] = N_("Unmatched `{'");
 static const char EXCESS_CLOSE_BRACE[] = N_("Unexpected `}'");
 static const char EXCESS_JUNK[] = N_("Extra characters after command");
+static const char EXPECTED_SLASH[] = N_("Expected \\ after `a', `c' or `i'");
 static const char NO_CLOSE_BRACE_ADDR[] = N_("`}' doesn't want any addresses");
 static const char NO_COLON_ADDR[] = N_(": doesn't want any addresses");
 static const char NO_SHARP_ADDR[] = N_("Comments don't accept any addresses");
@@ -164,7 +182,8 @@ static const char ZERO_N_OPT[] =
 static const char Y_CMD_LEN[] =
 			N_("strings for y command are different lengths");
 
-static struct fp_list *file_ptrs = NULL;
+static struct fp_list *file_read = NULL;
+static struct fp_list *file_write = NULL;
 
 
 /* Read the next character from the program.  Return EOF if there isn't
@@ -324,26 +343,51 @@ read_filename()
   return b;
 }
 
-static FILE *get_writefile P_((void));
+static FILE *get_openfile P_((struct fp_list **file_ptrs, char *mode, flagT fail));
 static FILE *
-get_writefile()
+get_openfile(file_ptrs, mode, fail)
+     struct fp_list **file_ptrs;
+     char *mode;
+     flagT fail;
 {
   struct buffer *b;
   char *file_name;
   struct fp_list *p;
+  int is_stderr;
 
   b = read_filename();
   file_name = get_buffer(b);
-  for (p=file_ptrs; p; p=p->link)
+  for (p=*file_ptrs; p; p=p->link)
     if (strcmp(p->name, file_name) == 0)
       break;
+
   if (!p)
     {
-      p = MALLOC(1, struct fp_list);
+      FILE *fp = NULL;
+      if (!POSIXLY_CORRECT)
+	{
+	  /* Check whether it is a special file (stdin, stdout or stderr) */
+	  struct special_files *special = special_files;
+		  
+	  /* std* sometimes are not constants, so they
+	     cannot be used in the initializer for special_files */
+	  my_stdin = stdin; my_stdout = stdout; my_stderr = stderr;
+	  for (special = special_files; special->name; special++)
+	    if (strcmp(special->name, file_name) == 0)
+	      {
+		fp = *special->pfp;
+		break;
+	      }
+	}
+
+      p = OB_MALLOC(&obs, 1, struct fp_list);
       p->name = ck_strdup(file_name);
-      p->fp = ck_fopen(p->name, "w");
-      p->link = file_ptrs;
-      file_ptrs = p;
+      p->special = fp != NULL;
+      if (!fp)
+	fp = fail ? ck_fopen(p->name, mode) : fopen(p->name, mode);
+      p->fp = fp;
+      p->link = *file_ptrs;
+      *file_ptrs = p;
     }
   free_buffer(b);
   return p->fp;
@@ -366,7 +410,7 @@ next_cmd_entry(vectorp)
     }
 
   cmd = v->v + v->v_length;
-  cmd->a1.addr_type = addr_is_null;
+  cmd->a1 = NULL;
   cmd->a2 = NULL;
   cmd->a1_matched = 0;
   cmd->addr_bang = 0;
@@ -405,6 +449,7 @@ snarf_char_class(b)
 	      prev = ch;
 	    }
 	}
+#ifndef REG_PERL
       else if (ch == '\\')
 	{
 	  ch = inchar();
@@ -417,6 +462,7 @@ snarf_char_class(b)
 	    }
 	  ch = '\n';
 	}
+#endif
       ch = add_then_next(b, ch);
     }
 
@@ -441,8 +487,10 @@ match_slash(slash, regex, keep_backwhack)
 	  ch = inchar();
 	  if (ch == EOF)
 	    break;
+#ifndef REG_PERL
 	  else if (ch == 'n' && regex)
 	    ch = '\n';
+#endif
 	  else if (ch != '\n' && (ch != slash || keep_backwhack))
 	    add1_buffer(b, '\\');
 	}
@@ -469,33 +517,61 @@ static flagT
 mark_subst_opts(cmd)
   struct subst *cmd;
 {
-  flagT caseless = 0;
+  int flags = 0;
   int ch;
 
   cmd->global = 0;
   cmd->print = 0;
+  cmd->eval = 0;
   cmd->numb = 0;
-  cmd->wfile = NULL;
+  cmd->fp = NULL;
 
   for (;;)
     switch ( (ch = in_nonblank()) )
       {
       case 'i':	/* GNU extension */
       case 'I':	/* GNU extension */
-	caseless = 1;
+	flags |= REG_ICASE;
+	break;
+
+#ifdef REG_PERL
+      case 's':	/* GNU extension */
+      case 'S':	/* GNU extension */
+	if (extended_regexp_flags & REG_PERL)
+	  flags |= REG_DOTALL;
+	break;
+
+      case 'x':	/* GNU extension */
+      case 'X':	/* GNU extension */
+	if (extended_regexp_flags & REG_PERL)
+	  flags |= REG_EXTENDED;
+	break;
+#endif
+
+      case 'm':	/* GNU extension */
+      case 'M':	/* GNU extension */
+	flags |= REG_NEWLINE;
+	break;
+
+      case 'e':
+	cmd->eval = 1;
 	break;
 
       case 'p':
-	cmd->print = 1;
+	if (cmd->print)
+	  bad_prog(_(EXCESS_P_OPT));
+	cmd->print |= (1 << cmd->eval); /* 1=before eval, 2=after */
 	break;
 
       case 'g':
+	if (cmd->global)
+	  bad_prog(_(EXCESS_G_OPT));
 	cmd->global = 1;
 	break;
 
       case 'w':
-	cmd->wfile = get_writefile();
-	return caseless;
+	cmd->fp = get_openfile(&file_write, "w", 1);
+	return flags;
 
       case '0': case '1': case '2': case '3': case '4':
       case '5': case '6': case '7': case '8': case '9':
@@ -513,7 +589,12 @@ mark_subst_opts(cmd)
       case EOF:
       case '\n':
       case ';':
-	return caseless;
+	return flags;
+
+      case '\r':
+	if (inchar() == '\n')
+	  return flags;
+	/* FALLTHROUGH */
 
       default:
 	bad_prog(_(UNKNOWN_S_OPT));
@@ -560,7 +641,7 @@ setup_label(list, idx, name, err_info)
   char *name;
   const struct error_info *err_info;
 {
-  struct sed_label *ret = MALLOC(1, struct sed_label);
+  struct sed_label *ret = OB_MALLOC(&obs, 1, struct sed_label);
   ret->v_index = idx;
   ret->name = name;
   if (err_info)
@@ -579,103 +660,129 @@ release_label(list_head)
   if (!list_head)
     return NULL;
   ret = list_head->next;
+
   FREE(list_head->name);
+
+#if 0
+  /* We use obstacks */
   FREE(list_head);
+#endif
   return ret;
 }
 
-static struct replacement *new_replacement P_((char *, size_t));
+static struct replacement *new_replacement P_((char *, size_t,
+					       enum replacement_types));
 static struct replacement *
-new_replacement(text, length)
+new_replacement(text, length, type)
   char *text;
   size_t length;
+  enum replacement_types type;
 {
-  struct replacement *r = MALLOC(1, struct replacement);
+  struct replacement *r = OB_MALLOC(&obs, 1, struct replacement);
 
   r->prefix = text;
   r->prefix_length = length;
   r->subst_id = -1;
+  r->repl_type = type;
+
   /* r-> next = NULL; */
   return r;
 }
 
-static struct replacement *setup_replacement P_((const char *, size_t));
-static struct replacement *
-setup_replacement(text, length)
-  const char *text;
-  size_t length;
+static void setup_replacement P_((struct subst *, const char *, size_t));
+static void
+setup_replacement(sub, text, length)
+     struct subst *sub;
+     const char *text;
+     size_t length;
 {
   char *base;
   char *p;
   char *text_end;
+  enum replacement_types repl_type = repl_asis, save_type = repl_asis;
   struct replacement root;
   struct replacement *tail;
 
+  sub->max_id = 0;
   base = MEMDUP(text, length, char);
   length = normalize_text(base, length);
+
   text_end = base + length;
-#ifndef DEBUG_LEAKS
   tail = &root;
-#else
-  /* If in DEBUG_LEAKS mode we set up an initial node which will
-     be interpreted as a no-op during execution, but will contain
-     the base address of the allocation so that we can FREE()
-     it later.  This is conditional so that we don't slow down
-     the regular code with the no-op, and so that we don't waste
-     the memory for these nodes. */
-  tail = root.next = new_replacement(base, 0);
-#endif
 
   for (p=base; p<text_end; ++p)
     {
       if (*p == '\\')
 	{
 	  /* Preceding the backslash may be some literal text: */
-	  tail = tail->next = new_replacement(base, CAST(size_t)(p - base));
+	  tail = tail->next =
+	    new_replacement(base, CAST(size_t)(p - base), repl_type);
 
-	  /* Skip the backslash itself and look for a numeric back-reference: */
+	  repl_type = save_type;
+
+	  /* Skip the backslash and look for a numeric back-reference: */
 	  ++p;
-	  if (p<text_end && '0'<=*p && *p<='9')
-	    tail->subst_id = *p - '0';
-	  else
-	    {
-	      p[-1] = *p;
-	      ++tail->prefix_length;
-	    }
+	  if (p<text_end)
+	    switch (*p)
+	      {
+	      case '0': case '1': case '2': case '3': case '4': 
+	      case '5': case '6': case '7': case '8': case '9': 
+		tail->subst_id = *p - '0';
+		if (sub->max_id < tail->subst_id)
+		  sub->max_id = tail->subst_id;
+		break;
+
+	      case 'L':
+		repl_type = repl_lowercase;
+		save_type = repl_lowercase;
+		break;
+
+	      case 'U':
+		repl_type = repl_uppercase;
+		save_type = repl_uppercase;
+		break;
+		
+	      case 'E':
+		repl_type = repl_asis;
+		save_type = repl_asis;
+		break;
+
+	      case 'l':
+		save_type = repl_type;
+		repl_type |= repl_lowercase_first;
+		break;
+
+	      case 'u':
+		save_type = repl_type;
+		repl_type |= repl_uppercase_first;
+		break;
+		
+	      default:
+		p[-1] = *p;
+		++tail->prefix_length;
+	      }
+
 	  base = p + 1;
 	}
       else if (*p == '&')
 	{
 	  /* Preceding the ampersand may be some literal text: */
-	  tail = tail->next = new_replacement(base, CAST(size_t)(p - base));
+	  tail = tail->next =
+	    new_replacement(base, CAST(size_t)(p - base), repl_type);
+
+	  repl_type = save_type;
 	  tail->subst_id = 0;
 	  base = p + 1;
 	}
   }
   /* There may be some trailing literal text: */
   if (base < text_end)
-    tail = tail->next = new_replacement(base, CAST(size_t)(text_end - base));
+    tail = tail->next =
+      new_replacement(base, CAST(size_t)(text_end - base), repl_type);
+
   tail->next = NULL;
-  return root.next;
+  sub->replacement = root.next;
 }
-
-#ifdef DEBUG_LEAKS
-static void release_replacement P_((struct replacement *));
-void
-release_replacement(list_head)
-  struct replacement *list_head;
-{
-  struct replacement *tmp;
-
-  if (list_head)
-    FREE(list_head->prefix);
-  for (; list_head; list_head = tmp)
-    {
-      tmp = list_head->next;
-      FREE(list_head);
-    }
-}
-#endif /*DEBUG_LEAKS*/
 
 static void read_text P_((struct text_buf *buf, int leadin_ch));
 static void
@@ -758,20 +865,46 @@ compile_address(addr, ch)
 
   if (ch == '/' || ch == '\\')
     {
-      flagT caseless = 0;
+      int flags = 0;
       struct buffer *b;
       addr->addr_type = addr_is_regex;
       if (ch == '\\')
 	ch = inchar();
       if ( !(b = match_slash(ch, 1, 1)) )
 	bad_prog(_(UNTERM_ADDR_RE));
-      ch = in_nonblank();
-      if (ch == 'I')	/* lower case i would break existing programs */
-	caseless = 1;
-      else
-	savchar(ch);
-      addr->addr_regex = compile_regex(b, caseless, 1);
-      free_buffer(b);
+
+      for(;;)
+	{
+	  ch = in_nonblank();
+          switch(ch)
+	    {
+	    case 'I':	/* GNU extension */
+	      flags |= REG_ICASE;
+	      break;
+
+#ifdef REG_PERL
+	    case 'S':	/* GNU extension */
+	      if (extended_regexp_flags & REG_PERL)
+		flags |= REG_DOTALL;
+	      break;
+
+	    case 'X':	/* GNU extension */
+	      if (extended_regexp_flags & REG_PERL)
+		flags |= REG_EXTENDED;
+	      break;
+#endif
+
+	    case 'M':	/* GNU extension */
+	      flags |= REG_NEWLINE;
+	      break;
+
+	    default:
+	      savchar (ch);
+	      addr->addr_regex = compile_regex (b, flags, 0);
+	      free_buffer(b);
+	      return 1;
+	    }
+	}
     }
   else if (ISDIGIT(ch))
     {
@@ -829,36 +962,41 @@ compile_program(vector)
       vector->v = NULL;
       vector->v_allocated = 0;
       vector->v_length = 0;
+
+      obstack_init (&obs);
     }
   if (pending_text)
     read_text(NULL, '\n');
 
   for (;;)
     {
+      struct addr a;
+
       while ((ch=inchar()) == ';' || ISSPACE(ch))
 	;
       if (ch == EOF)
 	break;
 
       cur_cmd = next_cmd_entry(&vector);
-      if (compile_address(&cur_cmd->a1, ch))
+      if (compile_address(&a, ch))
 	{
-	  if (cur_cmd->a1.addr_type == addr_is_step
-	      || cur_cmd->a1.addr_type == addr_is_step_mod)
+	  if (a.addr_type == addr_is_step
+	      || a.addr_type == addr_is_step_mod)
 	    bad_prog(_(BAD_PLUS));
+
+	  cur_cmd->a1 = MEMDUP(&a, 1, struct addr);
 	  ch = in_nonblank();
 	  if (ch == ',')
 	    {
-	      struct addr a2;
-	      if (!compile_address(&a2, in_nonblank()))
+	      if (!compile_address(&a, in_nonblank()))
 		bad_prog(_(BAD_COMMA));
-	      if (a2.addr_type == addr_is_num)
-		a2.addr_type = addr_is_num2;
-	      cur_cmd->a2 = MEMDUP(&a2, 1, struct addr);
+	      if (a.addr_type == addr_is_num)
+		a.addr_type = addr_is_num2;
+	      cur_cmd->a2 = MEMDUP(&a, 1, struct addr);
 	      ch = in_nonblank();
-	      if ((cur_cmd->a1.addr_type == addr_is_num
-		   || cur_cmd->a1.addr_type == addr_is_num_mod)
-	      	  && cur_cmd->a1.addr_number == 0)
+	      if ((cur_cmd->a1->addr_type == addr_is_num
+		   || cur_cmd->a1->addr_type == addr_is_num_mod)
+	      	  && cur_cmd->a1->addr_number == 0)
 		cur_cmd->a1_matched = 1;
 	    }
 	}
@@ -874,7 +1012,7 @@ compile_program(vector)
       switch (ch)
 	{
 	case '#':
-	  if (cur_cmd->a1.addr_type != addr_is_null)
+	  if (cur_cmd->a1)
 	    bad_prog(_(NO_SHARP_ADDR));
 	  ch = inchar();
 	  if (ch=='n' && first_script && cur_input.line < 2)
@@ -885,6 +1023,19 @@ compile_program(vector)
 	    ch = inchar();
 	  continue;	/* restart the for (;;) loop */
 
+	case 'v':
+	  /* This is an extension.  Programs needing GNU sed might start
+	   * with a `v' command so that other seds will stop (`v' is for 
+	   * version -- maybe later we can add support for a number
+	   * specifying which version is needed).  We just ignore it.
+	   */
+	  ch = in_nonblank();
+	  if (ch == CLOSE_BRACE || ch == '#')
+	    savchar(ch);
+	  else if (ch != EOF && ch != '\n' && ch != ';')
+	    bad_prog(_(EXCESS_JUNK));
+	  continue;
+
 	case '{':
 	  blocks = setup_label(blocks, vector->v_length, NULL, &cur_input);
 	  cur_cmd->addr_bang = !cur_cmd->addr_bang;
@@ -893,7 +1044,7 @@ compile_program(vector)
 	case '}':
 	  if (!blocks)
 	    bad_prog(_(EXCESS_CLOSE_BRACE));
-	  if (cur_cmd->a1.addr_type != addr_is_null)
+	  if (cur_cmd->a1)
 	    bad_prog(_(NO_CLOSE_BRACE_ADDR));
 	  ch = in_nonblank();
 	  if (ch == CLOSE_BRACE || ch == '#')
@@ -905,16 +1056,29 @@ compile_program(vector)
 	  blocks = release_label(blocks);	/* done with this entry */
 	  break;
 
+	case 'e':
+	  ch = in_nonblank();
+	  if (ch == EOF || ch == '\n')
+	    {
+	      cur_cmd->x.cmd_txt.text_length = 0;
+	      break;
+	    }
+	  else
+	    goto read_text_to_slash;
+
 	case 'a':
 	case 'i':
 	  if (cur_cmd->a2)
 	    bad_prog(_(ONE_ADDR));
 	  /* Fall Through */
+
 	case 'c':
 	  ch = in_nonblank();
-#if 1
+
+	read_text_to_slash:
 	  if (ch == EOF)
-	    bad_prog(_(EXCESS_JUNK));	/*XXX misleading error message */
+	    bad_prog(_(EXPECTED_SLASH));
+	      
 	  if (ch == '\\')
 	    ch = inchar();
 	  else
@@ -922,27 +1086,45 @@ compile_program(vector)
 	      savchar(ch);
 	      ch = '\n';
 	    }
-#else
-	  if (ch != '\\')
-	    bad_prog(_(EXCESS_JUNK));
-	  ch = inchar();
-	  if (ch != '\n' && ch != EOF)
-	    bad_prog(_(EXCESS_JUNK));
-#endif
+
 	  read_text(&cur_cmd->x.cmd_txt, ch);
 	  break;
 
 	case ':':
-	  if (cur_cmd->a1.addr_type != addr_is_null)
+	  if (cur_cmd->a1)
 	    bad_prog(_(NO_COLON_ADDR));
 	  labels = setup_label(labels, vector->v_length, read_label(), NULL);
 	  break;
+	
 	case 'b':
 	case 't':
+	case 'T':
 	  jumps = setup_label(jumps, vector->v_length, read_label(), NULL);
 	  break;
 
+	case 'l':
+	case 'L':
 	case 'q':
+	case 'Q':
+	  if (cur_cmd->a2)
+	    bad_prog(_(ONE_ADDR));
+
+	  ch = in_nonblank();
+	  if (ISDIGIT(ch)) 
+	    {
+	      cur_cmd->x.int_arg = in_integer(ch);
+	      ch = in_nonblank();
+	    }
+	  else
+	    cur_cmd->x.int_arg = -1;
+
+	  if (ch == CLOSE_BRACE || ch == '#')
+	    savchar(ch);
+	  else if (ch != EOF && ch != '\n' && ch != ';')
+	    bad_prog(_(EXCESS_JUNK));
+
+	  break;
+
 	case '=':
 	  if (cur_cmd->a2)
 	    bad_prog(_(ONE_ADDR));
@@ -953,7 +1135,6 @@ compile_program(vector)
 	case 'G':
 	case 'h':
 	case 'H':
-	case 'l':
 	case 'n':
 	case 'N':
 	case 'p':
@@ -970,18 +1151,23 @@ compile_program(vector)
 	  if (cur_cmd->a2)
 	    bad_prog(_(ONE_ADDR));
 	  b = read_filename();
-	  cur_cmd->x.rfile = ck_strdup(get_buffer(b));
+	  cur_cmd->x.fname = ck_strdup(get_buffer(b));
 	  free_buffer(b);
 	  break;
 
+        case 'R':
+	  cur_cmd->x.fp = get_openfile(&file_read, "r", 0);
+	  break;
+
 	case 'w':
-	  cur_cmd->x.wfile = get_writefile();
+        case 'W':
+	  cur_cmd->x.fp = get_openfile(&file_write, "w", 1);
 	  break;
 
 	case 's':
 	  {
 	    struct buffer *b2;
-	    flagT caseless;
+	    int flags;
 	    int slash;
 
 	    slash = inchar();
@@ -990,13 +1176,14 @@ compile_program(vector)
 	    if ( !(b2 = match_slash(slash, 0, 1)) )
 	      bad_prog(_(UNTERM_S_CMD));
 
-	    cur_cmd->x.cmd_subst = MALLOC(1, struct subst);
-	    cur_cmd->x.cmd_subst->replacement =
-		setup_replacement(get_buffer(b2), size_buffer(b2));
+	    cur_cmd->x.cmd_subst = OB_MALLOC(&obs, 1, struct subst);
+	    setup_replacement(cur_cmd->x.cmd_subst,
+			      get_buffer(b2), size_buffer(b2));
 	    free_buffer(b2);
 
-	    caseless = mark_subst_opts(cur_cmd->x.cmd_subst);
-	    cur_cmd->x.cmd_subst->regx = compile_regex(b, caseless, 0);
+	    flags = mark_subst_opts(cur_cmd->x.cmd_subst);
+	    cur_cmd->x.cmd_subst->regx =
+	      compile_regex(b, flags, cur_cmd->x.cmd_subst->max_id);
 	    free_buffer(b);
 	  }
 	  break;
@@ -1007,7 +1194,7 @@ compile_program(vector)
 	    size_t len;
 	    int slash;
 
-	    ustring = MALLOC(YMAP_LENGTH, unsigned char);
+	    ustring = OB_MALLOC(&obs, YMAP_LENGTH, unsigned char);
 	    for (len = 0; len < YMAP_LENGTH; len++)
 	      ustring[len] = len;
 	    cur_cmd->x.translate = ustring;
@@ -1032,7 +1219,7 @@ compile_program(vector)
 	    free_buffer(b);
 
 	    if (inchar() != slash)
-	      bad_prog(_(EXCESS_JUNK));
+	      bad_prog(_(Y_CMD_LEN));
 	    ch = in_nonblank();
 	    if (ch == CLOSE_BRACE || ch == '#')
 	      savchar(ch);
@@ -1091,7 +1278,7 @@ normalize_text(buf, len)
 
   /* I'm not certain whether POSIX.2 allows these escapes.
      Play it safe for now... */
-  if (POSIXLY_CORRECT)
+  if (POSIXLY_CORRECT && !(extended_regexp_flags))
     return len;
 
   while (p < bufend)
@@ -1114,15 +1301,54 @@ normalize_text(buf, len)
 	  case 'r': *q = '\r'; break;
 	  case 't': *q = '\t'; break;
 	  case 'v': *q = '\v'; break;
+
 	  case 'd': /* decimal byte */
 	    p = convert_number(q, p, bufend, 10, 3, 'd');
 	    break;
-	  case 'o': /* octal byte */
-	    p = convert_number(q, p, bufend,  8, 3, 'o');
-	    break;
+
 	  case 'x': /* hexadecimal byte */
 	    p = convert_number(q, p, bufend, 16, 2, 'x');
 	    break;
+
+#ifdef REG_PERL
+	  case '0': case '1': case '2': case '3':
+	  case '4': case '5': case '6': case '7':
+	    if ((extended_regexp_flags & REG_PERL) &&
+		p < bufend && isdigit(*p))
+	      {
+		p--;
+		p = convert_number(q, p, bufend, 8, 3, *p);
+	      }
+	    else
+	      /* we just pass the \ up one level for interpretation */
+	      *++q = p[-1];
+
+	    break;
+
+	  case 'o': /* octal byte */
+	    if (!(extended_regexp_flags & REG_PERL))
+	      p = convert_number(q, p, bufend,  8, 3, 'o');
+	    else
+	      /* we just pass the \ up one level for interpretation */
+	      *++q = p[-1];
+	    
+	    break;
+
+#else
+	  case 'o': /* octal byte */
+	    p = convert_number(q, p, bufend,  8, 3, 'o');
+	    break;
+#endif
+
+	  case 'c':
+	    if (p < bufend)
+	      {
+		*q = toupper(*p) ^ 0x40;
+		p++;
+		break;
+	      }
+	    /* else FALLTHROUGH */
+
 	  default:
 	    /* we just pass the \ up one level for interpretation */
 	    *++q = p[-1];
@@ -1173,33 +1399,16 @@ compile_file(cur_program, cmdfile)
 {
   size_t len;
   struct vector *ret;
-  VOID *map_base;
 
-  prog.base = NULL;
-  prog.cur = NULL;
-  prog.end = NULL;
   prog.file = stdin;
   if (cmdfile[0] != '-' || cmdfile[1] != '\0')
-    prog.file = ck_fopen(cmdfile, "r");
-  if (map_file(prog.file, &map_base, &len))
-    {
-      prog.base = VCAST(unsigned char *)map_base;
-      prog.cur = prog.base;
-      prog.end = prog.cur + len;
-    }
+    prog.file = ck_fopen(cmdfile, "rt");
 
   cur_input.line = 1;
   cur_input.name = cmdfile;
   cur_input.string_expr_count = 0;
 
   ret = compile_program(cur_program);
-  if (prog.base)
-    {
-      unmap_file(map_base, len);
-      prog.base = NULL;
-      prog.cur = NULL;
-      prog.end = NULL;
-    }
   if (prog.file != stdin)
     ck_fclose(prog.file);
   prog.file = NULL;
@@ -1258,13 +1467,18 @@ check_final_program(program)
     ;
   labels = NULL;
 
-  CAST(void)compile_regex(NULL, 0, 0);
-
-  /* There is no longer a need to track wfile names: */
+  /* There is no longer a need to track file names: */
   {
     struct fp_list *p;
 
-    for (p=file_ptrs; p; p=p->link)
+    for (p=file_read; p; p=p->link)
+      if (p->name)
+	{
+	  FREE(p->name);
+	  p->name = NULL;
+	}
+
+    for (p=file_write; p; p=p->link)
       if (p->name)
 	{
 	  FREE(p->name);
@@ -1275,67 +1489,49 @@ check_final_program(program)
 
 /* Release all resources which were allocated in this module. */
 void
+rewind_read_files()
+{
+  struct fp_list *p, *q;
+
+  for (p=file_read; p; p=p->link)
+    if (p->fp && !p->special)
+      rewind(p->fp);
+}
+
+/* Release all resources which were allocated in this module. */
+void
 finish_program(program)
   struct vector *program;
 {
-  /* close all wfiles... */
+  /* close all files... */
   {
     struct fp_list *p, *q;
 
-    for (p=file_ptrs; p; p=q)
+    for (p=file_read; p; p=q)
       {
-	if (p->fp)
+	if (p->fp && !p->special)
 	  ck_fclose(p->fp);
 	q = p->link;
+#if 0
+	/* We use obstacks. */
 	FREE(p);
+#endif
       }
-    file_ptrs = NULL;
+
+    for (p=file_write; p; p=q)
+      {
+	if (p->fp && !p->special)
+	  ck_fclose(p->fp);
+	q = p->link;
+#if 0
+	/* We use obstacks. */
+	FREE(p);
+#endif
+      }
+    file_read = file_write = NULL;
   }
 
 #ifdef DEBUG_LEAKS
-  {
-    /* We're about to exit, so this all is redundant,
-       but if we're running under a memory-leak detecting
-       implementation of malloc() we wish to explicitly
-       deallocate in order to avoid extraneous noise from
-       the allocator (so that we can detect _real_ leaks). */
-
-    struct sed_cmd *p;
-    struct sed_cmd *last_cmd;
-
-    last_cmd = program->v + program->v_length;
-    for (p = program->v; p < last_cmd; ++p)
-      {
-	if (p->a1.addr_regex)
-	  release_regex(p->a1.addr_regex);
-	if (p->a2)
-	  {
-	    if (p->a2->addr_regex)
-	      release_regex(p->a2->addr_regex);
-	    FREE(p->a2);
-	  }
-	switch (p->cmd)
-	  {
-	  case 'a':
-	  case 'c':
-	  case 'i':
-	    FREE(p->x.cmd_txt.text);
-	    break;
-	  case 'r':
-	    FREE(p->x.rfile);
-	    break;
-	  case 's':
-	    release_replacement(p->x.cmd_subst->replacement);
-	    release_regex(p->x.cmd_subst->regx);
-	    FREE(p->x.cmd_subst);
-	    break;
-	  case 'y':
-	    FREE(p->x.translate);
-	    break;
-	  }
-      }
-    FREE(program->v);
-    FREE(program);
-  }
+  obstack_free (&obs, NULL);
 #endif /*DEBUG_LEAKS*/
 }

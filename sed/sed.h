@@ -16,8 +16,10 @@
     along with this program; if not, write to the Free Software
     Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA. */
 
+#ifndef BOOTSTRAP
 #include <stdio.h>
-#include "regex-sed.h"
+#endif
+#include "regex.h"
 
 #if ENABLE_NLS
 # include <libintl.h>
@@ -62,6 +64,20 @@ struct text_buf {
   size_t text_length;
 };
 
+enum replacement_types {
+  repl_asis = 0,
+  repl_uppercase = 1,
+  repl_lowercase = 2,
+  repl_uppercase_first = 4,
+  repl_lowercase_first = 8,
+  repl_modifiers = repl_uppercase_first | repl_lowercase_first,
+
+  /* These are given to aid in debugging */
+  repl_uppercase_uppercase = repl_uppercase_first | repl_uppercase,
+  repl_uppercase_lowercase = repl_uppercase_first | repl_lowercase,
+  repl_lowercase_uppercase = repl_lowercase_first | repl_uppercase,
+  repl_lowercase_lowercase = repl_lowercase_first | repl_lowercase,
+};
 
 enum addr_types {
   addr_is_null,		/* null address */
@@ -85,7 +101,8 @@ struct addr {
 struct replacement {
   char *prefix;
   size_t prefix_length;
-  int subst_id;
+  char subst_id;
+  enum replacement_types repl_type;
   struct replacement *next;
 };
 
@@ -93,15 +110,17 @@ struct subst {
   regex_t *regx;
   struct replacement *replacement;
   countT numb;		/* if >0, only substitute for match number "numb" */
-  FILE *wfile;		/* 'w' option given */
-  char global;		/* 'g' option given */
-  char print;		/* 'p' option given */
+  FILE *fp;		/* 'w' option given */
+  unsigned global : 1;	/* 'g' option given */
+  unsigned print : 2;	/* 'p' option given (before/after eval) */
+  unsigned eval : 1;	/* 'e' option given */
+  unsigned max_id : 4;  /* maximum backreference on the RHS */
 };
 
 
 struct sed_cmd {
-  struct addr a1;
-  struct addr *a2;	/* save space: usually is NULL */
+  struct addr *a1;	/* save space: usually is NULL */
+  struct addr *a2;
 
   /* non-zero if a1 has been matched; apply command until a2 matches */
   char a1_matched;
@@ -117,17 +136,20 @@ struct sed_cmd {
     /* This structure is used for a, i, and c commands */
     struct text_buf cmd_txt;
 
+    /* This is used for the l, q and Q commands */
+    int int_arg;
+
     /* This is used for {}, b, and t commands */
     countT jump_index;
 
     /* This for r command */
-    char *rfile;
+    char *fname;
 
     /* This for the hairy s command */
     struct subst *cmd_subst;
 
-    /* This for w command */
-    FILE *wfile;
+    /* This for R and w command */
+    FILE *fp;
 
     /* This for the y command */
     unsigned char *translate;
@@ -141,24 +163,39 @@ size_t normalize_text P_((char *, size_t));
 struct vector *compile_string P_((struct vector *, char *str, size_t len));
 struct vector *compile_file P_((struct vector *, const char *cmdfile));
 void check_final_program P_((struct vector *));
+void rewind_read_files P_((void));
 void finish_program P_((struct vector *));
 
-regex_t *compile_regex P_((struct buffer *b, flagT icase, flagT nosub));
+regex_t *compile_regex P_((struct buffer *b, flagT icase, int needed_sub));
 int match_regex P_((regex_t *regex,
 		    char *buf, size_t buflen, size_t buf_start_offset,
-		    struct re_registers *regarray));
+		    regmatch_t *regarray, int regsize));
 #ifdef DEBUG_LEAKS
 void release_regex P_((regex_t *));
 #endif
 
-countT process_files P_((struct vector *, char **argv));
+int process_files P_((struct vector *, char **argv));
 
 int main P_((int, char **));
-flagT map_file P_((FILE *fp, VOID **base, size_t *len));
-void unmap_file P_((VOID *base, size_t len));
 
-extern flagT use_extended_syntax_p;
-extern flagT force_unbuffered;
+extern void fmt P_ ((char *line, char *line_end, int max_length, FILE *output_file));
+
+extern int extended_regexp_flags;
+
+/* If set, fflush(stdout) on every line output. */
+extern flagT unbuffered_output;
+
+/* If set, don't write out the line unless explicitly told to. */
 extern flagT no_default_output;
+
+/* If set, reset line counts on every new file. */
+extern flagT separate_files;
+
+/* Do we need to be pedantically POSIX compliant? */
 extern flagT POSIXLY_CORRECT;
+
+/* How long should the `l' command's output line be? */
 extern countT lcmd_out_line_len;
+
+/* How do we edit files in-place? (we don't if NULL) */
+extern char *in_place_extension;

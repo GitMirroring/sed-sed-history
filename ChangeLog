@@ -1,5 +1,299 @@
------- sed 3.02.80 ------
+2002-07-15  Paolo Bonzini  <utente@engineer.bonz>
+
+	* src/sed.h: rfile --> fname, wfile --> fp
+	* src/compile.c (compile_command): parse 'R' like 'w', use
+	separate lists for file read and file write
+	* src/compile.c (get_openfile): new name of get_writefile
+	* src/compile.c (rewind_read_files): new function
+	* src/sed.h: declared here
+	* src/execute.c (closedown): and called here
+	* src/execute.c (append_queue): added 'free' field
+	* src/execute.c (execute_program): implement 'R'
+
+2002-06-09  Paolo Bonzini  <bonzini@gnu.org>
+
+	* src/execute.c (do_subst): replaced flag was set on every
+	regexp match, while the first matches should not set it
+	for s///N.
+
+2002-06-08  Paolo Bonzini  <bonzini@gnu.org>
+
+	* src/compile.c (compile_file): open the script in text mode
+	* lib/utils.c (utils_fp_name): shorten the output
+	* lib/utils.c (ck_fread, ck_fwrite, ck_fflush): clearerr
+	after printing an error.
+	* lib/utils.c (ck_fclose): work on stdout as well if stream == NULL
+	and flush before closing to check for errors
+
+2002-05-30  Paolo Bonzini  <bonzini@gnu.org>
+
+	* src/compile.c (compile_program): implement W
+	* src/execute.c (execute_program): likewise
+
+2002-04-23  Paolo Bonzini  <bonzini@gnu.org>
+
+	* src/sed.c (usage, main): parse -s
+	* src/sed.h (separate_files): new variable
+	* src/execute.c (separate_files): new variable
+	* src/execute.c (reset_addresses): new function to make range
+	addresses work separately on each file when using in-place
+	editing
+	* src/execute.c (execute_program): the `n' and `N' use test_eof
+	so that the script restarts at end of file, not at end of input
+	* src/execute.c (test_dollar_EOF): make $ work separately
+	on each file when using -s; renamed to test_eof
+	
+2002-02-28  Paolo Bonzini  <bonzini@gnu.org>
+
+	* src/sed.h (struct sed_cmd): exit_status -> int_arg
+	* src/compile.c: likewise
+	* src/execute.c: likewise
+
+	* src/compile.c (compile_command): parse `l' like
+	`q' and `Q'; default for int_arg is -1
+	* src/execute.c (do_list): new argument, used instead
+	of lcmd_out_line_len
+	(execute_program): interpret int_arg for the `l' command;
+	return 0 for `q' and `Q' if int_arg is -1
+
+	* src/fmt.c: new file, looted from GNU textutils
+	* src/compile.c: parse `L'
+	* src/execute.c: execute `L'
+	
+2002-02-14  Paolo Bonzini  <bonzini@gnu.org>
+
+	* src/execute.c (str_append_modified): fixed a stupid
+	bug (stop condition was *start == *end, meant to be
+	start == end)
+
+2002-02-05  Paolo Bonzini  <bonzini@gnu.org>
+
+	* lib/utils.c: added directory parameter to
+	temp_file_template
+	* lib/utils.h: adjusted
+	* src/execute.c: adjusted
+
+2002-01-29  Paolo Bonzini  <bonzini@gnu.org>
+
+	* src/compile.c (mark_subst_opts): signal an error if
+	there are multiple g or p options
+	* src/compile.c (compile_program): raise appropriate
+	error if second string in y command is longer than
+	first (used to be "excess junk after command")
+
+2001-12-31  Paolo Bonzini  <bonzini@gnu.org>
+
+	* lib/getline.c: strip the terminating \r under Windows
+	or MS-DOS.
+	
+	* testsuite/xemacs.sed, testsuite/xemacs.inp,
+	testsuite/xemacs.good: submitted by John Fremlin
+	(john@fremlin.de)
+
+2001-12-27  Paolo Bonzini  <bonzini@gnu.org>
+	
+	* sed/execute.c (do_subst): flags in optimized s/^xx/
+	commands were discarded (see the change below)
+
+2001-12-19  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/execute.c (resize_line): limit inactive space to two
+	thirds of a buffer
+	* sed/execute.c (line_init): initialize buf->active
+	* sed/execute.c (str_append, str_append_modified, line_copy,
+	do_list, do_subst, execute_program, process_files): operate
+	on active space
+
+	* sed/execute.c (do_subst): optimize s/^xx// by making a part
+	of the buffer inactive and s/xx$// by truncating it.
+	* sed/execute.c (execute_program): optimize D by making a part
+	of the buffer inactive
+	
+	* testsuite/uniq.sed, testsuite/uniq.inp, testsuite/uniq.good:
+	added to test P and D commands.
+	* testsuite/fasts.sed, testsuite/fasts.inp, testsuite/fasts.good:
+	added to test the new optimization done on the `s' command.
+
+2001-12-17  Paolo Bonzini  <bonzini@gnu.org>
+
+	* testsuite/dc.inp: also compute Easter of 2002 :-)
+
+	* sed/execute.c [!HAVE_FCHMOD]: don't chmod the output file
+	if working in-place
+
+2001-11-12  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/sed.h (struct sed_cmd): a1 is a pointer too
+	* sed/compile.c: likewise
+	* sed/execute.c: likewise
+
+	* sed/compile.c: use obstacks
+	* sed/execute.c: likewise
+
+2001-11-09  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c (mark_subst_opts): parse option `e',
+	preserve two occurrences of the `e' and `p' options.
+	* sed/execute.c (do_subst) [HAVE_POPEN]: interpret option
+	`e' (evaluate, like Perl's but uses Bourne shell).
+	* sed/sed.h (struct subst): add an `eval' flag.
+
+	* sed/compile.c (compile_program): compile command `e'
+	like `c'.
+	* sed/execute.c (execute_program): execute command `e'.
+
+2001-09-25  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c (get_writefile) [!POSIXLY_CORRECT]:
+	support /dev/stdout
+	* sed/execute.c (open_next_file, closedown): support
+	in-place editing
+	* sed/execute.c (backup_file_name): new function to
+	support in-place editing
+	* sed/main.c (usage, main): parse -i.
+	* sed/utils.c: moved to lib directory
+	
+	* lib/utils.c (temp_file_template): new function.
+	* sed/utils.h: declared temp_file_template.
+
+2001-09-05  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/execute.c (do_subst): `baaac', if passed through
+	s/a*/x/g, gave `xbxxcx' rather than `xbxcx' (because an
+	empty string matched before the `c'.  Fixed.
+
+	* sed/execute.c: removed mmap support, I/O is done using
+	getline (slower but more bug-proof).
+	* sed/utils.c: likewise.
+	* lib/getline.c: new file
+
+2001-03-22  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c (normalize_text) [POSIXLY_CORRECT]: enable
+	escapes in modes other than BRE.
+
+2001-03-21  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c (normalize_text): support \XXX in Perl mode,
+	\oXXX in non-Perl mode.
+
+2001-03-18  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c (compile_program): fixed missing break when
+	compiling 'q' and 'Q'.
+
+	* sed/compile.c (check_final_program): removed now spurious
+	call to compile_regex
+	* sed/regex.c (compile_regex): don't track the last compiled
+	regex
+	* sed/regex.c (execute_regex): track here the last compiled
+	regex
+	
+2001-03-02  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c (setup_replacement): support \[lLuUE] like
+	Perl and vi.
+	* sed/compile.c (new_replacement): accept new parameter
+	to support \[lLUuE].
+	* sed/sed.h (enum replacement_types): new declaration
+	* sed/execute.c (do_subst): use new function str_append_modified
+	to apply the changes required via \[lLUuE].
+	* sed/execute.c (str_append_modified): new function
+
+2001-03-02  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c (setup_replacement): count the number of backreferences
+	that the RHS needs
+	* sed/regex.c (compile_regex): check if there is a sufficient number
+	of backreferences (new argument needed_sub replaces nosub)
+	* sed/compile.c (compile_address, compile_program,
+	check_final_program): callers adjusted
+
+2001-02-08  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c (compile_program): added `Q' (quit without output)
+	* sed/execute.c (execute_program): ditto
+
+	* sed/compile.c (compile_program): fill in exit_status for `q' and `Q'
+	* sed/execute.c (execute_program): return -1 for `go on', 0..255
+	to set the exit status
+	* sed/execute.c (process_files): interpret new convention for
+	execute_program, return sed's exit code
+	* sed/sed.c (main): return process_files's exit code
+	* sed/sed.h (struct sed_cmd): declare exit_status
+	
+2001-01-07  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c (compile_program): added `T' (branch if failed)
+	* sed/execute.c (shrink_program, execute_program): ditto
+
+2001-01-04  Paolo Bonzini  <bonzini@gnu.org>
+
+	* testsuite/Makefile.am: use automake's implementation
+	of `make check'.  Removed the test targets
+	* testsuite/Makefile.tests: moved the test targets here
+	(new file).
+	* testsuite/runtest: new file
+
+	* testsuite/Makefile.tests: `khadafy' test uses EREs.
+
+	* testsuite/spencer.inp: removed the ^* test
+
+	* testsuite/spencer.sh: don't rely on awk; more comments too
+	
+2001-01-03  Paolo Bonzini  <bonzini@gnu.org>
+   
+	* sed/compile.c(snarf_char_class) [REG_PERL]: don't parse
+	`\n' specially
+	* sed/compile.c(match_slash) [REG_PERL]: ditto
+
+	* sed/compile.c(read_text) [REG_PERL]: support [xX] modifiers
+	* sed/compile.c(mark_subst_opts) [REG_PERL]: ditto
+
+2000-12-21  Paolo Bonzini  <bonzini@gnu.org>
+
+	* lib/snprintf.c [BOOTSTRAP]: don't include stdio.h
+	* lib/strerror.c [BOOTSTRAP]: don't include stdio.h
+	* sed/execute.c [!HAVE_ISATTY]: don't buffer stdin
+
+2000-12-11  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c(mark_subst_opts): support [mMsS] flags
+	* sed/compile.c(read_text): support [MS] flags for 
+	addresses
+	* sed/regex.c(compile_regex): support arbitrary flags for
+	regncomp.
+
+	* sed/regex.c(compile_regex) [REG_PERL]: don't call
+	normalize_text.
+
+2000-12-08  Paolo Bonzini  <bonzini@gnu.org>
+
+	* basicdefs.h: moved here from the `sed' subdirectory.
+	
+	* configure.in: removed crap to pick a regex engine.
+	Added snprintf to the AC_REPLACE_FUNCS call.
+
+	* lib/snprintf.c: new file.
+	
+	* sed/regex.c(compile_regex): use regncomp
+	* sed/regex.c(match_regex): use regexec2
+
+	* sed/compile.c(compile_program): implemented the `v' command.
+
+	* sed/sed.c(main): implemented the `r' and `R' options
+
+	* sed/sed.h: replaced use_extended_syntax_t with
+	extended_regexp_flags to support Perl regular expressions.
+
+	* sed/execute.c(open_next_file): don't mmap stdin (because
+	we cannot seek into it, so a redirected stdin's contents
+	would not be "eaten" by sed)
+
 Mon Aug 30 23:40:08 PDT 1999  Ken Pizzini <ken@gnu.org>
+
+	*** Version 3.02.80 released
+	
 	* sed/execute.c(do_subst): lib/regex.c(re_search_2) seems to
 	  want one extra backreference register; humor it.
 
@@ -18,6 +312,7 @@ Mon Aug 30 23:40:08 PDT 1999  Ken Pizzini <ken@gnu.org>
 
 
 Thu Aug 19 23:27:54 PDT 1999  Ken Pizzini <ken@gnu.org>
+	
 	* sed/sed.h: Add explicit #include of "regex-sed.h" (rather
 	 than relying on parent file doing so); change the "cmd_regex"
 	 member of sed_cmd: make it a pointer (instead of a struct),
@@ -105,24 +400,10 @@ Fri Mar 26 16:52:10 PST 1999  Ken Pizzini <ken@gnu.org>
 	* testsuite/help.good: update to reflect output containing
 	  new options.
 
-Mon Mar 15 16:25:53 PST 1999  Ken Pizzini <ken@gnu.org>
-
-	* po/it.po: new translation file.
-
-Sun Feb  7 21:22:17 PST 1999  Ken Pizzini <ken@gnu.org>
-
-	* po/de.po: new translation file.
-
-Sat Dec 12 11:18:55 PST 1998  Ken Pizzini <ken@gnu.org>
-
-	* po/ru.po: new translation file.
-
 Sun Dec  6 00:51:23 PST 1998  Ken Pizzini <ken@gnu.org>
 
 	* sed/utils.c(ck_fwrite): fix i18n bug of using a printf
 	  fragment of "item%s" to handle plural text.
-
-	* po/fr.po: new translation file.
 
 Mon Nov 23 11:03:40 PST 1998  Ken Pizzini <ken@gnu.org>
 
@@ -235,10 +516,10 @@ Wed Sep  9 22:17:28 PDT 1998  Ken Pizzini <ken@gnu.org>
 
 	* configure.in: tweaked version to be 3.02b.
 
------- sed 3.02a ------
-
 Wed Sep  9 19:28:14 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.02a released
+	
 	* sed/compile.c(mark_subst_opts,read_label,compile_program):
 	  wherever we accept a ; as a command terminator, also allow a } or
 	  a # to appear.  (This allows for less cluttered-looking scripts,
@@ -275,11 +556,14 @@ Sun Aug 16 03:34:25 PDT 1998  Ken Pizzini <ken@gnu.org>
 
 Sun Aug 16 02:59:20 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	* sed/compile.c: added N_() markers and corresponding gettext()
+	  (er, _()) calls.
+
 	* Merged in i18n contribution from Erick Branderhorst
 	  <Erick.Branderhorst@asml.nl>.  His ChangeLog entry
 	  for the changes I've incorporated so far:
 
-	1998-07-24  Erick Branderhorst  <Erick.Branderhorst@asml.nl>
+1998-07-24  Erick Branderhorst  <Erick.Branderhorst@asml.nl>
 	* configure.in (ALL_LINGUAS, AM_GNU_GETTEXT): nl
 	* sed/{sed.h,utils.c}: #include <libintl.h> #define _(String)
 	  gettext (String)
@@ -288,11 +572,6 @@ Sun Aug 16 02:59:20 PDT 1998  Ken Pizzini <ken@gnu.org>
 	* run gettextize -f
 	* acconfig.h: #undef LOCALEDIR ENABLE_NLS HAVE_CATGETS
 	  HAVE_GETTEXT HAVE_LC_MESSAGES HAVE_STPCPY
-
-	[ken@gnu.org here again:]
-	* sed/compile.c: added N_() markers and corresponding gettext()
-	  (er, _()) calls.
-	* po/sed.pot: updated to reflect changed and newly marked text.
 
 Fri Aug 14 13:52:57 PDT 1998  Ken Pizzini <ken@gnu.org>
 
@@ -522,17 +801,17 @@ Mon Aug  3 11:44:55 PDT 1998  Ken Pizzini <ken@gnu.org>
 	* doc/sed.texi: fix a couple of typos.  (Submitted by
 	  Alan Modra <alan@spri.levels.unisa.edu.au>.)
 
------- sed 3.02 ------
-
 Sat Aug 01 17:49:06 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.02 released
+	
 	* configure.in: Because of code change in 3.01a, bump the
 	  minor revision number for the release (now 3.02).
 
------- sed 3.01a ------
-
 Sun Jul 26 16:07:55 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01a released
+	
 	* sed/compile.c(snarf_char_class):  the POSIX char-class
 	  recognition loop forgot to update its concept of "prev"
 	  as the loop progressed.
@@ -548,10 +827,10 @@ Sun Jul 26 16:07:55 PDT 1998  Ken Pizzini <ken@gnu.org>
 
 	* configure.in: update version.
 
------- sed 3.01 ***RELEASE VERSION*** ------
-
 Tue Jul 21 06:04:42 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01 released
+	
 	* configure.in: mark as release version!
 
 	* Makefile.am: add BUGS and THANKS to the EXTRA_DIST target.
@@ -565,19 +844,19 @@ Mon Jul 20 12:38:10 PDT 1998  Ken Pizzini <ken@gnu.org>
 	  to command.com.  (Sumitted by Eli Zaretskii on behalf of
 	  an anonymous 4DOS user.)
 
------- sed 3.01-beta18 ------
-
 Fri Jul 17 00:36:34 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta18 released
+	
 	* djgpp/config.sed: my "tweak" in beta17 was too
 	  hastily considered.  Back it out.
 
 	* configure.in: update to beta18.
 
------- sed 3.01-beta17 ------
-
 Wed Jul 15 01:02:15 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta17 released
+	
         * djgpp/config.sed: tweak/simplify s,,, commands at end.
 
 	* configure.in: update to beta17.
@@ -594,10 +873,10 @@ Wed Jul 15 01:02:15 PDT 1998  Ken Pizzini <ken@gnu.org>
 	  explicitly, don't use shell wildcards, so it works under DOS 8+3
 	  limits.
 
------- sed 3.01-beta16 ------
-
 Thu Jul  9 13:06:00 PDT 1998 16:51:43 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta16 released
+	
 	* djgpp/config.sed: tweak the configure script to use :
 	  instead of = for --with-foo=bar option parsing, to
 	  work around problems with how command.com handles =s.
@@ -623,10 +902,10 @@ Wed Jul  8 16:51:43 PDT 1998  Ken Pizzini <ken@gnu.org>
 	  Added code to properly handle bare (without =xxx)
 	  "--with-regex" option.
 
------- sed 3.01-beta15 ------
-
 Sun Jul  5 21:02:16 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta15 released
+	
 	* sed/utils.c(ck_fflush), sed/utils.h, sed/execute.c(output_line):
 	  add and use new ck_fflush() function.
 
@@ -649,10 +928,10 @@ Sun Jul  5 14:29:45 PDT 1998  Ken Pizzini <ken@gnu.org>
 
 	* configure.in, testsuite/version.good: update to beta15.
 
------- sed 3.01-beta14 ------
-
 Sat Jul  4 09:54:45 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta14 released
+	
 	* sed/basicdefs.h, sed/compile.c, sed/execute.c:
 	  per report by "Kaveh R. Ghazi" <ghazi@caip.rutgers.edu>,
 	  copied the ISXXX macros from lib/regex.c so that
@@ -662,10 +941,10 @@ Sat Jul  4 09:54:45 PDT 1998  Ken Pizzini <ken@gnu.org>
 
 	* configure.in, testsuite/version.good: update to beta14.
 
------- sed 3.01-beta13 ------
-
 Thu Jul  2 23:46:13 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta13 released
+	
 	* configure.in, acconfig.h: set USE_REGEX_GNU_H symbol if we
 	  are going to be using lib/regex.c.
 
@@ -711,10 +990,10 @@ Thu Jul  2 17:22:31 PDT 1998  Ken Pizzini <ken@gnu.org>
 
 	* configure.in, testsuite/version.good: update to beta13.
 
------- sed 3.01-beta12 ------
-
 Sun Jun 28 16:21:02 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta12 released
+	
 	* doc/sed.texi: Avoid mixing @code and @samp markups together:
 	  they look ugly in Info.  Use @url and @email instead of @example.
 	  Add indexes.  (Basis of changes contributed by Eli Zaretskii.)
@@ -733,10 +1012,10 @@ Sun Jun 28 16:21:02 PDT 1998  Ken Pizzini <ken@gnu.org>
 
 	* configure.in, testsuite/version.good: update to beta12.
 
------- sed 3.01-beta11 ------
-
 Fri Jun 12 16:41:48 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta11 released
+	
 	* sed/compile.c: add module-static variables first_script
 	  (for #n change below) and pending_text (for a/c/i change
 	  below).
@@ -777,10 +1056,10 @@ Fri Jun  5 04:40:24 PDT 1998  Ken Pizzini <ken@gnu.org>
 
 	* configure.in, testsuite/version.good: update to beta11.
 
------- sed 3.01-beta10 ------
-
 Fri Jun  5 00:54:25 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta10 released
+	
 	* sed/execute.c: forgot to P_() the prototype and
 	  old-style the declaration for bootstrap_memchr()!
 
@@ -844,10 +1123,10 @@ Tue Jun  2 08:41:05 PDT 1998  Ken Pizzini <ken@gnu.org>
 
 	* configure, testsuite/version.good: update to beta10.
 
------- sed 3.01-beta9 ------
-
 Sat May 30 17:28:00 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta9 released
+	
 	* Makefile.am: make testsuite a normal SUBDIR.
 
 	* configure.in: discontinue using AC_ISC_POSIX --
@@ -903,10 +1182,10 @@ Fri May 29 12:07:38 PDT 1998  Ken Pizzini <ken@gnu.org>
 
 	* configure.in, testsuite/version.good: update to beta9.
 
------- sed 3.01-beta8 ------
-
 Sat May 23 20:04:31 HST 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta8 released
+	
 	* sed/compile.c(compile_regex): forgot to make last_re be
 	  a *copy* of the buffered text in today's earlier fix.
 
@@ -923,10 +1202,10 @@ Sat May 23 18:07:18 HST 1998  Ken Pizzini <ken@gnu.org>
 
 	* configure.in, testsuite/version.good: update to beta8.
 
------- sed 3.01-beta7 ------
-
 Sat May 23 16:07:09 HST 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta7 released
+	
 	* sed/execute.c: #undef'd EXPERIMENTAL_DASH_N_OPTIMIZATION
 	  because its code is buggy.
 
@@ -946,19 +1225,19 @@ Sat May 16 23:16:26 HST 1998  Ken Pizzini <ken@gnu.org>
 
 	* configure.in, testsuite/version.good: update to beta7.
 
------- sed 3.01-beta6 ------
-
 Wed May 13 21:44:28 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta6 released
+	
 	* lib/Makefile.am: fix spelling of libsed_a_LIBADD in
 	  libsed_a_DEPENDENCIES.
 
 	* configure.in, testsuite/version.good: update to beta6.
 
------- sed 3.01-beta5 ------
-
 Wed May 13 14:38:08 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta5 released
+	
 	* sed/execute.c(do_subst): added not_bol_p variable to track when
 	  we have iterated past the beginning of the pattern.
 	  [Thanks to Jim Meyering <meyering@ascend.com> for the bug report.]
@@ -977,10 +1256,10 @@ Wed May 13 13:54:04 PDT 1998  Ken Pizzini <ken@gnu.org>
 	* configure.in, testsuite/version.good: update version
 	  to beta5.
 
------- sed 3.01-beta4 ------
-
 Wed May 13 06:39:06 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta4 released
+	
 	* rename writeout.good? to wrtout?.good and subwrite.good? to
 	  subwrt?.good to comply with DOS 8+3 file name restrictions.
 	  [Eli Zaretskii <eliz@is.elta.co.il> suggested this to
@@ -1017,10 +1296,10 @@ Tue May 12 10:02:37 PDT 1998  Ken Pizzini <ken@gnu.org>
 
 	* testsuite/version.good: updated for new version identifier.
 
------- sed 3.01-beta3 ------
-
 Mon May 11 18:50:56 PDT 1998  Ken Pizzini <ken@gnu.org>
-
+	
+	*** Version 3.01-beta3 released
+	
 	* sed/Makefile.am: fix INCLUDES to work right with VPATH.
 	  [Thanks to Jim Meyering <meyering@ascend.com> for the bug report.]
 
@@ -1034,10 +1313,10 @@ Mon May 11 18:50:56 PDT 1998  Ken Pizzini <ken@gnu.org>
 	* testsuite/version.good, testsuite/help.good: freshen with
 	  latest output.
 
------- sed 3.01-beta2 ------
-
 Sat May  9 22:35:45 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta2 released
+	
 	* sed/sed.c: add #include <sys/types.h> in HAVE_MMAP
 	  block (needed on some machines).
 
@@ -1097,10 +1376,10 @@ Sat May  9 21:29:00 PDT 1998  Ken Pizzini <ken@gnu.org>
 	* testsuite/help.good, testsuite/version.good: update to
 	  current version's output.
 
------- sed 3.01-beta1 ------
-
 Fri May  8 15:08:28 PDT 1998  Ken Pizzini <ken@gnu.org>
 
+	*** Version 3.01-beta1 released
+	
 	* sed/sed.c (main, usage): once again tweak the --help and
 	  --version output to bettery comply with GNU coding standards.
 
@@ -1500,10 +1779,10 @@ Sun Jul 13 00:46:48 PDT 1997  Ken Pizzini <ken@gnu.org>
 	  final newline.  Corrected calls to regnexec to pass the
 	  proper parameters, in the proper order.
 
------- sed 3.00 ------
-
 Sat Dec 30 20:16:59 1995  Tom Lord  <lord@beehive>
 
+	*** Version 3.00 released
+	
 	* sed.c: Use posix entry points to regexp functions.
 	Fix enough bugs to pass the test-suite.
 
@@ -1512,16 +1791,17 @@ Sat Dec 30 20:16:59 1995  Tom Lord  <lord@beehive>
 	* testsuite/: trippy test suite.
 
 
------- sed 2.05 ------
-
 Wed May 11 07:46:24 1994  Chip Salzenberg  (chip@fin.uucp)
 
+	*** Version 2.05 released
+	
 	* sed.c (compile_address): Recognize numeric addresses.
 	Fixes typo made during installation of "~" feature.
 
------- sed 2.04 ------
-
 Sat Apr 30 17:17:38 1994  Tom Lord  (lord@x1.cygnus.com)
+
+	*** Version 2.04 released
+
 	* sed.c: applied a patch from
 	   From: kap1@tao.cpe.uchicago.edu (Dietrich Kappe)
 
@@ -1569,18 +1849,16 @@ Mon Oct 11 21:06:10 1993  Tom Lord  (lord@cygnus.com)
 	Salzenberg) to get rid of compiler warnings.
 
 
------- sed 2.03 ------
-
 Sat Aug  7 01:04:59 1993  Tom Lord  (lord@unix7.andrew.cmu.edu)
 
+	*** Version 2.03 released
+	
 	* sed.c (compile_regex): report error messages for bogus
 	regexps.
 
 	SEE ALSO:  ChangeLog.rx
 
 
------- no version information ------
-
 Wed Jul 21 00:28:03 1993  Tom Lord  (lord@unix8.andrew.cmu.edu)
 
 	* alloca.c: upgraded to a more recent version

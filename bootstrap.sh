@@ -19,7 +19,7 @@ if test -f config.h; then :; else
 */
 
 #define PACKAGE "sed"
-#define VERSION "``bootstrap''"
+#define VERSION "3.95-boot"
 #define BOOTSTRAP 1
 
 /* Undefine if your compiler/headers have a conflicting definition. */
@@ -27,6 +27,7 @@ if test -f config.h; then :; else
 
 /* Undefine if <stdio.h> or <sys/types.h> has conflicting definition.  */
 #define size_t unsigned
+#define ssize_t int
 
 /* If your antique compiler doesn't grok ``void *'', then #define VOID char */
 #undef VOID
@@ -44,10 +45,17 @@ set -x
 rm -f lib/*.o sed/*.o sed/sed
 cd lib || exit 1
 ${CC} -DHAVE_CONFIG_H -I.. -I. -c \
-  alloca.c getopt.c getopt1.c memcmp.c memmove.c regex.c strerror.c || exit 1
+  alloca.c getline.c getopt.c getopt1.c memchr.c memcmp.c memmove.c \
+  obstack.c snprintf.c strerror.c utils.c || exit 1
+
+cd ../pcre || exit 1
+${CC} -DHAVE_CONFIG_H -I.. -I. -I../lib -c \
+  regdebug.c regexec.c regexp.c reginfo.c regperl.c regposix.c \
+  regstudy.c regsub.c regtables.c || exit 1
 
 cd ../sed || exit 1
-${CC} -DHAVE_CONFIG_H -I.. -I. -I../lib -DUSE_REGEX_GNU_H -c \
-  sed.c compile.c execute.c utils.c || exit 1
+${CC} -DHAVE_CONFIG_H -I.. -I. -I../lib -I../pcre -c \
+  sed.c compile.c execute.c regex.c || exit 1
 
-${CC} -o sed sed.o compile.o execute.o utils.o ../lib/*.o || exit 1
+${CC} -o sed sed.o compile.o execute.o regex.o \
+  ../lib/*.o ../pcre/*.o || exit 1
