@@ -42,7 +42,7 @@
 # Modified by Paolo Bonzini to:
 # - not warn about buggy seds
 # - run tests once instead of comparing them to the system sed
-# - remove uses of awk
+# - remove most uses of awk
 # - cleanup at exit
 # - comment tests that broke because of extensions
 
@@ -318,15 +318,14 @@ p
 4d
 p
 ' lines1
-# SunOS sed refused to print here
-#	mark '6.3' ; $SED -e '
-#N
-#N
-#N
-#D
-#P
-#4p
-#' lines1
+	mark '6.3' ; $SED -e '
+N
+N
+N
+D
+P
+4p
+' lines1
 	mark '6.4' ; $SED -e '
 2h
 3H

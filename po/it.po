@@ -5,57 +5,50 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0a\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-02-13 13:09+0100\n"
+"POT-Creation-Date: 2004-04-01 09:59+0200\n"
 "PO-Revision-Date: 2002-11-26 12:44+0100\n"
 "Last-Translator: Paolo Bonzini <bonzini@gnu.org>\n"
 "Language-Team: Italian <tp@lists.linux.it>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=ISO-8859-1\n"
 "Content-Transfer-Encoding: 8-bit\n"
+"Report-Msgid-Bugs-To: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 # sed/compile.c:166
 #: sed/compile.c:162
-#, fuzzy
 msgid "multiple `!'s"
 msgstr "`!' multipli"
 
 # sed/compile.c:167
 #: sed/compile.c:163
-#, fuzzy
 msgid "unexpected `,'"
 msgstr "`,' inattesa"
 
 # sed/compile.c:169
 #: sed/compile.c:164
-#, fuzzy
 msgid "invalid usage of +N or ~N as first address"
-msgstr "Impossibile usare +N o ~N come primo indirizzo"
+msgstr "impossibile usare +N o ~N come primo indirizzo"
 
 # sed/compile.c:170
 #: sed/compile.c:165
-#, fuzzy
 msgid "unmatched `{'"
 msgstr "`{' non bilanciata"
 
 # sed/compile.c:171
 #: sed/compile.c:166
-#, fuzzy
 msgid "unexpected `}'"
 msgstr "`}' inattesa"
 
 # sed/compile.c:172
 #: sed/compile.c:167
-#, fuzzy
 msgid "extra characters after command"
-msgstr "Ci sono altri caratteri dopo il comando"
+msgstr "ci sono altri caratteri dopo il comando"
 
 # sed/compile.c:173
 #: sed/compile.c:168
-#, fuzzy
 msgid "expected \\ after `a', `c' or `i'"
-msgstr "Atteso \\ dopo `a', `c' o `i'"
+msgstr "atteso \\ dopo `a', `c' o `i'"
 
 # sed/compile.c:174
 #: sed/compile.c:169
@@ -69,45 +62,38 @@ msgstr ": non accetta indirizzi"
 
 # sed/compile.c:176
 #: sed/compile.c:171
-#, fuzzy
 msgid "comments don't accept any addresses"
-msgstr "I commenti non accettano indirizzi"
+msgstr "i commenti non accettano indirizzi"
 
 # sed/compile.c:177
 #: sed/compile.c:172
-#, fuzzy
 msgid "missing command"
-msgstr "Manca il comando"
+msgstr "manca il comando"
 
 # sed/compile.c:178
 #: sed/compile.c:173
-#, fuzzy
 msgid "command only uses one address"
-msgstr "Il comando usa solo un indirizzo"
+msgstr "il comando usa solo un indirizzo"
 
 # sed/compile.c:179
 #: sed/compile.c:174
-#, fuzzy
 msgid "unterminated address regex"
-msgstr "Indirizzo della regex non terminato"
+msgstr "indirizzo della regex non terminato"
 
 # sed/compile.c:180
 #: sed/compile.c:175
-#, fuzzy
 msgid "unterminated `s' command"
-msgstr "Comando `s' non terminato"
+msgstr "comando `s' non terminato"
 
 # sed/compile.c:181
 #: sed/compile.c:176
-#, fuzzy
 msgid "unterminated `y' command"
-msgstr "Comando `y' non terminato"
+msgstr "comando `y' non terminato"
 
 # sed/compile.c:182
 #: sed/compile.c:177
-#, fuzzy
 msgid "unknown option to `s'"
-msgstr "Opzione di `s' sconosciuta"
+msgstr "opzione di `s' sconosciuta"
 
 # sed/compile.c:183
 #: sed/compile.c:178
@@ -178,39 +164,39 @@ msgid "Can't find label for jump to `%s'"
 msgstr "Impossibile trovare un'etichetta per il salto a `%s'"
 
 # sed/execute.c:516
-#: sed/execute.c:651
+#: sed/execute.c:649
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: impossibile leggere %s: %s\n"
 
 # lib/utils.c:131
-#: sed/execute.c:677 sed/execute.c:692
+#: sed/execute.c:685
 #, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Impossibile aprire il file temporaneo %s: %s"
 
 # sed/execute.c:722
-#: sed/execute.c:872
+#: sed/execute.c:863
 msgid "INTERNAL ERROR: bad address type"
 msgstr "INTERNAL ERROR: bad address type"
 
 # sed/execute.c:1003 sed/execute.c:1183
-#: sed/execute.c:1209 sed/execute.c:1390
+#: sed/execute.c:1200 sed/execute.c:1381
 msgid "error in subprocess"
 msgstr "errore in un sottoprocesso"
 
 # sed/execute.c:1005
-#: sed/execute.c:1211
+#: sed/execute.c:1202
 msgid "option `e' not supported"
 msgstr "opzione `e' non supportata"
 
 # sed/execute.c:1185
-#: sed/execute.c:1392
+#: sed/execute.c:1383
 msgid "`e' command not supported"
 msgstr "comando `e' non supportato"
 
 # sed/execute.c:1415
-#: sed/execute.c:1632
+#: sed/execute.c:1622
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "INTERNAL ERROR: Bad cmd %c"
@@ -405,25 +391,63 @@ msgstr ""
 "NON c'è garanzia; neppure di COMMERCIABILITA' o IDONEITA' AD UN PARTICOLARE\n"
 "SCOPO, nei limiti permessi dalla legge.\n"
 
-# lib/utils.c:131
-#: lib/utils.c:126
+# sed/execute.c:516
+#: lib/utils.c:98 lib/utils.c:336
 #, c-format
-msgid "Couldn't open file %s: %s"
-msgstr "Impossibile aprire il file %s: %s"
+msgid "cannot remove %s: %s"
+msgstr "impossibile eliminare %s: %s"
+
+# lib/utils.c:131
+#: lib/utils.c:143
+#, c-format
+msgid "couldn't open file %s: %s"
+msgstr "impossibile aprire il file %s: %s"
+
+# lib/utils.c:131
+#: lib/utils.c:196
+#, c-format
+msgid "couldn't open temporary file %s: %s"
+msgstr "impossibile aprire il file temporaneo %s: %s"
 
 # lib/utils.c:161
-#: lib/utils.c:160
+#: lib/utils.c:220
 #, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
-msgstr[0] "Impossibile scrivere %d elemento su %s: %s"
-msgstr[1] "Impossibile scrivere %d elementi su %s: %s"
+msgstr[0] "impossibile scrivere %d elemento su %s: %s"
+msgstr[1] "impossibile scrivere %d elementi su %s: %s"
 
 # lib/utils.c:176
-#: lib/utils.c:175
+#: lib/utils.c:235 lib/utils.c:251
 #, c-format
 msgid "read error on %s: %s"
 msgstr "errore di lettura su %s: %s"
+
+# lib/utils.c:131
+#: lib/utils.c:263
+#, c-format
+msgid "couldn't flush %s: %s"
+msgstr "impossibile scrivere sul file %s: %s"
+
+# lib/utils.c:131
+#: lib/utils.c:314
+#, c-format
+msgid "couldn't close %s: %s"
+msgstr "impossibile aprire il file %s: %s"
+
+# sed/execute.c:516
+#: lib/utils.c:341
+#, c-format
+msgid "cannot rename %s: %s"
+msgstr "impossibile rinominare %s: %s"
+
+#: lib/utils.c:354
+msgid "couldn't allocate memory"
+msgstr "impossibile allocare memoria"
+
+#: lib/utils.c:383
+msgid "couldn't re-allocate memory"
+msgstr "impossibile riallocare memoria"
 
 # lib/regcomp.c:179
 #: lib/regcomp.c:150

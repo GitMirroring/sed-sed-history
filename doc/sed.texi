@@ -1566,6 +1566,15 @@ from @code{^} in multi-line mode.
 @item \'
 Matches only at the end of pattern space.  This is different
 from @code{$} in multi-line mode.
+
+@ifset PERL
+@item \G
+Match only at the start of pattern space or, when doing a global
+substitution using the @code{s///g} command and option, at
+the end-of-match position of the prior match.  For example,
+@samp{s/\Ga/Z/g} will change an initial run of @code{a}s to
+a run of @code{Z}s
+@end ifset
 @end table
 
 @node Examples

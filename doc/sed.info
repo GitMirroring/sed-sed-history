@@ -6,7 +6,7 @@ START-INFO-DIR-ENTRY
 
 END-INFO-DIR-ENTRY
 
-This file documents version 4.0e of GNU `sed', a stream editor.
+This file documents version 4.0f of GNU `sed', a stream editor.
 
    Copyright (C) 1998, 1999, 2001, 2002, 2003, 2004 Free Software
 Foundation, Inc.
@@ -27,7 +27,7 @@ File: sed.info,  Node: Top,  Next: Introduction,  Up: (dir)
 
 
 
-This file documents version 4.0e of GNU `sed', a stream editor.
+This file documents version 4.0f of GNU `sed', a stream editor.
 
    Copyright (C) 1998, 1999, 2001, 2002, 2003, 2004 Free Software
 Foundation, Inc.
@@ -1108,6 +1108,7 @@ in regular expressions:
 `\''
      Matches only at the end of pattern space.  This is different from
      `$' in multi-line mode.
+
 
    ---------- Footnotes ----------
 
@@ -2396,34 +2397,34 @@ Ref: Other Commands-Footnote-136099
 Node: Programming Commands36171
 Node: Extended Commands37077
 Node: Escapes40649
-Ref: Escapes-Footnote-143651
-Node: Examples43842
-Node: Centering lines44934
-Node: Increment a number45843
-Ref: Increment a number-Footnote-147420
-Node: Rename files to lower case47540
-Node: Print bash environment50325
-Node: Reverse chars of lines51102
-Ref: Reverse chars of lines-Footnote-152115
-Node: tac52337
-Node: cat -n53116
-Node: cat -b54970
-Node: wc -c55719
-Ref: wc -c-Footnote-157657
-Node: wc -w57726
-Node: wc -l59195
-Node: head59429
-Node: tail59750
-Node: uniq61186
-Node: uniq -d61979
-Node: uniq -u62700
-Node: cat -s63421
-Node: Limitations65331
-Node: Other Resources66168
-Node: Reporting Bugs67091
-Ref: Reporting Bugs-Footnote-171985
-Node: Extended regexps72056
-Node: Concept Index73220
-Node: Command and Option Index83232
+Ref: Escapes-Footnote-143652
+Node: Examples43843
+Node: Centering lines44935
+Node: Increment a number45844
+Ref: Increment a number-Footnote-147421
+Node: Rename files to lower case47541
+Node: Print bash environment50326
+Node: Reverse chars of lines51103
+Ref: Reverse chars of lines-Footnote-152116
+Node: tac52338
+Node: cat -n53117
+Node: cat -b54971
+Node: wc -c55720
+Ref: wc -c-Footnote-157658
+Node: wc -w57727
+Node: wc -l59196
+Node: head59430
+Node: tail59751
+Node: uniq61187
+Node: uniq -d61980
+Node: uniq -u62701
+Node: cat -s63422
+Node: Limitations65332
+Node: Other Resources66169
+Node: Reporting Bugs67092
+Ref: Reporting Bugs-Footnote-171986
+Node: Extended regexps72057
+Node: Concept Index73221
+Node: Command and Option Index83233
 
 End Tag Table

@@ -5,14 +5,14 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.7\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-02-13 13:09+0100\n"
+"POT-Creation-Date: 2004-04-01 09:59+0200\n"
 "PO-Revision-Date: 2003-07-12 13:05+0300\n"
 "Last-Translator: Deniz Akkus Kanca <deniz@arayan.com>\n"
 "Language-Team: Turkish <gnu-tr-u12a@lists.sourceforge.net>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Report-Msgid-Bugs-To: \n"
 "X-Generator: KBabel 1.0\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
@@ -153,33 +153,33 @@ msgstr "savchar() beklenmeyen geri itme (%x) ile çağrılmış"
 msgid "Can't find label for jump to `%s'"
 msgstr "`%s'e atlamak için etiket bulunamıyor"
 
-#: sed/execute.c:651
+#: sed/execute.c:649
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: %s okunamıyor: %s\n"
 
-#: sed/execute.c:677 sed/execute.c:692
+#: sed/execute.c:685
 #, fuzzy, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "%s dosyası açılamadı: %s"
 
-#: sed/execute.c:872
+#: sed/execute.c:863
 msgid "INTERNAL ERROR: bad address type"
 msgstr "İÇ HATA: Hatalı adres türü"
 
-#: sed/execute.c:1209 sed/execute.c:1390
+#: sed/execute.c:1200 sed/execute.c:1381
 msgid "error in subprocess"
 msgstr "altsüreçte hata"
 
-#: sed/execute.c:1211
+#: sed/execute.c:1202
 msgid "option `e' not supported"
 msgstr " e' seçeneği desteklenmiyor"
 
-#: sed/execute.c:1392
+#: sed/execute.c:1383
 msgid "`e' command not supported"
 msgstr "`e' komutu desteklenmiyor"
 
-#: sed/execute.c:1632
+#: sed/execute.c:1622
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "İÇ HATA: Hatalı komut %c"
@@ -334,22 +334,55 @@ msgstr ""
 "Hiçbir garantisi yoktur; hatta SATILABİLİRLİĞİ veya HERHANGİ BİR AMACA\n"
 "UYGUNLUĞU için bile garanti verilmez.\n"
 
-#: lib/utils.c:126
-#, c-format
-msgid "Couldn't open file %s: %s"
+#: lib/utils.c:98 lib/utils.c:336
+#, fuzzy, c-format
+msgid "cannot remove %s: %s"
+msgstr "%s: %s okunamıyor: %s\n"
+
+#: lib/utils.c:143
+#, fuzzy, c-format
+msgid "couldn't open file %s: %s"
 msgstr "%s dosyası açılamadı: %s"
 
-#: lib/utils.c:160
+#: lib/utils.c:196
+#, fuzzy, c-format
+msgid "couldn't open temporary file %s: %s"
+msgstr "%s dosyası açılamadı: %s"
+
+#: lib/utils.c:220
 #, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
 msgstr[0] "%d sayıda öğe %s'e yazılamadı: %s"
 msgstr[1] "%d sayıda öğe %s'e yazılamadı: %s"
 
-#: lib/utils.c:175
+#: lib/utils.c:235 lib/utils.c:251
 #, c-format
 msgid "read error on %s: %s"
 msgstr "%s'de okuma hatası: %s"
+
+#: lib/utils.c:263
+#, fuzzy, c-format
+msgid "couldn't flush %s: %s"
+msgstr "%s dosyası açılamadı: %s"
+
+#: lib/utils.c:314
+#, fuzzy, c-format
+msgid "couldn't close %s: %s"
+msgstr "%s dosyası açılamadı: %s"
+
+#: lib/utils.c:341
+#, fuzzy, c-format
+msgid "cannot rename %s: %s"
+msgstr "%s: %s okunamıyor: %s\n"
+
+#: lib/utils.c:354
+msgid "couldn't allocate memory"
+msgstr ""
+
+#: lib/utils.c:383
+msgid "couldn't re-allocate memory"
+msgstr ""
 
 #: lib/regcomp.c:150
 msgid "Success"

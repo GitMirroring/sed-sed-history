@@ -430,7 +430,7 @@ line_append(from, to)
   to->chomped = from->chomped;
 
 #ifdef HAVE_MBRTOWC
-  memcpy(&to->mbstate, &from->mbstate, sizeof (from->mbstate));
+  MEMCPY (&to->mbstate, &from->mbstate, sizeof (from->mbstate));
 #endif
 }
 
@@ -466,15 +466,13 @@ read_file_line(input)
   static char *b;
   static size_t blen;
 
-  long result = getline (&b, &blen, input->fp);
-
+  long result = ck_getline (&b, &blen, input->fp);
   if (result <= 0)
     return false;
 
   /* Remove the trailing new-line that is left by getline. */
-  else if (b[result - 1] == '\n')
+  if (b[result - 1] == '\n')
     --result;
-
   else
     line.chomped = false;
 
@@ -620,7 +618,7 @@ get_backup_file_name(name)
        asterisk = strchr(old_asterisk, '*');
        old_asterisk = asterisk + 1)
     {
-      memcpy (p, old_asterisk, asterisk - old_asterisk);
+      MEMCPY (p, old_asterisk, asterisk - old_asterisk);
       p += asterisk - old_asterisk;
       strcpy (p, name);
       p += name_length;
@@ -669,12 +667,8 @@ open_next_file(name, input)
 	strcpy(tmpdir, ".");
       
       input->in_file_name = name;
-      input->out_file_name = temp_file_template (tmpdir, "sed");
-      output_fd = mkstemp (input->out_file_name);
+      output_file.fp = ck_mkstemp (&input->out_file_name, tmpdir, "sed");
       free (tmpdir);
-
-      if (output_fd == -1)
-        panic(_("Couldn't open temporary file %s: %s"), input->out_file_name, strerror(errno));
 
       fstat (fileno (input->fp), &st);
 #ifdef HAVE_FCHMOD
@@ -685,7 +679,6 @@ open_next_file(name, input)
         fchown (output_fd, -1, st.st_gid);
 #endif
 
-      output_file.fp = fdopen (output_fd, "w");
       output_file.missing_newline = false;
 
       if (!output_file.fp)
@@ -710,17 +703,15 @@ closedown(input)
 
   if (in_place_extension && output_file.fp != NULL)
     {
-      int fd = fileno (output_file.fp);
+      ck_fclose (output_file.fp);
       if (strcmp(in_place_extension, "*") != 0)
         {
           char *backup_file_name = get_backup_file_name(input->in_file_name);
-          rename (input->in_file_name, backup_file_name);
+	  ck_rename (input->in_file_name, backup_file_name, input->out_file_name);
           free (backup_file_name);
-        }
+	}
 
-      ck_fclose (output_file.fp);
-      close (fd);
-      rename (input->out_file_name, input->in_file_name);
+      ck_rename (input->out_file_name, input->in_file_name, input->out_file_name);
       free (input->out_file_name);
     }
 
@@ -1487,8 +1478,7 @@ execute_program(vec, input)
 		  char *text = NULL;
 		  int result;
 
-		  result = getline (&text, &buflen, cur_cmd->x.fp);
-
+		  result = ck_getline (&text, &buflen, cur_cmd->x.fp);
 		  if (result != EOF)
 		    {
 		      aq = next_append_slot();

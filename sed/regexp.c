@@ -217,6 +217,7 @@ match_regex(regex, buf, buflen, buf_start_offset, regarray, regsize)
   return (ret == 0);
 #else
   regex->regs_allocated = REGS_REALLOCATE;
+
   ret = re_search (regex, buf, buflen, buf_start_offset,
 		   buflen - buf_start_offset,
 		   regsize ? regarray : NULL);

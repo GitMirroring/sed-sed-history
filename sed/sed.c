@@ -224,7 +224,7 @@ main(argc, argv)
 	    /* use no backups */
 	    in_place_extension = ck_strdup ("*");
 
-	  else if (strchr(optarg, '*') == NULL)
+	  else if (strchr(optarg, '*') != NULL)
 	    in_place_extension = ck_strdup(optarg);
 
 	  else

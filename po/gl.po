@@ -5,14 +5,14 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-02-13 13:09+0100\n"
+"POT-Creation-Date: 2004-04-01 09:59+0200\n"
 "PO-Revision-Date: 2002-10-25 15:57+0200\n"
 "Last-Translator: Jacobo Tarrío Barreiro <jtarrio@trasno.net>\n"
 "Language-Team: Galician <gpul-traduccion@ceu.fi.udc.es>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=iso-8859-1\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Report-Msgid-Bugs-To: \n"
 "Plural-Forms: nplurals=2; plural=n!=1;\n"
 
 #: sed/compile.c:162
@@ -152,33 +152,33 @@ msgstr "Chamouse a savchar() cun pushback inesperado (%x)"
 msgid "Can't find label for jump to `%s'"
 msgstr "Non se puido atopa-la etiqueta para saltar a `%s'"
 
-#: sed/execute.c:651
+#: sed/execute.c:649
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: non se puido ler %s: %s\n"
 
-#: sed/execute.c:677 sed/execute.c:692
+#: sed/execute.c:685
 #, fuzzy, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Non se puido abri-lo ficheiro %s: %s"
 
-#: sed/execute.c:872
+#: sed/execute.c:863
 msgid "INTERNAL ERROR: bad address type"
 msgstr "ERRO INTERNO: tipo de enderezo incorrecto"
 
-#: sed/execute.c:1209 sed/execute.c:1390
+#: sed/execute.c:1200 sed/execute.c:1381
 msgid "error in subprocess"
 msgstr "erro no subproceso"
 
-#: sed/execute.c:1211
+#: sed/execute.c:1202
 msgid "option `e' not supported"
 msgstr "a opción `e' non está soportada"
 
-#: sed/execute.c:1392
+#: sed/execute.c:1383
 msgid "`e' command not supported"
 msgstr "o comando `e' non está soportado"
 
-#: sed/execute.c:1632
+#: sed/execute.c:1622
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "ERRO INTERNO: instrucción %c incorrecta"
@@ -335,22 +335,55 @@ msgstr ""
 "DETERMINADO,\n"
 "ata o que permite a lei.\n"
 
-#: lib/utils.c:126
-#, c-format
-msgid "Couldn't open file %s: %s"
+#: lib/utils.c:98 lib/utils.c:336
+#, fuzzy, c-format
+msgid "cannot remove %s: %s"
+msgstr "%s: non se puido ler %s: %s\n"
+
+#: lib/utils.c:143
+#, fuzzy, c-format
+msgid "couldn't open file %s: %s"
 msgstr "Non se puido abri-lo ficheiro %s: %s"
 
-#: lib/utils.c:160
+#: lib/utils.c:196
+#, fuzzy, c-format
+msgid "couldn't open temporary file %s: %s"
+msgstr "Non se puido abri-lo ficheiro %s: %s"
+
+#: lib/utils.c:220
 #, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
 msgstr[0] "non se puido escribir %d elemento en %s: %s"
 msgstr[1] "non se puideron escribir %d elementos en %s: %s"
 
-#: lib/utils.c:175
+#: lib/utils.c:235 lib/utils.c:251
 #, c-format
 msgid "read error on %s: %s"
 msgstr "erro de lectura en %s: %s"
+
+#: lib/utils.c:263
+#, fuzzy, c-format
+msgid "couldn't flush %s: %s"
+msgstr "Non se puido abri-lo ficheiro %s: %s"
+
+#: lib/utils.c:314
+#, fuzzy, c-format
+msgid "couldn't close %s: %s"
+msgstr "Non se puido abri-lo ficheiro %s: %s"
+
+#: lib/utils.c:341
+#, fuzzy, c-format
+msgid "cannot rename %s: %s"
+msgstr "%s: non se puido ler %s: %s\n"
+
+#: lib/utils.c:354
+msgid "couldn't allocate memory"
+msgstr ""
+
+#: lib/utils.c:383
+msgid "couldn't re-allocate memory"
+msgstr ""
 
 #: lib/regcomp.c:150
 msgid "Success"

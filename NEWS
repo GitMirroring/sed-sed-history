@@ -1,93 +1,83 @@
-Sed 4.0e
-
-* line number addresses are processed differently -- this is supposedly
-  conformant to POSIX and surely more idiot-proof.  Line number addresses
-  are not affected by jumping around them: they are activated and
-  deactivated exactly where the script says, while previously
-    5,8b
-    1,5d
-  would actually delete lines 1,2,3,4 and 9 (!).
-
-----------------------------------------------------------------------------
-Sed 4.0d
-
-* new option --posix, disables all GNU extensions.  POSIXLY_CORRECT only
-  disables GNU extensions that violate the POSIX standard.
-
-* the -i option tries to set the owner and group to the same as the input
-  file
-
-----------------------------------------------------------------------------
-Sed 4.0c
-
-* fix bug in \\\n occurring in RHS of s command.
-
-* fix [\n] to match either backslash or 'n' when POSIXLY_CORRECT.
-
-* fix segmentation violation in single-file (-i and -s) mode.
-
-* Updated regex matcher from upstream, with many bugfixes and speedups.
-
-* the `N' command's feature that is detailed in the BUGS file was disabled
-  by sed 4.0.8.  The behavior has now been restored, and is only enabled if
-  POSIXLY_CORRECT behavior is not requested.
-
-----------------------------------------------------------------------------
-Sed 4.0b
-
-* 0 address behaves correctly in single-file (-i and -s) mode.
-
-* Updated regex matcher from upstream.
-
-----------------------------------------------------------------------------
-Sed 4.0a
+Sed 4.0f (first release candidate for Sed 4.1)
 
 * // matches the last regular expression even in POSIXLY_CORRECT mode.
 
 * change the way we treat lines which are not terminated by a newline.
-  Such lines are printed without the terminating newline (as before)
-  but as soon as more text is sent to the same output stream, the
-  missing newline is printed, so that the two lines don't concatenate.
-  The behavior is now independent from POSIXLY_CORRECT because POSIX
-  actually has undefined behavior in this case, and the new implementation
-  arguably gives the ``least expected surprise''.  Thanks to Stepan
-  Kasal for the implementation.
+Such lines are printed without the terminating newline (as before)
+but as soon as more text is sent to the same output stream, the
+missing newline is printed, so that the two lines don't concatenate.
+The behavior is now independent from POSIXLY_CORRECT because POSIX
+actually has undefined behavior in this case, and the new implementation
+arguably gives the ``least expected surprise''.  Thanks to Stepan
+Kasal for the implementation.
 
 * documentation improvements, with updated references to the POSIX.2
-  specification
+specification
+
+* error messages on I/O errors are better, and -i does not leave temporary
+files around (e.g. when running ``sed -i'' on a directory).
 
 * escapes are accepted in the y command (for example: y/o/\n/ transforms
-  o's into newlines)
+o's into newlines)
+
+* -i option tries to set the owner and group to the same as the input file
+
+* `L' command is deprecated and will be removed in sed 4.2.
+
+* line number addresses are processed differently -- this is supposedly
+conformant to POSIX and surely more idiot-proof.  Line number addresses
+are not affected by jumping around them: they are activated and
+deactivated exactly where the script says, while previously
+    5,8b
+    1,5d
+would actually delete lines 1,2,3,4 and 9 (!).
 
 * multibyte characters are taken in consideration to compute the
-  operands of s and y, provided you set LC_CTYPE correctly.  They are
-  also considered by \l, \L, \u, \U, \E.
+operands of s and y, provided you set LC_CTYPE correctly.  They are
+also considered by \l, \L, \u, \U, \E.
+
+* [\n] matches either backslash or 'n' when POSIXLY_CORRECT.
+
+* new option --posix, disables all GNU extensions.  POSIXLY_CORRECT only
+disables GNU extensions that violate the POSIX standard.
 
 * options -h and -V are not supported anymore, use --help and --version.
-
-* POSIXLY_CORRECT behavior disables \l, \L, \u, \U, \E escapes
 
 * removed documentation for \s and \S which worked incorrectly
 
 * restored correct behavior for \w and \W: match [[:alnum:]_] and
-  [^[:alnum:]_] (they used to match [[:alpha:]_] and [^[:alpha:]_]
-
-* the `L' command is deprecated and will be removed in sed 4.2.
+[^[:alnum:]_] (they used to match [[:alpha:]_] and [^[:alpha:]_]
 
 * the special address 0 can only be used in 0,/RE/ or 0~STEP addresses;
-  other cases give an error (you are hindering portability for no reason
-  if specifying 0,N and you are giving a dead command if specifying 0
-  alone).
+other cases give an error (you are hindering portability for no reason
+if specifying 0,N and you are giving a dead command if specifying 0
+alone).
 
 * when a \ is used to escape the character that would terminate an operand
-  of the s or y commands, the backslash is removed before the regex is
-  compiled.  This is left undefined by POSIX; this behavior makes `s+x\+++g'
-  remove occurrences of `x+', consistently with `s/x\///g'.  (However, if
-  you enjoy yourself trying `s*x\***g', sed will use the `x*' regex, and you
-  won't be able to pass down `x\*' while using * as the delimiter; ideas on
-  how to simplify the parser in this respect, and/or gain more coherent
-  semantics, are welcome).
+of the s or y commands, the backslash is removed before the regex is
+compiled.  This is left undefined by POSIX; this behavior makes `s+x\+++g'
+remove occurrences of `x+', consistently with `s/x\///g'.  (However, if
+you enjoy yourself trying `s*x\***g', sed will use the `x*' regex, and you
+won't be able to pass down `x\*' while using * as the delimiter; ideas on
+how to simplify the parser in this respect, and/or gain more coherent
+semantics, are welcome).
 
+
+----------------------------------------------------------------------------
+Sed 4.0.9
+
+* 0 address behaves correctly in single-file (-i and -s) mode.
+
+* documentation improvements.
+
+* tested with many hosts and compilers.
+
+* updated regex matcher from upstream, with many bugfixes and speedups.
+
+* the `N' command's feature that is detailed in the BUGS file was disabled
+by the first change below in sed 4.0.8.  The behavior has now been
+restored, and is only enabled if POSIXLY_CORRECT behavior is not
+requested.
 
 ----------------------------------------------------------------------------
 Sed 4.0.8
@@ -108,13 +98,13 @@ Sed 4.0.7
 * VPATH builds working on non-glibc machines
 
 * fixed bug in s///Np: was printing even if less than N matches were
-  found.
+found.
 
 * fixed infinite loop on s///N when LHS matched a null string and
-  there were not enough matches in pattern space
+there were not enough matches in pattern space
 
 * behavior of s///N is consistent with s///g when the LHS can match
-  a null string (and the infinite loop did not happen :-)
+a null string (and the infinite loop did not happen :-)
 
 * updated some translations
 
@@ -133,11 +123,11 @@ Sed 4.0.5
 * portability fixes
 
 * improvements to some error messages (e.g. y/abc/defg/ incorrectly said
-  `excess characters after command' instead of `y arguments have different
-  lengths')
+`excess characters after command' instead of `y arguments have different
+lengths')
 
 * `a', `i', `l', `L', `r' accept two addresses except in POSIXLY_CORRECT
-  mode.  Only `q' and `Q' do not accept two addresses in standard (GNU) mode.
+mode.  Only `q' and `Q' do not accept two addresses in standard (GNU) mode.
 
 ----------------------------------------------------------------------------
 Sed 4.0.4
@@ -187,7 +177,7 @@ Sed 3.95
 * `R' command reads a single line from a file.
 
 * CR-LF pairs are always ignored under Windows, even if (under Cygwin)
-  a disk is mounted as binary.
+a disk is mounted as binary.
 
 * More attention to errors on stdout
 

@@ -39,7 +39,20 @@
 
 const char *myname;
 
-void do_ck_fclose P_((FILE *stream));
+/* Store information about files opened with ck_fopen
+   so that error messages from ck_fread, ck_fwrite, etc. can print the
+   name of the file that had the error */
+
+struct id
+  {
+    FILE *fp;
+    char *name;
+    struct id *link;
+    unsigned temp : 1;
+  };
+
+static struct id *utils_id_s = NULL;
+static void do_ck_fclose P_((FILE *fp));
 
 /* Print an error message and exit */
 #if !defined __STDC__ || !(__STDC__-0)
@@ -71,23 +84,27 @@ panic(const char *str, ...)
 #endif /* HAVE_VFPRINTF */
   va_end(iggy);
   putc('\n', stderr);
+
+  /* Unlink the temporary files.  */
+  while (utils_id_s)
+    {
+      if (utils_id_s->temp)
+	{
+	  int fd = fileno (utils_id_s->fp);
+	  fclose (utils_id_s->fp);
+	  errno = 0;
+	  unlink (utils_id_s->name);
+          if (errno != 0)
+            fprintf (stderr, _("cannot remove %s: %s"), utils_id_s->name, strerror (errno));
+	}
+
+      utils_id_s = utils_id_s->link;
+    }
+
   exit(4);
 }
 
 
-/* Store information about files opened with ck_fopen
-   so that error messages from ck_fread, ck_fwrite, etc. can print the
-   name of the file that had the error */
-
-struct id
-  {
-    FILE *fp;
-    char *name;
-    struct id *link;
-  };
-
-static struct id *utils_id_s = NULL;
-
 /* Internal routine to get a filename from utils_id_s */
 static const char *utils_fp_name P_((FILE *fp));
 static const char *
@@ -123,7 +140,7 @@ ck_fopen(name, mode, fail)
   if (!fp)
     {
       if (fail)
-        panic(_("Couldn't open file %s: %s"), name, strerror(errno));
+        panic(_("couldn't open file %s: %s"), name, strerror(errno));
 
       return NULL;
     }
@@ -144,6 +161,49 @@ ck_fopen(name, mode, fail)
     }
   p->name = ck_strdup(name);
   p->fp = fp;
+  p->temp = false;
+  return fp;
+}
+
+FILE *
+ck_mkstemp (p_filename, tmpdir, base)
+  char **p_filename;
+  char *base, *tmpdir;
+{
+  char *template;
+  FILE *fp;
+  int fd;
+  struct id *p;
+
+  if (tmpdir == NULL)
+    tmpdir = getenv("TMPDIR");
+  if (tmpdir == NULL)
+    {
+      tmpdir = getenv("TMP");
+      if (tmpdir == NULL)
+#ifdef P_tmpdir
+	tmpdir = P_tmpdir;
+#else
+	tmpdir = "/tmp";
+#endif
+    }
+
+  template = xmalloc (strlen (tmpdir) + strlen (base) + 8);
+  sprintf (template, "%s/%sXXXXXX", tmpdir, base);
+
+  fd = mkstemp (template);
+  if (fd == -1)
+    panic(_("couldn't open temporary file %s: %s"), template, strerror(errno));
+
+  *p_filename = template;
+  fp = fdopen (fd, "w");
+
+  p = MALLOC(1, struct id);
+  p->name = ck_strdup (template);
+  p->fp = fp;
+  p->temp = true;
+  p->link = utils_id_s;
+  utils_id_s = p;
   return fp;
 }
 
@@ -177,6 +237,22 @@ ck_fread(ptr, size, nmemb, stream)
   return nmemb;
 }
 
+size_t
+ck_getline(text, buflen, stream)
+  char **text;
+  size_t *buflen;
+  FILE *stream;
+{
+  int result;
+  if (!ferror (stream))
+    result = getline (text, buflen, stream);
+
+  if (ferror (stream))
+    panic (_("read error on %s: %s"), utils_fp_name(stream), strerror(errno));
+
+  return result;
+}
+
 /* Panic on failing fflush */
 void
 ck_fflush(stream)
@@ -184,7 +260,7 @@ ck_fflush(stream)
 {
   clearerr(stream);
   if (fflush(stream) == EOF && errno != EBADF)
-    panic("Couldn't flush %s: %s", utils_fp_name(stream), strerror(errno));
+    panic(_("couldn't flush %s: %s"), utils_fp_name(stream), strerror(errno));
 }
 
 /* Panic on failing fclose */
@@ -224,42 +300,48 @@ ck_fclose(stream)
     }
 }
 
-/* Close a single file and update a count of closed files. */
+/* Close a single file. */
 void
-do_ck_fclose(stream)
-  FILE *stream;
+do_ck_fclose(fp)
+  FILE *fp;
 {
-  ck_fflush(stream);
-  clearerr(stream);
-  if (fclose(stream) == EOF)
-    panic("Couldn't close %s: %s", utils_fp_name(stream), strerror(errno));
+  int fd;
+  ck_fflush(fp);
+  clearerr(fp);
+
+  /* We want to execute both arms, so use | not ||.  */
+  if (fclose(fp) == EOF)
+    panic(_("couldn't close %s: %s"), utils_fp_name(fp), strerror(errno));
 }
-
-
 
-char *
-temp_file_template(tmpdir, program)
-  const char *tmpdir;    
-  char *program;
+
+/* Panic on failing rename */
+void
+ck_rename (from, to, unlink_if_fail)
+  const char *from, *to;
+  const char *unlink_if_fail;
 {
-  char *template;
-  if (tmpdir == NULL)
-    tmpdir = getenv("TMPDIR");
-  if (tmpdir == NULL)
+  int rd = rename (from, to);
+  if (rd != -1)
+    return;
+
+  if (unlink_if_fail)
     {
-      tmpdir = getenv("TMP");
-      if (tmpdir == NULL)
-#ifdef P_tmpdir
-	tmpdir = P_tmpdir;
-#else
-	tmpdir = "/tmp";
-#endif
+      int save_errno = errno;
+      errno = 0;
+      unlink (unlink_if_fail);
+
+      /* Failure to remove the temporary file is more severe, so trigger it first.  */
+      if (errno != 0)
+        panic (_("cannot remove %s: %s"), unlink_if_fail, strerror (errno));
+
+      errno = save_errno;
     }
 
-  template = xmalloc (strlen (tmpdir) + strlen (program) + 8);
-  sprintf (template, "%s/%sXXXXXX", tmpdir, program);
-  return (template);
+  panic (_("cannot rename %s: %s"), from, strerror (errno));
 }
+
+
 
 
 /* Panic on failing malloc */
@@ -269,7 +351,7 @@ ck_malloc(size)
 {
   VOID *ret = calloc(1, size ? size : 1);
   if (!ret)
-    panic("Couldn't allocate memory");
+    panic(_("couldn't allocate memory"));
   return ret;
 }
 
@@ -298,7 +380,7 @@ ck_realloc(ptr, size)
     return ck_malloc(size);
   ret = realloc(ptr, size);
   if (!ret)
-    panic("Couldn't re-allocate memory");
+    panic(_("couldn't re-allocate memory"));
   return ret;
 }
 
