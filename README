@@ -7,11 +7,7 @@ See the file INSTALL for compilation and installation instructions.
 Older versions of GNU sed have used GNU regex, a featurful but slow
 text pattern matcher.  GNU rx is a reimplementation of the features in
 GNU regex.  Rx is much faster than its predecessor for many
-interesting patterns.  In no case should it be slower.
-
-Rx has been extensively tested, but this is its first public release.
-I (the GNU sed maintainer) am making this release in hopes of catching
-any remaining bugs before Rx becomes a part of GNU Emacs.
+interesting patterns.  In (almost) no case should it be slower.
 
 See the file ABOUT.RX for more information...about Rx.
 

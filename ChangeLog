@@ -1,3 +1,15 @@
+------ sed 2.03 ------
+
+Sat Aug  7 01:04:59 1993  Tom Lord  (lord@unix7.andrew.cmu.edu)
+
+	* sed.c (compile_regex): report error messages for bogus
+	regexps.
+
+	SEE ALSO:  ChangeLog.rx
+
+
+------ no version information ------
+
 Wed Jul 21 00:28:03 1993  Tom Lord  (lord@unix8.andrew.cmu.edu)
 
 	* alloca.c: upgraded to a more recent version
@@ -12,7 +24,7 @@ Fri Jul 16 01:12:08 1993  Tom Lord  (lord@unix8.andrew.cmu.edu)
 
 	* rx.[ch], sed.c: rx replaces regex.
 
------- sed 2.0 ------
+
 
 Thu May 27 11:13:03 1993  Tom Lord  (lord@unix3.andrew.cmu.edu)
 

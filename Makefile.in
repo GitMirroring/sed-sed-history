@@ -58,19 +58,22 @@ objs = sed.o utils.o rx.o getopt.o getopt1.o
 srcs = sed.c utils.c rx.c getopt.c getopt1.c alloca.c
 
 distfiles = COPYING COPYING.LIB ChangeLog README ABOUT.RX INSTALL Makefile.in \
- configure configure.in rx.h getopt.h $(srcs)
+ ChangeLog.rx configure configure.in rx.h getopt.h $(srcs)
 
 all_objs= $(objs) $(extra_objs)
 all:	sed
 
 .c.o:
-	$(CC) -c $(CFLAGS) $(CPPFLAGS) $(DEFS) -I$(srcdir) $<
+	$(CC)   -c $(CPPFLAGS) $(DEFS) $(CFLAGS) -I$(srcdir) $<
 
 sed:	$(all_objs)
 	$(CC) -o $@ $(LDFLAGS) $(all_objs) $(LIBS)
 
 sed.o rx.o: rx.h 
 sed.o getopt1.o: getopt.h
+
+Makefile: $(srcdir)/Makefile.in 
+	$(SHELL) config.status
 
 install:	all
 	$(INSTALL_PROGRAM) sed $(bindir)/$(binprefix)sed

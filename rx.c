@@ -13,19 +13,20 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this software; see the file COPYING.  If not, write to
 the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.  */
+
+/* NOTE!!!  AIX requires this to be the first thing in the file.
+ * Do not put ANYTHING before it!  
+ */
+#if !defined (__GNUC__) && defined (_AIX)
+ #pragma alloca
+#endif
 
-static char rx_version_string[] = "GNU Rx version 0.01";
+static char rx_version_string[] = "GNU Rx version 0.03";
 
 			/* ``Too hard!''
 			 *	    -- anon.
 			 */
 
-/* NOTE!!!  AIX requires this to be the first thing in the file.
-   Do not put ANYTHING before it!  */
-#if !defined (__GNUC__) && defined (_AIX)
- #pragma alloca
-#endif
-
 #include <stdio.h>
 #include <ctype.h>
 #ifndef isgraph
@@ -47,10 +48,9 @@ static char rx_version_string[] = "GNU Rx version 0.01";
 typedef char boolean;
 #define false 0
 #define true 1
-
 
 
-/* This page is to the interesting subsystems and lower layers
+/* This page is decls to the interesting subsystems and lower layers
  * of rx.  Everything which doesn't have a public counterpart in 
  * regex.c is declared here.
  * 
@@ -62,84 +62,81 @@ typedef char boolean;
 /* In the definitions, these functions are qualified by `RX_DECL' */
 #define RX_DECL static
 
-RX_DECL RX_subset rx_subset_singletons [RX_subset_bits];
-
-
 #ifdef __STDC__
 
-static int rx_bitset_is_subset (int size, rx_Bitset a, rx_Bitset b);
-static void rx_bitset_null (int size, rx_Bitset b);
-static void rx_bitset_universe (int size, rx_Bitset b);
-static void rx_bitset_complement (int size, rx_Bitset b);
-static void rx_bitset_assign (int size, rx_Bitset a, rx_Bitset b);
-static void rx_bitset_union (int size, rx_Bitset a, rx_Bitset b);
-static void rx_bitset_intersection (int size,
-				    rx_Bitset a, rx_Bitset b);
-static void rx_bitset_difference (int size, rx_Bitset a, rx_Bitset b);
-static unsigned long rx_bitset_hash (int size, rx_Bitset b);
-static struct rx_hash_item * rx_hash_find (struct rx_hash * table,
-					   unsigned long hash,
-					   void * value,
-					   struct rx_hash_rules * rules);
-static struct rx_hash_item * rx_hash_store (struct rx_hash * table,
+RX_DECL int rx_bitset_is_subset (int size, rx_Bitset a, rx_Bitset b);
+RX_DECL void rx_bitset_null (int size, rx_Bitset b);
+RX_DECL void rx_bitset_universe (int size, rx_Bitset b);
+RX_DECL void rx_bitset_complement (int size, rx_Bitset b);
+RX_DECL void rx_bitset_assign (int size, rx_Bitset a, rx_Bitset b);
+RX_DECL void rx_bitset_union (int size, rx_Bitset a, rx_Bitset b);
+RX_DECL void rx_bitset_intersection (int size,
+				     rx_Bitset a, rx_Bitset b);
+RX_DECL void rx_bitset_difference (int size, rx_Bitset a, rx_Bitset b);
+RX_DECL unsigned long rx_bitset_hash (int size, rx_Bitset b);
+RX_DECL struct rx_hash_item * rx_hash_find (struct rx_hash * table,
 					    unsigned long hash,
 					    void * value,
 					    struct rx_hash_rules * rules);
-static void rx_hash_free (struct rx_hash_item * it,
-			  struct rx_hash_rules * rules);
-static rx_Bitset rx_cset (struct rx *rx);
-static rx_Bitset rx_copy_cset (struct rx *rx, rx_Bitset a);
-static void rx_free_cset (struct rx * rx, rx_Bitset c);
-static struct rexp_node * rexp_node (struct rx *rx,
-				     enum rexp_node_type type);
-static struct rexp_node * rx_mk_r_cset (struct rx * rx,
-					rx_Bitset b);
-static struct rexp_node * rx_mk_r_concat (struct rx * rx,
-					  struct rexp_node * a,
-					  struct rexp_node * b);
-static struct rexp_node * rx_mk_r_alternate (struct rx * rx,
-					     struct rexp_node * a,
-					     struct rexp_node * b);
-static struct rexp_node * rx_mk_r_opt (struct rx * rx,
-				       struct rexp_node * a);
-static struct rexp_node * rx_mk_r_star (struct rx * rx,
+RX_DECL struct rx_hash_item * rx_hash_store (struct rx_hash * table,
+					     unsigned long hash,
+					     void * value,
+					     struct rx_hash_rules * rules);
+RX_DECL void rx_hash_free (struct rx_hash_item * it,
+			   struct rx_hash_rules * rules);
+RX_DECL rx_Bitset rx_cset (struct rx *rx);
+RX_DECL rx_Bitset rx_copy_cset (struct rx *rx, rx_Bitset a);
+RX_DECL void rx_free_cset (struct rx * rx, rx_Bitset c);
+RX_DECL struct rexp_node * rexp_node (struct rx *rx,
+				      enum rexp_node_type type);
+RX_DECL struct rexp_node * rx_mk_r_cset (struct rx * rx,
+					 rx_Bitset b);
+RX_DECL struct rexp_node * rx_mk_r_concat (struct rx * rx,
+					   struct rexp_node * a,
+					   struct rexp_node * b);
+RX_DECL struct rexp_node * rx_mk_r_alternate (struct rx * rx,
+					      struct rexp_node * a,
+					      struct rexp_node * b);
+RX_DECL struct rexp_node * rx_mk_r_opt (struct rx * rx,
 					struct rexp_node * a);
-static struct rexp_node * rx_mk_r_2phase_star (struct rx * rx,
-					       struct rexp_node * a,
-					       struct rexp_node * b);
-static struct rexp_node * rx_mk_r_side_effect (struct rx * rx,
-					       rx_side_effect a);
-static struct rexp_node * rx_mk_r_data  (struct rx * rx,
-					 void * a);
-static void rx_free_rexp (struct rx * rx, struct rexp_node * node);
-static struct rexp_node * rx_copy_rexp (struct rx *rx,
-				     struct rexp_node *node);
-static struct rx_nfa_state * rx_nfa_state (struct rx *rx);
-static void rx_free_nfa_state (struct rx_nfa_state * n);
-static struct rx_nfa_state * rx_id_to_nfa_state (struct rx * rx,
-						 int id);
-static struct rx_nfa_edge * rx_nfa_edge (struct rx *rx,
-					 enum rx_nfa_etype type,
-					 struct rx_nfa_state *start,
-					 struct rx_nfa_state *dest);
-static void rx_free_nfa_edge (struct rx_nfa_edge * e);
-static void rx_free_nfa (struct rx *rx);
-static int rx_build_nfa (struct rx *rx,
-			 struct rexp_node *rexp,
-			 struct rx_nfa_state **start,
-			 struct rx_nfa_state **end);
-static void rx_name_nfa_states (struct rx *rx);
-static int rx_eclose_nfa (struct rx *rx);
-static void rx_delete_epsilon_transitions (struct rx *rx);
-static int rx_compactify_nfa (struct rx *rx,
-			      void **mem, unsigned long *size);
-static struct rx_superset * rx_superstate_eclosure_union
+RX_DECL struct rexp_node * rx_mk_r_star (struct rx * rx,
+					 struct rexp_node * a);
+RX_DECL struct rexp_node * rx_mk_r_2phase_star (struct rx * rx,
+						struct rexp_node * a,
+						struct rexp_node * b);
+RX_DECL struct rexp_node * rx_mk_r_side_effect (struct rx * rx,
+						rx_side_effect a);
+RX_DECL struct rexp_node * rx_mk_r_data  (struct rx * rx,
+					  void * a);
+RX_DECL void rx_free_rexp (struct rx * rx, struct rexp_node * node);
+RX_DECL struct rexp_node * rx_copy_rexp (struct rx *rx,
+					 struct rexp_node *node);
+RX_DECL struct rx_nfa_state * rx_nfa_state (struct rx *rx);
+RX_DECL void rx_free_nfa_state (struct rx_nfa_state * n);
+RX_DECL struct rx_nfa_state * rx_id_to_nfa_state (struct rx * rx,
+						  int id);
+RX_DECL struct rx_nfa_edge * rx_nfa_edge (struct rx *rx,
+					  enum rx_nfa_etype type,
+					  struct rx_nfa_state *start,
+					  struct rx_nfa_state *dest);
+RX_DECL void rx_free_nfa_edge (struct rx_nfa_edge * e);
+RX_DECL void rx_free_nfa (struct rx *rx);
+RX_DECL int rx_build_nfa (struct rx *rx,
+			  struct rexp_node *rexp,
+			  struct rx_nfa_state **start,
+			  struct rx_nfa_state **end);
+RX_DECL void rx_name_nfa_states (struct rx *rx);
+RX_DECL int rx_eclose_nfa (struct rx *rx);
+RX_DECL void rx_delete_epsilon_transitions (struct rx *rx);
+RX_DECL int rx_compactify_nfa (struct rx *rx,
+			       void **mem, unsigned long *size);
+RX_DECL struct rx_superset * rx_superstate_eclosure_union
   (struct rx * rx, struct rx_superset *set, struct rx_nfa_state_set *ecl) ;
-static void rx_release_superset (struct rx *rx,
-				 struct rx_superset *set);
-static struct rx_superstate * rx_superstate (struct rx *rx,
-					     struct rx_superset *set);
-static struct rx_inx * rx_handle_cache_miss
+RX_DECL void rx_release_superset (struct rx *rx,
+				  struct rx_superset *set);
+RX_DECL struct rx_superstate * rx_superstate (struct rx *rx,
+					      struct rx_superset *set);
+RX_DECL struct rx_inx * rx_handle_cache_miss
   (struct rx *rx, struct rx_superstate *super, unsigned char chr, void *data) ;
 
 #else /* ndef __STDC__ */
@@ -209,10 +206,10 @@ char *alloca ();
 
 
 /* Should we use malloc or alloca?  If REGEX_MALLOC is not defined, we
-   use `alloca' instead of `malloc' for the backtracking stack.
-
-   Emacs will die miserably if we don't do this.
-  */
+ * use `alloca' instead of `malloc' for the backtracking stack.
+ *
+ * Emacs will die miserably if we don't do this.
+ */
 
 #ifdef REGEX_MALLOC
 
@@ -360,24 +357,10 @@ typedef void (*side_effect_printer) ();
 #endif
 
 #ifdef __STDC__
-static void
-print_cset (struct rx *rx, rx_Bitset cset, FILE * fp)
+static void print_cset (struct rx *rx, rx_Bitset cset, FILE * fp);
 #else
-static void
-print_cset (rx, cset, fp)
-     struct rx *rx;
-     rx_Bitset cset;
-     FILE * fp;
+static void print_cset ();
 #endif
-{
-  int x;
-  fputc ('[', fp);
-  for (x = 0; x < rx->local_cset_size; ++x)
-    if (isprint(x) && RX_bitset_member (cset, x))
-      fputc (x, fp);
-  fputc (']', fp);
-}
-
 
 #ifdef __STDC__
 static void
@@ -522,16 +505,17 @@ static char * efnames [] =
   "re_se_endbuf",
   "re_se_dollar",
   "re_se_fail",
-  "re_se_win"
 };
 
 static char * efnames2[] =
 {
+  "re_se_win"
   "re_se_lparen",
   "re_se_rparen",
   "re_se_backref",
   "re_se_iter",
-  "re_se_end_iter"
+  "re_se_end_iter",
+  "re_se_tv"
 };
 
 static char * inx_names[] = 
@@ -862,6 +846,28 @@ RX_DECL RX_subset rx_subset_singletons [RX_subset_bits] =
   0x80000000
 };
 
+#ifdef RX_DEBUG
+
+#ifdef __STDC__
+static void
+print_cset (struct rx *rx, rx_Bitset cset, FILE * fp)
+#else
+static void
+print_cset (rx, cset, fp)
+     struct rx *rx;
+     rx_Bitset cset;
+     FILE * fp;
+#endif
+{
+  int x;
+  fputc ('[', fp);
+  for (x = 0; x < rx->local_cset_size; ++x)
+    if (isprint(x) && RX_bitset_member (cset, x))
+      fputc (x, fp);
+  fputc (']', fp);
+}
+
+#endif /*  RX_DEBUG */
 
 
 
@@ -2976,7 +2982,9 @@ semifree_superstate (cache)
 	      /* If there are any NEXT-CHAR instruction frames that
 	       * refer to this state, we convert them to CACHE-MISS frames.
 	       */
-	      if (!(df->effects || df->edge->options->next_same_super_edge))
+	      if (!df->effects
+		  && (df->edge->options->next_same_super_edge[0]
+		      == df->edge->options))
 		install_transition (df->present, &df->future_frame,
 				    df->edge->cset);
 	    }
@@ -3011,7 +3019,9 @@ refresh_semifree_superstate (cache, super)
 	  /* CACHE-MISS instruction frames that refer to this state,
 	   * must be converted to NEXT-CHAR frames.
 	   */
-	  if (!(df->effects || df->edge->options->next_same_super_edge))
+	  if (!df->effects
+	      && (df->edge->options->next_same_super_edge[0]
+		  == df->edge->options))
 	    install_transition (df->present, &df->future_frame,
 				df->edge->cset);
 	}
@@ -3083,6 +3093,8 @@ release_superset_low (cache, set)
     {
       if (set->cdr)
 	release_superset_low (cache, set->cdr);
+
+      set->starts_for = 0;
 
       rx_hash_free
 	(rx_hash_find
@@ -3191,10 +3203,11 @@ rx_really_free_superstate (cache)
 	struct rx_distinct_future * df;
 	struct rx_super_edge *tct = tc->next;
 	df = tc->options;
+	df->next_same_super_edge[1]->next_same_super_edge[0] = 0;
 	while (df)
 	  {
 	    struct rx_distinct_future *dft = df;
-	    df = df->next_same_super_edge;
+	    df = df->next_same_super_edge[0];
 	    
 	    
 	    if (dft->future && dft->future->transition_refs == dft)
@@ -3616,9 +3629,24 @@ include_futures (rx, df, state, superstate)
   for (future = state->futures; future; future = future->next)
     {
       struct rx_distinct_future *dfp;
-      for (dfp = df; dfp; dfp = dfp->next_same_super_edge)
+      struct rx_distinct_future *insert_before = 0;
+      if (df)
+	df->next_same_super_edge[1]->next_same_super_edge[0] = 0;
+      for (dfp = df; dfp; dfp = dfp->next_same_super_edge[0])
 	if (dfp->effects == future->effects)
 	  break;
+	else
+	  {
+	    int order = rx->se_list_cmp (rx, dfp->effects, future->effects);
+	    if (order > 0)
+	      {
+		insert_before = dfp;
+		dfp = 0;
+		break;
+	      }
+	  }
+      if (df)
+	df->next_same_super_edge[1]->next_same_super_edge[0] = df;
       if (!dfp)
 	{
 	  dfp
@@ -3627,8 +3655,21 @@ include_futures (rx, df, state, superstate)
 				       sizeof (struct rx_distinct_future)));
 	  if (!dfp)
 	    return 0;
-	  dfp->next_same_super_edge = df;
-	  df = dfp;
+	  if (!df)
+	    {
+	      df = insert_before = dfp;
+	      df->next_same_super_edge[0] = df->next_same_super_edge[1] = df;
+	    }
+	  else if (!insert_before)
+	    insert_before = df;
+	  else if (insert_before == df)
+	    df = dfp;
+
+	  dfp->next_same_super_edge[0] = insert_before;
+	  dfp->next_same_super_edge[1]
+	    = insert_before->next_same_super_edge[1];
+	  dfp->next_same_super_edge[1]->next_same_super_edge[0] = dfp;
+	  dfp->next_same_super_edge[0]->next_same_super_edge[1] = dfp;
 	  dfp->next_same_dest = dfp->prev_same_dest = dfp;
 	  dfp->future = 0;
 	  dfp->present = superstate;
@@ -3972,10 +4013,16 @@ rx_super_edge (rx, super, cset, df)
   tc->options = df;
   tc->cset = (rx_Bitset) ((char *) tc + sizeof (*tc));
   rx_bitset_assign (rx->local_cset_size, tc->cset, cset);
-  while (df)
+  if (df)
     {
-      df->edge = tc;
-      df = df->next_same_super_edge;
+      struct rx_distinct_future * dfp = df;
+      df->next_same_super_edge[1]->next_same_super_edge[0] = 0;
+      while (dfp)
+	{
+	  dfp->edge = tc;
+	  dfp = dfp->next_same_super_edge[0];
+	}
+      df->next_same_super_edge[1]->next_same_super_edge[0] = df;
     }
   return tc;
 }
@@ -4051,7 +4098,7 @@ rx_handle_cache_miss (rx, super, chr, data)
 	  {
 	    struct rx_inx * answer;
 	    df = tc->options;
-	    answer = (tc->options->next_same_super_edge
+	    answer = ((tc->options->next_same_super_edge[0] != tc->options)
 		      ? &tc->rx_backtrack_frame
 		      : (df->effects
 			 ? &df->side_effects_frame
@@ -4086,7 +4133,7 @@ rx_handle_cache_miss (rx, super, chr, data)
 		rx_unlock_superstate (rx, super);
 		return 0;
 	      }
-	    answer = (tc->options->next_same_super_edge
+	    answer = ((tc->options->next_same_super_edge[0] != tc->options)
 		      ? &tc->rx_backtrack_frame
 		      : (df->effects
 			 ? &df->side_effects_frame
@@ -4115,7 +4162,8 @@ rx_handle_cache_miss (rx, super, chr, data)
 	  rx_unlock_superstate (rx, super);
 	  return 0;
 	}
-      if (!(df->effects || df->edge->options->next_same_super_edge))
+      if (!df->effects
+	  && (df->edge->options->next_same_super_edge[0] == df->edge->options))
 	install_partial_transition (super, &df->future_frame,
 				    df->edge->cset[offset], offset * 32);
       rx_unlock_superstate (rx, super);
@@ -4684,10 +4732,10 @@ remove_unecessary_side_effects (rx, needed, rexp, params)
 	{
 	  int se = (int)rexp->params.side_effect;
 	  if (   (se >= 0)
-	      && (params [se].op1 > 0)
-	      && (!needed [params [se].op1])
 	      && (   ((enum re_side_effects)params[se].se == re_se_lparen)
-		  || ((enum re_side_effects)params[se].se == re_se_rparen)))
+		  || ((enum re_side_effects)params[se].se == re_se_rparen))
+	      && (params [se].op1 > 0)
+	      && (!needed [params [se].op1]))
 	    {
 	      rx_free_rexp (rx, rexp);
 	      return 0;
@@ -4842,6 +4890,47 @@ static char idempotent_se[] =
   42
 };
 
+
+
+
+#ifdef __STDC__
+static int
+has_any_se (struct rx * rx,
+	    struct rexp_node * rexp)
+#else
+static int
+has_any_se (rx, rexp)
+     struct rx * rx;
+     struct rexp_node * rexp;
+#endif
+{
+  if (!rexp)
+    return 0;
+
+  switch (rexp->type)
+    {
+    case r_cset:
+    case r_data:
+      return 0;
+
+    case r_side_effect:
+      return 1;
+      
+    case r_2phase_star:
+    case r_concat:
+    case r_alternate:
+      return
+	(   has_any_se (rx, rexp->params.pair.left)
+	 || has_any_se (rx, rexp->params.pair.right));
+
+    case r_opt:
+    case r_star:
+      return has_any_se (rx, rexp->params.pair.left);
+    }
+}
+
+
+
 /* This must be called AFTER `convert_hard_loops' for a given REXP. */
 #ifdef __STDC__
 static int
@@ -4892,6 +4981,110 @@ has_non_idempotent_epsilon_path (rx, rexp, params)
 					      rexp->params.pair.left, params);
     }
 
+}
+
+
+
+/* This computes rougly what it's name suggests.   It can (and does) go wrong 
+ * in the direction of returning spurious 0 without causing disasters.
+ */
+#ifdef __STDC__
+static int
+begins_with_complex_se (struct rx * rx, struct rexp_node * rexp)
+#else
+static int
+begins_with_complex_se (rx, rexp)
+     struct rx * rx;
+     struct rexp_node * rexp;
+#endif
+{
+  if (!rexp)
+    return 0;
+
+  switch (rexp->type)
+    {
+    case r_cset:
+    case r_data:
+      return 0;
+
+    case r_side_effect:
+      return ((int)rexp->params.side_effect >= 0);
+      
+    case r_alternate:
+      return
+	(   begins_with_complex_se (rx, rexp->params.pair.left)
+	 && begins_with_complex_se (rx, rexp->params.pair.right));
+
+
+    case r_concat:
+      return has_any_se (rx, rexp->params.pair.left);
+    case r_opt:
+    case r_star:
+    case r_2phase_star:
+      return 0;
+    }
+}
+
+
+/* This destructively removes some of the re_se_tv side effects from 
+ * a rexp tree.  In particular, during parsing re_se_tv was inserted on the
+ * right half of every | to guarantee that posix path preference could be 
+ * honored.  This function removes some which it can be determined aren't 
+ * needed.  
+ */
+
+#ifdef __STDC__
+static void
+speed_up_alt (struct rx * rx,
+	      struct rexp_node * rexp,
+	      int unposix)
+#else
+static void
+speed_up_alt (rx, rexp, unposix)
+     struct rx * rx;
+     struct rexp_node * rexp;
+     int unposix;
+#endif
+{
+  if (!rexp)
+    return;
+
+  switch (rexp->type)
+    {
+    case r_cset:
+    case r_data:
+    case r_side_effect:
+      return;
+
+    case r_opt:
+    case r_star:
+      speed_up_alt (rx, rexp->params.pair.left, unposix);
+      return;
+
+    case r_2phase_star:
+    case r_concat:
+      speed_up_alt (rx, rexp->params.pair.left, unposix);
+      speed_up_alt (rx, rexp->params.pair.right, unposix);
+      return;
+
+    case r_alternate:
+      /* the right child is guaranteed to be (concat re_se_tv <subexp>) */
+
+      speed_up_alt (rx, rexp->params.pair.left, unposix);
+      speed_up_alt (rx, rexp->params.pair.right->params.pair.right, unposix);
+      
+      if (   unposix
+	  || (begins_with_complex_se
+	      (rx, rexp->params.pair.right->params.pair.right))
+	  || !(   has_any_se (rx, rexp->params.pair.right->params.pair.right)
+	       || has_any_se (rx, rexp->params.pair.left)))
+	{
+	  struct rexp_node * conc = rexp->params.pair.right;
+	  rexp->params.pair.right = conc->params.pair.right;
+	  conc->params.pair.right = 0;
+	  rx_free_rexp (rx, conc);
+	}
+    }
 }
 
 
@@ -5142,6 +5335,7 @@ rx_compile (pattern, size, syntax, rxb)
 
 	    {
 	      struct rexp_node * inner_exp = *last_expression;
+	      int need_sync = 0;
 
 	      if (many_times_ok
 		  && has_non_idempotent_epsilon_path (&rxb->rx,
@@ -5186,19 +5380,37 @@ rx_compile (pattern, size, syntax, rxb)
 		  if (!star)
 		    return REG_ESPACE;
 		  *last_expression = star;
+		  need_sync = has_any_se (&rxb->rx, *last_expression);
 		}
 	      if (!zero_times_ok)
 		{
 		  struct rexp_node * concat
 		    = rx_mk_r_concat (&rxb->rx, inner_exp,
-				      rx_copy_rexp (&rxb->rx, *last_expression));
+				      rx_copy_rexp (&rxb->rx,
+						    *last_expression));
 		  if (!concat)
 		    return REG_ESPACE;
 		  *last_expression = concat;
 		}
+	      if (need_sync)
+		{
+		  int sync_se = paramc;
+		  params = (params
+			    ? ((struct re_se_params *)
+			       realloc (params,
+					sizeof (*params) * (1 + paramc)))
+			    : ((struct re_se_params *)
+			       malloc (sizeof (*params))));
+		  if (!params)
+		    return REG_ESPACE;
+		  ++paramc;
+		  params [sync_se].se = re_se_tv;
+		  side = (rx_side_effect)sync_se;
+		  goto add_side_effect;
+		}
 	    }
 	    /* The old regex.c used to optimize `.*\n'.  
-	     * Maybe rx should too. 
+	     * Maybe rx should too?
 	     */
 	  }
 	  break;
@@ -5601,6 +5813,34 @@ rx_compile (pattern, size, syntax, rxb)
 		  return REG_ESPACE;
 		*top_expression = alt;
 		last_expression = &alt->params.pair.right;
+		{
+		  int sync_se = paramc;
+
+		  params = (params
+			    ? ((struct re_se_params *)
+			       realloc (params,
+					(paramc + 1) * sizeof (params[0])))
+			    : ((struct re_se_params *)
+			       malloc (sizeof (params[0]))));
+		  if (!params)
+		    return REG_ESPACE;
+		  ++paramc;
+
+		  params[sync_se].se = re_se_tv;
+		  {
+		    struct rexp_node * sync
+		      = rx_mk_r_side_effect (&rxb->rx,
+					     (rx_side_effect)sync_se);
+		    struct rexp_node * conc
+		      = rx_mk_r_concat (&rxb->rx, sync, 0);
+
+		    if (!sync || !conc)
+		      return REG_ESPACE;
+
+		    *last_expression = conc;
+		    last_expression = &conc->params.pair.right;
+		  }
+		}
 	      }
               break;
 
@@ -5955,6 +6195,30 @@ rx_compile (pattern, size, syntax, rxb)
     } /* while p != pend */
 
   
+  {
+    int win_se = paramc;
+    params = (params
+	      ? ((struct re_se_params *)
+		 realloc (params,
+			  sizeof (*params) * (1 + paramc)))
+	      : ((struct re_se_params *)
+		 malloc (sizeof (*params))));
+    if (!params)
+      return REG_ESPACE;
+    ++paramc;
+    params[win_se].se = re_se_win;
+    {
+      struct rexp_node * se
+	= rx_mk_r_side_effect (&rxb->rx, (rx_side_effect)win_se);
+      struct rexp_node * concat
+	= rx_mk_r_concat (&rxb->rx, rexp, se);
+      if (!(se && concat))
+	return REG_ESPACE;
+      rexp = concat;
+    }
+  }
+
+
   /* Through the pattern now.  */
 
   if (!COMPILE_STACK_EMPTY) 
@@ -5979,12 +6243,17 @@ rx_compile (pattern, size, syntax, rxb)
     rx_Bitset cs2 = rx_cset(&rxb->rx);
     char * se_map = (char *) alloca (paramc);
     struct rexp_node * new_rexp = 0;
+
+
     bzero (se_map, paramc);
     find_backrefs (se_map, rexp, params);
-    
     fewer_side_effects =
       remove_unecessary_side_effects (&rxb->rx, se_map,
 				      rx_copy_rexp (&rxb->rx, rexp), params);
+
+    speed_up_alt (&rxb->rx, rexp, 0);
+    speed_up_alt (&rxb->rx, fewer_side_effects, 1);
+
     {
       char * syntax_parens = rxb->syntax_parens;
       if (syntax_parens == (char *)0x1)
@@ -6019,7 +6288,6 @@ rx_compile (pattern, size, syntax, rxb)
      * this very easy to write. :(
      */
 
-    alloca (0);
   /* What we compile is different than what the parser returns.
    * Suppose the parser returns expression R.
    * Let R' be R with unnecessary register assignments removed 
@@ -6037,31 +6305,14 @@ rx_compile (pattern, size, syntax, rxb)
     new_rexp =
       rx_mk_r_alternate
 	(&rxb->rx,
-	 rx_mk_r_concat
-	 (&rxb->rx,
-	  rx_mk_r_cset (&rxb->rx, cs),
-	  rx_mk_r_concat
-	  (&rxb->rx,
-	   rx_mk_r_concat
-	   (&rxb->rx,
-	    rx_mk_r_side_effect (&rxb->rx, (void*)re_se_try),
-	    fewer_side_effects),
-	   rx_mk_r_side_effect (&rxb->rx,(void*)re_se_win))),
-	 rx_mk_r_concat
-	 (&rxb->rx,
-	  rx_mk_r_cset (&rxb->rx, cs2),
-	  rx_mk_r_concat
-	  (&rxb->rx,
-	   rx_mk_r_concat
-	   (&rxb->rx,
-	    rx_mk_r_side_effect (&rxb->rx, (void*)re_se_try),
-	    rexp),
-	   rx_mk_r_side_effect (&rxb->rx,(void*)re_se_win))));
+	 rx_mk_r_concat (&rxb->rx, rx_mk_r_cset (&rxb->rx, cs2), rexp),
+	 rx_mk_r_concat (&rxb->rx,
+			 rx_mk_r_cset (&rxb->rx, cs), fewer_side_effects));
 
     if (!(new_rexp && cs && cs2))
       return REG_ESPACE;
-    RX_bitset_enjoin (cs2, 'm'); /* prefixed to the rexp used for matching. */
-    RX_bitset_enjoin (cs, 's'); /* prefixed to the rexp used for searching. */
+    RX_bitset_enjoin (cs2, '\0'); /* prefixed to the rexp used for matching. */
+    RX_bitset_enjoin (cs, '\1'); /* prefixed to the rexp used for searching. */
     rexp = new_rexp;
   }
 
@@ -6289,7 +6540,9 @@ struct stack_chunk
 	    }				\
 	}				\
       new_chunk->sp = (char *)new_chunk + sizeof (struct stack_chunk); \
-      new_chunk->bytes_left = chunk_bytes - (BYTES); \
+      new_chunk->bytes_left = (chunk_bytes \
+			       - (BYTES) \
+			       - sizeof (struct stack_chunk)); \
       new_chunk->next_chunk = CHUNK_VAR; \
       CHUNK_VAR = new_chunk;		\
     } \
@@ -6338,6 +6591,7 @@ struct backtrack_frame
    * point for which this frame was created. 
    */
   struct rx_distinct_future * df;
+  struct rx_distinct_future * first_df;
 
 #ifdef RX_DEBUG
    int stk_line_no;
@@ -6346,17 +6600,24 @@ struct backtrack_frame
 
 
 
+#if !defined(REGEX_MALLOC) && !defined(__GNUC__)
+#define RE_SEARCH_2_FN	inner_re_search_2
+#else
+#define RE_SEARCH_2_FN	re_search_2
+#endif
+
 #ifdef __STDC__
 int
-re_search_2 (struct re_pattern_buffer *rxb,
-	     const char * string1, int size1,
-	     const char * string2, int size2,
-	     int startpos, int range,
-	     struct re_registers *regs,
-	     int stop)
+RE_SEARCH_2_FN (struct re_pattern_buffer *rxb,
+		const char * string1, int size1,
+		const char * string2, int size2,
+		int startpos, int range,
+		struct re_registers *regs,
+		int stop)
 #else
 int
-re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
+RE_SEARCH_2_FN (rxb,
+		string1, size1, string2, size2, startpos, range, regs, stop)
      struct re_pattern_buffer *rxb;
      const char * string1;
      int size1;
@@ -6541,14 +6802,17 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 
     struct rx_superstate * start_super = 0; /* The superNFA start state. */
 
-    /* Two nfa's were compiled.  `m' is complete, `s' faster. */
-    int nfa_choice = ((regs && !rxb->least_subs) ? 'm' : 's');
+    /*
+     * Two nfa's were compiled.  
+     * `0' is complete.
+     * `1' faster but gets registers wrong and ends too soon.
+     */
+    int nfa_choice = ((regs && !rxb->least_subs) ? '\0' : '\1');
 
     const unsigned char * abs_end; /* Don't fetch a character from here. */
     int first_found;		/* If true, return after finding any match. */
 
     /** End of variables associated with trying a match. */
-
 
     /* Update the fastmap now if not correct already. 
      * When the regexp was compiled, the fastmap was computed
@@ -6567,19 +6831,38 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
        * possible future with no side effects.  
        */
       start_nfa_set = rxb->start->futures->destset;
-      start_contents =
-	rx_superstate_eclosure_union (&rxb->rx,
-				      rx_superset_cons (&rxb->rx, 0, 0),
-				      start_nfa_set);
-      
-      if (!start_contents)
-	return -1;
-      rx_protect_superset (&rxb->rx, start_contents);
-      start_super = rx_superstate (&rxb->rx, start_contents);
-      if (!start_super)
-	return -1;
-      rx_lock_superstate (&rxb->rx, start_super);
-      rx_release_superset (&rxb->rx, start_contents);
+      if (   rxb->rx.start_set
+	  && (rxb->rx.start_set->starts_for == &rxb->rx))
+	start_contents = rxb->rx.start_set;
+      else
+	{
+	  start_contents =
+	    rx_superstate_eclosure_union (&rxb->rx,
+					  rx_superset_cons (&rxb->rx, 0, 0),
+					  start_nfa_set);
+	  
+	  if (!start_contents)
+	    return -1;
+
+	  start_contents->starts_for = &rxb->rx;
+	  rxb->rx.start_set = start_contents;
+	}
+      if (   start_contents->superstate
+	  && (start_contents->superstate->rx_id == rxb->rx.rx_id))
+	{
+	  start_super = start_contents->superstate;
+	  rx_lock_superstate (&rxb->rx, start_super);
+	}
+      else
+	{
+	  rx_protect_superset (&rxb->rx, start_contents);
+	  
+	  start_super = rx_superstate (&rxb->rx, start_contents);
+	  if (!start_super)
+	    return -1;
+	  rx_lock_superstate (&rxb->rx, start_super);
+	  rx_release_superset (&rxb->rx, start_contents);
+	}
     }
     
     /* This computes an upper bound on string addresses for use by
@@ -6680,17 +6963,29 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 	  {
 	    if (search_direction == 1)
 	      {
-		for (;;)
+		if (fastmap_val)
 		  {
-		    while (!fastmap[*pos])
-		      ++pos;
-		    if ((*pos != fastmap_chr) || fastmap_val)
-		      goto commence_a_matchin;
-		    else 
+		    for (;;)
 		      {
-			++pos;
-			if (pos == end)
-			  goto fastmap_hit_bound;
+			while (!fastmap[*pos])
+			  ++pos;
+			goto commence_a_matchin;
+		      }
+		  }
+		else
+		  {
+		    for (;;)
+		      {
+			while (!fastmap[*pos])
+			  ++pos;
+			if (*pos != fastmap_chr)
+			  goto commence_a_matchin;
+			else 
+			  {
+			    ++pos;
+			    if (pos == end)
+			      goto fastmap_hit_bound;
+			  }
 		      }
 		  }
 	      }
@@ -7032,15 +7327,16 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 			    [-re_se_endbuf] &&se_endbuf,
 			    [-re_se_dollar] &&se_dollar,
 			    [-re_se_fail] &&se_fail,
-			    [-re_se_win] &&se_win
 			  };
 			static void * se_lables2[] =
 			  {
+			    [re_se_win] &&se_win
 			    [re_se_lparen] &&se_lparen,
 			    [re_se_rparen] &&se_rparen,
 			    [re_se_backref] &&se_backref,
 			    [re_se_iter] &&se_iter,
-			    [re_se_end_iter] &&se_end_iter
+			    [re_se_end_iter] &&se_end_iter,
+			    [re_se_tv] &&se_tv
 			  };
 #endif
 			int effect = (int)el->car;
@@ -7183,6 +7479,92 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				      goto test_do_return;
 				  }
 				
+			      case OF(re_se_try,se_try):
+				/* This is the first side effect in every
+				 * expression.
+				 *
+				 *  FOR NO GOOD REASON...get rid of it...
+				 */
+				break;
+
+			      case OF(re_se_pushpos,se_pushpos):
+				{
+				  int urhere =
+				    ((int)(tst_pos - tst_str_half)
+				     + ((tst_half == 0) ? 0 : size1));
+				  struct counter_frame * old_cf
+				    = (counter_stack
+				       ? ((struct counter_frame *)
+					  counter_stack->sp)
+				       : 0);
+				  struct counter_frame * cf;
+				  PUSH(counter_stack,
+				       sizeof (struct counter_frame));
+				  cf = ((struct counter_frame *)
+					counter_stack->sp);
+				  cf->tag = re_se_pushpos;
+				  cf->val = urhere;
+				  cf->inherited_from = 0;
+				  cf->cdr = old_cf;
+				  break;
+				}
+				
+			      case OF(re_se_chkpos,se_chkpos):
+				{
+				  int urhere =
+				    ((int)(tst_pos - tst_str_half)
+				     + ((tst_half == 0) ? 0 : size1));
+				  struct counter_frame * cf
+				    = ((struct counter_frame *)
+				       counter_stack->sp);
+				  if (cf->val == urhere)
+				    goto test_do_return;
+				  cf->val = urhere;
+				  break;
+				}
+				break;
+
+			      case OF(re_se_poppos,se_poppos):
+				POP(counter_stack,
+				    sizeof (struct counter_frame));
+				break;
+				
+				
+			      case OF(re_se_at_dot,se_at_dot):
+			      case OF(re_se_syntax,se_syntax):
+			      case OF(re_se_not_syntax,se_not_syntax):
+#ifdef emacs
+				this release lacks emacs support;
+				(coming soon);
+#endif
+				break;
+			      case re_se_win:
+			      case re_se_lparen:
+			      case re_se_rparen:
+			      case re_se_backref:
+			      case re_se_iter:
+			      case re_se_end_iter:
+			      case re_se_tv:
+			      case re_floogle_flap:
+				ret_val = 0;
+				goto test_do_return;
+			      }
+			  }
+			else
+			  {
+#ifdef HAVE_GNUC_LABELS
+			    goto *se_lables2[(rxb->se_params [effect].se)];
+#endif
+#ifdef RX_DEBUG
+			  if (rx_debug_trace)
+			    fprintf (stderr, "....%d %d>> %s %d %d\n", line_no,
+				     backtrack_depth,
+				     efnames2[rxb->se_params [effect].se],
+				     rxb->se_params [effect].op1,
+				     rxb->se_params [effect].op2);
+#endif
+			    switch (rxb->se_params [effect].se)
+			      {
 			      case OF(re_se_win,se_win):
 				/* This side effect indicates that we've 
 				 * found a match, though not necessarily the 
@@ -7196,39 +7578,9 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				    ((int)(tst_pos - tst_str_half)
 				     + ((tst_half == 0)
 					? 0 : size1));
-				  int new_best;
 
-				  if (best_last_r < 0)
-				    new_best = 1;
-				  else if (urhere + 1 < best_rparen[0])
-				    new_best = 0;
-				  else if (urhere + 1 > best_rparen[0])
-				    new_best = 1;
-				  else if (urhere + 1 == best_rparen[0])
-				    {
-				      int x;
-				      new_best = 1;
-				      for (x = 1;
-					   (x <= best_last_r); ++x)
-					{
-					  if (   (last_r < x)
-					      || ((rparen[x] - lparen[x])
-						  < (best_rparen[x]
-						     - best_lparen[x])))
-					    {
-					      new_best = 0;
-					      break;
-					    }
-					  else if ((rparen[x] - lparen[x])
-						   > (best_rparen[x]
-						      - best_lparen[x]))
-					    break;
-						      
-					}
-				    }
-
-
-				  if (new_best)
+				  if (   (best_last_r < 0)
+				      || (urhere + 1 > best_rparen[0]))
 				    {
 				      /* Record the best known and keep
 				       * looking.
@@ -7253,89 +7605,6 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				    }
 				}
 				break;
-			      case OF(re_se_try,se_try):
-				/* This is the first side effect in every
-				 * expression.
-				 *
-				 *  FOR NO GOOD REASON...get rid of it...
-				 */
-				break;
-			      case OF(re_se_pushpos,se_pushpos):
-				{
-				  int urhere =
-				    ((int)(tst_pos - tst_str_half)
-				     + ((tst_half == 0) ? 0 : size1));
-				  struct counter_frame * old_cf
-				    = (counter_stack
-				       ? ((struct counter_frame *)
-					  counter_stack->sp)
-				       : 0);
-				  struct counter_frame * cf;
-				  PUSH(counter_stack,
-				       sizeof (struct counter_frame));
-				  cf = ((struct counter_frame *)
-					counter_stack->sp);
-				  cf->tag = re_se_pushpos;
-				  cf->val = urhere;
-				  cf->inherited_from = 0;
-				  cf->cdr = old_cf;
-				  break;
-				}
-				
-			      case re_se_chkpos:
-				{
-				  int urhere =
-				    ((int)(tst_pos - tst_str_half)
-				     + ((tst_half == 0) ? 0 : size1));
-				  struct counter_frame * cf
-				    = ((struct counter_frame *)
-				       counter_stack->sp);
-				  if (cf->val == urhere)
-				    goto test_do_return;
-				  cf->val = urhere;
-				  break;
-				}
-				break;
-
-			      case re_se_poppos:
-				POP(counter_stack,
-				    sizeof (struct counter_frame));
-				break;
-				
-				
-			      case OF(re_se_at_dot,se_at_dot):
-			      case OF(re_se_syntax,se_syntax):
-			      case OF(re_se_not_syntax,se_not_syntax):
-#ifdef emacs
-				this release lacks emacs support;
-				(coming soon);
-#endif
-				break;
-			      case re_se_lparen:
-			      case re_se_rparen:
-			      case re_se_backref:
-			      case re_se_iter:
-			      case re_se_end_iter:
-			      case re_floogle_flap:
-				ret_val = 0;
-				goto test_do_return;
-			      }
-			  }
-			else
-			  {
-#ifdef HAVE_GNUC_LABELS
-			    goto *se_lables2[(rxb->se_params [effect].se)];
-#endif
-#ifdef RX_DEBUG
-			  if (rx_debug_trace)
-			    fprintf (stderr, "....%d %d>> %s %d %d\n", line_no,
-				     backtrack_depth,
-				     efnames2[rxb->se_params [effect].se],
-				     rxb->se_params [effect].op1,
-				     rxb->se_params [effect].op2);
-#endif
-			    switch (rxb->se_params [effect].se)
-			      {
 			      case OF(re_se_lparen,se_lparen):
 				{
 				  int urhere =
@@ -7469,6 +7738,9 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				    }
 				  break;
 				}
+			      case OF(re_se_tv, se_tv):
+				/* is a noop */
+				break;
 			      case re_se_try:
 			      case re_se_pushback:
 			      case re_se_push0:
@@ -7487,7 +7759,6 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 			      case re_se_endbuf:
 			      case re_se_dollar:
 			      case re_se_fail:
-			      case re_se_win:
 			      case re_floogle_flap:
 				ret_val = 0;
 				goto test_do_return;
@@ -7542,6 +7813,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 		      bf->stk_last_l = last_l;
 		      bf->stk_last_r = last_r;
 		      bf->df = ((struct rx_super_edge *)ifr->data_2)->options;
+		      bf->first_df = bf->df;
 		      bf->counter_stack_sp = (counter_stack
 					      ? counter_stack->sp
 					      : 0);
@@ -7583,7 +7855,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 		    line_no = lines_found;
 #endif
 		    
-		    if (!bf->df->next_same_super_edge)
+		    if (bf->df->next_same_super_edge[0] == bf->first_df)
 		      {
 			/* This is a tail-call optimization -- we don't recurse
 			 * for the last of the possible futures.
@@ -7649,13 +7921,13 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 		     * the test match block:
 		     */
 		    
+		    bf = ((struct backtrack_frame *)
+			  backtrack_stack->sp);
 #ifdef RX_DEBUG
 		    if (rx_debug_trace)
 		      fprintf (stderr, "+++ %d returns %d (to %d)+++\n",
 			       line_no, test_ret, bf->stk_line_no);
 #endif
-		    bf = ((struct backtrack_frame *)
-			  backtrack_stack->sp);
 
 		    while (counter_stack
 			   && (!bf->counter_stack_sp
@@ -7686,7 +7958,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 
 		    last_l = bf->stk_last_l;
 		    last_r = bf->stk_last_r;
-		    bf->df = bf->df->next_same_super_edge;
+		    bf->df = bf->df->next_same_super_edge[0];
 		    super = bf->stk_super;
 		    tst_pos = bf->stk_tst_pos;
 		    tst_half = bf->stk_tst_half;
@@ -7805,12 +8077,42 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
     if (rparen) free (rparen);
     if (best_lpspace) free (best_lpspace);
     if (best_rpspace) free (best_rpspace);
-#else
-    alloca (0);
 #endif
     return ret_val;
   }
 }
+
+#if !defined(REGEX_MALLOC) && !defined(__GNUC__)
+#ifdef __STDC__
+int
+re_search_2 (struct re_pattern_buffer *rxb,
+	     const char * string1, int size1,
+	     const char * string2, int size2,
+	     int startpos, int range,
+	     struct re_registers *regs,
+	     int stop)
+#else
+int
+re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
+     struct re_pattern_buffer *rxb;
+     const char * string1;
+     int size1;
+     const char * string2;
+     int size2;
+     int startpos;
+     int range;
+     struct re_registers *regs;
+     int stop;
+#endif
+{
+  int ret;
+  ret = inner_re_search_2 (rxb, string1, size1, string2, size2, startpos,
+			   range, regs, stop);
+  alloca (0);
+  return ret;
+}
+#endif
+
 
 /* Like re_search_2, above, but only one string is specified, and
  * doesn't let you say where to stop matching.
@@ -7977,6 +8279,96 @@ re_set_registers (bufp, regs, num_regs, starts, ends)
 
 
 
+
+#ifdef __STDC__
+static int 
+cplx_se_sublist_len (struct rx_se_list * list)
+#else
+static int 
+cplx_se_sublist_len (list)
+     struct rx_se_list * list;
+#endif
+{
+  int x = 0;
+  while (list)
+    {
+      if ((int)list->car >= 0)
+	++x;
+      list = list->cdr;
+    }
+  return x;
+}
+
+
+/* For rx->se_list_cmp */
+
+#ifdef __STDC__
+static int 
+posix_se_list_order (struct rx * rx,
+		     struct rx_se_list * a, struct rx_se_list * b)
+#else
+static int 
+posix_se_list_order (rx, a, b)
+     struct rx * rx;
+     struct rx_se_list * a;
+     struct rx_se_list * b;
+#endif
+{
+  int al = cplx_se_sublist_len (a);
+  int bl = cplx_se_sublist_len (b);
+
+  if (!al && !bl)
+    return ((a == b)
+	    ? 0
+	    : ((a < b) ? -1 : 1));
+  
+  else if (!al)
+    return -1;
+
+  else if (!bl)
+    return 1;
+
+  else
+    {
+      rx_side_effect * av = ((rx_side_effect *)
+			     alloca (sizeof (rx_side_effect) * (al + 1)));
+      rx_side_effect * bv = ((rx_side_effect *)
+			     alloca (sizeof (rx_side_effect) * (bl + 1)));
+      struct rx_se_list * ap = a;
+      struct rx_se_list * bp = b;
+      int ai, bi;
+      
+      for (ai = al - 1; ai >= 0; --ai)
+	{
+	  while ((int)ap->car < 0)
+	    ap = ap->cdr;
+	  av[ai] = ap->car;
+	  ap = ap->cdr;
+	}
+      av[al] = (rx_side_effect)-2;
+      for (bi = bl - 1; bi >= 0; --bi)
+	{
+	  while ((int)bp->car < 0)
+	    bp = bp->cdr;
+	  bv[bi] = bp->car;
+	  bp = bp->cdr;
+	}
+      bv[bl] = (rx_side_effect)-1;
+
+      {
+	int ret;
+	int x = 0;
+	while (av[x] == bv[x])
+	  ++x;
+	ret = ((av[x] < bv[x]) ? -1 : 1);
+	return ret;
+      }
+    }
+}
+
+
+
+
 /* re_compile_pattern is the GNU regular expression compiler: it
    compiles PATTERN (of length SIZE) and puts the result in RXB.
    Returns 0 if the pattern was valid, otherwise an error string.
@@ -8022,10 +8414,11 @@ re_compile_pattern (pattern, length, rxb)
   rxb->rx.epsnodec = 0;
   rxb->rx.instruction_table = 0;
   rxb->rx.nfa_states = 0;
-  rxb->rx.start = 0;
-  
-  ret = rx_compile (pattern, length, re_syntax_options, rxb);
+  rxb->rx.se_list_cmp = posix_se_list_order;
+  rxb->rx.start_set = 0;
 
+  ret = rx_compile (pattern, length, re_syntax_options, rxb);
+  alloca (0);
   return rx_error_msg[(int) ret];
 }
 
@@ -8094,8 +8487,10 @@ re_comp (s)
   rx_comp_buf.rx.instruction_table = 0;
   rx_comp_buf.rx.nfa_states = 0;
   rx_comp_buf.rx.start = 0;
+  rx_comp_buf.rx.se_list_cmp = posix_se_list_order;
 
   ret = rx_compile (s, strlen (s), rx_syntax_options, &rx_comp_buf);
+  alloca (0);
 
   /* Yes, we're discarding `const' here.  */
   return (char *) rx_error_msg[(int) ret];
@@ -8219,9 +8614,12 @@ regcomp (preg, pattern, cflags)
   preg->rx.epsnodec = 0;
   preg->rx.instruction_table = 0;
   preg->rx.nfa_states = 0;
-  preg->rx.start = 0;
   preg->rx.local_cset_size = 256;
+  preg->rx.start = 0;
+  preg->rx.se_list_cmp = posix_se_list_order;
+  preg->rx.start_set = 0;
   ret = rx_compile (pattern, strlen (pattern), syntax, preg);
+  alloca (0);
 
   /* POSIX doesn't distinguish between an unmatched open-group and an
      unmatched close-group: both are REG_EPAREN.  */
