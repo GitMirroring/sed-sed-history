@@ -1,20 +1,26 @@
 CLEANFILES = tmp* core *.core $(EXTRA_PROGRAMS) *.*out *.log
 
 TESTS = $(check_PROGRAMS) $(SEDTESTS)
+SEDTESTS =
 
 LDADD = ../lib/libsed.a
 noinst_HEADERS = testcases.h ptestcases.h
 AM_CPPFLAGS = -I../lib
-check_PROGRAMS = tst-regex bug-regex7 \
+
+if TEST_REGEX
+check_PROGRAMS = bug-regex7 \
                  bug-regex8 bug-regex9 bug-regex10 bug-regex11 bug-regex12 \
                  bug-regex13 bug-regex14 bug-regex15 bug-regex16 \
                  bug-regex21 tst-pcre tst-boost runtests runptests tst-rxspencer
 
-SEDTESTS = \
+SEDTESTS += space
+endif
+
+SEDTESTS += \
         enable sep inclib 8bit newjis xabcx dollar noeol noeolw \
-  	numsub numsub2 numsub3 numsub4 numsub5 0range \
+  	numsub numsub2 numsub3 numsub4 numsub5 0range bkslashes \
   	head madding mac-mf empty xbxcx xbxcx3 recall xemacs \
-  	fasts uniq manis khadafy linecnt eval distrib 8to7 space \
+  	fasts uniq manis khadafy linecnt eval distrib 8to7 \
 	allsub cv-vars classes middle spencer stdin flipcase \
 	insens subwrite writeout readin \
 	help version file quiet \
@@ -30,6 +36,7 @@ EXTRA_DIST = \
 	8to7.good 8to7.inp 8to7.sed \
 	allsub.good allsub.inp allsub.sed \
 	binary.good binary.inp binary.sed binary2.sed binary3.sed \
+	bkslashes.good bkslashes.inp bkslashes.sed \
 	cv-vars.good cv-vars.inp cv-vars.sed \
 	classes.good classes.inp classes.sed \
 	dc.good dc.inp dc.sed \

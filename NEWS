@@ -1,3 +1,18 @@
+Sed 4.0c
+
+* fix bug in \\\n occurring in RHS of s command.
+
+* fix [\n] to match either backslash or 'n' when POSIXLY_CORRECT.
+
+* fix segmentation violation in single-file (-i and -s) mode.
+
+* Updated regex matcher from upstream, with many bugfixes and speedups.
+
+* the `N' command's feature that is detailed in the BUGS file was disabled
+  by sed 4.0.8.  The behavior has now been restored, and is only enabled if
+  POSIXLY_CORRECT behavior is not requested.
+
+----------------------------------------------------------------------------
 Sed 4.0b
 
 * 0 address behaves correctly in single-file (-i and -s) mode.
@@ -45,9 +60,14 @@ Sed 4.0a
   alone).
 
 * when a \ is used to escape the character that would terminate an operand
-  of the s or y commands, the character loses any meaning as a metacharacter.
-  This is left undefined by POSIX; this behavior makes `s+x\+++g' remove
-  occurrences of `x+', consistently with `s/x\///g'.
+  of the s or y commands, the backslash is removed before the regex is
+  compiled.  This is left undefined by POSIX; this behavior makes `s+x\+++g'
+  remove occurrences of `x+', consistently with `s/x\///g'.  (However, if
+  you enjoy yourself trying `s*x\***g', sed will use the `x*' regex, and you
+  won't be able to pass down `x\*' while using * as the delimiter; ideas on
+  how to simplify the parser in this respect, and/or gain more coherent
+  semantics, are welcome).
+
 
 ----------------------------------------------------------------------------
 Sed 4.0.8

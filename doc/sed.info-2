@@ -1,4 +1,4 @@
-This is sed.info, produced by makeinfo version 4.5 from sed.texi.
+This is sed.info, produced by makeinfo version 4.3 from sed.texi.
 
 INFO-DIR-SECTION Text creation and manipulation
 START-INFO-DIR-ENTRY
@@ -6,21 +6,86 @@ START-INFO-DIR-ENTRY
 
 END-INFO-DIR-ENTRY
 
-This file documents version 4.0b of GNU `sed', a stream editor.
+
+File: sed.info,  Node: Print bash environment,  Next: Reverse chars of lines,  Prev: Rename files to lower case,  Up: Examples
 
-   Copyright (C) 1998, 1999, 2001, 2002 Free Software Foundation, Inc.
+Print `bash' Environment
+========================
 
-   This document is released under the terms of the GNU Free
-Documentation License as published by the Free Software Foundation;
-either version 1.1, or (at your option) any later version.
+   This script strips the definition of the shell functions from the
+output of the `set' Bourne-shell command.
 
-   You should have received a copy of the GNU Free Documentation
-License along with GNU `sed'; see the file `COPYING.DOC'.  If not,
-write to the Free Software Foundation, 59 Temple Place - Suite 330,
-Boston, MA 02111-1307, USA.
+     #!/bin/sh
+     
+     set | sed -n '
+     :x
+     
+     # if no occurrence of "=()" print and load next line
+     /=()/! { p; b; }
+     / () $/! { p; b; }
+     
+     # possible start of functions section
+     # save the line in case this is a var like FOO="() "
+     h
+     
+     # if the next line has a brace, we quit because
+     # nothing comes after functions
+     n
+     /^{/ q
+     
+     # print the old line
+     x; p
+     
+     # work on the new line now
+     x; bx
+     '
 
-   There are no Cover Texts and no Invariant Sections; this text, along
-with its equivalent in the printed manual, constitutes the Title Page.
+
+File: sed.info,  Node: Reverse chars of lines,  Next: tac,  Prev: Print bash environment,  Up: Examples
+
+Reverse Characters of Lines
+===========================
+
+   This script can be used to reverse the position of characters in
+lines.  The technique moves two characters at a time, hence it is
+faster than more intuitive implementations.
+
+   Note the `tx' command before the definition of the label.  This is
+often needed to reset the flag that is tested by the `t' command.
+
+   Imaginative readers will find uses for this script.  An example is
+reversing the output of `banner'.(1)
+
+     #!/usr/bin/sed -f
+     
+     /../! b
+     
+     # Reverse a line.  Begin embedding the line between two newlines
+     s/^.*$/\
+     &\
+     /
+     
+     # Move first character at the end.  The regexp matches until
+     # there are zero or one characters between the markers
+     tx
+     :x
+     s/\(\n.\)\(.*\)\(.\n\)/\3\2\1/
+     tx
+     
+     # Remove the newline markers
+     s/\n//g
+
+   ---------- Footnotes ----------
+
+   (1) This requires another script to pad the output of banner; for
+example
+
+     #! /bin/sh
+     
+     banner -w $1 $2 $3 $4 |
+       sed -e :a -e '/^.\{0,'$1'\}$/ { s/$/ /; ba; }' |
+       ~/sedscripts/reverseline.sed
+
 
 File: sed.info,  Node: tac,  Next: cat -n,  Prev: Reverse chars of lines,  Up: Examples
 
@@ -112,7 +177,7 @@ stored in the hold space, to be used in the next iteration.
      # keep unchanged digits in pattern space
      s/x.*$//
      
-     # compose the new number, remove the new-line implicitly added by G
+     # compose the new number, remove the newline implicitly added by G
      G
      s/\n//
      h
@@ -183,7 +248,7 @@ more letters remain.
 
      #!/usr/bin/sed -nf
      
-     # Add n+1 a's to hold space (+1 is for the new-line)
+     # Add n+1 a's to hold space (+1 is for the newline)
      s/./a/g
      H
      x
@@ -633,7 +698,8 @@ for the bug, but that is not a very practical prospect.
           /foo/{ N;N;N;N;N;N;N;N;N; }
 
      In any case, the simplest workaround is to use `$d;N' in scripts
-     that rely on the traditional behavior.
+     that rely on the traditional behavior, or to set the
+     `POSIXLY_CORRECT' variable to a non-empty value.
 
 Regex syntax clashes
      `sed' uses the POSIX basic regular expression syntax.  According to
@@ -642,9 +708,9 @@ Regex syntax clashes
      `\`', `\'', `\<', `\>', `\b', `\B', `\w', and `\W'.
 
      As in all GNU programs that use POSIX basic regular expressions,
-     `sed' interprets these escape sequences as meta-characters.  So,
-     `x\+' matches one or more occurrences of `x'.  `abc\|def' matches
-     either `abc' or `def'.
+     `sed' interprets these escape sequences as special characters.
+     So, `x\+' matches one or more occurrences of `x'.  `abc\|def'
+     matches either `abc' or `def'.
 
      This syntax may cause problems when running scripts written for
      other `sed's.  Some `sed' programs have been written with the
@@ -850,8 +916,10 @@ the exception of the `sed' commands and command-line options.
 * Portability, comments:                 Common Commands.
 * Portability, line length limitations:  Limitations.
 * Portability, N command on the last line: Reporting Bugs.
+* POSIXLY_CORRECT behavior, bracket expressions: Regular Expressions.
 * POSIXLY_CORRECT behavior, escapes <1>: Escapes.
 * POSIXLY_CORRECT behavior, escapes:     The "s" Command.
+* POSIXLY_CORRECT behavior, N command:   Reporting Bugs.
 * POSIXLY_CORRECT behavior, two addresses <1>: Extended Commands.
 * POSIXLY_CORRECT behavior, two addresses: Other Commands.
 * Print first line from pattern space:   Other Commands.

@@ -16,21 +16,46 @@
     along with this program; if not, write to the Free Software
     Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA. */
 
+#ifdef HAVE_CONFIG_H
+#include "config.h"
+#endif
+
+#if defined(_AIX)
+#pragma alloca
+#else
+# if !defined(alloca)           /* predefined by HP cc +Olibcalls */
+#  ifdef __GNUC__
+#   define alloca(size) __builtin_alloca(size)
+#  else
+#   if HAVE_ALLOCA_H
+#    include <alloca.h>
+#   else
+#    if defined(__hpux)
+        void *alloca ();
+#    else
+#     if !defined(__OS2__) && !defined(WIN32)
+	char *alloca ();
+#     else
+#      include <malloc.h>       /* OS/2 defines alloca in here */
+#     endif
+#    endif
+#   endif
+#  endif
+# endif
+#endif
+
 #ifndef BOOTSTRAP
 #include <stdio.h>
 #endif
 #include "basicdefs.h"
 #include "regex.h"
+#include "utils.h"
 
-#if defined HAVE_WCTYPE_H && defined HAVE_WCHAR_H && defined HAVE_MBRTOWC
-
-/* We can handle multibyte string.  */
+#ifdef HAVE_WCHAR_H
 # include <wchar.h>
+#endif
+#ifdef HAVE_WCTYPE_H
 # include <wctype.h>
-# define MBS_SUPPORT
-# define MBSTATE_T mbstate_t
-#else
-# define MBSTATE_T int
 #endif
 
 
@@ -69,7 +94,13 @@ enum replacement_types {
   REPL_UPPERCASE_UPPERCASE = REPL_UPPERCASE_FIRST | REPL_UPPERCASE,
   REPL_UPPERCASE_LOWERCASE = REPL_UPPERCASE_FIRST | REPL_LOWERCASE,
   REPL_LOWERCASE_UPPERCASE = REPL_LOWERCASE_FIRST | REPL_UPPERCASE,
-  REPL_LOWERCASE_LOWERCASE = REPL_LOWERCASE_FIRST | REPL_LOWERCASE,
+  REPL_LOWERCASE_LOWERCASE = REPL_LOWERCASE_FIRST | REPL_LOWERCASE
+};
+
+enum text_types {
+  TEXT_BUFFER,
+  TEXT_REPLACEMENT,
+  TEXT_REGEX
 };
 
 enum addr_types {
@@ -168,7 +199,7 @@ struct sed_cmd {
 
 
 void bad_prog P_((const char *why));
-size_t normalize_text P_((char *text, size_t len, bool eat_backwhack));
+size_t normalize_text P_((char *text, size_t len, enum text_types buftype));
 struct vector *compile_string P_((struct vector *, char *str, size_t len));
 struct vector *compile_file P_((struct vector *, const char *cmdfile));
 void check_final_program P_((struct vector *));
@@ -213,12 +244,18 @@ extern char *in_place_extension;
 extern bool use_extended_syntax_p;
 
 /* Declarations for multibyte character sets.  */
-#ifdef MBS_SUPPORT
 extern int mb_cur_max;
+
+#ifdef HAVE_MBRTOWC
+#ifdef HAVE_BTOWC
 #define MBRTOWC(pwc, s, n, ps) \
   (mb_cur_max == 1 ? \
    (*(pwc) = btowc (*(unsigned char *) (s)), 1) : \
    mbrtowc ((pwc), (s), (n), (ps)))
+#else
+#define MBRTOWC(pwc, s, n, ps) \
+  mbrtowc ((pwc), (s), (n), (ps))
+#endif
 
 #define MBRLEN(s, n, ps) \
   (mb_cur_max == 1 ? 1 : mbrtowc (NULL, s, n, ps))
@@ -227,8 +264,9 @@ extern int mb_cur_max;
   (mb_cur_max == 1 ? 1 : brlen (ch, ps))
 
 #else
+#define MBRLEN(s, n, ps) 1
 #define BRLEN(ch, ps) 1
 #endif
 
-extern int brlen P_ ((int ch, MBSTATE_T *ps));
+extern int brlen P_ ((int ch, mbstate_t *ps));
 

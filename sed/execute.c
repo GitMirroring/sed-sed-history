@@ -21,7 +21,7 @@
 #define INITIAL_BUFFER_SIZE	50
 #define FREAD_BUFFER_SIZE	8192
 
-#include "config.h"
+#include "sed.h"
 
 #include <stdio.h>
 #include <ctype.h>
@@ -72,9 +72,6 @@ extern int errno;
 
 #include <sys/stat.h>
 
-#include "utils.h"
-#include "sed.h"
-
 
 /* Sed operates a line at a time. */
 struct line {
@@ -83,7 +80,7 @@ struct line {
   size_t length;	/* Length of text (or active, if used). */
   size_t alloc;		/* Allocated space for active. */
   bool chomped;		/* Was a trailing newline dropped? */
-#ifdef MBS_SUPPORT
+#ifdef HAVE_MBRTOWC
   mbstate_t mbstate;
 #endif
 };
@@ -219,7 +216,7 @@ str_append(to, string, length)
   MEMCPY(to->active + to->length, string, length);
   to->length = new_length;
 
-#ifdef MBS_SUPPORT
+#ifdef HAVE_MBRTOWC
   if (mb_cur_max == 1)
     return;
 
@@ -257,9 +254,9 @@ str_append_modified(to, string, length, type)
   if (length == 0)
     return;
 
-#ifdef MBS_SUPPORT
+#ifdef HAVE_MBRTOWC
   {
-    MBSTATE_T from_stat;
+    mbstate_t from_stat;
 
     if (type == REPL_ASIS)
       {
@@ -270,7 +267,7 @@ str_append_modified(to, string, length, type)
     if (to->alloc - to->length < length * mb_cur_max)
       resize_line(to, to->length + length * mb_cur_max);
 
-    MEMCPY (&from_stat, &to->mbstate, sizeof(MBSTATE_T));
+    MEMCPY (&from_stat, &to->mbstate, sizeof(mbstate_t));
     while (length)
       {
 	wchar_t wc;
@@ -318,7 +315,7 @@ str_append_modified(to, string, length, type)
         to->length += n;
 	if (n == -1)
 	  {
-	    printf ("Invalid multibyte sequence after case conversion!");
+	    fprintf (stderr, "Case conversion produced an invalid character!");
 	    abort ();
 	  }
       }
@@ -368,7 +365,7 @@ line_init(buf, initial_size)
   buf->length = 0;
   buf->chomped = true;
 
-#ifdef MBS_SUPPORT
+#ifdef HAVE_MBRTOWC
   memset (&buf->mbstate, 0, sizeof (buf->mbstate));
 #endif
 
@@ -403,7 +400,7 @@ line_copy(from, to)
   to->chomped = from->chomped;
   MEMCPY(to->active, from->active, from->length);
 
-#ifdef MBS_SUPPORT
+#ifdef HAVE_MBRTOWC
   MEMCPY(&to->mbstate, &from->mbstate, sizeof (from->mbstate));
 #endif
 }
@@ -419,7 +416,7 @@ line_append(from, to)
   str_append(to, from->active, from->length);
   to->chomped = from->chomped;
 
-#ifdef MBS_SUPPORT
+#ifdef HAVE_MBRTOWC
   memcpy(&to->mbstate, &from->mbstate, sizeof (from->mbstate));
 #endif
 }
@@ -725,11 +722,14 @@ reset_addresses(vec)
   int n;
 
   for (cur_cmd = vec->v, n = vec->v_length; n--; cur_cmd++)
-    {
-      enum addr_types type = cur_cmd->a1->addr_type;
-      cur_cmd->a1_matched = (type == ADDR_IS_NUM || type == ADDR_IS_NUM_MOD)
-			    && cur_cmd->a1->addr_number == 0;
-    }
+    if (cur_cmd->a1)
+      {
+        enum addr_types type = cur_cmd->a1->addr_type;
+        cur_cmd->a1_matched = (type == ADDR_IS_NUM || type == ADDR_IS_NUM_MOD)
+			      && cur_cmd->a1->addr_number == 0;
+      }
+    else
+      cur_cmd->a1_matched = false;
 }
 
 /* Read in the next line of input, and store it in the pattern space.
@@ -1390,8 +1390,15 @@ execute_program(vec, input)
 
 	    case 'N':
 	      str_append(&line, "\n", 1);
-	      if (test_eof(input) || !read_pattern_space(input, vec, true))
-		return -1;
+ 
+              if (test_eof(input) || !read_pattern_space(input, vec, true))
+                {
+                  line.length--;
+                   if (!POSIXLY_CORRECT && !no_default_output)
+                     output_line(line.active, line.length, line.chomped,
+                                 &output_file);
+                  return -1;
+                }
 	      break;
 
 	    case 'p':
@@ -1485,7 +1492,7 @@ execute_program(vec, input)
 
 	    case 'y':
 	      {
-#ifdef MBS_SUPPORT
+#ifdef HAVE_MBRTOWC
                if (mb_cur_max > 1)
                  {
                    int idx, prev_idx; /* index in the input line.  */
@@ -1553,7 +1560,7 @@ execute_program(vec, input)
                      }
                  }
                else
-#endif /* MBS_SUPPORT */
+#endif /* HAVE_MBRTOWC */
                  {
                    unsigned char *p, *e;
                    p = CAST(unsigned char *)line.active;

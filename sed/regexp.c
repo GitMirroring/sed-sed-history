@@ -15,16 +15,13 @@
     along with this program; if not, write to the Free Software
     Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA. */
 
-#include "config.h"
+#include "sed.h"
 
 #include <ctype.h>
 #include <stdio.h>
 #ifdef HAVE_STDLIB_H
 # include <stdlib.h>
 #endif
-
-#include "utils.h"
-#include "sed.h"
 
 #ifdef gettext_noop
 # define N_(String) gettext_noop(String)
@@ -105,7 +102,7 @@ compile_regex(b, flags, needed_sub)
       }
 
     /* GNU regex does not process \t & co. */
-    last_re_len = normalize_text(last_re, last_re_len, false);
+    last_re_len = normalize_text(last_re, last_re_len, TEXT_REGEX);
     re_set_syntax (syntax);
     error = re_compile_pattern (last_re, last_re_len, new_regex);
     new_regex->newline_anchor = (flags & REG_NEWLINE) != 0;

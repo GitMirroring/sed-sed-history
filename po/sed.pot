@@ -7,8 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2003-12-18 15:27+0100\n"
+"POT-Creation-Date: 2004-01-07 16:15+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,132 +16,132 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: sed/compile.c:164
+#: sed/compile.c:161
 msgid "Multiple `!'s"
 msgstr ""
 
-#: sed/compile.c:165
+#: sed/compile.c:162
 msgid "Unexpected `,'"
 msgstr ""
 
-#: sed/compile.c:166
+#: sed/compile.c:163
 msgid "Cannot use +N or ~N as first address"
 msgstr ""
 
-#: sed/compile.c:167
+#: sed/compile.c:164
 msgid "Unmatched `{'"
 msgstr ""
 
-#: sed/compile.c:168
+#: sed/compile.c:165
 msgid "Unexpected `}'"
 msgstr ""
 
-#: sed/compile.c:169
+#: sed/compile.c:166
 msgid "Extra characters after command"
 msgstr ""
 
-#: sed/compile.c:170
+#: sed/compile.c:167
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr ""
 
-#: sed/compile.c:171
+#: sed/compile.c:168
 msgid "`}' doesn't want any addresses"
 msgstr ""
 
-#: sed/compile.c:172
+#: sed/compile.c:169
 msgid ": doesn't want any addresses"
 msgstr ""
 
-#: sed/compile.c:173
+#: sed/compile.c:170
 msgid "Comments don't accept any addresses"
 msgstr ""
 
-#: sed/compile.c:174
+#: sed/compile.c:171
 msgid "Missing command"
 msgstr ""
 
-#: sed/compile.c:175
+#: sed/compile.c:172
 msgid "Command only uses one address"
 msgstr ""
 
-#: sed/compile.c:176
+#: sed/compile.c:173
 msgid "Unterminated address regex"
 msgstr ""
 
-#: sed/compile.c:177
+#: sed/compile.c:174
 msgid "Unterminated `s' command"
 msgstr ""
 
-#: sed/compile.c:178
+#: sed/compile.c:175
 msgid "Unterminated `y' command"
 msgstr ""
 
-#: sed/compile.c:179
+#: sed/compile.c:176
 msgid "Unknown option to `s'"
 msgstr ""
 
-#: sed/compile.c:180
+#: sed/compile.c:177
 msgid "multiple `p' options to `s' command"
 msgstr ""
 
-#: sed/compile.c:181
+#: sed/compile.c:178
 msgid "multiple `g' options to `s' command"
 msgstr ""
 
-#: sed/compile.c:182
+#: sed/compile.c:179
 msgid "multiple number options to `s' command"
 msgstr ""
 
-#: sed/compile.c:183
+#: sed/compile.c:180
 msgid "number option to `s' command may not be zero"
 msgstr ""
 
-#: sed/compile.c:184
+#: sed/compile.c:181
 msgid "strings for `y' command are different lengths"
 msgstr ""
 
-#: sed/compile.c:185
+#: sed/compile.c:182
 msgid "delimiter character is not a single-byte character"
 msgstr ""
 
-#: sed/compile.c:186
+#: sed/compile.c:183
 msgid "expected newer version of sed"
 msgstr ""
 
-#: sed/compile.c:187
+#: sed/compile.c:184
 msgid "invalid usage of line address 0"
 msgstr ""
 
-#: sed/compile.c:230
+#: sed/compile.c:227
 #, c-format
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr ""
 
-#: sed/compile.c:1373
+#: sed/compile.c:1350
 msgid "Unknown command:"
 msgstr ""
 
-#: sed/compile.c:1394
+#: sed/compile.c:1371
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr ""
 
-#: sed/compile.c:1397
+#: sed/compile.c:1374
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr ""
 
-#: sed/compile.c:1650
+#: sed/compile.c:1638
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr ""
 
-#: sed/execute.c:641
+#: sed/execute.c:638
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr ""
 
-#: sed/execute.c:666 sed/execute.c:680
+#: sed/execute.c:663 sed/execute.c:677
 #, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr ""
@@ -163,75 +162,75 @@ msgstr ""
 msgid "`e' command not supported"
 msgstr ""
 
-#: sed/execute.c:1574
+#: sed/execute.c:1581
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr ""
 
-#: sed/regexp.c:42 lib/regcomp.c:664
+#: sed/regexp.c:39 lib/regcomp.c:665
 msgid "No previous regular expression"
 msgstr ""
 
-#: sed/regexp.c:43
+#: sed/regexp.c:40
 msgid "Cannot specify modifiers on empty regexp"
 msgstr ""
 
-#: sed/regexp.c:137
+#: sed/regexp.c:134
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr ""
 
-#: sed/sed.c:98
+#: sed/sed.c:96
 msgid ""
 "  -R, --regexp-perl\n"
 "                 use Perl 5's regular expressions syntax in the script.\n"
 msgstr ""
 
-#: sed/sed.c:103
+#: sed/sed.c:101
 #, c-format
 msgid ""
 "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
 "\n"
 msgstr ""
 
-#: sed/sed.c:107
+#: sed/sed.c:105
 msgid ""
 "-n, --quiet, --silent\n"
 "                 suppress automatic printing of pattern space\n"
 msgstr ""
 
-#: sed/sed.c:109
+#: sed/sed.c:107
 msgid ""
 "  -e script, --expression=script\n"
 "                 add the script to the commands to be executed\n"
 msgstr ""
 
-#: sed/sed.c:111
+#: sed/sed.c:109
 msgid ""
 "  -f script-file, --file=script-file\n"
 "                 add the contents of script-file to the commands to be "
 "executed\n"
 msgstr ""
 
-#: sed/sed.c:113
+#: sed/sed.c:111
 msgid ""
 "  -i[SUFFIX], --in-place[=SUFFIX]\n"
 "                 edit files in place (makes backup if extension supplied)\n"
 msgstr ""
 
-#: sed/sed.c:115
+#: sed/sed.c:113
 msgid ""
 "  -l N, --line-length=N\n"
 "                 specify the desired line-wrap length for the `l' command\n"
 msgstr ""
 
-#: sed/sed.c:117
+#: sed/sed.c:115
 msgid ""
 "  -r, --regexp-extended\n"
 "                 use extended regular expressions in the script.\n"
 msgstr ""
 
-#: sed/sed.c:120
+#: sed/sed.c:118
 msgid ""
 "  -s, --separate\n"
 "                 consider files as separate rather than as a single "
@@ -239,7 +238,7 @@ msgid ""
 "                 long stream.\n"
 msgstr ""
 
-#: sed/sed.c:123
+#: sed/sed.c:121
 msgid ""
 "  -u, --unbuffered\n"
 "                 load minimal amounts of data from the input files and "
@@ -247,15 +246,15 @@ msgid ""
 "                 the output buffers more often\n"
 msgstr ""
 
-#: sed/sed.c:126
+#: sed/sed.c:124
 msgid "      --help     display this help and exit\n"
 msgstr ""
 
-#: sed/sed.c:127
+#: sed/sed.c:125
 msgid "      --version  output version information and exit\n"
 msgstr ""
 
-#: sed/sed.c:128
+#: sed/sed.c:126
 msgid ""
 "\n"
 "If no -e, --expression, -f, or --file option is given, then the first\n"
@@ -265,31 +264,31 @@ msgid ""
 "\n"
 msgstr ""
 
-#: sed/sed.c:134
+#: sed/sed.c:132
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
 "Be sure to include the word ``%s'' somewhere in the ``Subject:'' field.\n"
 msgstr ""
 
-#: sed/sed.c:262
+#: sed/sed.c:260
 #, c-format
 msgid "super-sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:263
+#: sed/sed.c:261
 #, c-format
 msgid ""
 "based on GNU sed version %s\n"
 "\n"
 msgstr ""
 
-#: sed/sed.c:265
+#: sed/sed.c:263
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:267
+#: sed/sed.c:265
 #, c-format
 msgid ""
 "%s\n"
@@ -315,70 +314,70 @@ msgstr[1] ""
 msgid "read error on %s: %s"
 msgstr ""
 
-#: lib/regcomp.c:147
+#: lib/regcomp.c:149
 msgid "Success"
 msgstr ""
 
-#: lib/regcomp.c:150
+#: lib/regcomp.c:152
 msgid "No match"
 msgstr ""
 
-#: lib/regcomp.c:153
+#: lib/regcomp.c:155
 msgid "Invalid regular expression"
 msgstr ""
 
-#: lib/regcomp.c:156
+#: lib/regcomp.c:158
 msgid "Invalid collation character"
 msgstr ""
 
-#: lib/regcomp.c:159
+#: lib/regcomp.c:161
 msgid "Invalid character class name"
 msgstr ""
 
-#: lib/regcomp.c:162
+#: lib/regcomp.c:164
 msgid "Trailing backslash"
 msgstr ""
 
-#: lib/regcomp.c:165
+#: lib/regcomp.c:167
 msgid "Invalid back reference"
 msgstr ""
 
-#: lib/regcomp.c:168
+#: lib/regcomp.c:170
 msgid "Unmatched [ or [^"
 msgstr ""
 
-#: lib/regcomp.c:171
+#: lib/regcomp.c:173
 msgid "Unmatched ( or \\("
 msgstr ""
 
-#: lib/regcomp.c:174
+#: lib/regcomp.c:176
 msgid "Unmatched \\{"
 msgstr ""
 
-#: lib/regcomp.c:177
+#: lib/regcomp.c:179
 msgid "Invalid content of \\{\\}"
 msgstr ""
 
-#: lib/regcomp.c:180
+#: lib/regcomp.c:182
 msgid "Invalid range end"
 msgstr ""
 
-#: lib/regcomp.c:183
+#: lib/regcomp.c:185
 msgid "Memory exhausted"
 msgstr ""
 
-#: lib/regcomp.c:186
+#: lib/regcomp.c:188
 msgid "Invalid preceding regular expression"
 msgstr ""
 
-#: lib/regcomp.c:189
+#: lib/regcomp.c:191
 msgid "Premature end of regular expression"
 msgstr ""
 
-#: lib/regcomp.c:192
+#: lib/regcomp.c:194
 msgid "Regular expression too big"
 msgstr ""
 
-#: lib/regcomp.c:195
+#: lib/regcomp.c:197
 msgid "Unmatched ) or \\)"
 msgstr ""

@@ -18,7 +18,14 @@
 #ifndef BASICDEFS_H
 #define BASICDEFS_H
 
-#include <stdbool.h>
+#ifdef BOOTSTRAP
+# define false 0
+# define true 1
+# define bool unsigned
+# define __bool_true_false_are_defined 1
+#else
+# include <stdbool.h>
+#endif
 
 #if ENABLE_NLS
 # include <libintl.h>

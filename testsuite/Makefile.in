@@ -14,7 +14,7 @@
 
 @SET_MAKE@
 
-SOURCES = bug-regex10.c bug-regex11.c bug-regex12.c bug-regex13.c bug-regex14.c bug-regex15.c bug-regex16.c bug-regex21.c bug-regex7.c bug-regex8.c bug-regex9.c runptests.c runtests.c tst-boost.c tst-pcre.c tst-regex.c tst-rxspencer.c
+SOURCES = bug-regex10.c bug-regex11.c bug-regex12.c bug-regex13.c bug-regex14.c bug-regex15.c bug-regex16.c bug-regex21.c bug-regex7.c bug-regex8.c bug-regex9.c runptests.c runtests.c tst-boost.c tst-pcre.c tst-rxspencer.c
 
 srcdir = @srcdir@
 top_srcdir = @top_srcdir@
@@ -37,12 +37,16 @@ NORMAL_UNINSTALL = :
 PRE_UNINSTALL = :
 POST_UNINSTALL = :
 host_triplet = @host@
-check_PROGRAMS = tst-regex$(EXEEXT) bug-regex7$(EXEEXT) \
-	bug-regex8$(EXEEXT) bug-regex9$(EXEEXT) bug-regex10$(EXEEXT) \
-	bug-regex11$(EXEEXT) bug-regex12$(EXEEXT) bug-regex13$(EXEEXT) \
-	bug-regex14$(EXEEXT) bug-regex15$(EXEEXT) bug-regex16$(EXEEXT) \
-	bug-regex21$(EXEEXT) tst-pcre$(EXEEXT) tst-boost$(EXEEXT) \
-	runtests$(EXEEXT) runptests$(EXEEXT) tst-rxspencer$(EXEEXT)
+@TEST_REGEX_TRUE@check_PROGRAMS = bug-regex7$(EXEEXT) \
+@TEST_REGEX_TRUE@	bug-regex8$(EXEEXT) bug-regex9$(EXEEXT) \
+@TEST_REGEX_TRUE@	bug-regex10$(EXEEXT) bug-regex11$(EXEEXT) \
+@TEST_REGEX_TRUE@	bug-regex12$(EXEEXT) bug-regex13$(EXEEXT) \
+@TEST_REGEX_TRUE@	bug-regex14$(EXEEXT) bug-regex15$(EXEEXT) \
+@TEST_REGEX_TRUE@	bug-regex16$(EXEEXT) bug-regex21$(EXEEXT) \
+@TEST_REGEX_TRUE@	tst-pcre$(EXEEXT) tst-boost$(EXEEXT) \
+@TEST_REGEX_TRUE@	runtests$(EXEEXT) runptests$(EXEEXT) \
+@TEST_REGEX_TRUE@	tst-rxspencer$(EXEEXT)
+@TEST_REGEX_TRUE@am__append_1 = space
 subdir = testsuite
 DIST_COMMON = $(noinst_HEADERS) $(srcdir)/Makefile.am \
 	$(srcdir)/Makefile.in
@@ -58,7 +62,7 @@ am__aclocal_m4_deps = $(top_srcdir)/config/codeset.m4 \
 	$(top_srcdir)/config/strverscmp.m4 $(top_srcdir)/configure.ac
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
-mkinstalldirs = $(SHELL) $(top_srcdir)/config/mkinstalldirs
+mkinstalldirs = $(mkdir_p)
 CONFIG_HEADER = $(top_builddir)/config.h
 CONFIG_CLEAN_FILES =
 bug_regex10_SOURCES = bug-regex10.c
@@ -121,10 +125,6 @@ tst_pcre_SOURCES = tst-pcre.c
 tst_pcre_OBJECTS = tst-pcre.$(OBJEXT)
 tst_pcre_LDADD = $(LDADD)
 tst_pcre_DEPENDENCIES = ../lib/libsed.a
-tst_regex_SOURCES = tst-regex.c
-tst_regex_OBJECTS = tst-regex.$(OBJEXT)
-tst_regex_LDADD = $(LDADD)
-tst_regex_DEPENDENCIES = ../lib/libsed.a
 tst_rxspencer_SOURCES = tst-rxspencer.c
 tst_rxspencer_OBJECTS = tst-rxspencer.$(OBJEXT)
 tst_rxspencer_LDADD = $(LDADD)
@@ -144,7 +144,7 @@ am__depfiles_maybe = depfiles
 @AMDEP_TRUE@	./$(DEPDIR)/bug-regex8.Po \
 @AMDEP_TRUE@	./$(DEPDIR)/bug-regex9.Po ./$(DEPDIR)/runptests.Po \
 @AMDEP_TRUE@	./$(DEPDIR)/runtests.Po ./$(DEPDIR)/tst-boost.Po \
-@AMDEP_TRUE@	./$(DEPDIR)/tst-pcre.Po ./$(DEPDIR)/tst-regex.Po \
+@AMDEP_TRUE@	./$(DEPDIR)/tst-pcre.Po \
 @AMDEP_TRUE@	./$(DEPDIR)/tst-rxspencer.Po
 COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
 	$(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
@@ -153,11 +153,11 @@ LINK = $(CCLD) $(AM_CFLAGS) $(CFLAGS) $(AM_LDFLAGS) $(LDFLAGS) -o $@
 SOURCES = bug-regex10.c bug-regex11.c bug-regex12.c bug-regex13.c \
 	bug-regex14.c bug-regex15.c bug-regex16.c bug-regex21.c \
 	bug-regex7.c bug-regex8.c bug-regex9.c runptests.c runtests.c \
-	tst-boost.c tst-pcre.c tst-regex.c tst-rxspencer.c
+	tst-boost.c tst-pcre.c tst-rxspencer.c
 DIST_SOURCES = bug-regex10.c bug-regex11.c bug-regex12.c bug-regex13.c \
 	bug-regex14.c bug-regex15.c bug-regex16.c bug-regex21.c \
 	bug-regex7.c bug-regex8.c bug-regex9.c runptests.c runtests.c \
-	tst-boost.c tst-pcre.c tst-regex.c tst-rxspencer.c
+	tst-boost.c tst-pcre.c tst-rxspencer.c
 HEADERS = $(noinst_HEADERS)
 ETAGS = etags
 CTAGS = ctags
@@ -229,6 +229,8 @@ SED_FEATURE_VERSION = @SED_FEATURE_VERSION@
 SET_MAKE = @SET_MAKE@
 SHELL = @SHELL@
 STRIP = @STRIP@
+TEST_REGEX_FALSE = @TEST_REGEX_FALSE@
+TEST_REGEX_TRUE = @TEST_REGEX_TRUE@
 TEXI2HTML = @TEXI2HTML@
 TEXI2HTML_HTML_FALSE = @TEXI2HTML_HTML_FALSE@
 TEXI2HTML_HTML_TRUE = @TEXI2HTML_HTML_TRUE@
@@ -274,19 +276,19 @@ sysconfdir = @sysconfdir@
 target_alias = @target_alias@
 CLEANFILES = tmp* core *.core $(EXTRA_PROGRAMS) *.*out *.log
 TESTS = $(check_PROGRAMS) $(SEDTESTS)
-LDADD = ../lib/libsed.a
-noinst_HEADERS = testcases.h ptestcases.h
-AM_CPPFLAGS = -I../lib
-SEDTESTS = \
+SEDTESTS = $(am__append_1) \
         enable sep inclib 8bit newjis xabcx dollar noeol noeolw \
-  	numsub numsub2 numsub3 numsub4 numsub5 0range \
+  	numsub numsub2 numsub3 numsub4 numsub5 0range bkslashes \
   	head madding mac-mf empty xbxcx xbxcx3 recall xemacs \
-  	fasts uniq manis khadafy linecnt eval distrib 8to7 space \
+  	fasts uniq manis khadafy linecnt eval distrib 8to7 \
 	allsub cv-vars classes middle spencer stdin flipcase \
 	insens subwrite writeout readin \
 	help version file quiet \
 	factor binary3 binary2 binary dc
 
+LDADD = ../lib/libsed.a
+noinst_HEADERS = testcases.h ptestcases.h
+AM_CPPFLAGS = -I../lib
 TESTS_ENVIRONMENT = MAKE="$(MAKE)" VERSION="$(VERSION)" $(srcdir)/runtest
 EXTRA_DIST = \
 	PCRE.tests BOOST.tests SPENCER.tests \
@@ -296,6 +298,7 @@ EXTRA_DIST = \
 	8to7.good 8to7.inp 8to7.sed \
 	allsub.good allsub.inp allsub.sed \
 	binary.good binary.inp binary.sed binary2.sed binary3.sed \
+	bkslashes.good bkslashes.inp bkslashes.sed \
 	cv-vars.good cv-vars.inp cv-vars.sed \
 	classes.good classes.inp classes.sed \
 	dc.good dc.inp dc.sed \
@@ -351,9 +354,9 @@ $(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
 	      exit 1;; \
 	  esac; \
 	done; \
-	echo ' cd $(top_srcdir) && $(AUTOMAKE) --gnits  testsuite/Makefile'; \
+	echo ' cd $(top_srcdir) && $(AUTOMAKE) --gnu  testsuite/Makefile'; \
 	cd $(top_srcdir) && \
-	  $(AUTOMAKE) --gnits  testsuite/Makefile
+	  $(AUTOMAKE) --gnu  testsuite/Makefile
 .PRECIOUS: Makefile
 Makefile: $(srcdir)/Makefile.in $(top_builddir)/config.status
 	@case '$?' in \
@@ -419,9 +422,6 @@ tst-boost$(EXEEXT): $(tst_boost_OBJECTS) $(tst_boost_DEPENDENCIES)
 tst-pcre$(EXEEXT): $(tst_pcre_OBJECTS) $(tst_pcre_DEPENDENCIES) 
 	@rm -f tst-pcre$(EXEEXT)
 	$(LINK) $(tst_pcre_LDFLAGS) $(tst_pcre_OBJECTS) $(tst_pcre_LDADD) $(LIBS)
-tst-regex$(EXEEXT): $(tst_regex_OBJECTS) $(tst_regex_DEPENDENCIES) 
-	@rm -f tst-regex$(EXEEXT)
-	$(LINK) $(tst_regex_LDFLAGS) $(tst_regex_OBJECTS) $(tst_regex_LDADD) $(LIBS)
 tst-rxspencer$(EXEEXT): $(tst_rxspencer_OBJECTS) $(tst_rxspencer_DEPENDENCIES) 
 	@rm -f tst-rxspencer$(EXEEXT)
 	$(LINK) $(tst_rxspencer_LDFLAGS) $(tst_rxspencer_OBJECTS) $(tst_rxspencer_LDADD) $(LIBS)
@@ -447,7 +447,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/runtests.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/tst-boost.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/tst-pcre.Po@am__quote@
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/tst-regex.Po@am__quote@
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/tst-rxspencer.Po@am__quote@
 
 .c.o:

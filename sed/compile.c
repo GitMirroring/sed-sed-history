@@ -18,7 +18,7 @@
 
 /* compile.c: translate sed source into internal form */
 
-#include "config.h"
+#include "sed.h"
 #include "strverscmp.h"
 #include <stdio.h>
 #include <ctype.h>
@@ -44,9 +44,6 @@
 #endif
 
 #include <obstack.h>
-
-#include "utils.h"
-#include "sed.h"
 
 
 #define YMAP_LENGTH		256 /*XXX shouldn't this be (UCHAR_MAX+1)?*/
@@ -421,11 +418,11 @@ next_cmd_entry(vectorp)
   return cmd;
 }
 
-static int snarf_char_class P_((struct buffer *b, MBSTATE_T *cur_stat));
+static int snarf_char_class P_((struct buffer *b, mbstate_t *cur_stat));
 static int
 snarf_char_class(b, cur_stat)
   struct buffer *b;
-  MBSTATE_T *cur_stat;
+  mbstate_t *cur_stat;
 {
   int ch;
   int state = 0;
@@ -446,7 +443,6 @@ snarf_char_class(b, cur_stat)
 
   for (;; ch = add_then_next (b, ch))
     {
-      pending_mb = BRLEN (ch, cur_stat) != 1;
       pending_mb = BRLEN (ch, cur_stat) != 1;
 
       switch (ch)
@@ -491,23 +487,6 @@ snarf_char_class(b, cur_stat)
 
 	  break;
 
-#ifndef REG_PERL
-	case '\\':
-	  if (pending_mb)
-	    continue;
-
-	  ch = inchar();
-	  if (ch == EOF)
-	    return EOF;
-
-	  if (ch != 'n' && ch != '\n')
-	    add1_buffer(b, '\\');
-	  else
-	    ch = '\n';
-
-	  break;
-#endif
-
 	default:
 	  break;
 	}
@@ -528,15 +507,15 @@ match_slash(slash, regex)
   struct buffer *b;
   int ch;
   bool pending_mb = false;
-  MBSTATE_T cur_stat;
+  mbstate_t cur_stat;
 
-  memset (&cur_stat, 0, sizeof (MBSTATE_T));
+  memset (&cur_stat, 0, sizeof (mbstate_t));
 
   if (BRLEN (slash, &cur_stat) == -2)
   if (BRLEN (slash, &cur_stat) == -2)
     bad_prog (BAD_DELIM);
 
-  memset (&cur_stat, 0, sizeof (MBSTATE_T));
+  memset (&cur_stat, 0, sizeof (mbstate_t));
 
   b = init_buffer();
   while ((ch = inchar()) != EOF && ch != '\n')
@@ -769,7 +748,7 @@ setup_replacement(sub, text, length)
 
   sub->max_id = 0;
   base = MEMDUP(text, length, char);
-  length = normalize_text(base, length, false);
+  length = normalize_text(base, length, TEXT_REPLACEMENT);
 
   text_end = base + length;
   tail = &root;
@@ -898,7 +877,7 @@ read_text(buf, leadin_ch)
   if (!buf)
     buf = old_text_buf;
   buf->text_length = normalize_text (get_buffer (pending_text),
-				     size_buffer (pending_text), true);
+				     size_buffer (pending_text), TEXT_BUFFER);
   buf->text = MEMDUP(get_buffer(pending_text), buf->text_length, char);
   free_buffer(pending_text);
   pending_text = NULL;
@@ -1270,14 +1249,13 @@ compile_program(vector)
 	    if ( !(b = match_slash(slash, true)) )
 	      bad_prog(_(UNTERM_Y_CMD));
             src_buf = get_buffer(b);
-	    len = normalize_text(src_buf, size_buffer (b), true);
+	    len = normalize_text(src_buf, size_buffer (b), TEXT_BUFFER);
 
             if ( !(b2 = match_slash(slash, true)) )
  	      bad_prog(_(UNTERM_Y_CMD));
             dest_buf = get_buffer(b2);
-	    dest_len = normalize_text(dest_buf, size_buffer (b2), true);
+	    dest_len = normalize_text(dest_buf, size_buffer (b2), TEXT_BUFFER);
 
-#ifdef MBS_SUPPORT
             if (mb_cur_max > 1)
 	      {
                 int i, j, idx, src_char_num;
@@ -1340,7 +1318,6 @@ compile_program(vector)
                   bad_prog(_(Y_CMD_LEN));
               }
             else
-#endif
               {
 	        char *translate = OB_MALLOC(&obs, YMAP_LENGTH, char);
                 unsigned char *ustring = CAST(unsigned char *)src_buf;
@@ -1405,131 +1382,30 @@ bad_prog(why)
 
 /* deal with \X escapes */
 size_t
-normalize_text(buf, len, eat_backwhack)
+normalize_text(buf, len, buftype)
   char *buf;
   size_t len;
-  bool eat_backwhack;
+  enum text_types buftype;
 {
   const char *bufend = buf + len;
   char *p = buf;
   char *q = buf;
 
-#ifdef MBS_SUPPORT
+  /* This variable prevents normalizing text within bracket
+     subexpressions when conforming to POSIX.  If 0, we
+     are not within a bracket expression.  If -1, we are within a
+     bracket expression but are not within [.FOO.], [=FOO=],
+     or [:FOO:].  Otherwise, this is the '.', '=', or ':'
+     respectively within these three types of subexpressions.  */
+  int bracket_state = 0;
+
   int mbclen;
-  MBSTATE_T cur_stat;
-  memset(&cur_stat, 0, sizeof(MBSTATE_T));
-#endif
+  mbstate_t cur_stat;
+  memset(&cur_stat, 0, sizeof(mbstate_t));
 
   while (p < bufend)
     {
       int c;
-
-      if (*p == '\\' && p+1 < bufend)
-	{
-	  /* I'm not certain whether POSIX.2 allows these escapes.
-	     Play it safe for now... */
-          if (POSIXLY_CORRECT && !(extended_regexp_flags))
-	    switch ( (c = *++p) )
-	      {
-	      case '\n': /*fall through */
-	      case 'n': *q++ = '\n'; p++; continue;
-
-	      default:
-	        /* we just pass the \ up one level for interpretation */
-	        if (!eat_backwhack)
-		  *q++ = '\\';
-	        continue;
-	      }
-          else
-	    switch ( (c = *++p) )
-	      {
-#if defined __STDC__ && __STDC__-0
-	      case 'a': *q++ = '\a'; p++; continue;
-#else /* Not STDC; we'll just assume ASCII */
-	      case 'a': *q++ = '\007'; p++; continue;
-#endif
-	      /* case 'b': *q++ = '\b'; p++; continue; --- conflicts with \b RE */
-	      case 'f': *q++ = '\f'; p++; continue;
-	      case '\n': /*fall through */
-	      case 'n': *q++ = '\n'; p++; continue;
-	      case 'r': *q++ = '\r'; p++; continue;
-	      case 't': *q++ = '\t'; p++; continue;
-	      case 'v': *q++ = '\v'; p++; continue;
-
-	      case 'd': /* decimal byte */
-	        p = convert_number(q, p+1, bufend, 10, 3, 'd');
-	        q++;
-	        continue;
-
-	      case 'x': /* hexadecimal byte */
-	        p = convert_number(q, p+1, bufend, 16, 2, 'x');
-	        q++;
-	        continue;
-
-#ifdef REG_PERL
-	      case '0': case '1': case '2': case '3':
-	      case '4': case '5': case '6': case '7':
-	        if ((extended_regexp_flags & REG_PERL)
-		    && p+1 < bufend
-		    && p[1] >= '0' && p[1] <= '9')
-	          {
-		    p = convert_number(q, p, bufend, 8, 3, *p);
-		    q++;
-	          }
-	        else
-	          {
-		    /* we just pass the \ up one level for interpretation */
-	            if (!eat_backwhack)
-		      *q++ = '\\';
-	          }
-
-	        continue;
-
-	      case 'o': /* octal byte */
-	        if (!(extended_regexp_flags & REG_PERL))
-	          {
-	            p = convert_number(q, p+1, bufend,  8, 3, 'o');
-		    q++;
-	          }
-	        else
-	          {
-	            /* we just pass the \ up one level for interpretation */
-	            if (!eat_backwhack)
-		      *q++ = '\\';
-	          }
-	    
-	        continue;
-#else
-	      case 'o': /* octal byte */
-	        p = convert_number(q, p+1, bufend,  8, 3, 'o');
-	        q++;
-	        continue;
-#endif
-
-	      case 'c':
-	        if (++p < bufend)
-	          {
-		    *q++ = toupper(*p) ^ 0x40;
-		    p++;
-		    continue;
-	          }
-	        else
-	          {
-	            /* we just pass the \ up one level for interpretation */
-	            if (!eat_backwhack)
-		      *q++ = '\\';
-	            continue;
-	          }
-
-	      default:
-	        /* we just pass the \ up one level for interpretation */
-	        if (!eat_backwhack)
-		  *q++ = '\\';
-	        continue;
-	      }
-	  }
-
-#ifdef MBS_SUPPORT
       mbclen = MBRLEN (p, bufend - p, &cur_stat);
       if (mbclen != 1)
 	{
@@ -1541,10 +1417,122 @@ normalize_text(buf, len, eat_backwhack)
           memmove (q, p, mbclen);
           q += mbclen;
           p += mbclen;
+	  continue;
 	}
-      else
+
+      if (*p == '\\' && p+1 < bufend && bracket_state == 0)
+	switch ( (c = *++p) )
+	  {
+#if defined __STDC__ && __STDC__-0
+	  case 'a': *q++ = '\a'; p++; continue;
+#else /* Not STDC; we'll just assume ASCII */
+	  case 'a': *q++ = '\007'; p++; continue;
 #endif
-        *q++ = *p++;
+	  /* case 'b': *q++ = '\b'; p++; continue; --- conflicts with \b RE */
+	  case 'f': *q++ = '\f'; p++; continue;
+	  case '\n': /*fall through */
+	  case 'n': *q++ = '\n'; p++; continue;
+	  case 'r': *q++ = '\r'; p++; continue;
+	  case 't': *q++ = '\t'; p++; continue;
+	  case 'v': *q++ = '\v'; p++; continue;
+
+	  case 'd': /* decimal byte */
+	    p = convert_number(q, p+1, bufend, 10, 3, 'd');
+	    q++;
+	    continue;
+
+	  case 'x': /* hexadecimal byte */
+	    p = convert_number(q, p+1, bufend, 16, 2, 'x');
+	    q++;
+	    continue;
+
+#ifdef REG_PERL
+	  case '0': case '1': case '2': case '3':
+	  case '4': case '5': case '6': case '7':
+	    if ((extended_regexp_flags & REG_PERL)
+		&& p+1 < bufend
+		&& p[1] >= '0' && p[1] <= '9')
+	      {
+		p = convert_number(q, p, bufend, 8, 3, *p);
+		q++;
+	      }
+	    else
+	      {
+		/* we just pass the \ up one level for interpretation */
+	        if (buftype != TEXT_BUFFER)
+		  *q++ = '\\';
+	      }
+
+	    continue;
+
+	  case 'o': /* octal byte */
+	    if (!(extended_regexp_flags & REG_PERL))
+	      {
+	        p = convert_number(q, p+1, bufend,  8, 3, 'o');
+		q++;
+	      }
+	    else
+	      {
+	        /* we just pass the \ up one level for interpretation */
+	        if (buftype != TEXT_BUFFER)
+		  *q++ = '\\';
+	      }
+	    
+	    continue;
+#else
+	  case 'o': /* octal byte */
+	    p = convert_number(q, p+1, bufend,  8, 3, 'o');
+	    q++;
+	    continue;
+#endif
+
+	  case 'c':
+	    if (++p < bufend)
+	      {
+		*q++ = toupper(*p) ^ 0x40;
+		p++;
+		continue;
+	      }
+	    else
+	      {
+	        /* we just pass the \ up one level for interpretation */
+	        if (buftype != TEXT_BUFFER)
+		  *q++ = '\\';
+	        continue;
+	      }
+
+	  default:
+	    /* we just pass the \ up one level for interpretation */
+	    if (buftype != TEXT_BUFFER)
+	      *q++ = '\\';
+	    break;
+	  }
+      else if (buftype == TEXT_REGEX && POSIXLY_CORRECT)
+        switch (*p)
+          {
+          case '[':
+            if (!bracket_state)
+              bracket_state = -1;
+            break;
+ 
+	  case ':':
+	  case '.':
+	  case '=':
+            if (bracket_state == -1 && p[-1] == '[')
+              bracket_state = *p;
+            break;
+
+          case ']':
+            if (bracket_state == 0)
+	      ;
+            else if (bracket_state == -1)
+              bracket_state = 0;
+            else if (p[-2] != bracket_state && p[-1] == bracket_state)
+              bracket_state = -1;
+            break;
+          }
+
+      *q++ = *p++;
     }
     return (size_t)(q - buf);
 }

@@ -43,8 +43,8 @@ DIST_COMMON = README $(am__configure_deps) $(noinst_HEADERS) \
 	ABOUT-NLS AUTHORS COPYING COPYING.DOC ChangeLog INSTALL NEWS \
 	README-alpha THANKS config/config.guess config/config.rpath \
 	config/config.sub config/depcomp config/install-sh \
-	config/mdate-sh config/missing config/mkinstalldirs \
-	config/texinfo.tex configure configure.ac
+	config/mdate-sh config/missing config/texinfo.tex configure \
+	configure.ac
 subdir = .
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/config/codeset.m4 \
@@ -60,7 +60,7 @@ am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 am__CONFIG_DISTCLEAN_FILES = config.status config.cache config.log \
  configure.lineno
-mkinstalldirs = $(SHELL) $(top_srcdir)/config/mkinstalldirs
+mkinstalldirs = $(mkdir_p)
 CONFIG_HEADER = config.h
 CONFIG_CLEAN_FILES = bootstrap.sh intl/Makefile
 SOURCES =
@@ -154,6 +154,8 @@ SED_FEATURE_VERSION = @SED_FEATURE_VERSION@
 SET_MAKE = @SET_MAKE@
 SHELL = @SHELL@
 STRIP = @STRIP@
+TEST_REGEX_FALSE = @TEST_REGEX_FALSE@
+TEST_REGEX_TRUE = @TEST_REGEX_TRUE@
 TEXI2HTML = @TEXI2HTML@
 TEXI2HTML_HTML_FALSE = @TEXI2HTML_HTML_FALSE@
 TEXI2HTML_HTML_TRUE = @TEXI2HTML_HTML_TRUE@

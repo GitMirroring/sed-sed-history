@@ -15,19 +15,18 @@
     along with this program; if not, write to the Free Software
     Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA. */
 
-#include "config.h"
-#include "utils.h"
 #include "sed.h"
 #include <stdlib.h>
 
 int mb_cur_max;
 
+#ifdef HAVE_MBRTOWC
 /* Add a byte to the multibyte character represented by the state
    CUR_STAT, and answer its length if a character is completed,
    or -2 if it is yet to be completed.  */
 int brlen (ch, cur_stat)
      int ch;
-     MBSTATE_T *cur_stat;
+     mbstate_t *cur_stat;
 {
   char c = ch;
 
@@ -37,18 +36,21 @@ int brlen (ch, cur_stat)
   /* An invalid sequence is treated like a singlebyte character. */
   if (result == -1)
     {
-      memset (cur_stat, 0, sizeof (MBSTATE_T));
+      memset (cur_stat, 0, sizeof (mbstate_t));
       return 1;
     }
 
   return result;
 }
+#endif
 
 void
 initialize_mbcs ()
 {
-#ifdef MBS_SUPPORT
+#ifdef HAVE_MBRTOWC
   mb_cur_max = MB_CUR_MAX;
+#else
+  mb_cur_max = 1;
 #endif
 }
 
