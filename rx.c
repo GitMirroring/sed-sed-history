@@ -14,6 +14,8 @@ You should have received a copy of the GNU General Public License
 along with this software; see the file COPYING.  If not, write to
 the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.  */
 
+static char rx_version_string[] = "GNU Rx version 0.01";
+
 			/* ``Too hard!''
 			 *	    -- anon.
 			 */
@@ -59,6 +61,8 @@ typedef char boolean;
  */
 /* In the definitions, these functions are qualified by `RX_DECL' */
 #define RX_DECL static
+
+RX_DECL RX_subset rx_subset_singletons [RX_subset_bits];
 
 
 #ifdef __STDC__
@@ -6140,7 +6144,8 @@ rx_compile (pattern, size, syntax, rxb)
 					(rx_side_effect) re_se_begbuf);
       }
     rx_free_rexp (&rxb->rx, rexp);
-    free (params);
+    if (params)
+      free (params);
 #ifdef RX_DEBUG
     if (rx_debug_compile)
       {
@@ -6777,10 +6782,11 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 	 * been in-lined by hand.
 	 */
 
+#undef OF
 #ifndef HAVE_GNUC_LABELS
-#define CASE(A,B)	case A:
+#define OF(A,B)	A
 #else
-#define CASE(A,B)	case A: B:
+#define OF(A,B)	A: B
 	  static void * rx_labels_instruction_table[] =
 	    {
 	      [rx_backtrack_point] &&backtrack_point,
@@ -6989,7 +6995,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 #endif
 	      switch ((enum rx_opcode)inx)
 		{
-		CASE(rx_do_side_effects,do_side_effects)
+		case OF(rx_do_side_effects,do_side_effects):
 
 		  /*  RX_DO_SIDE_EFFECTS occurs when we cross epsilon 
 		   *  edges associated with parentheses, backreferencing, etc.
@@ -7055,7 +7061,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 #endif
 			    switch ((enum re_side_effects) effect)
 			      {
-			      CASE(re_se_pushback,se_pushback)
+			      case OF(re_se_pushback,se_pushback):
 				ifr = &df->future_frame;
 				if (!ifr->data)
 				  {
@@ -7080,7 +7086,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 					       ->transitions)));
 				goto top_of_cycle;
 				break;
-			      CASE(re_se_push0,se_push0)
+			      case OF(re_se_push0,se_push0):
 				{
 				  struct counter_frame * old_cf
 				     = (counter_stack
@@ -7098,24 +7104,24 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				  cf->cdr = old_cf;
 				  break;
 				}
-			      CASE(re_se_fail,se_fail)
+			      case OF(re_se_fail,se_fail):
 				goto test_do_return;
-			      CASE(re_se_begbuf,se_begbuf)
+			      case OF(re_se_begbuf,se_begbuf):
 				if (!AT_STRINGS_BEG ())
 				  goto test_do_return;
 				break;
-			      CASE(re_se_endbuf,se_endbuf)
+			      case OF(re_se_endbuf,se_endbuf):
 				if (!AT_STRINGS_END ())
 				  goto test_do_return;
 				break;
-			      CASE(re_se_wordbeg,se_wordbeg)
+			      case OF(re_se_wordbeg,se_wordbeg):
 				if (   LETTER_P (tst_pos + 1)
 				    && (   AT_STRINGS_BEG()
 					|| !LETTER_P (tst_pos)))
 				  break;
 				else
 				  goto test_do_return;
-			      CASE(re_se_wordend,se_wordend)
+			      case OF(re_se_wordend,se_wordend):
 				if (   !AT_STRINGS_BEG ()
 				    && LETTER_P (tst_pos)
 				    && (AT_STRINGS_END ()
@@ -7123,17 +7129,17 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				  break;
 				else
 				  goto test_do_return;
-			      CASE(re_se_wordbound,se_wordbound)
+			      case OF(re_se_wordbound,se_wordbound):
 				if (AT_WORD_BOUNDARY (tst_pos))
 				  break;
 				else
 				  goto test_do_return;
-			      CASE(re_se_notwordbound,se_notwordbound)
+			      case OF(re_se_notwordbound,se_notwordbound):
 				if (!AT_WORD_BOUNDARY (tst_pos))
 				  break;
 				else
 				  goto test_do_return;
-			      CASE(re_se_hat,se_hat)
+			      case OF(re_se_hat,se_hat):
 				if (AT_STRINGS_BEG ())
 				  {
 				    if (rxb->not_bol)
@@ -7151,7 +7157,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				    else
 				      goto test_do_return;
 				  }
-			      CASE(re_se_dollar,se_dollar)
+			      case OF(re_se_dollar,se_dollar):
 				if (AT_STRINGS_END ())
 				  {
 				    if (rxb->not_eol)
@@ -7177,7 +7183,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				      goto test_do_return;
 				  }
 				
-			      CASE(re_se_win,se_win)
+			      case OF(re_se_win,se_win):
 				/* This side effect indicates that we've 
 				 * found a match, though not necessarily the 
 				 * best match.  This is a fancy assignment to 
@@ -7190,10 +7196,39 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				    ((int)(tst_pos - tst_str_half)
 				     + ((tst_half == 0)
 					? 0 : size1));
-				  
-				  /* This enforces `longest' */
-				  if ((best_last_r < 0)
-				      || (urhere + 1 > best_rparen[0]))
+				  int new_best;
+
+				  if (best_last_r < 0)
+				    new_best = 1;
+				  else if (urhere + 1 < best_rparen[0])
+				    new_best = 0;
+				  else if (urhere + 1 > best_rparen[0])
+				    new_best = 1;
+				  else if (urhere + 1 == best_rparen[0])
+				    {
+				      int x;
+				      new_best = 1;
+				      for (x = 1;
+					   (x <= best_last_r); ++x)
+					{
+					  if (   (last_r < x)
+					      || ((rparen[x] - lparen[x])
+						  < (best_rparen[x]
+						     - best_lparen[x])))
+					    {
+					      new_best = 0;
+					      break;
+					    }
+					  else if ((rparen[x] - lparen[x])
+						   > (best_rparen[x]
+						      - best_lparen[x]))
+					    break;
+						      
+					}
+				    }
+
+
+				  if (new_best)
 				    {
 				      /* Record the best known and keep
 				       * looking.
@@ -7218,14 +7253,14 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				    }
 				}
 				break;
-			      CASE(re_se_try,se_try)
+			      case OF(re_se_try,se_try):
 				/* This is the first side effect in every
 				 * expression.
 				 *
 				 *  FOR NO GOOD REASON...get rid of it...
 				 */
 				break;
-			      CASE(re_se_pushpos,se_pushpos)
+			      case OF(re_se_pushpos,se_pushpos):
 				{
 				  int urhere =
 				    ((int)(tst_pos - tst_str_half)
@@ -7268,9 +7303,9 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				break;
 				
 				
-			      CASE(re_se_at_dot,se_at_dot)
-			      CASE(re_se_syntax,se_syntax)
-			      CASE(re_se_not_syntax,se_not_syntax)
+			      case OF(re_se_at_dot,se_at_dot):
+			      case OF(re_se_syntax,se_syntax):
+			      case OF(re_se_not_syntax,se_not_syntax):
 #ifdef emacs
 				this release lacks emacs support;
 				(coming soon);
@@ -7301,7 +7336,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 #endif
 			    switch (rxb->se_params [effect].se)
 			      {
-			      CASE(re_se_lparen,se_lparen)
+			      case OF(re_se_lparen,se_lparen):
 				{
 				  int urhere =
 				    ((int)(tst_pos - tst_str_half)
@@ -7327,7 +7362,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				  break;
 				}
 				
-			      CASE(re_se_rparen,se_rparen)
+			      case OF(re_se_rparen,se_rparen):
 				{
 				  int urhere =
 				    ((int)(tst_pos - tst_str_half)
@@ -7342,7 +7377,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				  break;
 				}
 				
-			      CASE(re_se_backref,se_backref)
+			      case OF(re_se_backref,se_backref):
 				{
 				  int reg = rxb->se_params [effect].op1;
 				  if (reg > last_r || rparen[reg] < 0)
@@ -7395,7 +7430,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				  }
 				  break;
 				}
-			      CASE(re_se_iter,se_iter)
+			      case OF(re_se_iter,se_iter):
 				{
 				  struct counter_frame * csp
 				    = ((struct counter_frame *)
@@ -7406,7 +7441,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 				    ++csp->val;
 				  break;
 				}
-			      CASE(re_se_end_iter,se_end_iter)
+			      case OF(re_se_end_iter,se_end_iter):
 				{
 				  struct counter_frame * csp
 				    = ((struct counter_frame *)
@@ -7468,7 +7503,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 		    goto restart;
 		  }
 		  
-		CASE(rx_backtrack_point,backtrack_point)
+		case OF(rx_backtrack_point,backtrack_point):
 		  {
 		    /* A backtrack point indicates that we've reached a
 		     * non-determinism in the superstate NFA.  This is a
@@ -7678,7 +7713,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 		  }
 
 		  
-		CASE(rx_cache_miss,cache_miss)
+		case OF(rx_cache_miss,cache_miss):
 		  /* Because the superstate NFA is lazily constructed,
 		   * and in fact may erode from underneath us, we sometimes
 		   * have to construct the next instruction from the hard way.
@@ -7692,7 +7727,7 @@ re_search_2 (rxb, string1, size1, string2, size2, startpos, range, regs, stop)
 		    }
 		  goto restart;
 		  
-		CASE(rx_backtrack,backtrack)
+		case OF(rx_backtrack,backtrack):
 		  /* RX_BACKTRACK means that we've reached the empty
 		   * superstate, indicating that match can't succeed
 		   * from this point.
