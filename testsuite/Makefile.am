@@ -21,7 +21,7 @@ SEDTESTS += \
   	numsub numsub2 numsub3 numsub4 numsub5 0range bkslashes \
   	head madding mac-mf empty xbxcx xbxcx3 recall xemacs \
   	fasts uniq manis khadafy linecnt eval distrib 8to7 \
-	allsub cv-vars classes middle spencer stdin flipcase \
+	allsub cv-vars classes middle bsd stdin flipcase \
 	insens subwrite writeout readin \
 	help version file quiet \
 	factor binary3 binary2 binary dc
@@ -37,6 +37,7 @@ EXTRA_DIST = \
 	allsub.good allsub.inp allsub.sed \
 	binary.good binary.inp binary.sed binary2.sed binary3.sed \
 	bkslashes.good bkslashes.inp bkslashes.sed \
+	bsd.good bsd.sh \
 	cv-vars.good cv-vars.inp cv-vars.sed \
 	classes.good classes.inp classes.sed \
 	dc.good dc.inp dc.sed \
@@ -69,7 +70,6 @@ EXTRA_DIST = \
 	readin.good readin.in2 readin.inp readin.sed \
 	recall.good recall.inp recall.sed \
 	sep.good sep.inp sep.sed \
-	spencer.inp spencer.sh \
 	subwrite.inp subwrite.sed  subwrt1.good subwrt2.good \
 	uniq.good uniq.inp uniq.sed \
 	version.gin \

@@ -2,7 +2,7 @@
 
 : ${MAKE=make}
 : ${srcdir=.}
-: ${SED="LC_ALL=C ../sed/sed"}
+: ${SED="../sed/sed"}
 
 makefile="$srcdir/Makefile.tests"
 test=`echo "$@"| sed 's,.*/,,'`

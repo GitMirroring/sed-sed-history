@@ -97,21 +97,34 @@ struct append_queue {
 
 /* State information for the input stream. */
 struct input {
-  char **file_list;	/* The list of yet-to-be-opened files.
-			   It is invalid for file_list to be NULL.
-			   When *file_list is NULL we are
-			   currently processing the last file. */
-  countT bad_count;	/* count of files we failed to open */
-  countT line_number;	/* current input line number (over all files) */
+  /* The list of yet-to-be-opened files.  It is invalid for file_list
+     to be NULL.  When *file_list is NULL we are currently processing
+     the last file.  */
 
+  char **file_list;
+
+  /* Count of files we failed to open. */
+  countT bad_count;	    
+
+  /* Current input line number (over all files).  */
+  countT line_number;	    
+
+  /* True if we'll reset line numbers and addresses before
+     starting to process the next (possibly the first) file.  */
+  bool reset_at_next_file;
+
+  /* Function to read one line.  If FP is NULL, read_fn better not
+     be one which uses fp; in particular, read_always_fail() is
+     recommended. */
   bool (*read_fn) P_((struct input *));	/* read one line */
-  /* If fp is NULL, read_fn better not be one which uses fp;
-     in particular, read_always_fail() is recommended. */
 
   char *out_file_name;
+
   const char *in_file_name;
 
-  FILE *fp;		/* if NULL, none of the following are valid */
+  /* if NULL, none of the following are valid */
+  FILE *fp;
+
   bool no_buffering;
 };
 
@@ -724,14 +737,13 @@ reset_addresses(vec)
   int n;
 
   for (cur_cmd = vec->v, n = vec->v_length; n--; cur_cmd++)
-    if (cur_cmd->a1)
-      {
-        enum addr_types type = cur_cmd->a1->addr_type;
-        cur_cmd->a1_matched = (type == ADDR_IS_NUM || type == ADDR_IS_NUM_MOD)
-			      && cur_cmd->a1->addr_number == 0;
-      }
+    if (cur_cmd->a1
+	&& (cur_cmd->a1->addr_type == ADDR_IS_NUM
+	    || cur_cmd->a1->addr_type == ADDR_IS_NUM_MOD)
+	&& cur_cmd->a1->addr_number == 0)
+      cur_cmd->range_state = RANGE_ACTIVE;
     else
-      cur_cmd->a1_matched = false;
+      cur_cmd->range_state = RANGE_INACTIVE;
 }
 
 /* Read in the next line of input, and store it in the pattern space.
@@ -757,7 +769,7 @@ read_pattern_space(input, the_program, append)
       if (!*input->file_list)
 	return false;
 
-      if (separate_files)
+      if (input->reset_at_next_file)
 	{
 	  input->line_number = 0;
 	  reset_addresses (the_program);
@@ -768,6 +780,8 @@ read_pattern_space(input, the_program, append)
 	     we might still have to output the missing new-line.  */
 	  if (in_place_extension)
 	    output_file.missing_newline = false;
+
+	  input->reset_at_next_file = separate_files;
 	}
 
       open_next_file (*input->file_list++, input);
@@ -838,14 +852,10 @@ match_an_address_p(addr, input)
     case ADDR_IS_REGEX:
       return match_regex(addr->addr_regex, line.active, line.length, 0, NULL, 0);
 
-    case ADDR_IS_NUM:
-      return (addr->addr_number == input->line_number);
-
     case ADDR_IS_NUM_MOD:
       return (input->line_number >= addr->addr_number
 	      && ((input->line_number - addr->addr_number) % addr->addr_step) == 0);
 
-    case ADDR_IS_NUM2:
     case ADDR_IS_STEP:
     case ADDR_IS_STEP_MOD:
       /* reminder: these are only meaningful for a2 addresses */
@@ -856,6 +866,8 @@ match_an_address_p(addr, input)
     case ADDR_IS_LAST:
       return test_eof(input);
 
+      /* ADDR_IS_NUM is handled in match_address_p.  */
+    case ADDR_IS_NUM:
     default:
       panic(_("INTERNAL ERROR: bad address type"));
     }
@@ -870,40 +882,76 @@ match_address_p(cmd, input)
   struct sed_cmd *cmd;
   struct input *input;
 {
-  bool addr_matched = cmd->a1_matched;
+  if (!cmd->a1)
+    return true;
 
-  if (addr_matched)
+  if (cmd->range_state != RANGE_ACTIVE)
     {
-      if (match_an_address_p(cmd->a2, input))
-	cmd->a1_matched = false;
-    }
-  else if (!cmd->a1 || match_an_address_p(cmd->a1, input))
-    {
-      addr_matched = true;
-      if (cmd->a2)
+      /* Find if we are going to activate a range.  Handle ADDR_IS_NUM
+	 specially: it represent an "absolute" state, it should not
+	 be computed like regexes.  */
+      if (cmd->a1->addr_type == ADDR_IS_NUM)
 	{
-	  cmd->a1_matched = true;
-	  switch (cmd->a2->addr_type)
-	    {
-	    case ADDR_IS_REGEX:
-	      break;
-	    case ADDR_IS_STEP:
-	      cmd->a2->addr_number = input->line_number + cmd->a2->addr_step;
-	      break;
-	    case ADDR_IS_STEP_MOD:
-	      cmd->a2->addr_number = input->line_number + cmd->a2->addr_step
-				     - (input->line_number%cmd->a2->addr_step);
-	      break;
-	    default:
-	      if (match_an_address_p(cmd->a2, input))
-		cmd->a1_matched = false;
-	      break;
-	    }
+	  if (!cmd->a2)
+	    return (input->line_number == cmd->a1->addr_number);
+
+	  if (cmd->range_state == RANGE_CLOSED
+	      || input->line_number < cmd->a1->addr_number)
+	    return false;
 	}
+      else
+	{
+          if (!cmd->a2)
+	    return match_an_address_p(cmd->a1, input);
+
+	  if (!match_an_address_p(cmd->a1, input))
+            return false;
+	}
+
+      /* Ok, start a new range.  */
+      cmd->range_state = RANGE_ACTIVE;
+      switch (cmd->a2->addr_type)
+	{
+	case ADDR_IS_REGEX:
+	  /* Always include at least two lines.  */
+	  return true;
+	case ADDR_IS_NUM:
+	  /* Same handling as below, but always include at least one line.  */
+          if (input->line_number >= cmd->a2->addr_number)
+	    cmd->range_state = RANGE_CLOSED;
+          return true;
+	case ADDR_IS_STEP:
+	  cmd->a2->addr_number = input->line_number + cmd->a2->addr_step;
+	  return true;
+	case ADDR_IS_STEP_MOD:
+	  cmd->a2->addr_number = input->line_number + cmd->a2->addr_step
+				 - (input->line_number%cmd->a2->addr_step);
+	  return true;
+	default:
+	  break;
+        }
     }
-  if (cmd->addr_bang)
-    return !addr_matched;
-  return addr_matched;
+
+  /* cmd->range_state == RANGE_ACTIVE.  Check if the range is
+     ending; also handle ADDR_IS_NUM specially in this case.  */
+
+  if (cmd->a2->addr_type == ADDR_IS_NUM)
+    {
+      /* If the second address is a line number, and if we got past
+         that line, fail to match (it can happen when you jump
+	 over such addresses with `b' and `t'.  Use RANGE_CLOSED
+         so that the range is not re-enabled anymore.  */
+      if (input->line_number >= cmd->a2->addr_number)
+	cmd->range_state = RANGE_CLOSED;
+
+      return (input->line_number <= cmd->a2->addr_number);
+   }
+
+  /* Other addresses are treated as usual.  */
+  if (match_an_address_p(cmd->a2, input))
+    cmd->range_state = RANGE_CLOSED;
+
+  return true;
 }
 
 
@@ -1210,12 +1258,12 @@ shrink_program(vec, cur_cmd)
   countT cmd_cnt;
 
   for (p=v; p < cur_cmd; ++p)
-    if (p->cmd != ':')
+    if (p->cmd != '#')
       MEMCPY(v++, p, sizeof *v);
   cmd_cnt = v - vec->v;
 
   for (; p < last_cmd; ++p)
-    if (p->cmd != ':')
+    if (p->cmd != '#')
       MEMCPY(v++, p, sizeof *v);
   vec->v_length = v - vec->v;
 
@@ -1238,7 +1286,7 @@ execute_program(vec, input)
   end_cmd = vec->v + vec->v_length;
   while (cur_cmd < end_cmd)
     {
-      if (match_address_p(cur_cmd, input))
+      if (match_address_p(cur_cmd, input) != cur_cmd->addr_bang)
 	{
 	  switch (cur_cmd->cmd)
 	    {
@@ -1256,12 +1304,13 @@ execute_program(vec, input)
 	      continue;
 
 	    case '}':
+	    case '#':
 	    case ':':
 	      /* Executing labels and block-ends are easy. */
 	      break;
 
 	    case 'c':
-	      if (!cur_cmd->a1_matched)
+	      if (cur_cmd->range_state != RANGE_ACTIVE)
 		output_line(cur_cmd->x.cmd_txt.text,
 			    cur_cmd->x.cmd_txt.text_length - 1, true,
 			    &output_file);
@@ -1586,38 +1635,41 @@ execute_program(vec, input)
 
 #ifdef EXPERIMENTAL_DASH_N_OPTIMIZATION
       /* If our top-level program consists solely of commands with
-       * ADDR_IS_NUM addresses then once we past the last mentioned
-       * line we should be able to quit if no_default_output is true,
-       * or otherwise quickly copy input to output.  Now whether this
-       * optimization is a win or not depends on how cheaply we can
-       * implement this for the cases where it doesn't help, as
-       * compared against how much time is saved.  One semantic
-       * difference (which I think is an improvement) is that *this*
-       * version will terminate after printing line two in the script
-       * "yes | sed -n 2p". 
-       *
-       * Don't use this when in-place editing is active, because line
-       * numbers restart each time then. */
+         ADDR_IS_NUM addresses then once we past the last mentioned
+         line we should be able to quit if no_default_output is true,
+         or otherwise quickly copy input to output.  Now whether this
+         optimization is a win or not depends on how cheaply we can
+         implement this for the cases where it doesn't help, as
+         compared against how much time is saved.  One semantic
+         difference (which I think is an improvement) is that *this*
+         version will terminate after printing line two in the script
+         "yes | sed -n 2p". 
+        
+         Don't use this when in-place editing is active, because line
+         numbers restart each time then. */
       else if (!separate_files)
 	{
-	  /* can we ever match again? */
-	  if (cur_cmd->a1->addr_type == ADDR_IS_NUM &&
-	      ((input->line_number < cur_cmd->a1->addr_number)
-	       != !cur_cmd->addr_bang))
+	  if (cur_cmd->a1->addr_type == ADDR_IS_NUM
+	      && (cur_cmd->a2
+		  ? cur_cmd->range_state == RANGE_CLOSED
+		  : cur_cmd->a1->addr_number < input->line_number))
 	    {
-	      /* skip all this next time */
+	      /* Skip this address next time */
+	      cur_cmd->addr_bang = !cur_cmd->addr_bang;
 	      cur_cmd->a1->addr_type = ADDR_IS_NULL;
-	      cur_cmd->addr_bang = true;
+	      if (cur_cmd->a2)
+		cur_cmd->a2->addr_type = ADDR_IS_NULL;
 
 	      /* can we make an optimization? */
-	      if (cur_cmd->cmd == 'b' || cur_cmd->cmd == 't'
-		  || cur_cmd->cmd == '{')
-		--branches;
-	      cur_cmd->cmd = ':';	/* replace with no-op */
-	      if (branches == 0)
+	      if (cur_cmd->addr_bang)
 		{
-		  /* whew!  all that just so that we can get to here! */
-		  cur_cmd = shrink_program(vec, cur_cmd);
+		  if (cur_cmd->cmd == 'b' || cur_cmd->cmd == 't'
+		      || cur_cmd->cmd == 'T' || cur_cmd->cmd == '}')
+		    branches--;
+
+		  cur_cmd->cmd = '#';	/* replace with no-op */
+	          if (branches == 0)
+		    cur_cmd = shrink_program(vec, cur_cmd);
 		  if (!cur_cmd && no_default_output)
 		    return 0;
 		  end_cmd = vec->v + vec->v_length;
@@ -1659,6 +1711,7 @@ process_files(the_program, argv)
   branches = count_branches(the_program);
 #endif /*EXPERIMENTAL_DASH_N_OPTIMIZATION*/
   input.file_list = stdin_argv;
+  input.reset_at_next_file = true;
   if (argv && *argv)
     input.file_list = argv;
   input.bad_count = 0;

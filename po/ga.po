@@ -5,43 +5,50 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.8\n"
-"POT-Creation-Date: 2004-01-10 08:45+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-02-13 13:09+0100\n"
 "PO-Revision-Date: 2003-10-24 16:00-0600\n"
 "Last-Translator: Kevin Patrick Scannell <scannell@SLU.EDU>\n"
 "Language-Team: Irish <ga@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=ISO-8859-1\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Report-Msgid-Bugs-To: \n"
 "Plural-Forms: nplurals=4; plural=n==1 ? 0 : (n>1 && n<7) ? 1 : (n>6 && n "
 "<11) ? 2 : 3;\n"
 
 #: sed/compile.c:162
-msgid "Multiple `!'s"
+#, fuzzy
+msgid "multiple `!'s"
 msgstr "`!'-anna iomadúla"
 
 #: sed/compile.c:163
-msgid "Unexpected `,'"
+#, fuzzy
+msgid "unexpected `,'"
 msgstr "`,' gan choinne"
 
 #: sed/compile.c:164
-msgid "Cannot use +N or ~N as first address"
+#, fuzzy
+msgid "invalid usage of +N or ~N as first address"
 msgstr "Ní féidir +N nó ~N a úsáid mar an chéad seoladh"
 
 #: sed/compile.c:165
-msgid "Unmatched `{'"
+#, fuzzy
+msgid "unmatched `{'"
 msgstr "`{' corr"
 
 #: sed/compile.c:166
-msgid "Unexpected `}'"
+#, fuzzy
+msgid "unexpected `}'"
 msgstr "`}' gan choinne"
 
 #: sed/compile.c:167
-msgid "Extra characters after command"
+#, fuzzy
+msgid "extra characters after command"
 msgstr "Carachtair breise i ndiaidh an t-ordú"
 
 #: sed/compile.c:168
-msgid "Expected \\ after `a', `c' or `i'"
+#, fuzzy
+msgid "expected \\ after `a', `c' or `i'"
 msgstr "Bhíothas ag súil le \\ i ndiaidh `a', `c', nó `i'"
 
 #: sed/compile.c:169
@@ -53,31 +60,38 @@ msgid ": doesn't want any addresses"
 msgstr "Níl fáilte roimh seoltaí le `:'"
 
 #: sed/compile.c:171
-msgid "Comments don't accept any addresses"
+#, fuzzy
+msgid "comments don't accept any addresses"
 msgstr "Níl fáilte roimh seoltaí le nótaí tráchta"
 
 #: sed/compile.c:172
-msgid "Missing command"
+#, fuzzy
+msgid "missing command"
 msgstr "Ordú ar iarraidh"
 
 #: sed/compile.c:173
-msgid "Command only uses one address"
+#, fuzzy
+msgid "command only uses one address"
 msgstr "Baineann an t-ordú úsáid as seoladh amháin"
 
 #: sed/compile.c:174
-msgid "Unterminated address regex"
+#, fuzzy
+msgid "unterminated address regex"
 msgstr "Seoladh regex gan chríochnú"
 
 #: sed/compile.c:175
-msgid "Unterminated `s' command"
+#, fuzzy
+msgid "unterminated `s' command"
 msgstr "Ordú `s' gan chríochnú"
 
 #: sed/compile.c:176
-msgid "Unterminated `y' command"
+#, fuzzy
+msgid "unterminated `y' command"
 msgstr "Ordú `y' gan chríochnú"
 
 #: sed/compile.c:177
-msgid "Unknown option to `s'"
+#, fuzzy
+msgid "unknown option to `s'"
 msgstr "Rogha anaithnid i ndiaidh `s'"
 
 #: sed/compile.c:178
@@ -135,43 +149,43 @@ msgstr "%s: -e slonn #%lu, char %lu: %s\n"
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "Glaodh savchar() le brú siar (%x) gan choinne"
 
-#: sed/compile.c:1650
+#: sed/compile.c:1644
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Níl aon fháil ar an lipéad `%s' don léim"
 
-#: sed/execute.c:638
+#: sed/execute.c:651
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: ní féidir %s a léamh: %s\n"
 
-#: sed/execute.c:664 sed/execute.c:679
+#: sed/execute.c:677 sed/execute.c:692
 #, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Níorbh fhéidir an comhad sealadach %s a oscailt: %s"
 
-#: sed/execute.c:860
+#: sed/execute.c:872
 msgid "INTERNAL ERROR: bad address type"
 msgstr "EARRÁID INMHEÁNACH: drochsheoladh"
 
-#: sed/execute.c:1161 sed/execute.c:1341
+#: sed/execute.c:1209 sed/execute.c:1390
 msgid "error in subprocess"
 msgstr "earráid i bhfo-phróiseas"
 
-#: sed/execute.c:1163
+#: sed/execute.c:1211
 msgid "option `e' not supported"
 msgstr "níl an rogha `e' ar fáil"
 
-#: sed/execute.c:1343
+#: sed/execute.c:1392
 msgid "`e' command not supported"
 msgstr "níl an t-ordú `e' ar fáil"
 
-#: sed/execute.c:1583
+#: sed/execute.c:1632
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "EARRÁID INMHEÁNACH: Drochordú %c"
 
-#: sed/regexp.c:39 lib/regcomp.c:665
+#: sed/regexp.c:39 lib/regcomp.c:672
 msgid "No previous regular expression"
 msgstr "Níl aon slonn ionadaíochta roimh seo"
 
@@ -343,72 +357,72 @@ msgstr[3] "níorbh fhéidir %d rud a scríobh i %s: %s"
 msgid "read error on %s: %s"
 msgstr "earráid ag léamh %s: %s"
 
-#: lib/regcomp.c:149
+#: lib/regcomp.c:150
 msgid "Success"
 msgstr "Bua!"
 
-#: lib/regcomp.c:152
+#: lib/regcomp.c:153
 msgid "No match"
 msgstr "Níl a leithéid ann"
 
-#: lib/regcomp.c:155
+#: lib/regcomp.c:156
 msgid "Invalid regular expression"
 msgstr "Slonn ionadaíochta neamhbhailí"
 
-#: lib/regcomp.c:158
+#: lib/regcomp.c:159
 msgid "Invalid collation character"
 msgstr "Carachtar cóimheasa neamhbhailí"
 
-#: lib/regcomp.c:161
+#: lib/regcomp.c:162
 msgid "Invalid character class name"
 msgstr "Aicme charachtair neamhbhailí"
 
-#: lib/regcomp.c:164
+#: lib/regcomp.c:165
 msgid "Trailing backslash"
 msgstr "Cúlslais ag deireadh"
 
 # coinage - KPS
-#: lib/regcomp.c:167
+#: lib/regcomp.c:168
 msgid "Invalid back reference"
 msgstr "Cúltagairt neamhbhailí"
 
-#: lib/regcomp.c:170
+#: lib/regcomp.c:171
 msgid "Unmatched [ or [^"
 msgstr "[ nó [^ corr"
 
-#: lib/regcomp.c:173
+#: lib/regcomp.c:174
 msgid "Unmatched ( or \\("
 msgstr "( nó \\( corr"
 
-#: lib/regcomp.c:176
+#: lib/regcomp.c:177
 msgid "Unmatched \\{"
 msgstr "\\{ corr"
 
-#: lib/regcomp.c:179
+#: lib/regcomp.c:180
 msgid "Invalid content of \\{\\}"
 msgstr "Ábhar neamhbhailí idir \\{\\}"
 
-#: lib/regcomp.c:182
+#: lib/regcomp.c:183
 msgid "Invalid range end"
 msgstr "Deireadh raoin neamhbhailí"
 
-#: lib/regcomp.c:185
+#: lib/regcomp.c:186
 msgid "Memory exhausted"
 msgstr "Cuimhne ídithe"
 
-#: lib/regcomp.c:188
+#: lib/regcomp.c:189
 msgid "Invalid preceding regular expression"
 msgstr "Is neamhbhailí an slonn ionadaíochta roimh seo"
 
-#: lib/regcomp.c:191
+#: lib/regcomp.c:192
 msgid "Premature end of regular expression"
 msgstr "Deireadh le slonn ionadaíochta gan choinne"
 
-#: lib/regcomp.c:194
+#: lib/regcomp.c:195
 msgid "Regular expression too big"
 msgstr "Slonn ionadaíochta rómhór"
 
-#: lib/regcomp.c:197
+#: lib/regcomp.c:198
 msgid "Unmatched ) or \\)"
 msgstr ") nó \\) corr"
 

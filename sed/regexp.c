@@ -189,11 +189,9 @@ match_regex(regex, buf, buflen, buf_start_offset, regarray, regsize)
   int ret;
   static regex_t *regex_last;
 #ifdef REG_PERL
-  regmatch_t *regmatch;
-  if (regsize)
+  regmatch_t rm[10], *regmatch = rm;
+  if (regsize > 10)
     regmatch = (regmatch_t *) alloca (sizeof (regmatch_t) * regsize);
-  else
-    regmatch = NULL;
 #endif
 
   /* printf ("Matching from %d/%d\n", buf_start_offset, buflen); */
@@ -209,9 +207,9 @@ match_regex(regex, buf, buflen, buf_start_offset, regarray, regsize)
     regex_last = regex;
 
 #ifdef REG_PERL
-  ret = regexec2(regex, 
-		 buf, CAST(int)buflen, CAST(int)buf_start_offset,
-		 regsize, regmatch, 0);
+  regmatch[0].rm_so = CAST(int)buf_start_offset;
+  regmatch[0].rm_eo = CAST(int)buflen;
+  ret = regexec (regex, buf, regsize, regmatch, REG_STARTEND);
 
   if (regsize)
     copy_regs (regarray, regmatch, regsize);
@@ -219,9 +217,9 @@ match_regex(regex, buf, buflen, buf_start_offset, regarray, regsize)
   return (ret == 0);
 #else
   regex->regs_allocated = REGS_REALLOCATE;
-  ret = re_search(regex, buf, buflen, buf_start_offset,
-		  buflen - buf_start_offset,
-		  regsize ? regarray : NULL);
+  ret = re_search (regex, buf, buflen, buf_start_offset,
+		   buflen - buf_start_offset,
+		   regsize ? regarray : NULL);
 
   return (ret > -1);
 #endif

@@ -20,44 +20,14 @@
 #include "config.h"
 #endif
 
-#if defined(_AIX)
-#pragma alloca
-#else
-# if !defined(alloca)           /* predefined by HP cc +Olibcalls */
-#  ifdef __GNUC__
-#   define alloca(size) __builtin_alloca(size)
-#  else
-#   if HAVE_ALLOCA_H
-#    include <alloca.h>
-#   else
-#    if defined(__hpux)
-        void *alloca ();
-#    else
-#     if !defined(__OS2__) && !defined(WIN32)
-	char *alloca ();
-#     else
-#      include <malloc.h>       /* OS/2 defines alloca in here */
-#     endif
-#    endif
-#   endif
-#  endif
-# endif
-#endif
+#include "basicdefs.h"
+#include "regex.h"
 
 #ifndef BOOTSTRAP
 #include <stdio.h>
 #endif
-#include "basicdefs.h"
-#include "regex.h"
+
 #include "utils.h"
-
-#ifdef HAVE_WCHAR_H
-# include <wchar.h>
-#endif
-#ifdef HAVE_WCTYPE_H
-# include <wctype.h>
-#endif
-
 
 /* Struct vector is used to describe a compiled sed program. */
 struct vector {
@@ -109,12 +79,17 @@ enum posixicity_types {
   POSIXLY_BASIC		/* pedantically POSIX */
 };
 
+enum addr_state {
+  RANGE_INACTIVE,	/* never been active */
+  RANGE_ACTIVE,		/* between first and second address */
+  RANGE_CLOSED		/* like RANGE_INACTIVE, but range has ended once */
+};
+
 enum addr_types {
   ADDR_IS_NULL,		/* null address */
   ADDR_IS_REGEX,	/* a.addr_regex is valid */
   ADDR_IS_NUM,		/* a.addr_number is valid */
   ADDR_IS_NUM_MOD,	/* a.addr_number is valid, addr_step is modulo */
-  ADDR_IS_NUM2,		/* a.addr_number is valid (only valid for addr2) */
   ADDR_IS_STEP,		/* address is +N (only valid for addr2) */
   ADDR_IS_STEP_MOD,	/* address is ~N (only valid for addr2) */
   ADDR_IS_LAST		/* address is $ */
@@ -164,39 +139,39 @@ struct sed_cmd {
   struct addr *a1;	/* save space: usually is NULL */
   struct addr *a2;
 
-  /* non-zero if a1 has been matched; apply command until a2 matches */
-  char a1_matched;
+  /* See description the enum, above.  */
+  enum addr_state range_state;
 
-  /* non-zero: only apply command to non-matches */
+  /* Non-zero if command is to be applied to non-matches. */
   char addr_bang;
 
-  /* the actual command */
+  /* The actual command character. */
   char cmd;
 
   /* auxiliary data for various commands */
   union {
-    /* This structure is used for a, i, and c commands */
+    /* This structure is used for a, i, and c commands. */
     struct text_buf cmd_txt;
 
-    /* This is used for the l, q and Q commands */
+    /* This is used for the l, q and Q commands. */
     int int_arg;
 
-    /* This is used for {}, b, and t commands */
+    /* This is used for the {}, b, and t commands. */
     countT jump_index;
 
-    /* This for r command */
+    /* This is used for the r command. */
     char *fname;
 
-    /* This for the hairy s command */
+    /* This is used for the hairy s command. */
     struct subst *cmd_subst;
 
-    /* This for the w command */
+    /* This is used for the w command. */
     struct output *outf;
 
-    /* This for the R command */
+    /* This is used for the R command. */
     FILE *fp;
 
-    /* This for the y command */
+    /* This is used for the y command. */
     unsigned char *translate;
     char **translatemb;
   } x;

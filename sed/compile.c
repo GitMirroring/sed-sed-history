@@ -134,7 +134,7 @@ static struct obstack obs;
 static const char errors[] =
   "multiple `!'s\0"
   "unexpected `,'\0"
-  "cannot use +N or ~N as first address\0"
+  "invalid usage of +N or ~N as first address\0"
   "unmatched `{'\0"
   "unexpected `}'\0"
   "extra characters after command\0"
@@ -159,22 +159,22 @@ static const char errors[] =
   "unknown command: `%c'";
 
 #define BAD_BANG (errors)
-#define BAD_COMMA (BAD_BANG + sizeof(N_("Multiple `!'s")))
-#define BAD_PLUS (BAD_COMMA + sizeof(N_("Unexpected `,'")))
-#define EXCESS_OPEN_BRACE (BAD_PLUS + sizeof(N_("Cannot use +N or ~N as first address")))
-#define EXCESS_CLOSE_BRACE (EXCESS_OPEN_BRACE + sizeof(N_("Unmatched `{'")))
-#define EXCESS_JUNK (EXCESS_CLOSE_BRACE + sizeof(N_("Unexpected `}'")))
-#define EXPECTED_SLASH (EXCESS_JUNK + sizeof(N_("Extra characters after command")))
-#define NO_CLOSE_BRACE_ADDR (EXPECTED_SLASH + sizeof(N_("Expected \\ after `a', `c' or `i'")))
+#define BAD_COMMA (BAD_BANG + sizeof(N_("multiple `!'s")))
+#define BAD_STEP (BAD_COMMA + sizeof(N_("unexpected `,'")))
+#define EXCESS_OPEN_BRACE (BAD_STEP + sizeof(N_("invalid usage of +N or ~N as first address")))
+#define EXCESS_CLOSE_BRACE (EXCESS_OPEN_BRACE + sizeof(N_("unmatched `{'")))
+#define EXCESS_JUNK (EXCESS_CLOSE_BRACE + sizeof(N_("unexpected `}'")))
+#define EXPECTED_SLASH (EXCESS_JUNK + sizeof(N_("extra characters after command")))
+#define NO_CLOSE_BRACE_ADDR (EXPECTED_SLASH + sizeof(N_("expected \\ after `a', `c' or `i'")))
 #define NO_COLON_ADDR (NO_CLOSE_BRACE_ADDR + sizeof(N_("`}' doesn't want any addresses")))
 #define NO_SHARP_ADDR (NO_COLON_ADDR + sizeof(N_(": doesn't want any addresses")))
-#define NO_COMMAND (NO_SHARP_ADDR + sizeof(N_("Comments don't accept any addresses")))
-#define ONE_ADDR (NO_COMMAND + sizeof(N_("Missing command")))
-#define UNTERM_ADDR_RE (ONE_ADDR + sizeof(N_("Command only uses one address")))
-#define UNTERM_S_CMD (UNTERM_ADDR_RE + sizeof(N_("Unterminated address regex")))
-#define UNTERM_Y_CMD (UNTERM_S_CMD + sizeof(N_("Unterminated `s' command")))
-#define UNKNOWN_S_OPT (UNTERM_Y_CMD + sizeof(N_("Unterminated `y' command")))
-#define EXCESS_P_OPT (UNKNOWN_S_OPT + sizeof(N_("Unknown option to `s'")))
+#define NO_COMMAND (NO_SHARP_ADDR + sizeof(N_("comments don't accept any addresses")))
+#define ONE_ADDR (NO_COMMAND + sizeof(N_("missing command")))
+#define UNTERM_ADDR_RE (ONE_ADDR + sizeof(N_("command only uses one address")))
+#define UNTERM_S_CMD (UNTERM_ADDR_RE + sizeof(N_("unterminated address regex")))
+#define UNTERM_Y_CMD (UNTERM_S_CMD + sizeof(N_("unterminated `s' command")))
+#define UNKNOWN_S_OPT (UNTERM_Y_CMD + sizeof(N_("unterminated `y' command")))
+#define EXCESS_P_OPT (UNKNOWN_S_OPT + sizeof(N_("unknown option to `s'")))
 #define EXCESS_G_OPT (EXCESS_P_OPT + sizeof(N_("multiple `p' options to `s' command")))
 #define EXCESS_N_OPT (EXCESS_G_OPT + sizeof(N_("multiple `g' options to `s' command")))
 #define ZERO_N_OPT (EXCESS_N_OPT + sizeof(N_("multiple number options to `s' command")))
@@ -441,7 +441,7 @@ next_cmd_entry(vectorp)
   cmd = v->v + v->v_length;
   cmd->a1 = NULL;
   cmd->a2 = NULL;
-  cmd->a1_matched = false;
+  cmd->range_state = RANGE_INACTIVE;
   cmd->addr_bang = false;
   cmd->cmd = '\0';	/* something invalid, to catch bugs early */
 
@@ -1049,7 +1049,7 @@ compile_program(vector)
 	{
 	  if (a.addr_type == ADDR_IS_STEP
 	      || a.addr_type == ADDR_IS_STEP_MOD)
-	    bad_prog(_(BAD_PLUS));
+	    bad_prog(_(BAD_STEP));
 
 	  cur_cmd->a1 = MEMDUP(&a, 1, struct addr);
 	  ch = in_nonblank();
@@ -1057,15 +1057,9 @@ compile_program(vector)
 	    {
 	      if (!compile_address(&a, in_nonblank()))
 		bad_prog(_(BAD_COMMA));
-	      if (a.addr_type == ADDR_IS_NUM)
-		a.addr_type = ADDR_IS_NUM2;
+
 	      cur_cmd->a2 = MEMDUP(&a, 1, struct addr);
 	      ch = in_nonblank();
-
-	      if ((cur_cmd->a1->addr_type == ADDR_IS_NUM
-	           || cur_cmd->a1->addr_type == ADDR_IS_NUM_MOD)
-	          && cur_cmd->a1->addr_number == 0)
-	        cur_cmd->a1_matched = true;
 	    }
 
 	  if (cur_cmd->a1->addr_type == ADDR_IS_NUM

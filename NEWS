@@ -1,3 +1,14 @@
+Sed 4.0e
+
+* line number addresses are processed differently -- this is supposedly
+  conformant to POSIX and surely more idiot-proof.  Line number addresses
+  are not affected by jumping around them: they are activated and
+  deactivated exactly where the script says, while previously
+    5,8b
+    1,5d
+  would actually delete lines 1,2,3,4 and 9 (!).
+
+----------------------------------------------------------------------------
 Sed 4.0d
 
 * new option --posix, disables all GNU extensions.  POSIXLY_CORRECT only
