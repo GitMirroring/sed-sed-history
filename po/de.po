@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 3.02a\n"
-"POT-Creation-Date: 2002-10-16 15:26+0200\n"
+"POT-Creation-Date: 2002-10-23 11:30+0200\n"
 "PO-Revision-Date: 1998-12-21 02:01+0020\n"
 "Last-Translator: Walter Koch <walterk@dip.de>\n"
 "Language-Team: German <de@li.org>\n"
@@ -112,21 +112,21 @@ msgstr "Unterschiedliche Länge der Zeichenketten am `y'-Befehl"
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "Aufruf von savchar() mit unerwartetem \"pushback\" (%x)"
 
-#: sed/compile.c:1318
+#: sed/compile.c:1319
 msgid "Unknown command:"
 msgstr "Unbekannter Befehl"
 
-#: sed/compile.c:1339
+#: sed/compile.c:1340
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: Datei %s Zeile %lu: %s\n"
 
-#: sed/compile.c:1342
+#: sed/compile.c:1343
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e Ausdruck #%lu, Zeichen %lu: %s\n"
 
-#: sed/compile.c:1542
+#: sed/compile.c:1543
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Kann das Ziel für den Sprung nach `%s' nicht finden"
@@ -152,7 +152,7 @@ msgstr ""
 msgid "`e' command not supported"
 msgstr ""
 
-#: sed/execute.c:1416
+#: sed/execute.c:1415
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "INTERNER FEHLER: Falscher Befehl %c"
@@ -240,13 +240,23 @@ msgstr ""
 "Fehlermeldungen (in Englisch!) per E-Mail an: %s .\n"
 "Verwenden Sie dabei den Begriff ``%s'' irgendwo in der ``Subject:''-Zeile.\n"
 
-#: sed/sed.c:252
+#: sed/sed.c:254
+#, c-format
+msgid "super-sed version %s\n"
+msgstr ""
+
+#: sed/sed.c:255
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
 msgstr ""
 
-#: sed/sed.c:253
+#: sed/sed.c:257
+#, c-format
+msgid "GNU sed version %s\n"
+msgstr ""
+
+#: sed/sed.c:259
 #, c-format
 msgid ""
 "%s\n"

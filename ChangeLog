@@ -1,4 +1,23 @@
-2002-07-15  Paolo Bonzini  <utente@engineer.bonz>
+2002-08-19  Paolo Bonzini  <bonzini@gnu.org>
+
+	* src/sed.c: print GNU sed in --version for GNU sed,
+	and super-sed for super-sed (thanks to Bruno Haible)
+
+2002-08-17  Paolo Bonzini  <bonzini@gnu.org>
+
+	* Version 3.96 released
+
+2002-08-16  Isamu Hasegawa  <isamu@yamato.ibm.com>
+
+	* src/execute.c (execute_program): multibyte 'y'
+	* src/compile.c (compile_program): likewise
+	* src/sed.h: likewise
+
+2002-08-10  Paolo Bonzini  <bonzini@gnu.org>
+
+	* Version 3.95 released
+
+2002-07-15  Paolo Bonzini  <bonzini@gnu.org>
 
 	* src/sed.h: rfile --> fname, wfile --> fp
 	* src/compile.c (compile_command): parse 'R' like 'w', use

@@ -1223,6 +1223,7 @@ compile_program(vector)
                 char *src_buf, *dest_buf, **trans_pairs;
                 size_t mbclen;
                 mbstate_t cur_stat;
+	        struct buffer *b2;
 
                 /* Enumerate how many character the source buffer has.  */
                 memset(&cur_stat, 0, sizeof(mbstate_t));

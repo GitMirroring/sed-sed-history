@@ -9,7 +9,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GNU sed 3.02.80\n"
-"POT-Creation-Date: 2002-10-16 15:26+0200\n"
+"POT-Creation-Date: 2002-10-23 11:30+0200\n"
 "PO-Revision-Date: 2002-02-08 23:08+0900\n"
 "Last-Translator: IIDA Yosiaki <iida@gnu.org>\n"
 "Language-Team: Japanese <ja@li.org>\n"
@@ -115,21 +115,21 @@ msgstr "yコマンドへの文字列の長さが違います"
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "押戻しを予期せずにsavchar()が呼ばれました (%x)"
 
-#: sed/compile.c:1318
+#: sed/compile.c:1319
 msgid "Unknown command:"
 msgstr "不明なコマンドです:"
 
-#: sed/compile.c:1339
+#: sed/compile.c:1340
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: ファイル %s %lu行: %s\n"
 
-#: sed/compile.c:1342
+#: sed/compile.c:1343
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e 表現 #%lu, 文字数 %lu: %s\n"
 
-#: sed/compile.c:1542
+#: sed/compile.c:1543
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "`%s'へのジャンプのラベルが見つかりません"
@@ -155,7 +155,7 @@ msgstr ""
 msgid "`e' command not supported"
 msgstr ""
 
-#: sed/execute.c:1416
+#: sed/execute.c:1415
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "内部エラー: 不正コマンド %c"
@@ -245,13 +245,23 @@ msgstr ""
 "電子メールによるバグ報告の宛先: %s\n"
 "報告する際には``Subject:''フィールドのどこかに``%s''を入れてください。\n"
 
-#: sed/sed.c:252
+#: sed/sed.c:254
+#, c-format
+msgid "super-sed version %s\n"
+msgstr ""
+
+#: sed/sed.c:255
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
 msgstr ""
 
-#: sed/sed.c:253
+#: sed/sed.c:257
+#, c-format
+msgid "GNU sed version %s\n"
+msgstr ""
+
+#: sed/sed.c:259
 #, c-format
 msgid ""
 "%s\n"

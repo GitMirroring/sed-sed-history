@@ -129,7 +129,9 @@ specified, then the standard input is read.\n\
   fprintf(out, _("E-mail bug reports to: %s .\n\
 Be sure to include the word ``%s'' somewhere in the ``Subject:'' field.\n"),
 	  BUG_ADDRESS, PACKAGE);
-  exit(status);
+
+  ck_fclose (NULL);
+  exit (status);
 }
 
 int
@@ -248,14 +250,19 @@ main(argc, argv)
 	  break;
 
 	case 'V':
-	  fprintf(stdout, "super-sed version %s\n", VERSION);
+#ifdef REG_PERL
+	  fprintf(stdout, _("super-sed version %s\n"), VERSION);
 	  fprintf(stdout, _("based on GNU sed version 3.02.80\n\n"));
+#else
+	  fprintf(stdout, _("GNU sed version %s\n"), VERSION);
+#endif
 	  fprintf(stdout, _("%s\n\
 This is free software; see the source for copying conditions.  There is NO\n\
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE,\n\
 to the extent permitted by law.\n\
 "), COPYRIGHT_NOTICE);
-	  exit(EXIT_SUCCESS);
+	  ck_fclose (NULL);
+	  exit (EXIT_SUCCESS);
 	case 'h':
 	  usage(EXIT_SUCCESS);
 	default:

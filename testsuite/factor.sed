@@ -7,37 +7,37 @@ tencode
 s/;.*//
 
 # Compute a few common factors for speed.  Clear the subst flag
-t2a
+t7a
 
 # These are placed here to make the flow harder to understand :-)
-:7
+:2
 a\
-7
-b7a
-:5
-a\
-5
-b5a
+2
+b2a
 :3
 a\
 3
 b3a
-:2
+:5
 a\
-2
+5
+b5a
+:7
+a\
+7
 
-:2a
-s/^\(aa*\)\1$/\1/
-t2
-:3a
-s/^\(aa*\)\1\1$/\1/
-t3
-:5a
-s/^\(aa*\)\1\{4\}$/\1/
-t5
 :7a
 s/^\(aa*\)\1\{6\}$/\1/
 t7
+:5a
+s/^\(aa*\)\1\{4\}$/\1/
+t5
+:3a
+s/^\(aa*\)\1\1$/\1/
+t3
+:2a
+s/^\(aa*\)\1$/\1/
+t2
 
 /^a$/b
 

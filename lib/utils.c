@@ -225,7 +225,10 @@ ck_fclose(stream)
      last output operations might fail and it is important
      to signal this as an error (perhaps to make). */
   if (!stream)
-    do_ck_fclose (stdout);
+    {
+      do_ck_fclose (stdout);
+      do_ck_fclose (stderr);
+    }
 }
 
 /* Close a single file and update a count of closed files. */

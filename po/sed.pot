@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2002-10-16 15:26+0200\n"
+"POT-Creation-Date: 2002-10-23 11:30+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -112,21 +112,21 @@ msgstr ""
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr ""
 
-#: sed/compile.c:1318
+#: sed/compile.c:1319
 msgid "Unknown command:"
 msgstr ""
 
-#: sed/compile.c:1339
+#: sed/compile.c:1340
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr ""
 
-#: sed/compile.c:1342
+#: sed/compile.c:1343
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr ""
 
-#: sed/compile.c:1542
+#: sed/compile.c:1543
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr ""
@@ -152,7 +152,7 @@ msgstr ""
 msgid "`e' command not supported"
 msgstr ""
 
-#: sed/execute.c:1416
+#: sed/execute.c:1415
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr ""
@@ -220,13 +220,23 @@ msgid ""
 "Be sure to include the word ``%s'' somewhere in the ``Subject:'' field.\n"
 msgstr ""
 
-#: sed/sed.c:252
+#: sed/sed.c:254
+#, c-format
+msgid "super-sed version %s\n"
+msgstr ""
+
+#: sed/sed.c:255
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
 msgstr ""
 
-#: sed/sed.c:253
+#: sed/sed.c:257
+#, c-format
+msgid "GNU sed version %s\n"
+msgstr ""
+
+#: sed/sed.c:259
 #, c-format
 msgid ""
 "%s\n"

@@ -46,8 +46,8 @@
 static reg_errcode_t match_ctx_init (re_match_context_t *cache, int eflags,
                                      re_string_t *input, int n);
 static void match_ctx_free (re_match_context_t *cache);
-static reg_errcode_t match_ctx_add_entry (re_match_context_t *cache, int node,
-                                          int str_idx, int from, int to);
+static reg_errcode_t match_ctx_add_entry (re_match_context_t *cache, re_dfa_t *dfa,
+					  int node, int str_idx, int from, int to);
 static void match_ctx_clear_flag (re_match_context_t *mctx);
 static void sift_ctx_init (re_sift_context_t *sctx, re_dfastate_t **sifted_sts,
                            re_dfastate_t **limited_sts, int last_node,
@@ -173,7 +173,9 @@ static int group_nodes_into_DFAstates (const regex_t *dfa,
 static int check_node_accept (const regex_t *preg, const re_token_t *node,
                               const re_match_context_t *mctx, int idx);
 static reg_errcode_t extend_buffers (re_match_context_t *mctx);
+static inline int my_memcmp (char *s1, char *s2, unsigned int l);
 
+
 /* Entry point for POSIX code.  */
 
 /* regexec searches for a given pattern, specified by PREG, in the
@@ -855,7 +857,7 @@ check_matching (preg, mctx, fl_search, fl_longest_match)
                   if (clexp_node->type == OP_CLOSE_SUBEXP
                       && clexp_node->opr.idx + 1== dfa->nodes[node].opr.idx)
                     {
-                      err = match_ctx_add_entry (mctx, node, 0, 0, 0);
+                      err = match_ctx_add_entry (mctx, dfa, node, 0, 0, 0);
                       if (BE (err != REG_NOERROR, 0))
                         return -2;
                       break;
@@ -1049,8 +1051,8 @@ proceed_next_node (preg, nregs, regs, mctx, pidx, node, eps_via_nodes, fs)
               else if (naccepted)
                 {
                   char *buf = re_string_get_buffer (mctx->input);
-                  if (strncmp (buf + regs[subexp_idx].rm_so, buf + *pidx,
-                               naccepted) != 0)
+                  if (my_memcmp (buf + regs[subexp_idx].rm_so, buf + *pidx,
+                                 naccepted) != 0)
                     return -1;
                 }
             }
@@ -1821,7 +1823,7 @@ search_subexp (preg, mctx, sctx, str_idx, dest_nodes)
                 return err;
             }
           buf = (char *) re_string_get_buffer (mctx->input);
-          if (strncmp (buf + str_idx, buf + bkref_str_idx, subexp_len) != 0)
+          if (my_memcmp (buf + str_idx, buf + bkref_str_idx, subexp_len) != 0)
             break;
 
           if (sctx->limits.nelem && str_idx > 0)
@@ -1861,7 +1863,7 @@ search_subexp (preg, mctx, sctx, str_idx, dest_nodes)
             }
           /* Successfully matched, add a new cache entry.  */
           dest_str_idx = bkref_str_idx + subexp_len;
-          err = match_ctx_add_entry (mctx, sctx->cur_bkref, bkref_str_idx,
+          err = match_ctx_add_entry (mctx, dfa, sctx->cur_bkref, bkref_str_idx,
                                      str_idx, sctx->cls_subexp_idx);
           if (BE (err != REG_NOERROR, 0))
             return err;
@@ -1901,7 +1903,7 @@ sift_states_bkref (preg, mctx, sctx, str_idx, dest_nodes)
 {
   reg_errcode_t err;
   re_dfa_t *dfa = (re_dfa_t *)preg->buffer;
-  int node_idx, node;
+  int node_idx, node, hash;
   re_sift_context_t local_sctx;
   const re_node_set *candidates;
   candidates = ((mctx->state_log[str_idx] == NULL) ? &empty_set
@@ -1913,43 +1915,80 @@ sift_states_bkref (preg, mctx, sctx, str_idx, dest_nodes)
       int cur_bkref_idx = re_string_cur_idx (mctx->input);
       re_token_type_t type;
       node = candidates->elems[node_idx];
-      type = dfa->nodes[node].type;
       if (node == sctx->cur_bkref && str_idx == cur_bkref_idx)
         continue;
       /* Avoid infinite loop for the REs like "()\1+".  */
       if (node == sctx->last_node && str_idx == sctx->last_str_idx)
         continue;
+
+      type = dfa->nodes[node].type;
+      hash = str_idx + (node << 16);
       if (type == OP_BACK_REF)
         {
           int enabled_idx;
-          for (enabled_idx = 0; enabled_idx < mctx->nbkref_ents; ++enabled_idx)
+	  if (node == mctx->cache_node && str_idx == mctx->cache_str_idx)
+	    enabled_idx = mctx->cache_first_idx;
+	  else
+	    {
+	      for (enabled_idx = mctx->nbkref_ents; enabled_idx--; )
+	        {
+                  struct re_backref_cache_entry *entry;
+                  entry = mctx->bkref_ents + enabled_idx;
+                  if (entry->hash == hash
+		      && BE(entry->node == node, 1)
+		      && BE(entry->str_idx == str_idx, 1))
+		    {
+		      mctx->cache_node = node;
+		      mctx->cache_str_idx = str_idx;
+		      mctx->cache_last_idx = enabled_idx;
+		      break;
+		    }
+	        }
+	      for (enabled_idx = 0; enabled_idx <= mctx->cache_last_idx; ++enabled_idx)
+	        {
+                  struct re_backref_cache_entry *entry;
+                  entry = mctx->bkref_ents + enabled_idx;
+                  if (entry->hash == hash
+		      && BE(entry->node == node, 1)
+		      && BE(entry->str_idx == str_idx, 1))
+		    {
+		      mctx->cache_first_idx = enabled_idx;
+		      break;
+		    }
+	        }
+	    }
+
+          for (; enabled_idx <= mctx->cache_last_idx; ++enabled_idx)
             {
               int disabled_idx, subexp_len, to_idx, dst_node;
               struct re_backref_cache_entry *entry;
               entry = mctx->bkref_ents + enabled_idx;
-              subexp_len = entry->subexp_to - entry->subexp_from;
-              to_idx = str_idx + subexp_len;
-              dst_node = (subexp_len ? dfa->nexts[node]
-                          : dfa->edests[node].elems[0]);
+              if (entry->hash != hash
+		  || BE(entry->node != node, 0)
+		  || BE(entry->str_idx != str_idx, 0))
+		continue;
 
-              if (entry->node != node || entry->str_idx != str_idx
-                  || to_idx > sctx->last_str_idx
+              subexp_len = entry->subexp_len;
+              to_idx = str_idx + subexp_len;
+              if (to_idx > sctx->last_str_idx
                   || sctx->sifted_states[to_idx] == NULL)
                 continue;
+
+              dst_node = entry->dst_node;
               if (!STATE_NODE_CONTAINS (sctx->sifted_states[to_idx], dst_node))
                 continue;
 
               if (check_dst_limits (dfa, &sctx->limits, mctx, node,
-                                    str_idx, dfa->nexts[node], to_idx))
+                                    str_idx, dst_node, to_idx))
                 continue;
               if (sctx->check_subexp == dfa->nodes[node].opr.idx)
                 {
                   char *buf;
                   buf = (char *) re_string_get_buffer (mctx->input);
-                  if (strncmp (buf + entry->subexp_from,
-                               buf + cur_bkref_idx, subexp_len) != 0)
+                  if (my_memcmp (buf + entry->subexp_from,
+                                 buf + cur_bkref_idx, subexp_len) != 0)
                     continue;
-                  err = match_ctx_add_entry (mctx, sctx->cur_bkref,
+                  err = match_ctx_add_entry (mctx, dfa, sctx->cur_bkref,
                                              cur_bkref_idx, entry->subexp_from,
                                              entry->subexp_to);
                   if (BE (err != REG_NOERROR, 0))
@@ -1964,11 +2003,13 @@ sift_states_bkref (preg, mctx, sctx, str_idx, dest_nodes)
                   re_dfastate_t *cur_state;
                   entry->flag = 0;
                   for (disabled_idx = enabled_idx + 1;
-                       disabled_idx < mctx->nbkref_ents; ++disabled_idx)
+                       disabled_idx <= mctx->cache_last_idx; ++disabled_idx)
                     {
                       struct re_backref_cache_entry *entry2;
                       entry2 = mctx->bkref_ents + disabled_idx;
-                      if (entry2->node != node || entry2->str_idx != str_idx)
+		      if (entry2->hash != hash
+			  || BE(entry2->node != node, 0)
+		          || BE(entry2->str_idx != str_idx, 0))
                         continue;
                       entry2->flag = 1;
                     }
@@ -2005,11 +2046,14 @@ sift_states_bkref (preg, mctx, sctx, str_idx, dest_nodes)
                   mctx->bkref_ents[enabled_idx].flag = 1;
                 }
             }
-          for (enabled_idx = 0; enabled_idx < mctx->nbkref_ents; ++enabled_idx)
+          for (enabled_idx = mctx->cache_first_idx;
+	       enabled_idx <= mctx->cache_last_idx; ++enabled_idx)
             {
               struct re_backref_cache_entry *entry;
               entry = mctx->bkref_ents + enabled_idx;
-              if (entry->node == node && entry->str_idx == str_idx)
+	      if (entry->hash == hash
+		  && BE(entry->node == node, 1)
+	          && BE(entry->str_idx == str_idx, 1))
                 entry->flag = 0;
             }
         }
@@ -2399,7 +2443,7 @@ transit_state_bkref_loop (preg, nodes, work_state_log, mctx)
           bkref_ent = mctx->bkref_ents + bkc_idx;
           if (bkref_ent->node != node_idx || bkref_ent->str_idx != cur_str_idx)
             continue;
-          subexp_len = bkref_ent->subexp_to - bkref_ent->subexp_from;
+          subexp_len = bkref_ent->subexp_len;
           new_dest_nodes = (subexp_len == 0
                             ? dfa->eclosures + dfa->edests[node_idx].elems[0]
                             : dfa->eclosures + dfa->nexts[node_idx]);
@@ -3107,6 +3151,11 @@ match_ctx_init (mctx, eflags, input, n)
   mctx->nbkref_ents = 0;
   mctx->abkref_ents = n;
   mctx->max_mb_elem_len = 0;
+  mctx->cache_node = -1;
+  mctx->cache_str_idx = -1;
+  mctx->cache_first_idx = 0;
+  mctx->cache_last_idx = 0;
+
   return REG_NOERROR;
 }
 
@@ -3120,8 +3169,9 @@ match_ctx_free (mctx)
 /* Add a new backreference entry to the cache.  */
 
 static reg_errcode_t
-match_ctx_add_entry (mctx, node, str_idx, from, to)
+match_ctx_add_entry (mctx, dfa, node, str_idx, from, to)
     re_match_context_t *mctx;
+    re_dfa_t *dfa;
     int node, str_idx, from, to;
 {
   if (mctx->nbkref_ents >= mctx->abkref_ents)
@@ -3135,13 +3185,23 @@ match_ctx_add_entry (mctx, node, str_idx, from, to)
              sizeof (struct re_backref_cache_entry) * mctx->abkref_ents);
       mctx->abkref_ents *= 2;
     }
+
+  if (mctx->cache_node == node && mctx->cache_str_idx == str_idx)
+    mctx->cache_last_idx = mctx->nbkref_ents;
+
   mctx->bkref_ents[mctx->nbkref_ents].node = node;
   mctx->bkref_ents[mctx->nbkref_ents].str_idx = str_idx;
+  mctx->bkref_ents[mctx->nbkref_ents].hash = str_idx + (node << 16);
   mctx->bkref_ents[mctx->nbkref_ents].subexp_from = from;
   mctx->bkref_ents[mctx->nbkref_ents].subexp_to = to;
+  mctx->bkref_ents[mctx->nbkref_ents].subexp_len = to - from;
+  mctx->bkref_ents[mctx->nbkref_ents].dst_node = to == from
+    ? dfa->edests[node].elems[0] : dfa->nexts[node];
+
   mctx->bkref_ents[mctx->nbkref_ents++].flag = 0;
   if (mctx->max_mb_elem_len < to - from)
     mctx->max_mb_elem_len = to - from;
+
   return REG_NOERROR;
 }
 
@@ -3171,4 +3231,15 @@ sift_ctx_init (sctx, sifted_sts, limited_sts, last_node, last_str_idx,
   sctx->cur_bkref = -1;
   sctx->cls_subexp_idx = -1;
   re_node_set_init_empty (&sctx->limits);
+}
+
+/* This function is optimized to compare for equality only.
+   It also tries to limit the startup time as much as possible.  */
+static int my_memcmp (char *s1, char *s2, unsigned int l)
+{
+  if (BE (l, 1) != 0)
+    while (BE(*s1 == *s2, 1) && BE(--l, 0) != 0)
+      s1++, s2++;
+
+  return l;
 }

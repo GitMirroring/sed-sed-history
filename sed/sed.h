@@ -153,6 +153,7 @@ struct sed_cmd {
 
     /* This for the y command */
     unsigned char *translate;
+    char **translatemb;
   } x;
 };
 

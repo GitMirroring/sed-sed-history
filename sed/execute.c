@@ -1363,7 +1363,6 @@ execute_program(vec, input)
                                    /* We must extend the line buffer.  */
                                    if (line.alloc < new_len)
                                      {
-                                     {
                                        /* And we must resize the buffer.  */
                                        resize_line(&line, new_len);
                                      }

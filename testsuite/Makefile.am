@@ -1,6 +1,5 @@
 CLEANFILES = tmp* core *.core $(EXTRA_PROGRAMS)
 
-XFAIL_TESTS = factor
 TESTS = $(SEDTESTS)
 
 SEDTESTS = enable sep inclib 8bit newjis xabcx dollar noeol \

@@ -1,7 +1,7 @@
 # Testsuite makefile for GNU sed
 
 srcdir=.
-SED=../sed/sed
+SED=LANG=LC_CTYPE=C LC_MESSAGES=C LANG=C ../sed/sed
 #TIME=time
 CMP=cmp
 RM=rm -f
@@ -9,7 +9,7 @@ RM=rm -f
 enable sep inclib 8bit 8to7 newjis xabcx dollar noeol \
 numsub head madding mac-mf empty xbxcx recall xemacs \
 fasts uniq manis linecnt eval khadafy allsub flipcase::
-	LC_CTYPE=C $(TIME) $(SED) -f $(srcdir)/$@.sed \
+	$(TIME) $(SED) -f $(srcdir)/$@.sed \
 		< $(srcdir)/$@.inp > $@.out 
 	$(CMP) $(srcdir)/$@.good $@.out 
 	@$(RM) $@.out 
@@ -87,6 +87,8 @@ quiet::
 		< $(srcdir)/cv-vars.inp > $@.out 
 	$(CMP) $(srcdir)/cv-vars.good $@.out 
 	@$(RM) $@.out 
+
+# The following target is not used in GNU sed builds (only super-sed)
 
 pcretest::
 	$(TIME) ./pcretest $(srcdir)/pcre1.inp pcre1.out

@@ -400,10 +400,11 @@ struct re_state_table_entry
 
 struct re_backref_cache_entry
 {
-  int node;
-  int str_idx;
+  int node, str_idx, hash;
+  int dst_node;
   int subexp_from;
   int subexp_to;
+  int subexp_len;
   int flag;
 };
 
@@ -424,6 +425,8 @@ typedef struct
   int abkref_ents;
   struct re_backref_cache_entry *bkref_ents;
   int max_mb_elem_len;
+  /* Cache the last lookup in the back reference cache.  */
+  int cache_node, cache_str_idx, cache_first_idx, cache_last_idx;
 } re_match_context_t;
 
 typedef struct
