@@ -1,3 +1,58 @@
+2003-03-15  Paolo Bonzini  <bonzini@gnu.org>
+
+	*** Version 4.0.6 released
+
+	* basicdefs.h: undefine temporarily FALSE and TRUE
+	* lib/mkstemp.c: include sys/file.h if available for the
+	benefit of Ultrix
+
+2003-03-13  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c (compile_program): understand parameter
+	of `v'.
+
+2003-02-15  Paolo Bonzini  <bonzini@gnu.org>
+
+        * sed/sed.h: fix prototype for match_regex, declare re_registers
+        if REG_PERL
+        * sed/execute.c (do_subst): use re_registers
+        * sed/regex.c (copy_regs): new function
+        [REG_PERL]: use re_registers
+        [!REG_PERL]: avoid using internal entry points, support pre-glibc
+	2.3 regex for the sake of --without-included-regex.
+
+2003-01-04  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/sed.h: move some stuff from here...
+	* sed/basicdefs.h: ...to here
+	* lib/utils.c (ck_fopen): add FAIL parameter
+	* lib/utils.h: adjust parameter
+	* sed/compile.c, sed/execute.c, sed/sed.c: adjust callers
+
+	* sed/basicdefs.h: add TRUE/FALSE
+	* sed/compile.c, sed/execute.c, sed/sed.c: use them
+	* sed/fmt.c: do not redefine them
+
+2003-01-02  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/sed.c: bump copyright year
+
+2002-12-24  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/sed.c: use bindtextdomain
+	* sed/basicdefs.h [__EMX__]: define initialize_main
+	* lib/getline.c [__EMX__]: strip trailing CR
+
+	* sed/regex.c: don't use N_ on the lines that define
+	error messages, some compilers complain.
+
+2002-12-18  Paolo Bonzini  <bonzini@gnu.org>
+
+	*** Version 4.0.5 released
+
+	* sed/compile.c: don't use N_ on the lines that define
+	error messages, some compilers complain.
+
 2002-12-16  Paolo Bonzini  <bonzini@gnu.org>
 
 	* sed/compile.c: improvements to some error messages;
@@ -16,23 +71,23 @@
 
 2002-12-12  Paolo Bonzini  <bonzini@gnu.org>
 
-	* Version 4.0.4 released
+	*** Version 4.0.4 released
 
 2002-11-21  Paolo Bonzini  <bonzini@gnu.org>
 
-	* Version 4.0.3 released
+	*** Version 4.0.3 released
 
 2002-11-19  Paolo Bonzini  <bonzini@gnu.org>
 
-	* Version 4.0.2 released
+	*** Version 4.0.2 released
 
 2002-11-05  Paolo Bonzini  <bonzini@gnu.org>
 
-	* Version 4.0.1 released
+	*** Version 4.0.1 released
 
 2002-10-23  Paolo Bonzini  <bonzini@gnu.org>
 
-	* Version 4.0 released
+	*** Version 4.0 released
 
 2002-10-28  Paolo Bonzini  <bonzini@gnu.org>
 
@@ -46,7 +101,7 @@
 
 2002-10-17  Paolo Bonzini  <bonzini@gnu.org>
 
-	* Version 3.96 released
+	*** Version 3.96 released
 
 2002-10-16  Isamu Hasegawa  <isamu@yamato.ibm.com>
 
@@ -56,7 +111,7 @@
 
 2002-10-08  Paolo Bonzini  <bonzini@gnu.org>
 
-	* Version 3.95 released
+	*** Version 3.95 released
 
 2002-07-15  Paolo Bonzini  <bonzini@gnu.org>
 

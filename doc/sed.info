@@ -9,7 +9,7 @@ END-INFO-DIR-ENTRY
 
 Indirect:
 sed.info-1: 204
-sed.info-2: 48875
+sed.info-2: 49712
 
 Tag Table:
 (Indirect)
@@ -20,44 +20,44 @@ Ref: Invoking sed-Footnote-18140
 Ref: Invoking sed-Footnote-28332
 Node: sed Programs8439
 Node: Addresses9595
-Node: Regular Expressions14238
-Node: Data Spaces19530
-Node: Common Commands20061
-Node: The "s" Command22597
-Ref: The "s" Command-Footnote-126987
-Node: Other Commands27059
-Ref: Other Commands-Footnote-132164
-Node: Programming Commands32236
-Node: Extended Commands33144
-Node: Escapes36909
-Ref: Escapes-Footnote-139411
-Node: Examples39575
-Node: Centering lines40670
-Node: Increment a number41584
-Ref: Increment a number-Footnote-143164
-Node: Rename files to lower case43284
-Node: Print bash environment46072
-Node: Reverse chars of lines46852
-Ref: Reverse chars of lines-Footnote-147871
-Node: tac48093
-Node: cat -n48875
-Node: cat -b50733
-Node: wc -c51485
-Ref: wc -c-Footnote-153427
-Node: wc -w53496
-Node: wc -l54968
-Node: head55205
-Node: tail55529
-Node: uniq56968
-Node: uniq -d57764
-Node: uniq -u58488
-Node: cat -s59212
-Node: Limitations61125
-Node: Other Resources61965
-Node: Reporting Bugs62891
-Ref: Reporting Bugs-Footnote-167643
-Node: Extended regexps67714
-Node: Concept Index68881
-Node: Command and Option Index78924
+Node: Regular Expressions14187
+Node: Data Spaces19479
+Node: Common Commands20010
+Node: The "s" Command22546
+Ref: The "s" Command-Footnote-126885
+Node: Other Commands26957
+Ref: Other Commands-Footnote-132062
+Node: Programming Commands32134
+Node: Extended Commands33042
+Node: Escapes37135
+Ref: Escapes-Footnote-140248
+Node: Examples40412
+Node: Centering lines41507
+Node: Increment a number42421
+Ref: Increment a number-Footnote-144001
+Node: Rename files to lower case44121
+Node: Print bash environment46909
+Node: Reverse chars of lines47689
+Ref: Reverse chars of lines-Footnote-148708
+Node: tac48930
+Node: cat -n49712
+Node: cat -b51570
+Node: wc -c52322
+Ref: wc -c-Footnote-154264
+Node: wc -w54333
+Node: wc -l55805
+Node: head56042
+Node: tail56366
+Node: uniq57805
+Node: uniq -d58601
+Node: uniq -u59325
+Node: cat -s60049
+Node: Limitations61962
+Node: Other Resources62802
+Node: Reporting Bugs63728
+Ref: Reporting Bugs-Footnote-168480
+Node: Extended regexps68551
+Node: Concept Index69718
+Node: Command and Option Index79761
 
 End Tag Table

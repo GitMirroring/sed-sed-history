@@ -97,6 +97,7 @@ PATH_SEPARATOR = @PATH_SEPARATOR@
 POFILES = @POFILES@
 POSUB = @POSUB@
 RANLIB = @RANLIB@
+SED_FEATURE_VERSION = @SED_FEATURE_VERSION@
 SET_MAKE = @SET_MAKE@
 SHELL = @SHELL@
 STRIP = @STRIP@
@@ -143,12 +144,16 @@ sysconfdir = @sysconfdir@
 target_alias = @target_alias@
 bin_PROGRAMS = sed
 
+localedir = $(datadir)/locale
+
 sed_SOURCES = sed.c compile.c execute.c regex.c fmt.c
 noinst_HEADERS = sed.h
 
 INCLUDES = -I$(top_srcdir)/lib -I$(top_srcdir)/intl \
 	-I$(top_srcdir)
 
+
+AM_CPPFLAGS = -DLOCALEDIR=\"$(localedir)\"
 
 sed_LDADD = ../lib/libsed.a @INTLLIBS@
 sed_DEPENDENCIES = ../lib/libsed.a

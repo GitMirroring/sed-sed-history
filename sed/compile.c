@@ -1,5 +1,5 @@
 /*  GNU SED, a batch stream editor.
-    Copyright (C) 1989,90,91,92,93,94,95,98,99,2002
+    Copyright (C) 1989,90,91,92,93,94,95,98,99,2002,2003
     Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
@@ -19,11 +19,8 @@
 /* compile.c: translate sed source into internal form */
 
 #include "config.h"
+#include "strverscmp.h"
 #include <stdio.h>
-
-#ifndef __STRICT_ANSI__
-# define _GNU_SOURCE
-#endif
 #include <ctype.h>
 
 #ifdef HAVE_STRINGS_H
@@ -56,12 +53,6 @@
 #include "basicdefs.h"
 #include "utils.h"
 #include "sed.h"
-
-#ifdef gettext_noop
-# define N_(String) gettext_noop (String)
-#else
-# define N_(String) (String)
-#endif
 
 extern flagT no_default_output;
 extern flagT POSIXLY_CORRECT;
@@ -148,7 +139,7 @@ static struct sed_label *labels = NULL;
 
 /* We wish to detect #n magic only in the first input argument;
    this flag tracks when we have consumed the first file of input. */
-static flagT first_script = 1;
+static flagT first_script = TRUE;
 
 /* Allow for scripts like "sed -e 'i\' -e foo": */
 static struct buffer *pending_text = NULL;
@@ -183,7 +174,8 @@ static const char errors[] =
   "multiple `g' options to `s' command\0"
   "multiple number options to `s' command\0"
   "number option to `s' command may not be zero\0"
-  "strings for y command are different lengths";
+  "strings for y command are different lengths\0"
+  "expected newer version of sed";
 
 #define BAD_BANG (errors)
 #define BAD_COMMA (BAD_BANG + sizeof(N_("Multiple `!'s")))
@@ -206,7 +198,8 @@ static const char errors[] =
 #define EXCESS_N_OPT (EXCESS_G_OPT + sizeof(N_("multiple `g' options to `s' command")))
 #define ZERO_N_OPT (EXCESS_N_OPT + sizeof(N_("multiple number options to `s' command")))
 #define Y_CMD_LEN (ZERO_N_OPT + sizeof(N_("number option to `s' command may not be zero")))
-#define END_ERRORS (Y_CMD_LEN + sizeof(N_("strings for y command are different lengths")))
+#define ANCIENT_VERSION (Y_CMD_LEN + sizeof(N_("strings for y command are different lengths")))
+#define END_ERRORS (ANCIENT_VERSION + sizeof(N_("expected newer version of sed")))
 
 static struct fp_list *file_read = NULL;
 static struct fp_list *file_write = NULL;
@@ -410,7 +403,7 @@ get_openfile(file_ptrs, mode, fail)
       p->name = ck_strdup(file_name);
       p->special = fp != NULL;
       if (!fp)
-	fp = fail ? ck_fopen(p->name, mode) : fopen(p->name, mode);
+	fp = ck_fopen(p->name, mode, fail);
       p->fp = fp;
       p->link = *file_ptrs;
       *file_ptrs = p;
@@ -438,8 +431,8 @@ next_cmd_entry(vectorp)
   cmd = v->v + v->v_length;
   cmd->a1 = NULL;
   cmd->a2 = NULL;
-  cmd->a1_matched = 0;
-  cmd->addr_bang = 0;
+  cmd->a1_matched = FALSE;
+  cmd->addr_bang = FALSE;
   cmd->cmd = '\0';	/* something invalid, to catch bugs early */
 
   *vectorp  = v;
@@ -546,10 +539,10 @@ mark_subst_opts(cmd)
   int flags = 0;
   int ch;
 
-  cmd->global = 0;
-  cmd->print = 0;
-  cmd->eval = 0;
-  cmd->numb = 0;
+  cmd->global = FALSE;
+  cmd->print = FALSE;
+  cmd->eval = FALSE;
+  cmd->numb = FALSE;
   cmd->fp = NULL;
 
   for (;;)
@@ -580,23 +573,23 @@ mark_subst_opts(cmd)
 	break;
 
       case 'e':
-	cmd->eval = 1;
+	cmd->eval = TRUE;
 	break;
 
       case 'p':
 	if (cmd->print)
 	  bad_prog(_(EXCESS_P_OPT));
-	cmd->print |= (1 << cmd->eval); /* 1=before eval, 2=after */
+	cmd->print |= (TRUE << cmd->eval); /* 1=before eval, 2=after */
 	break;
 
       case 'g':
 	if (cmd->global)
 	  bad_prog(_(EXCESS_G_OPT));
-	cmd->global = 1;
+	cmd->global = TRUE;
 	break;
 
       case 'w':
-	cmd->fp = get_openfile(&file_write, "w", 1);
+	cmd->fp = get_openfile(&file_write, "w", TRUE);
 	return flags;
 
       case '0': case '1': case '2': case '3': case '4':
@@ -896,7 +889,7 @@ compile_address(addr, ch)
       addr->addr_type = addr_is_regex;
       if (ch == '\\')
 	ch = inchar();
-      if ( !(b = match_slash(ch, 1, 1)) )
+      if ( !(b = match_slash(ch, TRUE, TRUE)) )
 	bad_prog(_(UNTERM_ADDR_RE));
 
       for(;;)
@@ -928,7 +921,7 @@ compile_address(addr, ch)
 	      savchar (ch);
 	      addr->addr_regex = compile_regex (b, flags, 0);
 	      free_buffer(b);
-	      return 1;
+	      return TRUE;
 	    }
 	}
     }
@@ -966,9 +959,9 @@ compile_address(addr, ch)
       addr->addr_type = addr_is_last;
     }
   else
-    return 0;
+    return FALSE;
 
-  return 1;
+  return TRUE;
 }
 
 /* Read a program (or a subprogram within `{' `}' pairs) in and store
@@ -1023,12 +1016,12 @@ compile_program(vector)
 	      if ((cur_cmd->a1->addr_type == addr_is_num
 		   || cur_cmd->a1->addr_type == addr_is_num_mod)
 	      	  && cur_cmd->a1->addr_number == 0)
-		cur_cmd->a1_matched = 1;
+		cur_cmd->a1_matched = TRUE;
 	    }
 	}
       if (ch == '!')
 	{
-	  cur_cmd->addr_bang = 1;
+	  cur_cmd->addr_bang = TRUE;
 	  ch = in_nonblank();
 	  if (ch == '!')
 	    bad_prog(_(BAD_BANG));
@@ -1044,22 +1037,26 @@ compile_program(vector)
 	  if (ch=='n' && first_script && cur_input.line < 2)
 	    if (   (prog.base && prog.cur==2+prog.base)
 		|| (prog.file && !prog.base && 2==ftell(prog.file)))
-	      no_default_output = 1;
+	      no_default_output = TRUE;
 	  while (ch != EOF && ch != '\n')
 	    ch = inchar();
 	  continue;	/* restart the for (;;) loop */
 
 	case 'v':
-	  /* This is an extension.  Programs needing GNU sed might start
-	   * with a `v' command so that other seds will stop (`v' is for 
-	   * version -- maybe later we can add support for a number
-	   * specifying which version is needed).  We just ignore it.
-	   */
-	  ch = in_nonblank();
-	  if (ch == CLOSE_BRACE || ch == '#')
-	    savchar(ch);
-	  else if (ch != EOF && ch != '\n' && ch != ';')
-	    bad_prog(_(EXCESS_JUNK));
+          /* This is an extension.  Programs needing GNU sed might start
+           * with a `v' command so that other seds will stop.
+           * We compare the version ignore it.
+           */
+          {
+            char *version = read_label ();
+            char *compared_version;
+            compared_version = (*version == '\0') ? "4.0" : version;
+            if (strverscmp (compared_version, SED_FEATURE_VERSION) > 0)
+              bad_prog(_(ANCIENT_VERSION));
+
+            free (version);
+	    POSIXLY_CORRECT = 0;
+          }
 	  continue;
 
 	case '{':
@@ -1186,12 +1183,12 @@ compile_program(vector)
 	  break;
 
         case 'R':
-	  cur_cmd->x.fp = get_openfile(&file_read, "r", 0);
+	  cur_cmd->x.fp = get_openfile(&file_read, "r", FALSE);
 	  break;
 
 	case 'w':
         case 'W':
-	  cur_cmd->x.fp = get_openfile(&file_write, "w", 1);
+	  cur_cmd->x.fp = get_openfile(&file_write, "w", TRUE);
 	  break;
 
 	case 's':
@@ -1201,9 +1198,9 @@ compile_program(vector)
 	    int slash;
 
 	    slash = inchar();
-	    if ( !(b  = match_slash(slash, 1, 1)) )
+	    if ( !(b  = match_slash(slash, TRUE, TRUE)) )
 	      bad_prog(_(UNTERM_S_CMD));
-	    if ( !(b2 = match_slash(slash, 0, 1)) )
+	    if ( !(b2 = match_slash(slash, FALSE, TRUE)) )
 	      bad_prog(_(UNTERM_S_CMD));
 
 	    cur_cmd->x.cmd_subst = OB_MALLOC(&obs, 1, struct subst);
@@ -1235,7 +1232,7 @@ compile_program(vector)
 	      }
 
 	    slash = inchar();
-	    if ( !(b = match_slash(slash, 0, 0)) )
+	    if ( !(b = match_slash(slash, FALSE, FALSE)) )
 	      bad_prog(_(UNTERM_Y_CMD));
 
 #if defined MBS_SUPPORT && !defined (REG_PERL)
@@ -1265,7 +1262,7 @@ compile_program(vector)
                 src_char_num = j;
 
                 memset(&cur_stat, 0, sizeof(mbstate_t));
-                if ( !(b2 = match_slash(slash, 0, 0)) )
+                if ( !(b2 = match_slash(slash, FALSE, FALSE)) )
  		  bad_prog(_(UNTERM_Y_CMD));
                 dest_buf = get_buffer(b2);
                 idx = 0;
@@ -1492,7 +1489,7 @@ compile_string(cur_program, str, len)
   prog.cur = NULL;
   prog.end = NULL;
 
-  first_script = 0;
+  first_script = FALSE;
   return ret;
 }
 
@@ -1509,7 +1506,7 @@ compile_file(cur_program, cmdfile)
 
   prog.file = stdin;
   if (cmdfile[0] != '-' || cmdfile[1] != '\0')
-    prog.file = ck_fopen(cmdfile, "rt");
+    prog.file = ck_fopen(cmdfile, "rt", TRUE);
 
   cur_input.line = 1;
   cur_input.name = cmdfile;
@@ -1520,7 +1517,7 @@ compile_file(cur_program, cmdfile)
     ck_fclose(prog.file);
   prog.file = NULL;
 
-  first_script = 0;
+  first_script = FALSE;
   return ret;
 }
 

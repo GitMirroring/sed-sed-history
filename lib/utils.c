@@ -1,5 +1,5 @@
 /*  Functions from hack's utils library.
-    Copyright (C) 1989, 1990, 1991, 1998, 1999
+    Copyright (C) 1989, 1990, 1991, 1998, 1999, 2003
     Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
@@ -19,14 +19,6 @@
 #include "config.h"
 
 #include <stdio.h>
-
-#if ENABLE_NLS
-# include <libintl.h>
-#else
-# define gettext(msgid) (msgid)
-# define ngettext(sing,plur,n) ((n)==1 ? (sing) : (plur))
-#endif
-#define _(String) gettext(String)
 
 #include <errno.h>
 #ifndef errno
@@ -120,15 +112,23 @@ utils_fp_name(fp)
 
 /* Panic on failing fopen */
 FILE *
-ck_fopen(name, mode)
+ck_fopen(name, mode, fail)
   const char *name;
   const char *mode;
+  flagT fail;
 {
   FILE *fp;
   struct id *p;
 
-  if ( ! (fp = fopen(name, mode)) )
-    panic(_("Couldn't open file %s: %s"), name, strerror(errno));
+  fp = fopen (name, mode);
+  if (!fp)
+    {
+      if (fail)
+        panic(_("Couldn't open file %s: %s"), name, strerror(errno));
+
+      return NULL;
+    }
+
   for (p=utils_id_s; p; p=p->link)
     {
       if (fp == p->fp)

@@ -1,8 +1,8 @@
-#define COPYRIGHT_NOTICE "Copyright (C) 2002 Free Software Foundation, Inc."
+#define COPYRIGHT_NOTICE "Copyright (C) 2003 Free Software Foundation, Inc."
 #define BUG_ADDRESS "bonzini@gnu.org"
 
 /*  GNU SED, a batch stream editor.
-    Copyright (C) 1989,90,91,92,93,94,95,98,99,2002
+    Copyright (C) 1989,90,91,92,93,94,95,98,99,2002,2003
     Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
@@ -67,13 +67,13 @@
 int extended_regexp_flags = 0;
 
 /* If set, fflush(stdout) on every line output. */
-flagT unbuffered_output = 0;
+flagT unbuffered_output = FALSE;
 
 /* If set, don't write out the line unless explicitly told to */
-flagT no_default_output = 0;
+flagT no_default_output = FALSE;
 
 /* If set, reset line counts on every new file. */
-flagT separate_files = 0;
+flagT separate_files = FALSE;
 
 /* How do we edit files in-place? (we don't if NULL) */
 char *in_place_extension = NULL;
@@ -169,15 +169,16 @@ main(argc, argv)
   int opt;
   int return_code;
 
+  initialize_main(&argc, &argv);
+
+#if ENABLE_NLS
 #if HAVE_SETLOCALE
   /* Set locale according to user's wishes.  */
   setlocale (LC_ALL, "");
 #endif
 
-#if ENABLE_NLS
   /* Tell program which translations to use and where to find.  */
-  /*  bindtextdomain (PACKAGE, LOCALEDIR); */
-  textdomain (PACKAGE);
+  bindtextdomain (PACKAGE, LOCALEDIR);
 #endif
 
   POSIXLY_CORRECT = (getenv("POSIXLY_CORRECT") != NULL);
@@ -202,7 +203,7 @@ main(argc, argv)
       switch (opt)
 	{
 	case 'n':
-	  no_default_output = 1;
+	  no_default_output = TRUE;
 	  break;
 	case 'e':
 	  the_program = compile_string(the_program, optarg, strlen(optarg));
@@ -212,7 +213,7 @@ main(argc, argv)
 	  break;
 
 	case 'i':
-	  separate_files = 1;
+	  separate_files = TRUE;
 	  if (optarg == NULL)
 	    in_place_extension = "*";
 	  else if (strchr(optarg, '*') == NULL)
@@ -243,11 +244,11 @@ main(argc, argv)
 #endif
 
 	case 's':
-	  separate_files = 1;
+	  separate_files = TRUE;
 	  break;
 
 	case 'u':
-	  unbuffered_output = 1;
+	  unbuffered_output = TRUE;
 	  break;
 
 	case 'V':
@@ -263,9 +264,9 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE,\n\
 to the extent permitted by law.\n\
 "), COPYRIGHT_NOTICE);
 	  ck_fclose (NULL);
-	  exit (EXIT_SUCCESS);
+	  exit (0);
 	case 'h':
-	  usage(EXIT_SUCCESS);
+	  usage(0);
 	default:
 	  usage(4);
 	}

@@ -446,16 +446,14 @@ extension which causes @code{^} and @code{$} to match respectively
 and the empty string before a new-line.  There are special character
 sequences
 @ifset PERL
-(@code{\A} and @code{\Z} in Perl mode,
-@code{\`} and @code{\'}
+(@code{\A} and @code{\Z} in Perl mode, @code{\`} and @code{\'}
+in basic or extended regular expression modes)
 @end ifset
 @ifclear PERL
-(@code{\`} and @code{\'}
+(@code{\`} and @code{\'})
 @end ifclear
-in basic or extended regular expression modes)
-which always match
-the beginning or the end of the buffer.  @code{M} stands for
-@cite{multi-line}.
+which always match the beginning or the end of the buffer.
+@code{M} stands for @cite{multi-line}.
 
 @ifset PERL
 @item /@var{regexp}/S
@@ -807,7 +805,7 @@ Note: some implementations of @command{sed}, such as this one, will
 double-print lines when auto-print is not disabled and the @code{p}
 command is given.
 Other implementations will only print the line once.
-@c CHECK CURRENT STANDARD. I THINK NOT DOUBLE-PRINTING IS HOW IT WORKS. ADR.
+@c *** CHECK CURRENT STANDARD. I THINK NOT DOUBLE-PRINTING IS HOW IT WORKS. ADR.
 Both ways conform with the @sc{posix} standard, and so neither
 way can be considered to be in error.
 
@@ -985,13 +983,13 @@ and the empty string before a new-line.  There are special character
 sequences
 @ifset PERL
 (@code{\A} and @code{\Z} in Perl mode, @code{\`} and @code{\'}
+in basic or extended regular expression modes)
 @end ifset
 @ifclear PERL
-(@code{\`} and @code{\'}
+(@code{\`} and @code{\'})
 @end ifclear
-in basic or extended regular expression modes) which always match
-the beginning or the end of the buffer.  @code{M} stands for
-@cite{multi-line}.
+which always match the beginning or the end of the buffer.
+@code{M} stands for @cite{multi-line}.
 
 @ifset PERL
 @item S
@@ -1357,13 +1355,19 @@ Branch to @var{label} only if there have been no successful
 conditional branch was taken. The @var{label} may be omitted,
 in which case the next cycle is started.
 
-@item v
+@item v @var{version}
 @findex v (version) command
 @cindex @value{SSEDEXT}, checking for their presence
 @cindex Requiring @value{SSED}
 This command does nothing, but makes @command{sed} fail if
 @value{SSED} extensions are not supported, simply because other
-versions of @command{sed} do not implement it.
+versions of @command{sed} do not implement it.  In addition, you
+can specify the version of @command{sed} that your script
+requires, such as @code{4.0.5}.  The default is @code{4.0}
+because that is the first version that implemented this command.
+
+This commands also enables @value{SSEDEXT} unconditionally, even
+if @env{POSIXLY_CORRECT} is set in the environment.
 
 @item W @var{filename}
 @findex W (write first line) command
@@ -1447,7 +1451,6 @@ Produces or matches a character whose hexadecimal @sc{ascii} value is @var{xx}.
 
 @samp{\b} (backspace) was omitted because of the conflict with
 the existing ``word boundary'' meaning.
-@c \b AND \B ARE NOT INTRODUCED, NOR ARE \` and \'. ADR
 
 Other escapes match particular character class and are only valid in
 regular expressions:
@@ -1465,6 +1468,25 @@ letter or digit or the underscore character.
 
 @item \W
 Matches any ``non-word'' character.
+
+@item \b
+Matches a word boundary; that is it matches if the character
+to the left is a ``word'' character and the character to the
+right is a ``non-word'' character, or vice-versa.
+
+@item \B
+Matches everywhere but on a word boundary; that is it matches
+if the character to the left and the character to the right
+are either both ``word'' characters or both ``non-word''
+characters.
+
+@item \`
+Matches only at the start of pattern space.  This is different
+from @code{^} in multi-line mode.
+
+@item \'
+Matches only at the end of pattern space.  This is different
+from @code{$} in multi-line mode.
 @end table
 
 @node Examples
@@ -2501,7 +2523,7 @@ Here are a few commonly reported bugs that are not bugs.
 Some versions of @command{sed} ignore the @code{p} (print) option of an @code{s} command
 unless the @option{-n} command-line option has been specified.  Other versions
 always honor the @code{p} option.
-@c CHECK THE CURRENT STANDARD. ADR.
+@c *** CHECK THE CURRENT STANDARD. ADR.
 Both approaches are allowed by @sc{posix}
 and @acronym{GNU} @command{sed}
 @ifset PERL

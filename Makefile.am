@@ -14,8 +14,8 @@ noinst_HEADERS = basicdefs.h
 EXTRA_DIST = BUGS THANKS COPYING.DOC README.boot bootstrap.sh 	      \
 	config/codeset.m4  config/gettext.m4   config/iconv.m4        \
 	config/getline.m4  config/glibc21.m4   config/isc-posix.m4    \
-	config/lcmessage.m4 config/progtest.m4 config/texi2dvi	      \
-	config/help2man
+	config/lcmessage.m4 config/progtest.m4 config/strverscmp.m4   \
+	config/texi2dvi config/help2man
 
 html:
 	cd doc && make html

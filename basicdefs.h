@@ -1,5 +1,5 @@
 /*  GNU SED, a batch stream editor.
-    Copyright (C) 1998, 1999 Free Software Foundation, Inc.
+    Copyright (C) 1998, 1999, 2002, 2003 Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -19,6 +19,60 @@
 
 #ifndef BASICDEFS_H
 #define BASICDEFS_H
+
+#if ENABLE_NLS
+# include <libintl.h>
+#else
+# define gettext(msgid) (msgid)
+# define ngettext(sing, plur, n) ((n) == 1 ? (sing) : (plur))
+#endif
+#define _(String) gettext(String)
+
+#ifdef gettext_noop
+# define N_(String) gettext_noop(String)
+#else
+# define N_(String) (String)
+#endif
+
+/* type countT is used to keep track of line numbers, etc. */
+typedef unsigned long countT;
+
+/* type flagT is used for boolean values */
+#if defined FALSE && FALSE != 0
+#error Huh, FALSE is not false?
+#endif
+#if defined TRUE && TRUE != 1
+#error Huh, TRUE is not true?
+#endif
+#undef FALSE
+#undef TRUE
+
+#if __STDC__
+/* Define an enum for debugging */
+typedef enum { FALSE, TRUE } flagT;
+#else
+typedef int flagT;
+#endif
+
+#define FALSE 0
+#define TRUE 1
+
+/* Oftentimes casts are used as an ugly hack to silence warnings
+ * from the compiler.  However, sometimes those warnings really
+ * do point to something worth avoiding.  I define this
+ * dummy marker to make searching for them with a text editor
+ * much easier, in case I want to verify that they are all
+ * legitimate.  It is defined in the way it is so that it is
+ * easy to disable all casts so that the compiler (or lint)
+ * can tell me potentially interesting things about what would
+ * happen to the code without the explicit casts.
+ */
+#ifdef LOUD_LINT
+# define CAST(x)
+#else
+# define CAST(x) (x)
+#endif
+
 
 /* Can the compiler grok function prototypes? */
 #if (defined __STDC__ && __STDC__-0) || defined __GNUC__ || defined __SUNPRO_C || __PROTOTYPES
@@ -99,7 +153,7 @@
 # define ISASCII(c) isascii(c)
 #endif
 
-#ifdef isblank
+#if defined isblank || defined HAVE_ISBLANK
 # define ISBLANK(c) (ISASCII (c) && isblank (c))
 #else
 # define ISBLANK(c) ((c) == ' ' || (c) == '\t')
@@ -117,5 +171,13 @@
 #define ISUPPER(c) (ISASCII (c) && isupper (c))
 #define ISXDIGIT(c) (ISASCII (c) && isxdigit (c))
 
+#ifndef initialize_main
+# ifdef __EMX__
+#  define initialize_main(argcp, argvp) \
+  { _response(argcp, argvp); _wildcard(argcp, argvp); }
+# else /* NOT __EMX__ */
+#  define initialize_main(argcp, argvp)
+# endif
+#endif
 
 #endif /*!BASICDEFS_H*/

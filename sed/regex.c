@@ -1,5 +1,5 @@
 /*  GNU SED, a batch stream editor.
-    Copyright (C) 1999, 2002 Free Software Foundation, Inc.
+    Copyright (C) 1999, 2002, 2003 Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -41,10 +41,13 @@
 
 extern flagT use_extended_syntax_p;
 
-#define TRANSLATE_LENGTH 256 /*XXX shouldn't this be (UCHAR_MAX+1)?*/
+static const char errors[] =
+  "No previous regular expression\0"
+  "Cannot specify modifiers on empty regexp";
 
-static const char NO_REGEX[] = N_("No previous regular expression");
-static const char BAD_MODIF[] = N_("Cannot specify modifiers on empty regexp");
+#define NO_REGEX (errors)
+#define BAD_MODIF (NO_REGEX + sizeof(N_("No previous regular expression")))
+#define END_ERRORS (BAD_MODIF + sizeof(N_("Cannot specify modifiers on empty regexp")))
 
 
 
@@ -55,8 +58,6 @@ compile_regex(b, flags, needed_sub)
   int needed_sub;
 {
   regex_t *new_regex;
-  char error[200];
-  int errcode;
 
   char *last_re = NULL;
   size_t last_re_len;
@@ -77,66 +78,65 @@ compile_regex(b, flags, needed_sub)
   new_regex = MALLOC(1, regex_t);
 
 #ifdef REG_PERL
-  errcode = regncomp(new_regex, last_re, last_re_len,
-		     (needed_sub ? 0 : REG_NOSUB)
-		     | flags
-		     | extended_regexp_flags);
+  {
+    int errcode;
+    errcode = regncomp(new_regex, last_re, last_re_len,
+		       (needed_sub ? 0 : REG_NOSUB)
+		       | flags
+		       | extended_regexp_flags);
 
+    if (errcode)
+      {
+        char errorbuf[200];
+        regerror(errcode, NULL, errorbuf, 200);
+        bad_prog(gettext(errorbuf));
+      }
+  }
 #else
   {
+    const char *error;
     int syntax = ((extended_regexp_flags & REG_EXTENDED)
 		   ? RE_SYNTAX_POSIX_EXTENDED
                    : RE_SYNTAX_POSIX_BASIC)
 		   & ~RE_UNMATCHED_RIGHT_PAREN_ORD;
 
-    /* Try to allocate space for the fastmap.  */
-    new_regex->fastmap = ck_malloc (1 << (8 * sizeof(char)));
-    if (new_regex->fastmap == NULL)
-      {
-        errcode = REG_ESPACE;
-        goto error;
-      }
-
+    syntax |= RE_NO_POSIX_BACKTRACKING;
+#ifdef RE_ICASE
     syntax |= (flags & REG_ICASE) ? RE_ICASE : 0;
+#endif
 
     /* If REG_NEWLINE is set, newlines are treated differently.  */
     if (flags & REG_NEWLINE)
       { /* REG_NEWLINE implies neither . nor [^...] match newline.  */
         syntax &= ~RE_DOT_NEWLINE;
         syntax |= RE_HAT_LISTS_NOT_NEWLINE;
-        /* It also changes the matching behavior.  */
-        new_regex->newline_anchor = 1;
       }
-    else
-      new_regex->newline_anchor = 0;
-
-    new_regex->translate = NULL;
 
     /* Only PCRE processes \t & co. */
     last_re_len = normalize_text(last_re, last_re_len);
-    errcode = re_compile_internal (new_regex, last_re, last_re_len, syntax);
+    re_set_syntax (syntax);
+    error = re_compile_pattern (last_re, last_re_len, new_regex);
+    new_regex->newline_anchor = (flags & REG_NEWLINE) != 0;
 
-    if (errcode == REG_NOERROR)
+    new_regex->translate = NULL;
+#ifndef RE_ICASE
+    if (flags & REG_ICASE)
       {
-        if (re_compile_fastmap (new_regex) == -2)
-          {
-            /* Some error occurred while computing the fastmap, just forget
-               about it.  */
-            ck_free (new_regex->fastmap);
-            new_regex->fastmap = NULL;
-          }
+        static char translate[1 << (sizeof(char) * 8)];
+	int i;
+	for (i = 0; i < sizeof(translate) / sizeof(char); i++)
+	  translate[i] = tolower (i);
+
+        new_regex->translate = translate;
       }
+#endif
+
+    if (error)
+      bad_prog(error);
   }
 #endif
 
   FREE(last_re);
-
-  if (errcode)
-    {
-    error:
-      regerror(errcode, NULL, error, 200);
-      bad_prog(gettext(error));
-    }
 
   /* Just to be sure, I mark this as not POSIXLY_CORRECT behavior */
   if (new_regex->re_nsub < needed_sub && !POSIXLY_CORRECT)
@@ -150,6 +150,43 @@ compile_regex(b, flags, needed_sub)
   return new_regex;
 }
 
+#ifdef REG_PERL
+static void
+copy_regs (regs, pmatch, nregs)
+     struct re_registers *regs;
+     regmatch_t *pmatch;
+     int nregs;
+{
+  int i;
+  int need_regs = nregs + 1;
+  /* We need one extra element beyond `num_regs' for the `-1' marker GNU code
+     uses.  */
+
+  /* Have the register data arrays been allocated?  */
+  if (!regs->start)
+    { /* No.  So allocate them with malloc.  */
+      regs->start = MALLOC (need_regs, regoff_t);
+      regs->end = MALLOC (need_regs, regoff_t);
+      regs->num_regs = need_regs;
+    }
+  else if (need_regs > regs->num_regs)
+    { /* Yes.  We also need more elements than were already
+         allocated, so reallocate them.  */
+      regs->start = REALLOC (regs->start, need_regs, regoff_t);
+      regs->end = REALLOC (regs->end, need_regs, regoff_t);
+      regs->num_regs = need_regs;
+    }
+
+  /* Copy the regs.  */
+  for (i = 0; i < nregs; ++i)
+    {
+      regs->start[i] = pmatch[i].rm_so;
+      regs->end[i] = pmatch[i].rm_eo;
+    }
+  for ( ; i < regs->num_regs; ++i)
+    regs->start[i] = regs->end[i] = -1;
+}
+#endif
 
 int
 match_regex(regex, buf, buflen, buf_start_offset, regarray, regsize)
@@ -157,10 +194,18 @@ match_regex(regex, buf, buflen, buf_start_offset, regarray, regsize)
   char *buf;
   size_t buflen;
   size_t buf_start_offset;
-  regmatch_t *regarray;
+  struct re_registers *regarray;
   int regsize;
 {
   static regex_t *regex_last;
+#ifdef REG_PERL
+  regmatch_t *regmatch;
+  if (regsize)
+    regmatch = (regmatch_t *) alloca (sizeof (regmatch_t) * regsize);
+  else
+    regmatch = NULL;
+#endif
+
   int ret;
 
   /* Keep track of the last regexp matched. */
@@ -176,16 +221,19 @@ match_regex(regex, buf, buflen, buf_start_offset, regarray, regsize)
 #ifdef REG_PERL
   ret = regexec2(regex, 
 		 buf, CAST(int)buflen, CAST(int)buf_start_offset,
-		 regsize, regarray, 0);
+		 regsize, regmatch, 0);
 
-#else
-  ret = re_search_internal(regex, buf, buflen, buf_start_offset,
-		           buflen - buf_start_offset, buflen,
-			   regsize, regarray, 
-			   RE_NO_POSIX_BACKTRACKING);
+  if (regsize)
+    copy_regs (regarray, regmatch, regsize);
 
-#endif
   return (ret == 0);
+#else
+  ret = re_search(regex, buf, buflen, buf_start_offset,
+		  buflen - buf_start_offset,
+		  regsize ? regarray : NULL);
+
+  return (ret > -1);
+#endif
 }
 
 

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GNU sed 3.02.80\n"
-"POT-Creation-Date: 2002-12-16 20:32+0100\n"
+"POT-Creation-Date: 2003-03-15 08:24+0100\n"
 "PO-Revision-Date: 2002-03-08 12:57+0000\n"
 "Last-Translator: Simos Xenitellis <simos@hellug.gr>\n"
 "Language-Team: Greek <nls@tux.hellug.gr>\n"
@@ -13,146 +13,149 @@ msgstr ""
 "Content-Type: text/plain; charset=iso-8859-7\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: sed/compile.c:189
+#: sed/compile.c:181
 msgid "Multiple `!'s"
 msgstr "Πολλαπλά `!'s"
 
-#: sed/compile.c:190
+#: sed/compile.c:182
 msgid "Unexpected `,'"
 msgstr "Αναπάντεχο `,'"
 
-#: sed/compile.c:191
+#: sed/compile.c:183
 msgid "Cannot use +N or ~N as first address"
 msgstr "Δεν είναι δυνατή η χρήση των +N ή ~N για πρώτη διεύθυνση"
 
-#: sed/compile.c:192
+#: sed/compile.c:184
 msgid "Unmatched `{'"
 msgstr "Αταίριαστο `{'"
 
-#: sed/compile.c:193
+#: sed/compile.c:185
 msgid "Unexpected `}'"
 msgstr "Αταίριαστο `}'"
 
-#: sed/compile.c:194
+#: sed/compile.c:186
 msgid "Extra characters after command"
 msgstr "Επιπλέον χαρακτήρες μετά την εντολή"
 
-#: sed/compile.c:195
+#: sed/compile.c:187
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr "Απαιτείται \\ μετά τις εντολές `a', `c' ή `i'"
 
-#: sed/compile.c:196
+#: sed/compile.c:188
 msgid "`}' doesn't want any addresses"
 msgstr "το `}' δεν χρειάζεται διευθύνσεις"
 
-#: sed/compile.c:197
+#: sed/compile.c:189
 msgid ": doesn't want any addresses"
 msgstr ": δεν χρειάζεται διευθύνσεις"
 
-#: sed/compile.c:198
+#: sed/compile.c:190
 msgid "Comments don't accept any addresses"
 msgstr "Τα σχόλια δεν δέχονται διευθύνσεις"
 
-#: sed/compile.c:199
+#: sed/compile.c:191
 msgid "Missing command"
 msgstr "Λείπει η εντολή"
 
-#: sed/compile.c:200
+#: sed/compile.c:192
 msgid "Command only uses one address"
 msgstr "Η εντολή χρησιμοποιεί μόνο μια διεύθυνση"
 
-#: sed/compile.c:201
+#: sed/compile.c:193
 msgid "Unterminated address regex"
 msgstr "Μη τερματισμένη διεύθυνση κανονικής έκφρασης"
 
-#: sed/compile.c:202
+#: sed/compile.c:194
 msgid "Unterminated `s' command"
 msgstr "Μη τερματισμένη εντολή `s'"
 
-#: sed/compile.c:203
+#: sed/compile.c:195
 msgid "Unterminated `y' command"
 msgstr "Μη τερματισμένη εντολή `y'"
 
-#: sed/compile.c:204
+#: sed/compile.c:196
 msgid "Unknown option to `s'"
 msgstr "¶γνωστη επιλογή για το `s'"
 
-#: sed/compile.c:205
+#: sed/compile.c:197
 msgid "multiple `p' options to `s' command"
 msgstr "πολλαπλές επιλογές `p' στην εντολή `s'"
 
-#: sed/compile.c:206
+#: sed/compile.c:198
 msgid "multiple `g' options to `s' command"
 msgstr "πολλαπλές επιλογές `g' στην εντολή `s'"
 
-#: sed/compile.c:207
+#: sed/compile.c:199
 msgid "multiple number options to `s' command"
 msgstr "πολλαπλός επιλογές αριθμού στην εντολή `s'"
 
-#: sed/compile.c:208
+#: sed/compile.c:200
 msgid "number option to `s' command may not be zero"
 msgstr "η επιλογή αριθμού στην εντολή `s' δεν μπορεί να είναι μηδέν"
 
-#: sed/compile.c:209
+#: sed/compile.c:201
 msgid "strings for y command are different lengths"
 msgstr "τα αλφαριθμητικά για την εντολή `y' είναι διαφορετικού μεγέθους"
 
-#: sed/compile.c:252
+#: sed/compile.c:202
+msgid "expected newer version of sed"
+msgstr ""
+
+#: sed/compile.c:245
 #, c-format
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "Κλήση της savchar() με μη αναμενόμενο pushback (%x)"
 
-#: sed/compile.c:1343
+#: sed/compile.c:1340
 msgid "Unknown command:"
 msgstr "¶γνωστη εντολή:"
 
-#: sed/compile.c:1364
+#: sed/compile.c:1361
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: αρχείο %s γραμμή %lu: %s\n"
 
-#: sed/compile.c:1367
+#: sed/compile.c:1364
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e έκφραση #%lu, χαρακτήρας %lu: %s\n"
 
-#: sed/compile.c:1567
+#: sed/compile.c:1564
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Δεν ήταν δυνατή η εύρεση ετικέττας για μετάβαση στο `%s'"
 
-#: sed/execute.c:516
+#: sed/execute.c:517
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: αδυναμία στην ανάγνωση %s: %s\n"
 
-#: sed/execute.c:722
+#: sed/execute.c:726
 msgid "INTERNAL ERROR: bad address type"
 msgstr "ΕΣΩΤΕΡΙΚΟ ΣΦΑΛΜΑ: κακή μορφή διεύθυνσης"
 
-#: sed/execute.c:1003 sed/execute.c:1183
+#: sed/execute.c:1006 sed/execute.c:1186
 msgid "error in subprocess"
 msgstr "σφάλμα στη υποδιαδικασία"
 
-#: sed/execute.c:1005
+#: sed/execute.c:1008
 msgid "option `e' not supported"
 msgstr "δεν υποστηρίζεται η επιλογή `e'"
 
-#: sed/execute.c:1185
+#: sed/execute.c:1188
 msgid "`e' command not supported"
 msgstr "δεν υποστηρίζεται η εντολή `e'"
 
-#: sed/execute.c:1415
+#: sed/execute.c:1418
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "ΕΣΩΤΕΡΙΚΟ ΣΦΑΛΜΑ: Κακή εντολή %c"
 
-#. XXX shouldn't this be (UCHAR_MAX+1)?
-#: lib/regcomp.c:661 sed/regex.c:46
+#: lib/regcomp.c:611 sed/regex.c:49
 msgid "No previous regular expression"
 msgstr "Δεν βρέθηκε προηγούμενη κανονική έκφραση"
 
-#: sed/regex.c:47
+#: sed/regex.c:50
 msgid "Cannot specify modifiers on empty regexp"
 msgstr "δεν επιτρέπεται ο ορισμός διαμορφωτών σε κενή κανονική έκφραση"
 
@@ -236,23 +239,23 @@ msgstr ""
 "Αναφορές σφαλμάτων μέσω ηλεκτρονικού ταχυδρομείου στο: %s .\n"
 "Προσέξτε να συμπεριλάβετε τη λέξη ``%s'' κάπου στο πεδίο ``Subject:''.\n"
 
-#: sed/sed.c:255
+#: sed/sed.c:256
 #, c-format
 msgid "super-sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:256
+#: sed/sed.c:257
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
 msgstr ""
 
-#: sed/sed.c:258
+#: sed/sed.c:259
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:260
+#: sed/sed.c:261
 #, c-format
 msgid ""
 "%s\n"
@@ -267,7 +270,7 @@ msgstr ""
 "ΛΕΙΤΟΥΡΓΙΚΟΤΗΤΑ ή ΚΑΤΑΛΛΗΛΟΤΗΤΑ ΓΙΑ ΕΝΑ ΣΥΓΚΕΚΡΙΜΕΝΟ ΣΚΟΠΟ, μέχρι το σημείο\n"
 "που επιτρέπει ο νόμος.\n"
 
-#: lib/utils.c:131
+#: lib/utils.c:127
 #, fuzzy, c-format
 msgid "Couldn't open file %s: %s"
 msgstr "Δεν μπόρεσα να ανοίξω το αρχείο %s"
@@ -284,81 +287,81 @@ msgstr[1] "αδύνατη η εγγραφή %d στοιχείων στο %s: %s"
 msgid "read error on %s: %s"
 msgstr "σφάλμα ανάγνωσης στο %s: %s"
 
-#: lib/regcomp.c:179
+#: lib/regcomp.c:129
 msgid "Success"
 msgstr ""
 
-#: lib/regcomp.c:182
+#: lib/regcomp.c:132
 msgid "No match"
 msgstr ""
 
-#: lib/regcomp.c:185
+#: lib/regcomp.c:135
 #, fuzzy
 msgid "Invalid regular expression"
 msgstr "Δεν βρέθηκε προηγούμενη κανονική έκφραση"
 
-#: lib/regcomp.c:188
+#: lib/regcomp.c:138
 #, fuzzy
 msgid "Invalid collation character"
 msgstr "μη έγκυρο ακολουθία διαφυγής σε κλάση χαρακτήρων"
 
-#: lib/regcomp.c:191
+#: lib/regcomp.c:141
 #, fuzzy
 msgid "Invalid character class name"
 msgstr "μη έγκυρο ακολουθία διαφυγής σε κλάση χαρακτήρων"
 
-#: lib/regcomp.c:194
+#: lib/regcomp.c:144
 msgid "Trailing backslash"
 msgstr ""
 
-#: lib/regcomp.c:197
+#: lib/regcomp.c:147
 msgid "Invalid back reference"
 msgstr ""
 
-#: lib/regcomp.c:200
+#: lib/regcomp.c:150
 #, fuzzy
 msgid "Unmatched [ or [^"
 msgstr "Αταίριαστο `{'"
 
-#: lib/regcomp.c:203
+#: lib/regcomp.c:153
 #, fuzzy
 msgid "Unmatched ( or \\("
 msgstr "Αταίριαστο `{'"
 
-#: lib/regcomp.c:206
+#: lib/regcomp.c:156
 #, fuzzy
 msgid "Unmatched \\{"
 msgstr "Αταίριαστο `{'"
 
-#: lib/regcomp.c:209
+#: lib/regcomp.c:159
 #, fuzzy
 msgid "Invalid content of \\{\\}"
 msgstr "μη έγκυρο περιεχόμενο δεικτών επανάληψης {}"
 
-#: lib/regcomp.c:212
+#: lib/regcomp.c:162
 msgid "Invalid range end"
 msgstr ""
 
-#: lib/regcomp.c:215
+#: lib/regcomp.c:165
 msgid "Memory exhausted"
 msgstr ""
 
-#: lib/regcomp.c:218
+#: lib/regcomp.c:168
 #, fuzzy
 msgid "Invalid preceding regular expression"
 msgstr "Δεν βρέθηκε προηγούμενη κανονική έκφραση"
 
-#: lib/regcomp.c:221
+#: lib/regcomp.c:171
 #, fuzzy
 msgid "Premature end of regular expression"
 msgstr "Δεν βρέθηκε προηγούμενη κανονική έκφραση"
 
-#: lib/regcomp.c:224
+#: lib/regcomp.c:174
 #, fuzzy
 msgid "Regular expression too big"
 msgstr "πολύ μεγάλη κανονική έκφραση"
 
-#: lib/regcomp.c:227
+#: lib/regcomp.c:177
 #, fuzzy
 msgid "Unmatched ) or \\)"
 msgstr "Αταίριαστο `{'"

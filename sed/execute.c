@@ -1,6 +1,6 @@
 
 /*  GNU SED, a batch stream editor.
-    Copyright (C) 1989,90,91,92,93,94,95,98,99,2002
+    Copyright (C) 1989,90,91,92,93,94,95,98,99,2002,2003
     Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
@@ -126,7 +126,7 @@ struct input {
 
 
 /* Have we done any replacements lately?  This is used by the `t' command. */
-static flagT replaced = 0;
+static flagT replaced = FALSE;
 
 /* The current output file (stdout if -i is not being used. */
 static FILE *output_file;
@@ -282,7 +282,7 @@ line_init(buf, initial_size)
   buf->active = buf->text;
   buf->alloc = initial_size;
   buf->length = 0;
-  buf->chomped = 1;
+  buf->chomped = TRUE;
 }
 
 /* Copy the contents of the line `from' into the line `to'.
@@ -348,7 +348,7 @@ static flagT
 read_always_fail(input)
   struct input *input UNUSED;
 {
-  return 0;
+  return FALSE;
 }
 
 static flagT read_file_line P_((struct input *));
@@ -368,14 +368,14 @@ read_file_line(input)
     {
       /* No trailing new line found. */
       if (!*input->file_list && !POSIXLY_CORRECT)
-	line.chomped = 0;
+	line.chomped = FALSE;
 
       if (result <= 0)
-	return 0;
+	return FALSE;
     }
 
   str_append(&line, b, result);
-  return 1;
+  return TRUE;
 }
 
 
@@ -405,7 +405,7 @@ next_append_slot()
   n->text = NULL;
   n->textlen = 0;
   n->next = NULL;
-  n->free = 0;
+  n->free = FALSE;
 
   if (append_tail)
       append_tail->next = n;
@@ -440,22 +440,23 @@ dump_append_queue()
   for (p=append_head; p; p=p->next)
     {
       if (p->text)
-	  output_line(p->text, p->textlen, 0, output_file);
+	  output_line(p->text, p->textlen, FALSE, output_file);
       if (p->fname)
 	{
 	  char buf[FREAD_BUFFER_SIZE];
 	  size_t cnt;
 	  FILE *fp;
 
-	  fp = fopen(p->fname, "r");
-	  /* Not ck_fopen() because: "If _fname_ does not exist or cannot be
-	     read, it shall be treated as if it were an empty file, causing
-	     no error condition."  IEEE Std 1003.2-1992 */
+	  /* "If _fname_ does not exist or cannot be read, it shall
+	     be treated as if it were an empty file, causing no error
+	     condition."  IEEE Std 1003.2-1992
+	     So, don't fail. */
+	  fp = ck_fopen(p->fname, "r", FALSE);
 	  if (fp)
 	    {
 	      while ((cnt = ck_fread(buf, 1, sizeof buf, fp)) > 0)
 		ck_fwrite(buf, 1, cnt, output_file);
-	      fclose(fp);
+	      ck_fclose(fp);
 	    }
 	}
     }
@@ -510,7 +511,7 @@ open_next_file(name, input)
       clearerr(stdin);	/* clear any stale EOF indication */
       input->fp = stdin;
     }
-  else if ( ! (input->fp = fopen(name, "r")) )
+  else if ( ! (input->fp = ck_fopen(name, "r", FALSE)) )
     {
       const char *ptr = strerror(errno);
       fprintf(stderr, _("%s: can't read %s: %s\n"), myname, name, ptr);
@@ -524,7 +525,6 @@ open_next_file(name, input)
   if (in_place_extension)
     {
       int output_fd;
-      struct stat st;
       char *tmpdir = ck_strdup(name), *p;
 
       /* get the base name */
@@ -538,10 +538,14 @@ open_next_file(name, input)
       output_fd = mkstemp (input->out_file_name);
       free (tmpdir);
 
-      fstat (fileno (input->fp), &st);
 #ifdef HAVE_FCHMOD
-      fchmod (output_fd, st.st_mode);
+      {
+        struct stat st;
+        fstat (fileno (input->fp), &st);
+        fchmod (output_fd, st.st_mode);
+      }
 #endif
+
       output_file = fdopen (output_fd, "w");
     }
   else
@@ -591,7 +595,7 @@ reset_addresses(vec)
   int n;
 
   for (cur_cmd = vec->v, n = vec->v_length; n--; cur_cmd++)
-    cur_cmd->a1_matched = 0;
+    cur_cmd->a1_matched = FALSE;
 }
 
 /* Read in the next line of input, and store it in the pattern space.
@@ -605,10 +609,10 @@ read_pattern_space(input, the_program, append)
 {
   if (append_head) /* redundant test to optimize for common case */
     dump_append_queue();
-  replaced = 0;
+  replaced = FALSE;
   if (!append)
     line.length = 0;
-  line.chomped = 1;  /* default, until proved otherwise */
+  line.chomped = TRUE;  /* default, until proved otherwise */
 
   while ( ! (*input->read_fn)(input) )
     {
@@ -616,8 +620,8 @@ read_pattern_space(input, the_program, append)
 
       if (!*input->file_list)
 	{
-	  line.chomped = 0;
-	  return 0;
+	  line.chomped = FALSE;
+	  return FALSE;
 	}
 
       if (separate_files)
@@ -630,7 +634,7 @@ read_pattern_space(input, the_program, append)
     }
 
   ++input->line_number;
-  return 1;
+  return TRUE;
 }
 
 
@@ -645,14 +649,14 @@ last_file_with_data_p(input)
 
       closedown(input);
       if (!*input->file_list)
-	return 1;
+	return TRUE;
       open_next_file(*input->file_list++, input);
       if (input->fp)
 	{
 	  if ((ch = getc(input->fp)) != EOF)
 	    {
 	      ungetc(ch, input->fp);
-	      return 0;
+	      return FALSE;
 	    }
 	}
     }
@@ -667,7 +671,7 @@ test_eof(input)
   int ch;
 
   if (buffer.length)
-    return 0;
+    return FALSE;
   if (!input->fp)
     return separate_files || last_file_with_data_p(input);
   if (feof(input->fp))
@@ -675,7 +679,7 @@ test_eof(input)
   if ((ch = getc(input->fp)) == EOF)
     return separate_files || last_file_with_data_p(input);
   ungetc(ch, input->fp);
-  return 0;
+  return FALSE;
 }
 
 /* Return non-zero if the current line matches the address
@@ -689,7 +693,7 @@ match_an_address_p(addr, input)
   switch (addr->addr_type)
     {
     case addr_is_null:
-      return 1;
+      return TRUE;
 
     case addr_is_regex:
       return match_regex(addr->addr_regex, line.active, line.length, 0, NULL, 0);
@@ -702,7 +706,7 @@ match_an_address_p(addr, input)
 	return (addr->addr_number == input->line_number%addr->addr_step);
       /* addr_number >= step implies we have an extra initial skip */
       if (input->line_number < addr->addr_number)
-	return 0;
+	return FALSE;
       /* normalize */
       addr->addr_number %= addr->addr_step;
       return (addr->addr_number == 0);
@@ -722,7 +726,7 @@ match_an_address_p(addr, input)
       panic(_("INTERNAL ERROR: bad address type"));
     }
   /*NOTREACHED*/
-  return 0;
+  return FALSE;
 }
 
 /* return non-zero if current address is valid for cmd */
@@ -737,14 +741,14 @@ match_address_p(cmd, input)
   if (addr_matched)
     {
       if (match_an_address_p(cmd->a2, input))
-	cmd->a1_matched = 0;
+	cmd->a1_matched = FALSE;
     }
   else if (!cmd->a1 || match_an_address_p(cmd->a1, input))
     {
-      addr_matched = 1;
+      addr_matched = TRUE;
       if (cmd->a2)
 	{
-	  cmd->a1_matched = 1;
+	  cmd->a1_matched = TRUE;
 	  switch (cmd->a2->addr_type)
 	    {
 	    case addr_is_regex:
@@ -758,7 +762,7 @@ match_address_p(cmd, input)
 	      break;
 	    default:
 	      if (match_an_address_p(cmd->a2, input))
-		cmd->a1_matched = 0;
+		cmd->a1_matched = FALSE;
 	      break;
 	    }
 	}
@@ -836,7 +840,7 @@ do_subst(sub)
   countT count = 0;	/* number of matches found */
 
 #define MAX_BACKREFERENCES 10
-  regmatch_t regs[MAX_BACKREFERENCES+1];
+  static struct re_registers regs;
 
   if (s_accum.alloc == 0)
     line_init(&s_accum, INITIAL_BUFFER_SIZE);
@@ -845,26 +849,26 @@ do_subst(sub)
   /* The first part of the loop optimizes s/xxx// when xxx is at the
      start, and s/xxx$// */
   if (!match_regex(sub->regx, line.active, line.length, start,
-		   regs, MAX_BACKREFERENCES))
+		   &regs, MAX_BACKREFERENCES))
     return;
   
   if (!sub->replacement && sub->numb <= 1)
-    if (regs[0].rm_so == 0 && !sub->global)
+    if (regs.start[0] == 0 && !sub->global)
       {
 	/* We found a match, set the `replaced' flag. */
-	replaced = 1;
+	replaced = TRUE;
 
-	line.active += regs[0].rm_eo;
-	line.length -= regs[0].rm_eo;
-	line.alloc -= regs[0].rm_eo;
+	line.active += regs.end[0];
+	line.length -= regs.end[0];
+	line.alloc -= regs.end[0];
 	goto did_subst;
       }
-    else if (regs[0].rm_eo == line.length)
+    else if (regs.end[0] == line.length)
       {
 	/* We found a match, set the `replaced' flag. */
-	replaced = 1;
+	replaced = TRUE;
 
-	line.length = regs[0].rm_so;
+	line.length = regs.start[0];
 	goto did_subst;
       }
 
@@ -873,8 +877,8 @@ do_subst(sub)
       struct replacement *p;
       enum replacement_types repl_mod = 0;
 
-      size_t offset = regs[0].rm_so;
-      size_t matched = regs[0].rm_eo - regs[0].rm_so;
+      size_t offset = regs.start[0];
+      size_t matched = regs.end[0] - regs.start[0];
 
       /* Copy stuff to the left of this match into the output string. */
       if (start < offset)
@@ -904,15 +908,14 @@ do_subst(sub)
 	}
 
       /* We found a match, set the `replaced' flag. */
-      replaced = 1;
+      replaced = TRUE;
 
-      last_end = regs[0].rm_eo;
+      last_end = regs.end[0];
 
       /* Now expand the replacement string into the output string. */
       for (p=sub->replacement; p; p=p->next)
 	{
 	  int i = p->subst_id;
-	  regmatch_t *preg = &regs[i];
 	  enum replacement_types curr_type;
 
 	  /* Apply a \[lu] modifier that was given earlier, but which we
@@ -931,33 +934,33 @@ do_subst(sub)
 	    }
 
 	  if (0 <= i)
-	    if (preg->rm_eo == preg->rm_so && p->repl_type & repl_modifiers)
+	    if (regs.end[i] == regs.start[i] && p->repl_type & repl_modifiers)
 	      /* Save this modifier, we shall apply it later.
 		 e.g. in s/()([a-z])/\u\1\2/
 		 the \u modifier is applied to \2, not \1 */
 	      repl_mod = curr_type & repl_modifiers;
 
 	    else
-	      str_append_modified(&s_accum, line.active + preg->rm_so,
-				  CAST(size_t)(preg->rm_eo-preg->rm_so),
+	      str_append_modified(&s_accum, line.active + regs.start[i],
+				  CAST(size_t)(regs.end[i] - regs.start[i]),
 				  curr_type);
 	}
 
-      start = regs[0].rm_eo;
+      start = regs.end[0];
       if (!sub->global || start == line.length)
 	break;
 
       /* If the match was vacuous, skip over one character
        * and add that character to the output.
        */
-      if (regs[0].rm_so == regs[0].rm_eo)
+      if (regs.start[0] == regs.end[0])
 	{
 	  str_append(&s_accum, line.active + offset, 1);
 	  ++start;
 	}
     }
   while (match_regex(sub->regx, line.active, line.length, start,
-		     regs, MAX_BACKREFERENCES));
+		     &regs, MAX_BACKREFERENCES));
 
   /* Copy stuff to the right of the last match into the output string. */
   if (start < line.length)
@@ -1105,13 +1108,13 @@ execute_program(vec, input)
 	    case 'c':
 	      if (!cur_cmd->a1_matched)
 		output_line(cur_cmd->x.cmd_txt.text,
-			    cur_cmd->x.cmd_txt.text_length, 0, output_file);
+			    cur_cmd->x.cmd_txt.text_length, FALSE, output_file);
 	      /* POSIX.2 is silent about c starting a new cycle,
 		 but it seems to be expected (and make sense). */
 	      /* Fall Through */
 	    case 'd':
 	      line.length = 0;
-	      line.chomped = 0;
+	      line.chomped = FALSE;
 	      return -1;
 
 	    case 'D':
@@ -1120,7 +1123,7 @@ execute_program(vec, input)
 		if (!p)
 		  {
 		    line.length = 0;
-		    line.chomped = 0;
+		    line.chomped = FALSE;
 		    return -1;
 		  }
 		++p;
@@ -1162,7 +1165,7 @@ execute_program(vec, input)
 			if (!cmd_length)
 			  str_append(&s_accum, buf, n);
 			else
-			  output_line(buf, n, 0, output_file);
+			  output_line(buf, n, FALSE, output_file);
 		    }
 		  
 		  pclose (pipe);
@@ -1205,7 +1208,7 @@ execute_program(vec, input)
 
 	    case 'i':
 	      output_line(cur_cmd->x.cmd_txt.text,
-			  cur_cmd->x.cmd_txt.text_length, 0, output_file);
+			  cur_cmd->x.cmd_txt.text_length, FALSE, output_file);
 	      break;
 
 	    case 'l':
@@ -1225,13 +1228,13 @@ execute_program(vec, input)
 	    case 'n':
 	      if (!no_default_output)
 		output_line(line.active, line.length, line.chomped, output_file);
-	      if (test_eof(input) || !read_pattern_space(input, vec, 0))
+	      if (test_eof(input) || !read_pattern_space(input, vec, FALSE))
 		return -1;
 	      break;
 
 	    case 'N':
 	      str_append(&line, "\n", 1);
-	      if (test_eof(input) || !read_pattern_space(input, vec, 1))
+	      if (test_eof(input) || !read_pattern_space(input, vec, TRUE))
 		return -1;
 	      break;
 
@@ -1249,7 +1252,7 @@ execute_program(vec, input)
 
 	    case 'Q':
 	      line.length = 0;
-	      line.chomped = 0;
+	      line.chomped = FALSE;
 	      /* Fall through */
 
 	    case 'q':
@@ -1276,7 +1279,7 @@ execute_program(vec, input)
 		  if (result != EOF)
 		    {
 		      aq = next_append_slot();
-		      aq->free = 1;
+		      aq->free = TRUE;
 		      aq->text = text;
 		      aq->textlen = result;
 		    }
@@ -1290,7 +1293,7 @@ execute_program(vec, input)
 	    case 't':
 	      if (replaced)
 		{
-		  replaced = 0;
+		  replaced = FALSE;
 		  cur_cmd = vec->v + cur_cmd->x.jump_index;
 		  continue;
 		}
@@ -1303,7 +1306,7 @@ execute_program(vec, input)
 		  continue;
 		}
 	      else
-		replaced = 0;
+		replaced = FALSE;
 	      break;
 
 	    case 'w':
@@ -1353,7 +1356,7 @@ execute_program(vec, input)
                            if (strncmp(line.active + idx, trans[2*i], mbclen)
                                == 0)
                              {
-                               int move_remain_buffer = 0;
+                               flagT move_remain_buffer = FALSE;
                                int trans_len = strlen(trans[2*i+1]);
 
                                if (mbclen < trans_len)
@@ -1366,12 +1369,12 @@ execute_program(vec, input)
                                        /* And we must resize the buffer.  */
                                        resize_line(&line, new_len);
                                      }
-                                   move_remain_buffer = 1;
+                                   move_remain_buffer = TRUE;
                                  }
                                else if (mbclen > trans_len)
                                  {
                                    /* We must truncate the line buffer.  */
-                                   move_remain_buffer = 1;
+                                   move_remain_buffer = TRUE;
                                  }
                                prev_idx = idx;
                                if (move_remain_buffer)
@@ -1439,7 +1442,7 @@ execute_program(vec, input)
 	    {
 	      /* skip all this next time */
 	      cur_cmd->a1->addr_type = addr_is_null;
-	      cur_cmd->addr_bang = 1;
+	      cur_cmd->addr_bang = TRUE;
 
 	      /* can we make an optimization? */
 	      if (cur_cmd->cmd == 'b' || cur_cmd->cmd == 't'
@@ -1496,7 +1499,7 @@ process_files(the_program, argv)
   input.fp = NULL;
 
   status = EXIT_SUCCESS;
-  while (read_pattern_space(&input, the_program, 0))
+  while (read_pattern_space(&input, the_program, FALSE))
     {
       status = execute_program(the_program, &input);
       if (!no_default_output)

@@ -1,5 +1,5 @@
 /* `L' command implementation for GNU sed, based on GNU fmt 1.22.
-   Copyright (C) 1994, 1995, 1996, 2002 Free Software Foundation, Inc.
+   Copyright (C) 1994, 1995, 1996, 2002, 2003 Free Software Foundation, Inc.
 
    This program is free software; you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -109,14 +109,6 @@ typedef long COST;
    output.  */
 #define	TABWIDTH	8
 
-/* Miscellaneous definitions.  */
-
-typedef unsigned int bool;
-#undef TRUE
-#define TRUE	1
-#undef FALSE
-#define FALSE	0
-
 /* Word descriptor structure.  */
 
 typedef struct Word WORD;
@@ -129,10 +121,10 @@ struct Word
     const char *text;		/* the text of the word */
     short length;		/* length of this word */
     short space;		/* the size of the following space */
-    bool paren:1;		/* starts with open paren */
-    bool period:1;		/* ends in [.?!])* */
-    bool punct:1;		/* ends in punctuation */
-    bool final:1;		/* end of sentence */
+    flagT paren:1;		/* starts with open paren */
+    flagT period:1;		/* ends in [.?!])* */
+    flagT punct:1;		/* ends in punctuation */
+    flagT final:1;		/* end of sentence */
 
     /* The remaining fields are computed during the optimization.  */
 
@@ -144,11 +136,11 @@ struct Word
 /* Forward declarations.  */
 
 extern void fmt P_ ((char *line, char *line_end, int max_length, FILE *output_file));
-static bool get_paragraph P_ ((void));
+static flagT get_paragraph P_ ((void));
 static int get_line P_ ((int c));
 static int get_space P_ ((int c));
 static int copy_rest P_ ((int c));
-static bool same_para P_ ((int c));
+static flagT same_para P_ ((int c));
 static void flush_paragraph P_ ((void));
 static void fmt_paragraph P_ ((void));
 static void check_punctuation P_ ((WORD *w));
@@ -240,7 +232,7 @@ fmt (char *line, char *line_end, int max_length, FILE *output_file)
    Return FALSE if end-of-file was encountered before the start of a
    paragraph, else TRUE.  */
 
-static bool
+static flagT
 get_paragraph ()
 {
   register int c;
@@ -298,7 +290,7 @@ copy_rest (register int c)
    prefix (if any) is C could belong to the current paragraph,
    otherwise FALSE.  */
 
-static bool
+static flagT
 same_para (register int c)
 {
   return (c != '\n' && c != EOF);

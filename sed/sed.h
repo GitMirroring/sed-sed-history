@@ -1,5 +1,5 @@
 /*  GNU SED, a batch stream editor.
-    Copyright (C) 1989,90,91,92,93,94,95,98,99,2002
+    Copyright (C) 1989,90,91,92,93,94,95,98,99,2002,2003
     Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
@@ -20,36 +20,6 @@
 #include <stdio.h>
 #endif
 #include "regex.h"
-
-#if ENABLE_NLS
-# include <libintl.h>
-#else
-# define gettext(msgid) (msgid)
-#endif
-#define _(String) gettext(String)
-
-/* type countT is used to keep track of line numbers, etc. */
-typedef unsigned long countT;
-
-/* type flagT is used for boolean values */
-typedef int flagT;
-
-/* Oftentimes casts are used as an ugly hack to silence warnings
- * from the compiler.  However, sometimes those warnings really
- * do point to something worth avoiding.  I define this
- * dummy marker to make searching for them with a text editor
- * much easier, in case I want to verify that they are all
- * legitimate.  It is defined in the way it is so that it is
- * easy to disable all casts so that the compiler (or lint)
- * can tell me potentially interesting things about what would
- * happen to the code without the explicit casts.
- */
-#ifdef LOUD_LINT
-# define CAST(x)
-#else
-# define CAST(x) (x)
-#endif
-
 
 /* Struct vector is used to describe a compiled sed program. */
 struct vector {
@@ -117,6 +87,18 @@ struct subst {
   unsigned max_id : 4;  /* maximum backreference on the RHS */
 };
 
+#ifdef REG_PERL
+/* This is the structure we store register match data in.  See
+   regex.texinfo for a full description of what registers match.  */
+struct re_registers
+{
+  unsigned num_regs;
+  regoff_t *start;
+  regoff_t *end;
+};
+#endif
+
+
 
 struct sed_cmd {
   struct addr *a1;	/* save space: usually is NULL */
@@ -167,10 +149,10 @@ void check_final_program P_((struct vector *));
 void rewind_read_files P_((void));
 void finish_program P_((struct vector *));
 
-regex_t *compile_regex P_((struct buffer *b, flagT icase, int needed_sub));
+regex_t *compile_regex P_((struct buffer *b, int flags, int needed_sub));
 int match_regex P_((regex_t *regex,
 		    char *buf, size_t buflen, size_t buf_start_offset,
-		    regmatch_t *regarray, int regsize));
+		    struct re_registers *regarray, int regsize));
 #ifdef DEBUG_LEAKS
 void release_regex P_((regex_t *));
 #endif

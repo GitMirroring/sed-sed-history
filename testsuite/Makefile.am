@@ -5,7 +5,7 @@ TESTS = $(SEDTESTS)
 SEDTESTS = enable sep inclib 8bit newjis xabcx dollar noeol \
 	numsub head madding mac-mf empty xbxcx recall xemacs \
 	fasts uniq manis khadafy linecnt eval distrib 8to7 \
-	allsub cv-vars middle spencer stdin flipcase \
+	allsub cv-vars classes middle spencer stdin flipcase \
 	subwrite writeout readin \
 	help version file quiet \
 	factor binary3 binary2 binary dc
@@ -19,6 +19,7 @@ EXTRA_DIST = \
 	allsub.good allsub.inp allsub.sed \
 	binary.good binary.inp binary.sed binary2.sed binary3.sed \
 	cv-vars.good cv-vars.inp cv-vars.sed \
+	classes.good classes.inp classes.sed \
 	dc.good dc.inp dc.sed \
 	distrib.good distrib.inp distrib.sed distrib.sh \
 	dollar.good dollar.inp dollar.sed \
