@@ -87,3 +87,16 @@ regexp syntax clashes
   reason, sed will not let one use `-i' on a writeable file in a
   read-only directory (but unbelievably nobody reports that as a
   bug...).
+
+
+`0a' does not work
+
+  There is no line 0.  0 is a special address that is only used to treat
+  addresses like `0,/RE/' as active when the script starts: if you
+  write `1,/abc/d' and the first line includes the word `abc', then
+  that match would be ignored because address ranges must span at least
+  two lines (barring the end of the file); but what you probably wanted is
+  to delete every line up to the first one including `abc}, and this
+  is obtained with `0,/abc/d'.
+
+

@@ -48,7 +48,6 @@
 # include <locale.h>
 #endif
 #include "getopt.h"
-#include "basicdefs.h"
 #include "utils.h"
 #include "sed.h"
 

@@ -19,6 +19,7 @@
 #ifndef BOOTSTRAP
 #include <stdio.h>
 #endif
+#include "basicdefs.h"
 #include "regex.h"
 
 /* Struct vector is used to describe a compiled sed program. */

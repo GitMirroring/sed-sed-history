@@ -1,4 +1,4 @@
-This is sed.info, produced by makeinfo version 4.2 from sed.texi.
+This is sed.info, produced by makeinfo version 4.5 from sed.texi.
 
 INFO-DIR-SECTION Text creation and manipulation
 START-INFO-DIR-ENTRY
@@ -6,7 +6,7 @@ START-INFO-DIR-ENTRY
 
 END-INFO-DIR-ENTRY
 
-This file documents version 4.0.7 of GNU `sed', a stream editor.
+This file documents version 4.0.8 of GNU `sed', a stream editor.
 
    Copyright (C) 1998, 1999, 2001, 2002 Free Software Foundation, Inc.
 
@@ -26,7 +26,7 @@ File: sed.info,  Node: Top,  Next: Introduction,  Up: (dir)
 
 
 
-This file documents version 4.0.7 of GNU `sed', a stream editor.
+This file documents version 4.0.8 of GNU `sed', a stream editor.
 
    Copyright (C) 1998, 1999, 2001, 2002 Free Software Foundation, Inc.
 
@@ -192,6 +192,7 @@ Invocation
      Add the commands contained in the file SCRIPT-FILE to the set of
      commands to be run while processing the input.
 
+
    If no `-e', `-f', `--expression', or `--file' options are given on
 the command-line, then the first non-option argument on the command
 line is taken to be the SCRIPT to be executed.
@@ -303,6 +304,7 @@ Selecting lines with `sed'
      character sequences (`\`' and `\'') which always match the
      beginning or the end of the buffer.  `M' stands for `multi-line'.
 
+
    If no addresses are given, then all lines are matched; if one
 address is given, then only lines matching that address are matched.
 
@@ -403,9 +405,13 @@ description of regular expression syntax as used in `sed'.
      after the caret must appear at the beginning of line. `^#include'
      will match only lines where `#include' is the first thing on
      line--if there are spaces before, for example, the match fails.
+     `^' acts as a metacharacter only at the beginning of the regular
+     expression or subexpression (that is, after a parenthesis).
 
 `$'
-     It is the same as `^', but refers to end of line
+     It is the same as `^', but refers to end of line.  `$' also acts
+     as a metacharacter only at the beginning of the regular expression
+     or subexpression (that is, after a parenthesis).
 
 `[LIST]'
 `[^LIST]'
@@ -435,6 +441,7 @@ description of regular expression syntax as used in `sed'.
      sequence that you can portably assume to be interpreted is `\n'
      for a new-line; in particular `\t' matches a `t' under most
      implementations of `sed', rather than a tabulation character.
+
 
    Note that the regular expression matcher is greedy, i.e., if two or
 more matches are detected, it selects the longest; if there are two or
@@ -494,6 +501,7 @@ Examples:
 
 `^.\{15\}A'
      This matches an `A' that is the 16th character on a line.
+
 
 
 File: sed.info,  Node: Data Spaces,  Next: Common Commands,  Prev: Regular Expressions,  Up: sed Programs
@@ -572,6 +580,7 @@ commands.
      A group of commands may be enclosed between `{' and `}' characters.
      This is particularly useful when you want a group of commands to
      be triggered by a single address (or address-range) match.
+
 
 
 File: sed.info,  Node: The "s" Command,  Next: Other Commands,  Prev: Common Commands,  Up: sed Programs
@@ -678,6 +687,7 @@ FLAGS:
      and the empty string before a new-line.  There are special
      character sequences (`\`' and `\'') which always match the
      beginning or the end of the buffer.  `M' stands for `multi-line'.
+
 
    ---------- Footnotes ----------
 
@@ -815,6 +825,7 @@ these commands.
 `x'
      Exchange the contents of the hold and pattern spaces.
 
+
    ---------- Footnotes ----------
 
    (1) This is equivalent to `p' unless the `-i' option is being used.
@@ -845,6 +856,7 @@ commands can enable one to write quite convoluted scripts.
      since the last input line was read or conditional branch was taken.
      The LABEL may be omitted, in which case the next cycle is started.
 
+
 
 File: sed.info,  Node: Extended Commands,  Next: Escapes,  Prev: Programming Commands,  Up: sed Programs
 
@@ -863,9 +875,9 @@ are required quite often, yet are unsupported by standard `sed's.
      space with the output; a trailing new-line is suppressed.
 
      If a parameter is specified, instead, the `e' command interprets
-     it as a command and sends it to the output stream (like `r' does).
-     The command can run across multiple lines, all but the last
-     ending with a back-slash.
+     it as a command and sends its output to the output stream (like
+     `r' does).  The command can run across multiple lines, all but the
+     last ending with a back-slash.
 
      In both cases, the results are undefined if the command to be
      executed contains a NUL character.
@@ -1005,12 +1017,6 @@ existing "word boundary" meaning.
 
    Other escapes match particular character class and are only valid in
 regular expressions:
-
-`\s'
-     Matches any whitespace character.
-
-`\S'
-     Matches any character that is not a whitespace character.
 
 `\w'
      Matches any "word" character.  A "word" character is any letter or

@@ -7,7 +7,7 @@ libsed_a_SOURCES = getopt1.c getopt.c utils.c
 
 EXTRA_DIST = memmove.c strerror.c regcomp.c regexec.c regex_internal.c
 
-INCLUDES = -I$(top_srcdir)/lib -I$(top_srcdir)/intl -I$(top_srcdir) \
+AM_CPPFLAGS = -I$(top_srcdir)/lib -I$(top_srcdir)/intl -I$(top_srcdir) \
 	-I$(top_builddir)/lib
 
 libsed_a_LIBADD = @LIBOBJS@ @ALLOCA@

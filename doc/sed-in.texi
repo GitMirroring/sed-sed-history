@@ -616,9 +616,15 @@ appears after the caret must appear at the
 beginning of line. @code{^#include} will match only 
 lines where @samp{#include} is the first thing on line---if
 there are spaces before, for example, the match fails.
+@code{^} acts as a metacharacter only at the beginning
+of the regular expression or subexpression (that is,
+after a parenthesis).
 
 @item $
-It is the same as @code{^}, but refers to end of line
+It is the same as @code{^}, but refers to end of line.
+@code{$} also acts as a metacharacter only at the beginning
+of the regular expression or subexpression (that is,
+after a parenthesis).
 
 @item [@var{list}]
 @itemx [^@var{list}]
@@ -1270,7 +1276,7 @@ replaces the pattern space with the output; a trailing new-line
 is suppressed.
 
 If a parameter is specified, instead, the @code{e} command
-interprets it as a command and sends it to the output stream
+interprets it as a command and sends its output to the output stream
 (like @code{r} does).  The command can run across multiple
 lines, all but the last ending with a back-slash.
 
@@ -1456,12 +1462,6 @@ Other escapes match particular character class and are only valid in
 regular expressions:
 
 @table @code
-@item \s
-Matches any whitespace character.
-
-@item \S
-Matches any character that is not a whitespace character.
-
 @item \w
 Matches any ``word'' character.  A ``word'' character is any
 letter or digit or the underscore character.

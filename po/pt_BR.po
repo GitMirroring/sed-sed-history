@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.1\n"
-"POT-Creation-Date: 2003-04-11 08:23+0200\n"
+"POT-Creation-Date: 2003-10-14 19:29+0200\n"
 "PO-Revision-Date: 2002-11-08 17:44-0300\n"
 "Last-Translator: Aurélio Marinho Jargas <aurelio@verde666.org>\n"
 "Language-Team: Brazilian Portuguese <ldp-br@bazar.conectiva.com.br>\n"
@@ -17,149 +17,154 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: sed/compile.c:181
+#: sed/compile.c:182
 msgid "Multiple `!'s"
 msgstr "Exclamações `!' múltiplas"
 
-#: sed/compile.c:182
+#: sed/compile.c:183
 msgid "Unexpected `,'"
 msgstr "Vírgula `,' inesperada"
 
-#: sed/compile.c:183
+#: sed/compile.c:184
 msgid "Cannot use +N or ~N as first address"
 msgstr "Não use +N ou ~N como o primeiro endereço"
 
-#: sed/compile.c:184
+#: sed/compile.c:185
 msgid "Unmatched `{'"
 msgstr "`{' não terminada"
 
-#: sed/compile.c:185
+#: sed/compile.c:186
 msgid "Unexpected `}'"
 msgstr "`}' inesperada"
 
-#: sed/compile.c:186
+#: sed/compile.c:187
 msgid "Extra characters after command"
 msgstr "Há caracteres sobrando após o comando"
 
-#: sed/compile.c:187
+#: sed/compile.c:188
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr "Deve haver um escape \\ depois dos comandos `a', `c' e `i'"
 
-#: sed/compile.c:188
+#: sed/compile.c:189
 msgid "`}' doesn't want any addresses"
 msgstr "`}' não recebe endereços"
 
-#: sed/compile.c:189
+#: sed/compile.c:190
 msgid ": doesn't want any addresses"
 msgstr "`:' não recebe endereços"
 
-#: sed/compile.c:190
+#: sed/compile.c:191
 msgid "Comments don't accept any addresses"
 msgstr "Comentários não aceitam endereços"
 
-#: sed/compile.c:191
+#: sed/compile.c:192
 msgid "Missing command"
 msgstr "Falta especificar um comando ao endereço"
 
-#: sed/compile.c:192
+#: sed/compile.c:193
 msgid "Command only uses one address"
 msgstr "Este comando usa apenas um endereço"
 
-#: sed/compile.c:193
+#: sed/compile.c:194
 msgid "Unterminated address regex"
 msgstr "A expressão regular do endereço está inacabada (falta a /)"
 
-#: sed/compile.c:194
+#: sed/compile.c:195
 msgid "Unterminated `s' command"
 msgstr "Comando `s' inacabado (s/// - faltou delimitador)"
 
-#: sed/compile.c:195
+#: sed/compile.c:196
 msgid "Unterminated `y' command"
 msgstr "Comando `y' inacabado (y/// - faltou delimitador)"
 
-#: sed/compile.c:196
+#: sed/compile.c:197
 msgid "Unknown option to `s'"
 msgstr "Opção desconhecida para o comando `s' (s///?)"
 
-#: sed/compile.c:197
+#: sed/compile.c:198
 msgid "multiple `p' options to `s' command"
 msgstr "opções `p' múltiplas para o comando `s'"
 
-#: sed/compile.c:198
+#: sed/compile.c:199
 msgid "multiple `g' options to `s' command"
 msgstr "opções `g' múltiplas para o comando `s'"
 
-#: sed/compile.c:199
+#: sed/compile.c:200
 msgid "multiple number options to `s' command"
 msgstr "opções numéricas múltiplas para o comando `s' (s///n)"
 
-#: sed/compile.c:200
+#: sed/compile.c:201
 msgid "number option to `s' command may not be zero"
 msgstr "A opção numérica para o comando `s' não pode ser zero (s///0)"
 
-#: sed/compile.c:201
+#: sed/compile.c:202
 msgid "strings for y command are different lengths"
 msgstr "Os textos para o comando `y' têm tamanhos diferentes (y/abc/z/)"
 
-#: sed/compile.c:202
+#: sed/compile.c:203
 msgid "expected newer version of sed"
 msgstr ""
 
-#: sed/compile.c:245
+#: sed/compile.c:246
 #, c-format
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "Foi chamado savchar() com um retorno (%x) não esperado"
 
-#: sed/compile.c:1340
+#: sed/compile.c:1341
 msgid "Unknown command:"
 msgstr "Comando desconhecido:"
 
-#: sed/compile.c:1361
+#: sed/compile.c:1362
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: arquivo %s linha %lu: %s\n"
 
-#: sed/compile.c:1364
+#: sed/compile.c:1365
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e expressão #%lu, caractere %lu: %s\n"
 
-#: sed/compile.c:1564
+#: sed/compile.c:1565
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Não foi possível encontrar a marcação `%s'"
 
-#: sed/execute.c:517
+#: sed/execute.c:516
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: não foi possível ler %s: %s\n"
 
-#: sed/execute.c:726
+#: sed/execute.c:541 sed/execute.c:553
+#, fuzzy, c-format
+msgid "Couldn't open temporary file %s: %s"
+msgstr "Não foi possível abrir o arquivo %s: %s"
+
+#: sed/execute.c:732
 msgid "INTERNAL ERROR: bad address type"
 msgstr "ERRO INTERNO: tipo inválido de endereço"
 
-#: sed/execute.c:1020 sed/execute.c:1200
+#: sed/execute.c:1026 sed/execute.c:1204
 msgid "error in subprocess"
 msgstr "erro no subprocesso"
 
-#: sed/execute.c:1022
+#: sed/execute.c:1028
 msgid "option `e' not supported"
 msgstr "opção `e' não suportada"
 
-#: sed/execute.c:1202
+#: sed/execute.c:1206
 msgid "`e' command not supported"
 msgstr "comando `e' não suportado"
 
-#: sed/execute.c:1432
+#: sed/execute.c:1435
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "ERRO INTERNO: Comando inválido %c"
 
-#: lib/regcomp.c:611 sed/regex.c:49
+#: sed/regex.c:48 lib/regcomp.c:621
 msgid "No previous regular expression"
 msgstr "Não há expressão regular anterior"
 
-#: sed/regex.c:50
+#: sed/regex.c:49
 msgid "Cannot specify modifiers on empty regexp"
 msgstr "Não é permitido especificar modificadores numa expressão regular vazia"
 
@@ -168,7 +173,7 @@ msgstr "Não é permitido especificar modificadores numa expressão regular vazia"
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr "Referência inválida \\%d na segunda parte do comando `s'"
 
-#: sed/sed.c:98
+#: sed/sed.c:97
 msgid ""
 "  -R, --regexp-perl\n"
 "                 use Perl 5's regular expressions syntax in the script.\n"
@@ -176,7 +181,7 @@ msgstr ""
 "  -R, --regexp-perl\n"
 "                 usar sintaxe de expressões regulares do Perl 5 no script.\n"
 
-#: sed/sed.c:103
+#: sed/sed.c:102
 #, c-format
 msgid ""
 "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
@@ -244,7 +249,7 @@ msgstr ""
 "especificado, então a entrada padrão será lida.\n"
 "\n"
 
-#: sed/sed.c:132
+#: sed/sed.c:131
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
@@ -253,12 +258,12 @@ msgstr ""
 "Envie relatórios de erros (em inglês) para: %s .\n"
 "Inclua a palavra ``%s'' no campo ``Assunto:'' ou ``Subject:''.\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:256
 #, c-format
 msgid "super-sed version %s\n"
 msgstr "super-sed versão %s\n"
 
-#: sed/sed.c:258
+#: sed/sed.c:257
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
@@ -266,12 +271,12 @@ msgstr ""
 "baseado no GNU sed versão 3.02.80\n"
 "\n"
 
-#: sed/sed.c:260
+#: sed/sed.c:259
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr "GNU sed versão %s\n"
 
-#: sed/sed.c:262
+#: sed/sed.c:261
 #, c-format
 msgid ""
 "%s\n"
@@ -284,88 +289,88 @@ msgstr ""
 "de cópia.  NÃO há garantias, nem mesmo para os aspectos mercantis ou de\n"
 "atendimento a finalidades específicas, tanto quanto a lei permita.\n"
 
-#: lib/utils.c:127
+#: lib/utils.c:126
 #, c-format
 msgid "Couldn't open file %s: %s"
 msgstr "Não foi possível abrir o arquivo %s: %s"
 
-#: lib/utils.c:161
+#: lib/utils.c:160
 #, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
 msgstr[0] "não foi possível escrever %d item para %s: %s"
 msgstr[1] "não foi possível escrever %d items para %s: %s"
 
-#: lib/utils.c:176
+#: lib/utils.c:175
 #, c-format
 msgid "read error on %s: %s"
 msgstr "erro de leitura em %s: %s"
 
-#: lib/regcomp.c:129
+#: lib/regcomp.c:138
 msgid "Success"
 msgstr "Sucesso"
 
-#: lib/regcomp.c:132
+#: lib/regcomp.c:141
 msgid "No match"
 msgstr "Nada encontrado"
 
-#: lib/regcomp.c:135
+#: lib/regcomp.c:144
 msgid "Invalid regular expression"
 msgstr "Expressão regular inválida"
 
-#: lib/regcomp.c:138
+#: lib/regcomp.c:147
 msgid "Invalid collation character"
 msgstr "Caractere de ordenação inválido"
 
-#: lib/regcomp.c:141
+#: lib/regcomp.c:150
 msgid "Invalid character class name"
 msgstr "Nome inválido de classe de caracteres"
 
-#: lib/regcomp.c:144
+#: lib/regcomp.c:153
 msgid "Trailing backslash"
 msgstr "Escape \\ no final"
 
-#: lib/regcomp.c:147
+#: lib/regcomp.c:156
 msgid "Invalid back reference"
 msgstr "Retrovisor \\n inválido"
 
-#: lib/regcomp.c:150
+#: lib/regcomp.c:159
 msgid "Unmatched [ or [^"
 msgstr "[ ou [^ não terminado"
 
-#: lib/regcomp.c:153
+#: lib/regcomp.c:162
 msgid "Unmatched ( or \\("
 msgstr "( ou \\( não terminado"
 
-#: lib/regcomp.c:156
+#: lib/regcomp.c:165
 msgid "Unmatched \\{"
 msgstr "\\{ não terminado"
 
-#: lib/regcomp.c:159
+#: lib/regcomp.c:168
 msgid "Invalid content of \\{\\}"
 msgstr "Conteúdo inválido no \\{\\} (permitidos números e vírgula)"
 
-#: lib/regcomp.c:162
+#: lib/regcomp.c:171
 msgid "Invalid range end"
 msgstr "Fim de intervalo (range) inválido"
 
-#: lib/regcomp.c:165
+#: lib/regcomp.c:174
 msgid "Memory exhausted"
 msgstr "Falta de memória"
 
-#: lib/regcomp.c:168
+#: lib/regcomp.c:177
 msgid "Invalid preceding regular expression"
 msgstr "Expressão regular anterior inválida"
 
-#: lib/regcomp.c:171
+#: lib/regcomp.c:180
 msgid "Premature end of regular expression"
 msgstr "Fim prematuro da expressão regular"
 
-#: lib/regcomp.c:174
+#: lib/regcomp.c:183
 msgid "Regular expression too big"
 msgstr "Expressão regular grande demais"
 
-#: lib/regcomp.c:177
+#: lib/regcomp.c:186
 msgid "Unmatched ) or \\)"
 msgstr ") or \\) inesperado"
 

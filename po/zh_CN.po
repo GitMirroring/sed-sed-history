@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 3.02.80\n"
-"POT-Creation-Date: 2003-04-11 08:23+0200\n"
+"POT-Creation-Date: 2003-10-14 19:29+0200\n"
 "PO-Revision-Date: 2002-08-18 11:11+0800\n"
 "Last-Translator: Wang Li <charles@linux.net.cn>\n"
 "Language-Team: Chinese (simplified) <i18n-translation@lists.linux.net.cn>\n"
@@ -13,149 +13,154 @@ msgstr ""
 "Content-Type: text/plain; charset=gb2312\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: sed/compile.c:181
+#: sed/compile.c:182
 msgid "Multiple `!'s"
 msgstr "多个“!”"
 
-#: sed/compile.c:182
+#: sed/compile.c:183
 msgid "Unexpected `,'"
 msgstr "意外的“,”"
 
-#: sed/compile.c:183
+#: sed/compile.c:184
 msgid "Cannot use +N or ~N as first address"
 msgstr "无法将 +N 或 ~N 作为第一个地址"
 
-#: sed/compile.c:184
+#: sed/compile.c:185
 msgid "Unmatched `{'"
 msgstr "未匹配的“{”"
 
-#: sed/compile.c:185
+#: sed/compile.c:186
 msgid "Unexpected `}'"
 msgstr "未匹配的“}”"
 
-#: sed/compile.c:186
+#: sed/compile.c:187
 msgid "Extra characters after command"
 msgstr "命令后含有多余的字符"
 
-#: sed/compile.c:187
+#: sed/compile.c:188
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr ""
 
-#: sed/compile.c:188
+#: sed/compile.c:189
 msgid "`}' doesn't want any addresses"
 msgstr "“}”不需要任何地址"
 
-#: sed/compile.c:189
+#: sed/compile.c:190
 msgid ": doesn't want any addresses"
 msgstr ": 不需要任何地址"
 
-#: sed/compile.c:190
+#: sed/compile.c:191
 msgid "Comments don't accept any addresses"
 msgstr "注释不接受任何地址"
 
-#: sed/compile.c:191
+#: sed/compile.c:192
 msgid "Missing command"
 msgstr "遗漏命令"
 
-#: sed/compile.c:192
+#: sed/compile.c:193
 msgid "Command only uses one address"
 msgstr "命令只使用一个地址"
 
-#: sed/compile.c:193
+#: sed/compile.c:194
 msgid "Unterminated address regex"
 msgstr "未终止的地址常规表达式"
 
-#: sed/compile.c:194
+#: sed/compile.c:195
 msgid "Unterminated `s' command"
 msgstr "未终止的“s”命令"
 
-#: sed/compile.c:195
+#: sed/compile.c:196
 msgid "Unterminated `y' command"
 msgstr "未终止的“y”命令"
 
-#: sed/compile.c:196
+#: sed/compile.c:197
 msgid "Unknown option to `s'"
 msgstr "“s”的未知选项"
 
-#: sed/compile.c:197
+#: sed/compile.c:198
 msgid "multiple `p' options to `s' command"
 msgstr "多个“s”命令的选项“p”"
 
-#: sed/compile.c:198
+#: sed/compile.c:199
 msgid "multiple `g' options to `s' command"
 msgstr "多个“s”命令的选项“g”"
 
-#: sed/compile.c:199
+#: sed/compile.c:200
 msgid "multiple number options to `s' command"
 msgstr "多个“s”命令的数值选项"
 
-#: sed/compile.c:200
+#: sed/compile.c:201
 msgid "number option to `s' command may not be zero"
 msgstr "“s”命令的数值选项不能为零"
 
-#: sed/compile.c:201
+#: sed/compile.c:202
 msgid "strings for y command are different lengths"
 msgstr "y 命令的字符串长度不同"
 
-#: sed/compile.c:202
+#: sed/compile.c:203
 msgid "expected newer version of sed"
 msgstr ""
 
-#: sed/compile.c:245
+#: sed/compile.c:246
 #, c-format
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr ""
 
-#: sed/compile.c:1340
+#: sed/compile.c:1341
 msgid "Unknown command:"
 msgstr "未知的命令："
 
-#: sed/compile.c:1361
+#: sed/compile.c:1362
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s：文件 %s 行号：%lu：%s\n"
 
-#: sed/compile.c:1364
+#: sed/compile.c:1365
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s：-e 表达式 #%lu，字符 %lu：%s\n"
 
-#: sed/compile.c:1564
+#: sed/compile.c:1565
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "无法为目的为“%s”的跳转找到标签"
 
-#: sed/execute.c:517
+#: sed/execute.c:516
 #, c-format
 msgid "%s: can't read %s: %s\n"
 msgstr "%s：无法读取 %s：%s\n"
 
-#: sed/execute.c:726
+#: sed/execute.c:541 sed/execute.c:553
+#, fuzzy, c-format
+msgid "Couldn't open temporary file %s: %s"
+msgstr "无法打开文件 %s"
+
+#: sed/execute.c:732
 msgid "INTERNAL ERROR: bad address type"
 msgstr "内部错误：错误的地址类型"
 
-#: sed/execute.c:1020 sed/execute.c:1200
+#: sed/execute.c:1026 sed/execute.c:1204
 msgid "error in subprocess"
 msgstr ""
 
-#: sed/execute.c:1022
+#: sed/execute.c:1028
 msgid "option `e' not supported"
 msgstr ""
 
-#: sed/execute.c:1202
+#: sed/execute.c:1206
 msgid "`e' command not supported"
 msgstr ""
 
-#: sed/execute.c:1432
+#: sed/execute.c:1435
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "内部错误：错误的命令 %c"
 
-#: lib/regcomp.c:611 sed/regex.c:49
+#: sed/regex.c:48 lib/regcomp.c:621
 msgid "No previous regular expression"
 msgstr ""
 
-#: sed/regex.c:50
+#: sed/regex.c:49
 msgid "Cannot specify modifiers on empty regexp"
 msgstr ""
 
@@ -164,13 +169,13 @@ msgstr ""
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr ""
 
-#: sed/sed.c:98
+#: sed/sed.c:97
 msgid ""
 "  -R, --regexp-perl\n"
 "                 use Perl 5's regular expressions syntax in the script.\n"
 msgstr ""
 
-#: sed/sed.c:103
+#: sed/sed.c:102
 #, fuzzy, c-format
 msgid ""
 "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
@@ -226,7 +231,7 @@ msgstr ""
 "文件，就读入标准输入。\n"
 "\n"
 
-#: sed/sed.c:132
+#: sed/sed.c:131
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
@@ -235,23 +240,23 @@ msgstr ""
 "将错误报告通过电子邮件发送到：%s .\n"
 "请务必将单词“%s”放在“Subject:”域的某处。\n"
 
-#: sed/sed.c:257
+#: sed/sed.c:256
 #, c-format
 msgid "super-sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:258
+#: sed/sed.c:257
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
 msgstr ""
 
-#: sed/sed.c:260
+#: sed/sed.c:259
 #, c-format
 msgid "GNU sed version %s\n"
 msgstr ""
 
-#: sed/sed.c:262
+#: sed/sed.c:261
 #, c-format
 msgid ""
 "%s\n"
@@ -260,91 +265,91 @@ msgid ""
 "to the extent permitted by law.\n"
 msgstr ""
 
-#: lib/utils.c:127
+#: lib/utils.c:126
 #, fuzzy, c-format
 msgid "Couldn't open file %s: %s"
 msgstr "无法打开文件 %s"
 
-#: lib/utils.c:161
+#: lib/utils.c:160
 #, fuzzy, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
 msgstr[0] "无法将 %d 个项目写入 %s：%s"
 msgstr[1] "无法将 %d 个项目写入 %s：%s"
 
-#: lib/utils.c:176
+#: lib/utils.c:175
 #, c-format
 msgid "read error on %s: %s"
 msgstr "读取 %s 出错：%s"
 
-#: lib/regcomp.c:129
+#: lib/regcomp.c:138
 msgid "Success"
 msgstr ""
 
-#: lib/regcomp.c:132
+#: lib/regcomp.c:141
 msgid "No match"
 msgstr ""
 
-#: lib/regcomp.c:135
+#: lib/regcomp.c:144
 msgid "Invalid regular expression"
 msgstr ""
 
-#: lib/regcomp.c:138
+#: lib/regcomp.c:147
 msgid "Invalid collation character"
 msgstr ""
 
-#: lib/regcomp.c:141
+#: lib/regcomp.c:150
 msgid "Invalid character class name"
 msgstr ""
 
-#: lib/regcomp.c:144
+#: lib/regcomp.c:153
 msgid "Trailing backslash"
 msgstr ""
 
-#: lib/regcomp.c:147
+#: lib/regcomp.c:156
 msgid "Invalid back reference"
 msgstr ""
 
-#: lib/regcomp.c:150
+#: lib/regcomp.c:159
 #, fuzzy
 msgid "Unmatched [ or [^"
 msgstr "未匹配的“{”"
 
-#: lib/regcomp.c:153
+#: lib/regcomp.c:162
 #, fuzzy
 msgid "Unmatched ( or \\("
 msgstr "未匹配的“{”"
 
-#: lib/regcomp.c:156
+#: lib/regcomp.c:165
 #, fuzzy
 msgid "Unmatched \\{"
 msgstr "未匹配的“{”"
 
-#: lib/regcomp.c:159
+#: lib/regcomp.c:168
 msgid "Invalid content of \\{\\}"
 msgstr ""
 
-#: lib/regcomp.c:162
+#: lib/regcomp.c:171
 msgid "Invalid range end"
 msgstr ""
 
-#: lib/regcomp.c:165
+#: lib/regcomp.c:174
 msgid "Memory exhausted"
 msgstr ""
 
-#: lib/regcomp.c:168
+#: lib/regcomp.c:177
 msgid "Invalid preceding regular expression"
 msgstr ""
 
-#: lib/regcomp.c:171
+#: lib/regcomp.c:180
 msgid "Premature end of regular expression"
 msgstr ""
 
-#: lib/regcomp.c:174
+#: lib/regcomp.c:183
 msgid "Regular expression too big"
 msgstr ""
 
-#: lib/regcomp.c:177
+#: lib/regcomp.c:186
 #, fuzzy
 msgid "Unmatched ) or \\)"
 msgstr "未匹配的“{”"

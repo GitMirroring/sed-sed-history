@@ -1,4 +1,25 @@
+2003-09-18  Stepan Kasal  <kasal@ucw.cz>
+
+        * sed/execute.c (process_files): Don't do the default `p' at the
+	end, ...
+        (execute_program): ... as this function is now reaposible for it;
+        add the code to the end of the function and to the command `q';
+        the commands `d', `D' and `Q' thus no longer have to forge an empty
+        line.
+
+2003-07-15  Stepan Kasal  <kasal@ucw.cz>
+
+        * lib/utils.h, sed/sed.h: #include "basicdefs.h",
+        don't include it from various *.c files.
+        * sed/regex.c: Don't include regex.h as it's included via sed.h.
+
+2003-06-11  Paolo Bonzini  <bonzini@gnu.org>
+
+	* lib/getline.c: don't realloc with first param = NULL.
+
 2003-03-25  Paolo Bonzini  <bonzini@gnu.org>
+
+	*** Version 4.0.7 released
 
         * sed/execute.c (append_replacement): extract from
         do_subst

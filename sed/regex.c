@@ -25,10 +25,9 @@
 # include <stdio.h>
 #endif
 
-#include "basicdefs.h"
 #include "utils.h"
 #include "sed.h"
-#include "regex.h"
+
 #ifndef NULL
 # define NULL CAST(VOID *)0
 #endif
@@ -97,13 +96,14 @@ compile_regex(b, flags, needed_sub)
     const char *error;
     int syntax = ((extended_regexp_flags & REG_EXTENDED)
 		   ? RE_SYNTAX_POSIX_EXTENDED
-                   : RE_SYNTAX_POSIX_BASIC)
-		   & ~RE_UNMATCHED_RIGHT_PAREN_ORD;
+                   : RE_SYNTAX_POSIX_BASIC);
 
-    syntax |= RE_NO_POSIX_BACKTRACKING;
 #ifdef RE_ICASE
     syntax |= (flags & REG_ICASE) ? RE_ICASE : 0;
 #endif
+    syntax |= RE_NO_POSIX_BACKTRACKING;
+    syntax &= ~RE_CONTEXT_INDEP_ANCHORS;
+    syntax &= ~RE_UNMATCHED_RIGHT_PAREN_ORD;
 
     /* If REG_NEWLINE is set, newlines are treated differently.  */
     if (flags & REG_NEWLINE)

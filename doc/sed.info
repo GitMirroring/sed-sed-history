@@ -1,4 +1,4 @@
-This is sed.info, produced by makeinfo version 4.2 from sed.texi.
+This is sed.info, produced by makeinfo version 4.5 from sed.texi.
 
 INFO-DIR-SECTION Text creation and manipulation
 START-INFO-DIR-ENTRY
@@ -6,58 +6,73 @@ START-INFO-DIR-ENTRY
 
 END-INFO-DIR-ENTRY
 
+This file documents version 4.0.8 of GNU `sed', a stream editor.
+
+   Copyright (C) 1998, 1999, 2001, 2002 Free Software Foundation, Inc.
+
+   This document is released under the terms of the GNU Free
+Documentation License as published by the Free Software Foundation;
+either version 1.1, or (at your option) any later version.
+
+   You should have received a copy of the GNU Free Documentation
+License along with GNU `sed'; see the file `COPYING.DOC'.  If not,
+write to the Free Software Foundation, 59 Temple Place - Suite 330,
+Boston, MA 02111-1307, USA.
+
+   There are no Cover Texts and no Invariant Sections; this text, along
+with its equivalent in the printed manual, constitutes the Title Page.
 
 Indirect:
-sed.info-1: 204
-sed.info-2: 49712
+sed.info-1: 903
+sed.info-2: 49892
 
 Tag Table:
 (Indirect)
-Node: Top204
+Node: Top903
 Node: Introduction3781
 Node: Invoking sed4335
-Ref: Invoking sed-Footnote-18140
-Ref: Invoking sed-Footnote-28332
-Node: sed Programs8439
-Node: Addresses9595
-Node: Regular Expressions14187
-Node: Data Spaces19479
-Node: Common Commands20010
-Node: The "s" Command22546
-Ref: The "s" Command-Footnote-126885
-Node: Other Commands26957
-Ref: Other Commands-Footnote-132062
-Node: Programming Commands32134
-Node: Extended Commands33042
-Node: Escapes37135
-Ref: Escapes-Footnote-140248
-Node: Examples40412
-Node: Centering lines41507
-Node: Increment a number42421
-Ref: Increment a number-Footnote-144001
-Node: Rename files to lower case44121
-Node: Print bash environment46909
-Node: Reverse chars of lines47689
-Ref: Reverse chars of lines-Footnote-148708
-Node: tac48930
-Node: cat -n49712
-Node: cat -b51570
-Node: wc -c52322
-Ref: wc -c-Footnote-154264
-Node: wc -w54333
-Node: wc -l55805
-Node: head56042
-Node: tail56366
-Node: uniq57805
-Node: uniq -d58601
-Node: uniq -u59325
-Node: cat -s60049
-Node: Limitations61962
-Node: Other Resources62802
-Node: Reporting Bugs63728
-Ref: Reporting Bugs-Footnote-168480
-Node: Extended regexps68551
-Node: Concept Index69718
-Node: Command and Option Index79761
+Ref: Invoking sed-Footnote-18141
+Ref: Invoking sed-Footnote-28333
+Node: sed Programs8440
+Node: Addresses9596
+Node: Regular Expressions14189
+Node: Data Spaces19760
+Node: Common Commands20291
+Node: The "s" Command22828
+Ref: The "s" Command-Footnote-127168
+Node: Other Commands27240
+Ref: Other Commands-Footnote-132346
+Node: Programming Commands32418
+Node: Extended Commands33327
+Node: Escapes37429
+Ref: Escapes-Footnote-140428
+Node: Examples40592
+Node: Centering lines41687
+Node: Increment a number42601
+Ref: Increment a number-Footnote-144181
+Node: Rename files to lower case44301
+Node: Print bash environment47089
+Node: Reverse chars of lines47869
+Ref: Reverse chars of lines-Footnote-148888
+Node: tac49110
+Node: cat -n49892
+Node: cat -b51750
+Node: wc -c52502
+Ref: wc -c-Footnote-154444
+Node: wc -w54513
+Node: wc -l55985
+Node: head56222
+Node: tail56546
+Node: uniq57985
+Node: uniq -d58781
+Node: uniq -u59505
+Node: cat -s60229
+Node: Limitations62142
+Node: Other Resources62982
+Node: Reporting Bugs63908
+Ref: Reporting Bugs-Footnote-168660
+Node: Extended regexps68731
+Node: Concept Index69898
+Node: Command and Option Index79941
 
 End Tag Table

@@ -1,178 +1,186 @@
-# Turkish language translation for sed
-# Copyright (C) 2001 Free Software Foundation, Inc.
-# Deniz Akkus Kanca <deniz@arayan.com>, 2001.
+# translation of sed-4.0.7.tr.po to Turkish
+# Copyright (C) 2003 Free Software Foundation, Inc.
+# Deniz Akkus Kanca <deniz@arayan.com>, 2001,2003.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 3.02a\n"
-"POT-Creation-Date: 2003-04-11 08:23+0200\n"
-"PO-Revision-Date: 2001-07-05 22:41EEST\n"
+"Project-Id-Version: sed 4.0.7\n"
+"POT-Creation-Date: 2003-10-14 19:29+0200\n"
+"PO-Revision-Date: 2003-07-12 13:05+0300\n"
 "Last-Translator: Deniz Akkus Kanca <deniz@arayan.com>\n"
-"Language-Team: Turkish <tr@li.org>\n"
+"Language-Team: Turkish <gnu-tr-u12a@lists.sourceforge.net>\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=ISO-8859-9\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: KBabel 0.9.1\n"
+"X-Generator: KBabel 1.0\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
-#: sed/compile.c:181
+#: sed/compile.c:182
 msgid "Multiple `!'s"
 msgstr "Birden fazla '!'"
 
-#: sed/compile.c:182
+#: sed/compile.c:183
 msgid "Unexpected `,'"
 msgstr "Beklenmeyen ','"
 
-#: sed/compile.c:183
-msgid "Cannot use +N or ~N as first address"
-msgstr "İlk adres olarak +N veya ~N kullanılamaz"
-
 #: sed/compile.c:184
-msgid "Unmatched `{'"
-msgstr "Eşleşmeyen '{'"
+msgid "Cannot use +N or ~N as first address"
+msgstr "Ä°lk adres olarak +N veya ~N kullanÄ±lamaz"
 
 #: sed/compile.c:185
+msgid "Unmatched `{'"
+msgstr "EÅŸleÅŸmeyen '{'"
+
+#: sed/compile.c:186
 msgid "Unexpected `}'"
 msgstr "Beklenmeyen '}'"
 
-#: sed/compile.c:186
+#: sed/compile.c:187
 msgid "Extra characters after command"
 msgstr "Komuttan sonra fazla karakterler var"
 
-#: sed/compile.c:187
-msgid "Expected \\ after `a', `c' or `i'"
-msgstr ""
-
 #: sed/compile.c:188
-msgid "`}' doesn't want any addresses"
-msgstr "'}' için adres istenmez"
+msgid "Expected \\ after `a', `c' or `i'"
+msgstr "`a', `c' veya `i' sonrasÄ± \\ beklendi"
 
 #: sed/compile.c:189
-msgid ": doesn't want any addresses"
-msgstr ": için hiç adres istenmez"
+msgid "`}' doesn't want any addresses"
+msgstr "'}' iÃ§in adres istenmez"
 
 #: sed/compile.c:190
-msgid "Comments don't accept any addresses"
-msgstr "Açıklamalarda adres kabul edilmez"
+msgid ": doesn't want any addresses"
+msgstr ": iÃ§in hiÃ§ adres istenmez"
 
 #: sed/compile.c:191
+msgid "Comments don't accept any addresses"
+msgstr "AÃ§Ä±klamalarda adres kabul edilmez"
+
+#: sed/compile.c:192
 msgid "Missing command"
 msgstr "Komut eksik"
 
-#: sed/compile.c:192
-msgid "Command only uses one address"
-msgstr "Komutta yalnızca tek adres kullanılır"
-
 #: sed/compile.c:193
-msgid "Unterminated address regex"
-msgstr "Sonlandırılmamış adres düzenli ifadesi"
+msgid "Command only uses one address"
+msgstr "Komutta yalnÄ±zca tek adres kullanÄ±lÄ±r"
 
 #: sed/compile.c:194
-msgid "Unterminated `s' command"
-msgstr "Sonlandırılmamış 's' komutu"
+msgid "Unterminated address regex"
+msgstr "SonlandÄ±rÄ±lmamÄ±ÅŸ adres dÃ¼zenli ifadesi"
 
 #: sed/compile.c:195
-msgid "Unterminated `y' command"
-msgstr "Sonlandırılmamış 'y' komutu"
+msgid "Unterminated `s' command"
+msgstr "SonlandÄ±rÄ±lmamÄ±ÅŸ 's' komutu"
 
 #: sed/compile.c:196
-msgid "Unknown option to `s'"
-msgstr "`s' komutuna bilinmeyen seçenek verilmiş"
+msgid "Unterminated `y' command"
+msgstr "SonlandÄ±rÄ±lmamÄ±ÅŸ 'y' komutu"
 
 #: sed/compile.c:197
-msgid "multiple `p' options to `s' command"
-msgstr "`s' komutuna birden fazla `p' seçeneği verilmiş"
+msgid "Unknown option to `s'"
+msgstr "`s' komutuna bilinmeyen seÃ§enek verilmiÅŸ"
 
 #: sed/compile.c:198
-msgid "multiple `g' options to `s' command"
-msgstr "`s' komutuna birden fazla `g' seçeneği verilmiş"
+msgid "multiple `p' options to `s' command"
+msgstr "`s' komutuna birden fazla `p' seÃ§eneÄŸi verilmiÅŸ"
 
 #: sed/compile.c:199
-msgid "multiple number options to `s' command"
-msgstr "`s' komutuna birden fazla sayı seçeneği verilmiş"
+msgid "multiple `g' options to `s' command"
+msgstr "`s' komutuna birden fazla `g' seÃ§eneÄŸi verilmiÅŸ"
 
 #: sed/compile.c:200
-msgid "number option to `s' command may not be zero"
-msgstr "`s' komutuna verilen sayı seçeneği sıfır olamaz"
+msgid "multiple number options to `s' command"
+msgstr "`s' komutuna birden fazla sayÄ± seÃ§eneÄŸi verilmiÅŸ"
 
 #: sed/compile.c:201
-msgid "strings for y command are different lengths"
-msgstr "y komutu için dizgeler değişik uzunluklarda"
+msgid "number option to `s' command may not be zero"
+msgstr "`s' komutuna verilen sayÄ± seÃ§eneÄŸi sÄ±fÄ±r olamaz"
 
 #: sed/compile.c:202
-msgid "expected newer version of sed"
-msgstr ""
+msgid "strings for y command are different lengths"
+msgstr "y komutu iÃ§in dizgeler deÄŸiÅŸik uzunluklarda"
 
-#: sed/compile.c:245
+#: sed/compile.c:203
+msgid "expected newer version of sed"
+msgstr "sed'in daha yeni bir sÃ¼rÃ¼mÃ¼ beklendi"
+
+#: sed/compile.c:246
 #, c-format
 msgid "Called savchar() with unexpected pushback (%x)"
-msgstr "savchar() beklenmeyen geri itme (%x) ile çağrılmış"
+msgstr "savchar() beklenmeyen geri itme (%x) ile Ã§aÄŸrÄ±lmÄ±ÅŸ"
 
-#: sed/compile.c:1340
+#: sed/compile.c:1341
 msgid "Unknown command:"
 msgstr "Bilinmeyen komut:"
 
-#: sed/compile.c:1361
+#: sed/compile.c:1362
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
-msgstr "%s: dosya %s satır %lu: %s\n"
+msgstr "%s: dosya %s satÄ±r %lu: %s\n"
 
-#: sed/compile.c:1364
+#: sed/compile.c:1365
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e ifade #%lu, harf %lu: %s\n"
 
-#: sed/compile.c:1564
+#: sed/compile.c:1565
 #, c-format
 msgid "Can't find label for jump to `%s'"
-msgstr "`%s'e atlamak için etiket bulunamıyor"
+msgstr "`%s'e atlamak iÃ§in etiket bulunamÄ±yor"
 
-#: sed/execute.c:517
+#: sed/execute.c:516
 #, c-format
 msgid "%s: can't read %s: %s\n"
-msgstr "%s: %s okunamıyor: %s\n"
+msgstr "%s: %s okunamÄ±yor: %s\n"
 
-#: sed/execute.c:726
+#: sed/execute.c:541 sed/execute.c:553
+#, fuzzy, c-format
+msgid "Couldn't open temporary file %s: %s"
+msgstr "%s dosyasÄ± aÃ§Ä±lamadÄ±: %s"
+
+#: sed/execute.c:732
 msgid "INTERNAL ERROR: bad address type"
-msgstr "İÇ HATA: Hatalı adres türü"
+msgstr "Ä°Ã‡ HATA: HatalÄ± adres tÃ¼rÃ¼"
 
-#: sed/execute.c:1020 sed/execute.c:1200
+#: sed/execute.c:1026 sed/execute.c:1204
 msgid "error in subprocess"
-msgstr ""
+msgstr "altsÃ¼reÃ§te hata"
 
-#: sed/execute.c:1022
+#: sed/execute.c:1028
 msgid "option `e' not supported"
-msgstr ""
+msgstr " e' seÃ§eneÄŸi desteklenmiyor"
 
-#: sed/execute.c:1202
+#: sed/execute.c:1206
 msgid "`e' command not supported"
-msgstr ""
+msgstr "`e' komutu desteklenmiyor"
 
-#: sed/execute.c:1432
+#: sed/execute.c:1435
 #, c-format
 msgid "INTERNAL ERROR: Bad cmd %c"
-msgstr "İÇ HATA: Hatalı komut %c"
+msgstr "Ä°Ã‡ HATA: HatalÄ± komut %c"
 
-#: lib/regcomp.c:611 sed/regex.c:49
+#: sed/regex.c:48 lib/regcomp.c:621
 msgid "No previous regular expression"
-msgstr "Daha önce düzenli ifade yok"
+msgstr "Daha Ã¶nce dÃ¼zenli ifade yok"
 
-#: sed/regex.c:50
+#: sed/regex.c:49
 msgid "Cannot specify modifiers on empty regexp"
-msgstr ""
+msgstr "BoÅŸ dÃ¼zenli ifadeye deÄŸiÅŸtirici atanamaz"
 
 #: sed/regex.c:145
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
-msgstr ""
+msgstr "`s' komutunun RHS'sinde geÃ§ersiz \\%d referansÄ±"
 
-#: sed/sed.c:98
+#: sed/sed.c:97
 msgid ""
 "  -R, --regexp-perl\n"
 "                 use Perl 5's regular expressions syntax in the script.\n"
 msgstr ""
+"  -R, --regexp-perl\n"
+"                 betikte Perl 5'in dÃ¼zenli ifade sÃ¶zdizimini kullanÄ±r.\n"
 
-#: sed/sed.c:103
-#, fuzzy, c-format
+#: sed/sed.c:102
+#, c-format
 msgid ""
 "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
 "\n"
@@ -206,52 +214,66 @@ msgid ""
 "specified, then the standard input is read.\n"
 "\n"
 msgstr ""
-"Kullanım: %s [SEÇENEK]... {betik-eğer-başka-betik-yok-ise} [girdi-"
-"dosyası]...\n"
+"KullanÄ±m: %s [SEÃ‡ENEK]... {betik-eÄŸer-baÅŸka-betik-yok-ise} [girdi-"
+"dosyasÄ±]...\n"
 "\n"
 "  -n, --quiet, --silent\n"
-"                 kalıp uzayının otomatik yazdırılmasını bastırır\n"
+"                 kalÄ±p uzayÄ±nÄ±n otomatik yazdÄ±rÄ±lmasÄ±nÄ± bastÄ±rÄ±r\n"
 "  -e betik, --expression=betik\n"
-"                 betiği icra edilecek komutlara ekler\n"
-"  -f betik-dosyası, --file=betik-dosyası\n"
-"                 betik-dosyasının içeriğini icra edilecek komutlara ekler\n"
-"  --help         bu yardımı gösterir ve çıkar\n"
-"  -V, --version  sürüm bilgisini gösterir ve çıkar\n"
+"                 betiÄŸi icra edilecek komutlara ekler\n"
+"  -f betik-dosyasÄ±, --file=betik-dosyasÄ±\n"
+"                 betik-dosyasÄ±nÄ±n iÃ§eriÄŸini icra edilecek komutlara ekler\n"
+"  -i[sonek], --in-place[=sonek]\n"
+"                 dosyalarÄ± yerinde dÃ¼zenler (sonek varsa, yedeklerini alÄ±r\n"
+"  -l N, --line-length=N\n"
+"                 `l' komutu iÃ§in istenen satÄ±r uzunluÄŸunu ayarlar\n"
+"  -r, --regexp-extended\n"
+"                 betikte geniÅŸletilmiÅŸ dÃ¼zenli ifadeler kullanÄ±r.\n"
+"%s -s, --separate\n"
+"                 dosyalarÄ± tek bir girdi olarak deÄŸil, ayrÄ± ayrÄ± dosyalar\n"
+"                 halinde iÅŸler.\n"
+"  -u, --unbuffered\n"
+"                 girdi dosyalarÄ±ndan az miktarda veri yÃ¼kler ve Ã§Ä±ktÄ±\n"
+"                 yastÄ±klarÄ±nÄ± daha sÄ±k boÅŸaltÄ±r.\n"
+"  --help         bu yardÄ±mÄ± gÃ¶sterir ve Ã§Ä±kar\n"
+"  -V, --version  sÃ¼rÃ¼m bilgisini gÃ¶sterir ve Ã§Ä±kar\n"
 "\n"
-"Eğer -e, --expression, -f veya --file seçeneklerinden biri verilmemişse, \n"
-"bulunan ilk seçenek olmayan argüman, yorumlanacak sed betiği olarak kabul \n"
-"edilir. Bütün kalan argümanlar girdi dosyası adlarıdır; eğer girdi dosyası "
-"adı\n"
-"belirtilmemişse standart girdi okunur.\n"
+"EÄŸer -e, --expression, -f veya --file seÃ§eneklerinden biri verilmemiÅŸse, \n"
+"bulunan ilk seÃ§enek olmayan argÃ¼man, yorumlanacak sed betiÄŸi olarak kabul \n"
+"edilir. BÃ¼tÃ¼n kalan argÃ¼manlar girdi dosyasÄ± adlarÄ±dÄ±r; eÄŸer girdi dosyasÄ± "
+"adÄ±\n"
+"belirtilmemiÅŸse standart girdi okunur.\n"
 "\n"
 
-#: sed/sed.c:132
+#: sed/sed.c:131
 #, c-format
 msgid ""
 "E-mail bug reports to: %s .\n"
 "Be sure to include the word ``%s'' somewhere in the ``Subject:'' field.\n"
 msgstr ""
-"Yazılım hatalarını %s adresine, çeviri hatalarını <tr@li.org> adresine "
-"bildirin. \n"
-"``%s'' sözcüğünün Konu başlığında yer almasına dikkat edin. \n"
+"YazÄ±lÄ±m hatalarÄ±nÄ± %s adresine, Ã§eviri hatalarÄ±nÄ± \n"
+"<gnu-tr-u12a@lists.sourceforge.net> adresine bildirin. \n"
+"``%s'' sÃ¶zcÃ¼ÄŸÃ¼nÃ¼n Konu baÅŸlÄ±ÄŸÄ±nda yer almasÄ±na dikkat edin. \n"
 
-#: sed/sed.c:257
+#: sed/sed.c:256
 #, c-format
 msgid "super-sed version %s\n"
-msgstr ""
+msgstr "super-sed sÃ¼rÃ¼m %s\n"
 
-#: sed/sed.c:258
+#: sed/sed.c:257
 msgid ""
 "based on GNU sed version 3.02.80\n"
 "\n"
 msgstr ""
+"GNU sed sÃ¼rÃ¼mÃ¼ 3.02.80 temel alÄ±nmÄ±ÅŸtÄ±r\n"
+"\n"
 
-#: sed/sed.c:260
+#: sed/sed.c:259
 #, c-format
 msgid "GNU sed version %s\n"
-msgstr ""
+msgstr "GNU sed sÃ¼rÃ¼mÃ¼ %s\n"
 
-#: sed/sed.c:262
+#: sed/sed.c:261
 #, c-format
 msgid ""
 "%s\n"
@@ -260,111 +282,111 @@ msgid ""
 "to the extent permitted by law.\n"
 msgstr ""
 "%s\n"
-"Bu serbest yazılımdır; kopyalama koşulları için kaynak koduna bakınız.\n"
-"Hiçbir garantisi yoktur; hatta SATILABİLİRLİĞİ veya HERHANGİ BİR AMACA\n"
-"UYGUNLUĞU için bile garanti verilmez.\n"
+"Bu serbest yazÄ±lÄ±mdÄ±r; kopyalama koÅŸullarÄ± iÃ§in kaynak koduna bakÄ±nÄ±z.\n"
+"HiÃ§bir garantisi yoktur; hatta SATILABÄ°LÄ°RLÄ°ÄÄ° veya HERHANGÄ° BÄ°R AMACA\n"
+"UYGUNLUÄU iÃ§in bile garanti verilmez.\n"
 
-#: lib/utils.c:127
-#, fuzzy, c-format
+#: lib/utils.c:126
+#, c-format
 msgid "Couldn't open file %s: %s"
-msgstr "%s dosyası açılamadı"
+msgstr "%s dosyasÄ± aÃ§Ä±lamadÄ±: %s"
 
-#: lib/utils.c:161
-#, fuzzy, c-format
+#: lib/utils.c:160
+#, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
-msgstr[0] "%d sayıda öğe%s %s'e yazılamadı: %s"
-msgstr[1] "%d sayıda öğe%s %s'e yazılamadı: %s"
+msgstr[0] "%d sayÄ±da Ã¶ÄŸe %s'e yazÄ±lamadÄ±: %s"
+msgstr[1] "%d sayÄ±da Ã¶ÄŸe %s'e yazÄ±lamadÄ±: %s"
 
-#: lib/utils.c:176
+#: lib/utils.c:175
 #, c-format
 msgid "read error on %s: %s"
-msgstr "%s'de okuma hatası: %s"
-
-#: lib/regcomp.c:129
-msgid "Success"
-msgstr ""
-
-#: lib/regcomp.c:132
-msgid "No match"
-msgstr ""
-
-#: lib/regcomp.c:135
-#, fuzzy
-msgid "Invalid regular expression"
-msgstr "Daha önce düzenli ifade yok"
+msgstr "%s'de okuma hatasÄ±: %s"
 
 #: lib/regcomp.c:138
-msgid "Invalid collation character"
-msgstr ""
+msgid "Success"
+msgstr "BaÅŸarÄ±lÄ±"
 
 #: lib/regcomp.c:141
-msgid "Invalid character class name"
-msgstr ""
+msgid "No match"
+msgstr "EÅŸleÅŸme bulunamadÄ±"
 
+#
 #: lib/regcomp.c:144
-msgid "Trailing backslash"
-msgstr ""
+msgid "Invalid regular expression"
+msgstr "HatalÄ± dÃ¼zenli ifade"
 
 #: lib/regcomp.c:147
-msgid "Invalid back reference"
-msgstr ""
+msgid "Invalid collation character"
+msgstr "HatalÄ± birleÅŸtirme karakteri"
 
 #: lib/regcomp.c:150
-#, fuzzy
-msgid "Unmatched [ or [^"
-msgstr "Eşleşmeyen '{'"
+msgid "Invalid character class name"
+msgstr "HatalÄ± karakter sÄ±nÄ±f ismi"
 
 #: lib/regcomp.c:153
-#, fuzzy
-msgid "Unmatched ( or \\("
-msgstr "Eşleşmeyen '{'"
+msgid "Trailing backslash"
+msgstr "Sonda fazla gerikesme var"
 
 #: lib/regcomp.c:156
-#, fuzzy
-msgid "Unmatched \\{"
-msgstr "Eşleşmeyen '{'"
+msgid "Invalid back reference"
+msgstr "HatalÄ± geri referans"
 
+#
 #: lib/regcomp.c:159
-msgid "Invalid content of \\{\\}"
-msgstr ""
+msgid "Unmatched [ or [^"
+msgstr "EÅŸleÅŸmeyen [ veya [^"
 
+#
 #: lib/regcomp.c:162
-msgid "Invalid range end"
-msgstr ""
+msgid "Unmatched ( or \\("
+msgstr "EÅŸleÅŸmeyen ( veya \\("
 
+#
 #: lib/regcomp.c:165
-msgid "Memory exhausted"
-msgstr ""
+msgid "Unmatched \\{"
+msgstr "EÅŸleÅŸmeyen \\{"
 
 #: lib/regcomp.c:168
-#, fuzzy
-msgid "Invalid preceding regular expression"
-msgstr "Daha önce düzenli ifade yok"
+msgid "Invalid content of \\{\\}"
+msgstr "\\{\\} iÃ§eriÄŸi hatalÄ±"
 
 #: lib/regcomp.c:171
-#, fuzzy
-msgid "Premature end of regular expression"
-msgstr "Daha önce düzenli ifade yok"
+msgid "Invalid range end"
+msgstr "GeÃ§ersiz kapsam sonu"
 
 #: lib/regcomp.c:174
-#, fuzzy
-msgid "Regular expression too big"
-msgstr "Daha önce düzenli ifade yok"
+msgid "Memory exhausted"
+msgstr "Bellek tÃ¼kendi"
 
+#
 #: lib/regcomp.c:177
-#, fuzzy
+msgid "Invalid preceding regular expression"
+msgstr "Bir Ã¶nceki dÃ¼zenli ifade hatalÄ±"
+
+#
+#: lib/regcomp.c:180
+msgid "Premature end of regular expression"
+msgstr "DÃ¼zenli ifade erken sonlandÄ±"
+
+#
+#: lib/regcomp.c:183
+msgid "Regular expression too big"
+msgstr "DÃ¼zenli ifade fazla bÃ¼yÃ¼k"
+
+#
+#: lib/regcomp.c:186
 msgid "Unmatched ) or \\)"
-msgstr "Eşleşmeyen '{'"
+msgstr "EÅŸleÅŸmeyen ) or \\)"
 
 #~ msgid "Invalid use of address modifier"
-#~ msgstr "Adres değiştirici hatalı kullanılmış"
+#~ msgstr "Adres deÄŸiÅŸtirici hatalÄ± kullanÄ±lmÄ±ÅŸ"
 
 #~ msgid "Unexpected End-of-file"
 #~ msgstr "Beklenmeyen Dosya-Sonu"
 
 #~ msgid "bad regexp: %s\n"
-#~ msgstr "Hatalı düzenli ifade: %s\n"
+#~ msgstr "HatalÄ± dÃ¼zenli ifade: %s\n"
 
 #~ msgid "input read error: %s"
-#~ msgstr "girdi okuma hatası: %s"
+#~ msgstr "girdi okuma hatasÄ±: %s"

@@ -1,11 +1,16 @@
-CLEANFILES = tmp* core *.core $(EXTRA_PROGRAMS)
+CLEANFILES = tmp* core *.core $(EXTRA_PROGRAMS) *.*out
+
+XFAIL_TESTS = lvl-030323-4 lvl-030323-5 lvl-030323-6 lvl-030824
 
 TESTS = $(SEDTESTS)
 
-SEDTESTS = enable sep inclib 8bit newjis xabcx dollar noeol \
+SEDTESTS = \
+	lvl-030323-1 lvl-030323-2 lvl-030323-3 lvl-030323-4 \
+	lvl-030323-5 lvl-030323-6 lvl-030824 lvl-030912 \
+	enable sep inclib 8bit newjis xabcx dollar noeol \
 	numsub numsub2 numsub3 numsub4 numsub5 \
 	head madding mac-mf empty xbxcx xbxcx3 recall xemacs \
-	fasts uniq manis khadafy linecnt eval distrib 8to7 \
+	fasts uniq manis khadafy linecnt eval distrib 8to7 space \
 	allsub cv-vars classes middle spencer stdin flipcase \
 	subwrite writeout readin \
 	help version file quiet \
@@ -34,6 +39,15 @@ EXTRA_DIST = \
 	inclib.good inclib.inp inclib.sed \
 	khadafy.good khadafy.inp khadafy.sed \
 	linecnt.good linecnt.inp linecnt.sed \
+	space.good space.inp space.sed \
+	lvl-030323-1.good lvl-030323-1.inp lvl-030323-1.sed \
+	lvl-030323-2.good lvl-030323-2.inp lvl-030323-2.sed \
+	lvl-030323-3.good lvl-030323-3.inp lvl-030323-3.sed \
+	lvl-030323-4.good lvl-030323-4.inp lvl-030323-4.sed \
+	lvl-030323-5.good lvl-030323-5.inp lvl-030323-5.sed \
+	lvl-030323-6.good lvl-030323-6.inp lvl-030323-6.sed \
+	lvl-030824.good lvl-030824.inp lvl-030824.sed \
+	lvl-030912.good lvl-030912.inp lvl-030912.sed \
 	mac-mf.good mac-mf.inp mac-mf.sed \
 	madding.good madding.inp madding.sed \
 	manis.good manis.inp manis.sed \

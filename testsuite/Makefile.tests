@@ -10,9 +10,11 @@ SED = LC_ALL=C ../sed/sed
 CMP=cmp
 RM=rm -f
 
+lvl-030323-1 lvl-030323-2 lvl-030323-3 lvl-030323-4 \
+lvl-030323-5 lvl-030323-6 lvl-030824 lvl-030912 \
 enable sep inclib 8bit 8to7 newjis xabcx dollar noeol \
 numsub head madding mac-mf empty xbxcx xbxcx3 recall xemacs \
-fasts uniq manis linecnt khadafy allsub flipcase::
+fasts uniq manis linecnt khadafy allsub flipcase space::
 	$(TIME) $(SED) -f $(srcdir)/$@.sed \
 		< $(srcdir)/$@.inp > $@.out 
 	$(CMP) $(srcdir)/$@.good $@.out 
