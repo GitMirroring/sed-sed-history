@@ -1,7 +1,7 @@
 ## Process this file with automake to produce Makefile.in
 
 # Automake requirements
-AUTOMAKE_OPTIONS = gnu 1.8
+AUTOMAKE_OPTIONS = gnits 1.8
 ACLOCAL_AMFLAGS = -I config
 
 PACKAGE = sed

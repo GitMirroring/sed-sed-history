@@ -1,3 +1,12 @@
+Sed 4.1.2
+
+* fix bug in 'y' command in multi-byte character sets
+
+* fix severe bug in parsing of ranges with an embedded open bracket
+
+* fix off-by-one error when printing a "bad command" error
+
+----------------------------------------------------------------------------
 Sed 4.1.1
 
 * preserve permissions of in-place edited files

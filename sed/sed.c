@@ -102,7 +102,7 @@ usage(status)
 Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n\
 \n"), myname);
 
-  fprintf(out, _("-n, --quiet, --silent\n\
+  fprintf(out, _("  -n, --quiet, --silent\n\
                  suppress automatic printing of pattern space\n"));
   fprintf(out, _("  -e script, --expression=script\n\
                  add the script to the commands to be executed\n"));

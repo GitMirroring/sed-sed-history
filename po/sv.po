@@ -1,13 +1,12 @@
 # Swedish messages for sed.
-# Copyright (C) 1999, 2000, 2001, 2002, 2003 Free Software Foundation, Inc.
-# Christian Rose <menthos@menthos.com>, 1999, 2000, 2001, 2002, 2003.
+# Copyright (C) 1999, 2000, 2001, 2002, 2003, 2004 Free Software Foundation, Inc.
+# Christian Rose <menthos@menthos.com>, 1999, 2000, 2001, 2002, 2003, 2004.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 4.0.8\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-07-01 18:32+0200\n"
-"PO-Revision-Date: 2003-10-24 19:21+0200\n"
+"Project-Id-Version: sed 4.1.1\n"
+"POT-Creation-Date: 2004-08-21 20:46+0200\n"
+"PO-Revision-Date: 2004-07-11 11:45+0200\n"
 "Last-Translator: Christian Rose <menthos@menthos.com>\n"
 "Language-Team: Swedish <sv@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -16,37 +15,30 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: sed/compile.c:162
-#, fuzzy
 msgid "multiple `!'s"
-msgstr "Flera \"!\""
+msgstr "flera \"!\""
 
 #: sed/compile.c:163
-#, fuzzy
 msgid "unexpected `,'"
-msgstr "Oväntat \",\""
+msgstr "oväntat \",\""
 
 #: sed/compile.c:164
-#, fuzzy
 msgid "invalid usage of +N or ~N as first address"
-msgstr "+N eller ~N kan inte användas som första adress"
+msgstr "ogiltig användning av +N eller ~N som första adress"
 
 #: sed/compile.c:165
-#, fuzzy
 msgid "unmatched `{'"
-msgstr "Ensamt \"{\""
+msgstr "obalanserad \"{\""
 
 #: sed/compile.c:166
-#, fuzzy
 msgid "unexpected `}'"
-msgstr "Oväntat \"}\""
+msgstr "oväntad \"}\""
 
 #: sed/compile.c:167
-#, fuzzy
 msgid "extra characters after command"
-msgstr "Extra tecken efter kommandot"
+msgstr "extra tecken efter kommandot"
 
 #: sed/compile.c:168
-#, fuzzy
 msgid "expected \\ after `a', `c' or `i'"
 msgstr "\\ förväntades efter \"a\", \"c\" eller \"i\""
 
@@ -59,39 +51,32 @@ msgid ": doesn't want any addresses"
 msgstr ": vill inte ha några adresser"
 
 #: sed/compile.c:171
-#, fuzzy
 msgid "comments don't accept any addresses"
-msgstr "Kommentarer accepterar inga adresser"
+msgstr "kommentarer accepterar inga adresser"
 
 #: sed/compile.c:172
-#, fuzzy
 msgid "missing command"
-msgstr "Kommando saknas"
+msgstr "kommando saknas"
 
 #: sed/compile.c:173
-#, fuzzy
 msgid "command only uses one address"
-msgstr "Kommandot använder endast en adress"
+msgstr "kommandot använder endast en adress"
 
 #: sed/compile.c:174
-#, fuzzy
 msgid "unterminated address regex"
-msgstr "Oavslutat reguljärt uttryck för adress"
+msgstr "oavslutat reguljärt uttryck för adress"
 
 #: sed/compile.c:175
-#, fuzzy
 msgid "unterminated `s' command"
-msgstr "Oavslutat \"s\"-kommando"
+msgstr "oavslutat \"s\"-kommando"
 
 #: sed/compile.c:176
-#, fuzzy
 msgid "unterminated `y' command"
-msgstr "Oavslutat \"y\"-kommando"
+msgstr "oavslutat \"y\"-kommando"
 
 #: sed/compile.c:177
-#, fuzzy
 msgid "unknown option to `s'"
-msgstr "Flaggan okänd för \"s\""
+msgstr "flaggan okänd för \"s\""
 
 #: sed/compile.c:178
 msgid "multiple `p' options to `s' command"
@@ -110,27 +95,25 @@ msgid "number option to `s' command may not be zero"
 msgstr "sifferflagga till kommandot \"s\" får inte vara noll"
 
 #: sed/compile.c:182
-#, fuzzy
 msgid "strings for `y' command are different lengths"
 msgstr "strängarna för kommandot \"y\" är olika långa"
 
 #: sed/compile.c:183
 msgid "delimiter character is not a single-byte character"
-msgstr ""
+msgstr "avgränsningstecknet är inte en ensam byte"
 
 #: sed/compile.c:184
 msgid "expected newer version of sed"
 msgstr "nyare version av sed förväntades"
 
 #: sed/compile.c:185
-#, fuzzy
 msgid "invalid usage of line address 0"
-msgstr "Felaktig användning av adressmodifierare"
+msgstr "felaktig användning av radadress 0"
 
 #: sed/compile.c:186
-#, fuzzy, c-format
+#, c-format
 msgid "unknown command: `%c'"
-msgstr "Okänt kommando:"
+msgstr "okänt kommando: \"%c\""
 
 #: sed/compile.c:209
 #, c-format
@@ -143,9 +126,9 @@ msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e uttryck #%lu, tecken %lu: %s\n"
 
 #: sed/compile.c:1644
-#, fuzzy, c-format
+#, c-format
 msgid "can't find label for jump to `%s'"
-msgstr "Kan inte hitta etiketten för hopp till \"%s\""
+msgstr "kan inte hitta etiketten för hopp till \"%s\""
 
 #: sed/execute.c:649
 #, c-format
@@ -153,19 +136,19 @@ msgid "%s: can't read %s: %s\n"
 msgstr "%s: kan inte läsa %s: %s\n"
 
 #: sed/execute.c:672
-#, fuzzy, c-format
+#, c-format
 msgid "couldn't edit %s: is a terminal"
-msgstr "Kunde inte öppna filen %s: %s"
+msgstr "kunde inte redigera %s: är en terminal"
 
 #: sed/execute.c:676
 #, c-format
 msgid "couldn't edit %s: not a regular file"
-msgstr ""
+msgstr "kunde inte redigera %s: inte en vanlig fil"
 
 #: sed/execute.c:683 lib/utils.c:196
-#, fuzzy, c-format
+#, c-format
 msgid "couldn't open temporary file %s: %s"
-msgstr "Kunde inte öppna temporära filen %s: %s"
+msgstr "kunde inte öppna temporära filen %s: %s"
 
 #: sed/execute.c:1207 sed/execute.c:1388
 msgid "error in subprocess"
@@ -180,19 +163,21 @@ msgid "`e' command not supported"
 msgstr "kommandot \"e\" stöds inte"
 
 #: sed/regexp.c:39
-#, fuzzy
 msgid "no previous regular expression"
-msgstr "Inget tidigare reguljärt uttryck"
+msgstr "inget tidigare reguljärt uttryck"
 
 #: sed/regexp.c:40
-#, fuzzy
 msgid "cannot specify modifiers on empty regexp"
-msgstr "Kan inte ange modifierare på tomt reguljärt uttryck"
+msgstr "kan inte ange modifierare på tomt reguljärt uttryck"
 
+# Kommentar från Jan Djärv:
+# Jag antar RHS står för "right hand side".  Man kan då säga
+# "... kommandots högersida"
+#
 #: sed/regexp.c:134
-#, fuzzy, c-format
+#, c-format
 msgid "invalid reference \\%d on `s' command's RHS"
-msgstr "Ogiltig referens \\%d på \"s\"-kommandots RHS"
+msgstr "ogiltig referens \\%d på \"s\"-kommandots högersida"
 
 #: sed/sed.c:96
 msgid ""
@@ -208,18 +193,24 @@ msgid ""
 "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
 "\n"
 msgstr ""
+"Användning: %s [FLAGGA]... {skript-endast-om-inga-andra} [indatafil]...\n"
+"\n"
 
 #: sed/sed.c:105
 msgid ""
-"-n, --quiet, --silent\n"
+"  -n, --quiet, --silent\n"
 "                 suppress automatic printing of pattern space\n"
 msgstr ""
+"  -n, --quiet, --silent\n"
+"                 förhindrar automatisk utskrift av mönsterutrymme\n"
 
 #: sed/sed.c:107
 msgid ""
 "  -e script, --expression=script\n"
 "                 add the script to the commands to be executed\n"
 msgstr ""
+"  -e skript, --expression=skript\n"
+"                 lägg till skript till de kommandon som ska utföras\n"
 
 #: sed/sed.c:109
 msgid ""
@@ -227,33 +218,42 @@ msgid ""
 "                 add the contents of script-file to the commands to be "
 "executed\n"
 msgstr ""
+"  -f skriptfil, --file=skriptfil\n"
+"                 lägg till innehållet i skriptfil till de kommandon som ska\n"
+"                 utföras\n"
 
 #: sed/sed.c:111
 msgid ""
 "  -i[SUFFIX], --in-place[=SUFFIX]\n"
 "                 edit files in place (makes backup if extension supplied)\n"
 msgstr ""
+"  -i[ÄNDELSE], --in-place[=ÄNDELSE]\n"
+"                 redigera filer på plats (skapar säkerhetskopia om ändelse\n"
+"                 tillhandahålls)\n"
 
 #: sed/sed.c:113
 msgid ""
 "  -l N, --line-length=N\n"
 "                 specify the desired line-wrap length for the `l' command\n"
 msgstr ""
+"  -l N, --line-length=N\n"
+"                 ange önskad radbrytningslängd för \"l\"-kommandot\n"
 
 #: sed/sed.c:115
 msgid ""
 "  --posix\n"
 "                 disable all GNU extensions.\n"
 msgstr ""
+"  --posix\n"
+"                 inaktivera alla GNU-utökningar.\n"
 
 #: sed/sed.c:117
-#, fuzzy
 msgid ""
 "  -r, --regexp-extended\n"
 "                 use extended regular expressions in the script.\n"
 msgstr ""
-"  -R, --regexp-perl\n"
-"                 använd Perl 5:s syntax för reguljära uttryck i skriptet.\n"
+"  -r, --regexp-extended\n"
+"                 använd utökade reguljära uttryck i skriptet.\n"
 
 #: sed/sed.c:120
 msgid ""
@@ -262,6 +262,9 @@ msgid ""
 "continuous\n"
 "                 long stream.\n"
 msgstr ""
+"  -s, --separate\n"
+"                 betrakta filer som separata istället för som en\n"
+"                 kontinuerlig lång dataström.\n"
 
 #: sed/sed.c:123
 msgid ""
@@ -270,14 +273,17 @@ msgid ""
 "flush\n"
 "                 the output buffers more often\n"
 msgstr ""
+"  -u, --unbuffered\n"
+"                 läs in minimala mängder data från indatafilerna och töm\n"
+"                 utdatabufferterna oftare\n"
 
 #: sed/sed.c:126
 msgid "      --help     display this help and exit\n"
-msgstr ""
+msgstr "      --help     visa denna hjälptext och avsluta\n"
 
 #: sed/sed.c:127
 msgid "      --version  output version information and exit\n"
-msgstr ""
+msgstr "      --version  visa versionsinformation och avsluta\n"
 
 #: sed/sed.c:128
 msgid ""
@@ -288,6 +294,12 @@ msgid ""
 "specified, then the standard input is read.\n"
 "\n"
 msgstr ""
+"\n"
+"Om ingen av flaggorna -e, --expression, -f, eller --file ges, blir det\n"
+"första argumentet som inte är en flagga det sed-skript som tolkas. Alla\n"
+"återstående argument är namn på indatafiler. Om inga indatafiler är angivna\n"
+"läses standard in.\n"
+"\n"
 
 #: sed/sed.c:134
 #, c-format
@@ -305,12 +317,12 @@ msgid "super-sed version %s\n"
 msgstr "super-sed version %s\n"
 
 #: sed/sed.c:272
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "based on GNU sed version %s\n"
 "\n"
 msgstr ""
-"baserad på GNU sed version 3.02.80\n"
+"baserad på GNU sed version %s\n"
 "\n"
 
 #: sed/sed.c:274
@@ -335,14 +347,14 @@ msgstr ""
 "SPECIELLT ÄNDAMÅL, i den omfattning som medges av gällande lag.\n"
 
 #: lib/utils.c:98 lib/utils.c:336
-#, fuzzy, c-format
+#, c-format
 msgid "cannot remove %s: %s"
-msgstr "%s: kan inte läsa %s: %s\n"
+msgstr "kan inte ta bort %s: %s"
 
 #: lib/utils.c:143
-#, fuzzy, c-format
+#, c-format
 msgid "couldn't open file %s: %s"
-msgstr "Kunde inte öppna filen %s: %s"
+msgstr "kunde inte öppna filen %s: %s"
 
 #: lib/utils.c:220
 #, c-format
@@ -357,9 +369,9 @@ msgid "read error on %s: %s"
 msgstr "läsfel vid %s: %s"
 
 #: lib/utils.c:341
-#, fuzzy, c-format
+#, c-format
 msgid "cannot rename %s: %s"
-msgstr "%s: kan inte läsa %s: %s\n"
+msgstr "kan inte byta namn på %s: %s"
 
 #: lib/regcomp.c:150
 msgid "Success"
@@ -391,15 +403,15 @@ msgstr "Ogiltig bakåtreferens"
 
 #: lib/regcomp.c:171
 msgid "Unmatched [ or [^"
-msgstr "Ensamt [ eller [^"
+msgstr "Obalanserad [ eller [^"
 
 #: lib/regcomp.c:174
 msgid "Unmatched ( or \\("
-msgstr "Ensamt ( eller \\("
+msgstr "Obalanserad ( eller \\("
 
 #: lib/regcomp.c:177
 msgid "Unmatched \\{"
-msgstr "Ensamt \\{"
+msgstr "Obalanserad \\{"
 
 #: lib/regcomp.c:180
 msgid "Invalid content of \\{\\}"
@@ -427,101 +439,8 @@ msgstr "Reguljärt uttryck för stort"
 
 #: lib/regcomp.c:198
 msgid "Unmatched ) or \\)"
-msgstr "Ensamt ) eller \\)"
+msgstr "Obalanserad ) eller \\)"
 
 #: lib/regcomp.c:672
 msgid "No previous regular expression"
 msgstr "Inget tidigare reguljärt uttryck"
-
-#~ msgid "Couldn't open temporary file %s: %s"
-#~ msgstr "Kunde inte öppna temporära filen %s: %s"
-
-#~ msgid "Called savchar() with unexpected pushback (%x)"
-#~ msgstr "Anropade savchar() med oväntat returtecken (%x)"
-
-#~ msgid "INTERNAL ERROR: bad address type"
-#~ msgstr "INTERNT FEL: felaktig addresstyp"
-
-#~ msgid "INTERNAL ERROR: Bad cmd %c"
-#~ msgstr "INTERNT FEL: Felaktigt kommando %c"
-
-#~ msgid ""
-#~ "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
-#~ "\n"
-#~ "  -n, --quiet, --silent\n"
-#~ "                 suppress automatic printing of pattern space\n"
-#~ "  -e script, --expression=script\n"
-#~ "                 add the script to the commands to be executed\n"
-#~ "  -f script-file, --file=script-file\n"
-#~ "                 add the contents of script-file to the commands to be "
-#~ "executed\n"
-#~ "  -i[suffix], --in-place[=suffix]\n"
-#~ "                 edit files in place (makes backup if extension "
-#~ "supplied)\n"
-#~ "  -l N, --line-length=N\n"
-#~ "                 specify the desired line-wrap length for the `l' "
-#~ "command\n"
-#~ "  -r, --regexp-extended\n"
-#~ "                 use extended regular expressions in the script.\n"
-#~ "%s  -s, --separate\n"
-#~ "                 consider files as separate rather than as a single "
-#~ "continuous\n"
-#~ "                 long stream.\n"
-#~ "  -u, --unbuffered\n"
-#~ "                 load minimal amounts of data from the input files and "
-#~ "flush\n"
-#~ "                 the output buffers more often\n"
-#~ "      --help     display this help and exit\n"
-#~ "  -V, --version  output version information and exit\n"
-#~ "\n"
-#~ "If no -e, --expression, -f, or --file option is given, then the first\n"
-#~ "non-option argument is taken as the sed script to interpret.  All\n"
-#~ "remaining arguments are names of input files; if no input files are\n"
-#~ "specified, then the standard input is read.\n"
-#~ "\n"
-#~ msgstr ""
-#~ "Användning: %s [FLAGGA]... {skript-endast-om-inga-andra} [indatafil]...\n"
-#~ "\n"
-#~ "  -n, --quiet, --silent\n"
-#~ "                 förhindrar automatisk utskrift av mönsterutrymme\n"
-#~ "  -e skript, --expression=skript\n"
-#~ "                 lägg till skript till de kommandon som ska utföras\n"
-#~ "  -f skriptfil, --file=skriptfil\n"
-#~ "                 lägg till innehållet i skriptfil till de kommandon som "
-#~ "ska\n"
-#~ "                 utföras\n"
-#~ "  -i[suffix], --in-place[=suffix]\n"
-#~ "                 redigera filer på plats (skapa säkerhetskopia om "
-#~ "tillägg\n"
-#~ "                 tillhandahålls)\n"
-#~ "  -l N, --line-length=N\n"
-#~ "                 ange önskad radbrytningslängd för \"l\"-kommandot\n"
-#~ "  -r, --regexp-extended\n"
-#~ "                 använd utökade reguljära uttryck i skriptet.\n"
-#~ "%s  -s, --separate\n"
-#~ "                 betrakta filer som separata istället för en ensam och\n"
-#~ "                 sammanhållen lång ström.\n"
-#~ "  -u, --unbuffered\n"
-#~ "                 läs in minimala mängder data från indatafilerna och töm\n"
-#~ "                 utdatabufferterna oftare\n"
-#~ "      --help     visa denna hjälptext och avsluta\n"
-#~ "  -V, --version  visa versionsinformation och avsluta\n"
-#~ "\n"
-#~ "Om ingen av flaggorna -e, --expression, -f, eller --file ges, blir det\n"
-#~ "första argumentet som inte är en flagga det sed-skript som tolkas. Alla\n"
-#~ "återstående argument är namn på indatafiler; om inga indatafiler är "
-#~ "angivna\n"
-#~ "läses standard in.\n"
-#~ "\n"
-
-#~ msgid "Unexpected End-of-file"
-#~ msgstr "Oväntat filslut"
-
-#~ msgid "bad regexp: %s\n"
-#~ msgstr "felaktigt reguljärt uttryck: %s\n"
-
-#~ msgid "input read error: %s"
-#~ msgstr "fel vid läsning av indata: %s"
-
-#~ msgid "couldn't write an item to %s: %s"
-#~ msgstr "kunde inte skriva ett objekt till %s: %s"

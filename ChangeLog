@@ -1,3 +1,9 @@
+2004-08-06  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c (bad_command): Fix off-by-one error.
+	(snarf_char_class): Fix problem with [.....[] (i.e.
+	last char in class is a bracket.
+
 2004-06-30  Paolo Bonzini  <bonzini@gnu.org>
 
 	*** Version 4.1.1 released.

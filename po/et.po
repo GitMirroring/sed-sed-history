@@ -1,13 +1,12 @@
 # Estonian translations for GNU sed.
 # Copyright (C) 2001 Free Software Foundation, Inc.
-# Toomas Soome <Toomas.Soome@microlink.ee>, 2003.
+# Toomas Soome <Toomas.Soome@microlink.ee>, 2004.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: sed 4.0.8\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2004-07-01 18:32+0200\n"
-"PO-Revision-Date: 2003-10-24 19:39+0300\n"
+"Project-Id-Version: sed 4.1.1\n"
+"POT-Creation-Date: 2004-08-21 20:46+0200\n"
+"PO-Revision-Date: 2004-07-09 16:33+0300\n"
 "Last-Translator: Toomas Soome <Toomas.Soome@microlink.ee>\n"
 "Language-Team: Estonian <et@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -16,39 +15,32 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: sed/compile.c:162
-#, fuzzy
 msgid "multiple `!'s"
-msgstr "Korduv `!'"
+msgstr "korduv `!'"
 
 #: sed/compile.c:163
-#, fuzzy
 msgid "unexpected `,'"
-msgstr "Ootamatu `,'"
+msgstr "ootamatu `,'"
 
 #: sed/compile.c:164
-#, fuzzy
 msgid "invalid usage of +N or ~N as first address"
 msgstr "+N või ~N ei või kasutada esimese aadressina"
 
 #: sed/compile.c:165
-#, fuzzy
 msgid "unmatched `{'"
-msgstr "Liigne `{'"
+msgstr "liigne `{'"
 
 #: sed/compile.c:166
-#, fuzzy
 msgid "unexpected `}'"
-msgstr "Ootamatu `}'"
+msgstr "ootamatu `}'"
 
 #: sed/compile.c:167
-#, fuzzy
 msgid "extra characters after command"
-msgstr "Lisasümbolid peale käsku"
+msgstr "lisasümbolid peale käsku"
 
 #: sed/compile.c:168
-#, fuzzy
 msgid "expected \\ after `a', `c' or `i'"
-msgstr "Peale `a', `c' või `i' peab olema \\"
+msgstr "peale `a', `c' või `i' peab olema \\"
 
 #: sed/compile.c:169
 msgid "`}' doesn't want any addresses"
@@ -59,39 +51,32 @@ msgid ": doesn't want any addresses"
 msgstr ": ei vaja aadresse"
 
 #: sed/compile.c:171
-#, fuzzy
 msgid "comments don't accept any addresses"
-msgstr "Kommentaarid ei vaja aadresse"
+msgstr "kommentaarid ei vaja aadresse"
 
 #: sed/compile.c:172
-#, fuzzy
 msgid "missing command"
-msgstr "Käsk puudub"
+msgstr "käsk puudub"
 
 #: sed/compile.c:173
-#, fuzzy
 msgid "command only uses one address"
-msgstr "Käsk kasutab vaid üht aadressi"
+msgstr "käsk kasutab vaid üht aadressi"
 
 #: sed/compile.c:174
-#, fuzzy
 msgid "unterminated address regex"
-msgstr "Lõpetamata aadressi avaldis"
+msgstr "lõpetamata aadressi avaldis"
 
 #: sed/compile.c:175
-#, fuzzy
 msgid "unterminated `s' command"
-msgstr "Lõpetamata `s' käsk"
+msgstr "lõpetamata `s' käsk"
 
 #: sed/compile.c:176
-#, fuzzy
 msgid "unterminated `y' command"
-msgstr "Lõpetamata `y' käsk"
+msgstr "lõpetamata `y' käsk"
 
 #: sed/compile.c:177
-#, fuzzy
 msgid "unknown option to `s'"
-msgstr "Tundmatu võti `s' käsule"
+msgstr "tundmatu võti `s' käsule"
 
 #: sed/compile.c:178
 msgid "multiple `p' options to `s' command"
@@ -110,27 +95,25 @@ msgid "number option to `s' command may not be zero"
 msgstr "numbrivõti `s' käsus ei või olla null"
 
 #: sed/compile.c:182
-#, fuzzy
 msgid "strings for `y' command are different lengths"
-msgstr "sõned y käsus on erineva pikkusega"
+msgstr "sõned käsus `y' on erineva pikkusega"
 
 #: sed/compile.c:183
 msgid "delimiter character is not a single-byte character"
-msgstr ""
+msgstr "eraldav sübol ei ole ühe-baidiline sümbol"
 
 #: sed/compile.c:184
 msgid "expected newer version of sed"
 msgstr "oodati sedi uuemat versiooni"
 
 #: sed/compile.c:185
-#, fuzzy
 msgid "invalid usage of line address 0"
-msgstr "Käsk kasutab vaid üht aadressi"
+msgstr "vigane rea aadressi 0 kasutamine"
 
 #: sed/compile.c:186
-#, fuzzy, c-format
+#, c-format
 msgid "unknown command: `%c'"
-msgstr "Tundmatu käsk:"
+msgstr "tundmatu käsk: `%c'"
 
 #: sed/compile.c:209
 #, c-format
@@ -143,9 +126,9 @@ msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e avaldis #%lu, sümbol %lu: %s\n"
 
 #: sed/compile.c:1644
-#, fuzzy, c-format
+#, c-format
 msgid "can't find label for jump to `%s'"
-msgstr "Ei leia märgendit, et hüpata kohale `%s'"
+msgstr "ei leia märgendit, et hüpata kohale `%s'"
 
 #: sed/execute.c:649
 #, c-format
@@ -153,19 +136,19 @@ msgid "%s: can't read %s: %s\n"
 msgstr "%s: ei saa lugeda %s: %s\n"
 
 #: sed/execute.c:672
-#, fuzzy, c-format
+#, c-format
 msgid "couldn't edit %s: is a terminal"
-msgstr "Faili %s ei saa avada: %s"
+msgstr "%s ei saa toimetada: see on terminal"
 
 #: sed/execute.c:676
 #, c-format
 msgid "couldn't edit %s: not a regular file"
-msgstr ""
+msgstr "%s ei saa toimetada: see ei ole tavaline fail"
 
 #: sed/execute.c:683 lib/utils.c:196
-#, fuzzy, c-format
+#, c-format
 msgid "couldn't open temporary file %s: %s"
-msgstr "Ajutist faili %s ei saa avada: %s"
+msgstr "ajutist faili %s ei saa avada: %s"
 
 #: sed/execute.c:1207 sed/execute.c:1388
 msgid "error in subprocess"
@@ -180,19 +163,17 @@ msgid "`e' command not supported"
 msgstr "käsku `e' ei toetata"
 
 #: sed/regexp.c:39
-#, fuzzy
 msgid "no previous regular expression"
-msgstr "Eelmist regulaaravaldist pole"
+msgstr "eelmist regulaaravaldist pole"
 
 #: sed/regexp.c:40
-#, fuzzy
 msgid "cannot specify modifiers on empty regexp"
-msgstr "Muudatusi tühjale regulaaravaldisele ei saa määrata"
+msgstr "muudatusi tühjale regulaaravaldisele ei saa määrata"
 
 #: sed/regexp.c:134
-#, fuzzy, c-format
+#, c-format
 msgid "invalid reference \\%d on `s' command's RHS"
-msgstr "Vigane viide \\%d käsu `s' paremas pooles"
+msgstr "vigane viide \\%d käsu `s' paremas pooles"
 
 #: sed/sed.c:96
 msgid ""
@@ -208,18 +189,25 @@ msgid ""
 "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
 "\n"
 msgstr ""
+"Kasutamine: %s [võti]... {ainult-skript-kui-teisi-skripte-pole} [sisend-"
+"fail]...\n"
+"\n"
 
 #: sed/sed.c:105
 msgid ""
-"-n, --quiet, --silent\n"
+"  -n, --quiet, --silent\n"
 "                 suppress automatic printing of pattern space\n"
 msgstr ""
+"  -n, --quiet, --silent\n"
+"                 keela mustriruumi automaatne väljastamine\n"
 
 #: sed/sed.c:107
 msgid ""
 "  -e script, --expression=script\n"
 "                 add the script to the commands to be executed\n"
 msgstr ""
+"  -e skript, --expression=skript\n"
+"                 lisa täidetavate käskluste skript\n"
 
 #: sed/sed.c:109
 msgid ""
@@ -227,33 +215,40 @@ msgid ""
 "                 add the contents of script-file to the commands to be "
 "executed\n"
 msgstr ""
+"  -f skripti-fail, --file=skripti-fail\n"
+"                 lisa skripti-faili sisu täidetavate käskluste hulka\n"
 
 #: sed/sed.c:111
 msgid ""
 "  -i[SUFFIX], --in-place[=SUFFIX]\n"
 "                 edit files in place (makes backup if extension supplied)\n"
 msgstr ""
+"  -i[SUFIKS], --in-place[=SUFIKS]\n"
+"                 toimeta faile (kui kasutati sifiksit, loob ka varukoopia)\n"
 
 #: sed/sed.c:113
 msgid ""
 "  -l N, --line-length=N\n"
 "                 specify the desired line-wrap length for the `l' command\n"
 msgstr ""
+"  -l N, --line-length=N\n"
+"                 määra `l' käsule soovitatav rea pikkus\n"
 
 #: sed/sed.c:115
 msgid ""
 "  --posix\n"
 "                 disable all GNU extensions.\n"
 msgstr ""
+"  --posix\n"
+"                 blokeeri kõik GNU laiendused.\n"
 
 #: sed/sed.c:117
-#, fuzzy
 msgid ""
 "  -r, --regexp-extended\n"
 "                 use extended regular expressions in the script.\n"
 msgstr ""
-"  -R, --regexp-perl\n"
-"                 kasuta skriptis Perl 5 regulaaravaldiste süntaksit.\n"
+"  -r, --regexp-extended\n"
+"                 kasuta skriptis laiendatud regulaaravaldiste süntaksit.\n"
 
 #: sed/sed.c:120
 msgid ""
@@ -262,6 +257,8 @@ msgid ""
 "continuous\n"
 "                 long stream.\n"
 msgstr ""
+"  -s, --separate\n"
+"                 käsitle faile ükshaaval, mitte ühe jätkuva voona.\n"
 
 #: sed/sed.c:123
 msgid ""
@@ -270,14 +267,17 @@ msgid ""
 "flush\n"
 "                 the output buffers more often\n"
 msgstr ""
+"  -u, --unbuffered\n"
+"                 loe sisendfailist minimaalne kogus andmeid ja tühjenda\n"
+"                 väljundpuhvreid sagedamini\n"
 
 #: sed/sed.c:126
 msgid "      --help     display this help and exit\n"
-msgstr ""
+msgstr "      --help     väljast see abiinfo ja lõpeta töö\n"
 
 #: sed/sed.c:127
 msgid "      --version  output version information and exit\n"
-msgstr ""
+msgstr "      --version  väljasta versiooniinfo ja lõpeta töö\n"
 
 #: sed/sed.c:128
 msgid ""
@@ -288,6 +288,12 @@ msgid ""
 "specified, then the standard input is read.\n"
 "\n"
 msgstr ""
+"\n"
+"Kui võtmeid -e, --expression, -f või --file ei kasutata, loetakse\n"
+"esimene argument, mis pole võti, sed skriptiks. Kõik järgnevad argumendid "
+"on\n"
+"sisendfailide nimed; kui sisendfaile ei antud, loetakse standardsisendit.\n"
+"\n"
 
 #: sed/sed.c:134
 #, c-format
@@ -304,12 +310,12 @@ msgid "super-sed version %s\n"
 msgstr "super-sed versioon %s\n"
 
 #: sed/sed.c:272
-#, fuzzy, c-format
+#, c-format
 msgid ""
 "based on GNU sed version %s\n"
 "\n"
 msgstr ""
-"põhineb GNU sed versioonil 3.02.80\n"
+"põhineb GNU sed versioonil %s\n"
 "\n"
 
 #: sed/sed.c:274
@@ -331,14 +337,14 @@ msgstr ""
 "lubatud piiridele.\n"
 
 #: lib/utils.c:98 lib/utils.c:336
-#, fuzzy, c-format
+#, c-format
 msgid "cannot remove %s: %s"
-msgstr "%s: ei saa lugeda %s: %s\n"
+msgstr "%s ei saa eemaldada: %s"
 
 #: lib/utils.c:143
-#, fuzzy, c-format
+#, c-format
 msgid "couldn't open file %s: %s"
-msgstr "Faili %s ei saa avada: %s"
+msgstr "faili %s ei saa avada: %s"
 
 #: lib/utils.c:220
 #, c-format
@@ -353,9 +359,9 @@ msgid "read error on %s: %s"
 msgstr "lugemisviga %s: %s"
 
 #: lib/utils.c:341
-#, fuzzy, c-format
+#, c-format
 msgid "cannot rename %s: %s"
-msgstr "%s: ei saa lugeda %s: %s\n"
+msgstr "%s ei saa ümber nimetada: %s"
 
 #: lib/regcomp.c:150
 msgid "Success"
@@ -428,78 +434,3 @@ msgstr "Puudub ) või \\)"
 #: lib/regcomp.c:672
 msgid "No previous regular expression"
 msgstr "Eelmist regulaaravaldist pole"
-
-#~ msgid "Couldn't open temporary file %s: %s"
-#~ msgstr "Ajutist faili %s ei saa avada: %s"
-
-#~ msgid "Called savchar() with unexpected pushback (%x)"
-#~ msgstr "kutsuti savchar() ootamatu pushback (%x)"
-
-#~ msgid "INTERNAL ERROR: bad address type"
-#~ msgstr "SISEMINE VIGA: vigane aadressi tüüp"
-
-#~ msgid "INTERNAL ERROR: Bad cmd %c"
-#~ msgstr "SISEMINE VIGA: Halb käsk %c"
-
-#~ msgid ""
-#~ "Usage: %s [OPTION]... {script-only-if-no-other-script} [input-file]...\n"
-#~ "\n"
-#~ "  -n, --quiet, --silent\n"
-#~ "                 suppress automatic printing of pattern space\n"
-#~ "  -e script, --expression=script\n"
-#~ "                 add the script to the commands to be executed\n"
-#~ "  -f script-file, --file=script-file\n"
-#~ "                 add the contents of script-file to the commands to be "
-#~ "executed\n"
-#~ "  -i[suffix], --in-place[=suffix]\n"
-#~ "                 edit files in place (makes backup if extension "
-#~ "supplied)\n"
-#~ "  -l N, --line-length=N\n"
-#~ "                 specify the desired line-wrap length for the `l' "
-#~ "command\n"
-#~ "  -r, --regexp-extended\n"
-#~ "                 use extended regular expressions in the script.\n"
-#~ "%s  -s, --separate\n"
-#~ "                 consider files as separate rather than as a single "
-#~ "continuous\n"
-#~ "                 long stream.\n"
-#~ "  -u, --unbuffered\n"
-#~ "                 load minimal amounts of data from the input files and "
-#~ "flush\n"
-#~ "                 the output buffers more often\n"
-#~ "      --help     display this help and exit\n"
-#~ "  -V, --version  output version information and exit\n"
-#~ "\n"
-#~ "If no -e, --expression, -f, or --file option is given, then the first\n"
-#~ "non-option argument is taken as the sed script to interpret.  All\n"
-#~ "remaining arguments are names of input files; if no input files are\n"
-#~ "specified, then the standard input is read.\n"
-#~ "\n"
-#~ msgstr ""
-#~ "Kasuta: %s [VÕTI]... {skript-siis-kui-teisi-skripte-pole} "
-#~ "[sisendfail]...\n"
-#~ "\n"
-#~ "  -n, --quiet, --silent\n"
-#~ "                 keela automaatne mustriruumi väljastamine\n"
-#~ "  -e skript, --expression=skript\n"
-#~ "                 lisa skript täidetavate käskude nimekirja\n"
-#~ "  -f skript-fail, --file=skript-fail\n"
-#~ "                 lisa skript-faili sisu täidetavate käskude nimekirja\n"
-#~ "  -i[sufiks], --in-place[=sufiks]\n"
-#~ "                 toimeta faile kohapeal (teeb varukoopia, kui on sufiks)\n"
-#~ "  -l N, --line-length=N\n"
-#~ "                 määra `l' käsule rea pikkus\n"
-#~ "  -r, --regexp-extended\n"
-#~ "                 kasuta skriptis laiendatud regulaaravaldisi\n"
-#~ "%s  -s, --separate\n"
-#~ "                 käsitle faile eraldi, mitte ühe pideva voona.\n"
-#~ "  -u, --unbuffered\n"
-#~ "                 puhverdamata väljund\n"
-#~ "      --help     esita see abiinfo ja lõpeta töö\n"
-#~ "  -V, --version  esita versiooniinfo ja lõpeta töö\n"
-#~ "\n"
-#~ "Kui võtit -e, --expression, -f või --file pole antud, siis kasutatakse\n"
-#~ "esimest mitte-võtmelist argumenti interpreteeritava sed skriptina. Kõik\n"
-#~ "ülejäänud argumendid on sisendfailide nimed; kui sisendfailide nimesid\n"
-#~ "pole, loetakse info standardsisendist.\n"
-#~ "\n"
