@@ -1,3 +1,34 @@
+Fri May 21 00:39:22 1993  Tom Lord  (lord@unix8.andrew.cmu.edu)
+
+	* sed.c (execute_program):
+	  If a second address is a regexp, never match it on the
+	  same line as the first address.
+	  
+	* sed.c (compile_regexp): 
+	  Numeric ranges  x,y s.t. y < x are now treated as x,x.
+	  There was a bug in that they were being handled like x,x+1.
+
+	* sed.c (execute_program, read_pattern_space,
+	  append_pattern_space) don't add newlines to lines
+	  that don't have them.
+
+Wed May 19 13:34:45 1993  Tom Lord  (lord@unix9.andrew.cmu.edu)
+
+	* sed.c (compile_program): grok \\n in comments.
+
+Mon May 17 16:34:50 1993  Tom Lord  (lord@unix9.andrew.cmu.edu)
+
+	* alloca.c: new (standard) file
+
+	* configure.in: AC_CONSTified
+
+	* sed.c (compile_program): properly diagnose the error of
+	a missing command (e.g. sed /x/). (thanks gaumondp)
+
+	* sed.c (compile_regexp): handle character classes correctly.
+	Thanks gaumondp@ERE.UMontreal.CA
+	and  schwab@issan.informatik.uni-dortmund.de.
+
 Thu May  6 12:37:18 1993  Tom Lord  (lord@unix10.andrew.cmu.edu)
 
 	* sed.c (compile_filename, execute_program): don't use

@@ -41,6 +41,7 @@ LIBS = @LIBS@
 
 CFLAGS = -g -DREGEX_MALLOC=1
 LDFLAGS = -g
+extra_objs =@ALLOCA@
 
 prefix = /usr/local
 exec_prefix = $(prefix)
@@ -53,18 +54,20 @@ bindir = $(exec_prefix)/bin
 
 #### End of system configuration section. ####
 
-OBJS = sed.o utils.o regex.o getopt.o getopt1.o
-SRCS = sed.c utils.c regex.c getopt.c getopt1.c
-DISTFILES = COPYING COPYING.LIB ChangeLog README INSTALL Makefile.in \
-configure configure.in regex.h getopt.h $(SRCS)
+objs = sed.o utils.o regex.o getopt.o getopt1.o
+srcs = sed.c utils.c regex.c getopt.c getopt1.c alloca.c
 
+distfiles = COPYING COPYING.LIB ChangeLog README INSTALL Makefile.in \
+ configure configure.in regex.h getopt.h $(srcs)
+
+all_objs= $(objs) $(extra_objs)
 all:	sed
 
 .c.o:
 	$(CC) -c $(CFLAGS) $(CPPFLAGS) $(DEFS) -I$(srcdir) $<
 
-sed:	$(OBJS)
-	$(CC) -o $@ $(LDFLAGS) $(OBJS) $(LIBS)
+sed:	$(all_objs)
+	$(CC) -o $@ $(LDFLAGS) $(all_objs) $(LIBS)
 
 sed.o regex.o: regex.h
 sed.o getopt1.o: getopt.h
@@ -72,8 +75,8 @@ sed.o getopt1.o: getopt.h
 install:	all
 	$(INSTALL_PROGRAM) sed $(bindir)/$(binprefix)sed
 
-TAGS:	$(SRCS)
-	etags $(SRCS)
+TAGS:	$(srcs)
+	etags $(srcs)
 
 clean:
 	rm -f sed *.o core
@@ -86,21 +89,23 @@ distclean: clean
 realclean: distclean
 	rm -f TAGS
 
-dist:	$(DISTFILES)
+dist:	$(distfiles)
 	echo sed-`sed -e '/version_string/!d' -e 's/[^0-9.]*\([0-9.]*\).*/\1/' -e q sed.c` > .fname
 	rm -rf `cat .fname`
 	mkdir `cat .fname`
-	ln $(DISTFILES) `cat .fname`
+	ln $(distfiles) `cat .fname`
 	tar chZf `cat .fname`.tar.Z `cat .fname`
 	rm -rf `cat .fname` .fname
 
-dist.afs: $(DISTFILES)
+dist.afs: $(distfiles)
 	echo sed-`sed -e '/version_string/!d' -e 's/[^0-9.]*\([0-9.]*\).*/\1/' -e q sed.c` > .fname
 	rm -rf `cat .fname`
 	mkdir `cat .fname`
 	cd `cat .fname`; \
-	for file in $(DISTFILES); do ln -s ../"$$file" .; done; \
+	for file in $(distfiles); do ln -s ../"$$file" .; done; \
 	cd ..
 	tar chf `cat .fname`.tar `cat .fname`
 	gzip `cat .fname`.tar
 	rm -rf `cat .fname` .fname
+
+alloca.o : alloca.c 

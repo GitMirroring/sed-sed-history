@@ -25,7 +25,7 @@
 #endif
 
 #include <stdio.h>
-#if defined(USG) || defined(STDC_HEADERS)
+#if HAVE_STRING_H || defined(STDC_HEADERS)
 #include <string.h>
 #else
 #include <strings.h>
@@ -182,6 +182,14 @@ int size;
 	if(ret==(VOID *)0)
 		panic("Couldn't allocate memory");
 	return ret;
+}
+
+/* Panic on failing malloc */
+VOID *
+xmalloc(size)
+int size;
+{
+  return ck_malloc (size);
 }
 
 /* Panic on failing realloc */
