@@ -543,15 +543,6 @@ extern int re_exec _RE_ARGS ((const char *));
 # endif
 #endif
 
-/* Hacks. :-)  */
-reg_errcode_t re_search_internal (const regex_t *preg,
-                                  const char *string, int length,
-                                  int start, int range, int stop,
-                                  size_t nmatch, regmatch_t pmatch[],
-                                  int eflags);
-reg_errcode_t re_compile_internal (regex_t *preg, const char * pattern,
-                                   int length, reg_syntax_t syntax);
-
 /* POSIX compatibility.  */
 extern int regcomp _RE_ARGS ((regex_t *__restrict __preg,
 			      const char *__restrict __pattern,
@@ -566,6 +557,15 @@ extern size_t regerror _RE_ARGS ((int __errcode, const regex_t *__preg,
 				  char *__errbuf, size_t __errbuf_size));
 
 extern void regfree _RE_ARGS ((regex_t *__preg));
+
+/* Internal entry points */
+extern reg_errcode_t re_compile_internal (regex_t *preg, const char * pattern,
+					  int length, reg_syntax_t syntax);
+extern reg_errcode_t re_search_internal (const regex_t *preg,
+                                         const char *string, int length,
+                                         int start, int range, int stop,
+                                         size_t nmatch, regmatch_t pmatch[],
+                                         int eflags);
 
 
 #ifdef __cplusplus

@@ -22,7 +22,7 @@
 #ifndef BOOTSTRAP
 #include <stdio.h>
 #endif
-#ifdef STDC_HEADERS
+#ifdef HAVE_STDARG_H
 #include <stdarg.h>
 #else
 #include <varargs.h>
@@ -319,7 +319,9 @@ snprintf (va_alist)
 {
   va_list args;
   int ret;
-#ifndef HAVE_STDARG_H
+#ifdef HAVE_STDARG_H
+  va_start (args, format);
+#else
   char *str;
   size_t sz;
   char *format;
@@ -328,8 +330,6 @@ snprintf (va_alist)
   str = va_arg(args, char *);
   sz = va_arg(args, size_t);
   format = va_arg(args, char *);
-#else
-  va_start (args, format);
 #endif
 
   ret = my_vsnprintf (str, sz, format, args);

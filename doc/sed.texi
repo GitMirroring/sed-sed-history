@@ -4,6 +4,13 @@
 @c -- Stuff that needs adding: ----------------------------------------------
 @c (document the `;' command-separator)
 @c --------------------------------------------------------------------------
+@c Check for consistency: regexps in @code, text that they match in @samp.
+@c 
+@c Tips:
+@c    @command for command
+@c    @samp for command fragments: @samp{cat -s}
+@c    @code for sed commands and flags
+@c    Use ``quote'' not `quote' or "quote".
 @c
 @c %**start of header
 @setfilename sed.info
@@ -22,24 +29,11 @@
 @defcodeindex op
 @syncodeindex op fn
 
-@direntry
-* sed: (sed).                   Stream EDitor.
-
-@end direntry
-
-@clear PERL
-@set SSEDEXT @acronym{GNU} extensions
-@set SSED @acronym{GNU} @code{sed}
+@include config.texi
 
 @copying
 This file documents version @value{VERSION} of
 @value{SSED}, a stream editor.
-
-@ignore
-Published by the Free Software Foundation, @*
-59 Temple Place - Suite 330 @*
-Boston, MA 02111-1307, USA
-@end ignore
 
 Copyright (C) 1998, 1999, 2001, 2002 Free Software Foundation, Inc.
 
@@ -58,7 +52,7 @@ with its equivalent in the printed manual, constitutes the Title Page.
 @setchapternewpage off
 
 @titlepage
-@title sed, a stream editor
+@title @command{sed}, a stream editor
 @subtitle version @value{VERSION}, @value{UPDATED}
 @author by Ken Pizzini, Paolo Bonzini
 
@@ -67,6 +61,10 @@ with its equivalent in the printed manual, constitutes the Title Page.
 Copyright @copyright{} 1998, 1999 Free Software Foundation, Inc.
 
 @insertcopying
+
+Published by the Free Software Foundation, @*
+59 Temple Place - Suite 330 @*
+Boston, MA 02111-1307, USA
 @end titlepage
 
 
@@ -80,33 +78,33 @@ Copyright @copyright{} 1998, 1999 Free Software Foundation, Inc.
 @menu
 * Introduction::               Introduction
 * Invoking sed::               Invocation
-* sed Programs::               @code{sed} programs
+* sed Programs::               @command{sed} programs
 * Examples::                   Some sample scripts
 * Limitations::                Limitations and (non-)limitations of @value{SSED}
-* Other Resources::            Other resources for learning about @code{sed}
+* Other Resources::            Other resources for learning about @command{sed}
 * Reporting Bugs::             Reporting bugs
 
-* Extended regexps::           @code{egrep}-style regular expressions
+* Extended regexps::           @command{egrep}-style regular expressions
 @ifset PERL
 * Perl regexps::               Perl-style regular expressions
 @end ifset
 
 * Concept Index::              A menu with all the topics in this manual.
-* Command and Option Index::   A menu with all @code{sed} commands and
+* Command and Option Index::   A menu with all @command{sed} commands and
                                command-line options.
 
 @detailmenu
 --- The detailed node listing ---
 
 sed Programs:
-* Addresses::                       Selecting lines with @code{sed}
+* Addresses::                       Selecting lines with @command{sed}
 * Regular Expressions::             Overview of regular expression syntax
-* Data Spaces::                     Where @code{sed} buffers data
+* Data Spaces::                     Where @command{sed} buffers data
 * Common Commands::                 Often used commands
-* The "s" Command::                 @code{sed}'s Swiss Army Knife
+* The "s" Command::                 @command{sed}'s Swiss Army Knife
 * Other Commands::                  Less frequently used commands
-* Programming Commands::            Commands for @code{sed} gurus
-* SSED-specific Commands::          Commands specific of @value{SSED}
+* Programming Commands::            Commands for @command{sed} gurus
+* Extended Commands::               Commands specific of @value{SSED}
 * Escapes::                         Specifying special characters
 
 Examples:
@@ -152,15 +150,15 @@ Perl regexps::                      Perl-style regular expressions
 @chapter Introduction
 
 @cindex Stream editor
-@code{sed} is a stream editor.
+@command{sed} is a stream editor.
 A stream editor is used to perform basic text
 transformations on an input stream
 (a file or input from a pipeline).
 While in some ways similar to an editor which
-permits scripted edits (such as @code{ed}),
-@code{sed} works by making only one pass over the
+permits scripted edits (such as @command{ed}),
+@command{sed} works by making only one pass over the
 input(s), and is consequently more efficient.
-But it is @code{sed}'s ability to filter text in a pipeline
+But it is @command{sed}'s ability to filter text in a pipeline
 which particularly distinguishes it from other types of
 editors.
 
@@ -168,19 +166,19 @@ editors.
 @node Invoking sed
 @chapter Invocation
 
-@code{sed} may be invoked with the following command-line options:
+@command{sed} may be invoked with the following command-line options:
 
-@table @samp
-@item @code{-V}
-@itemx @code{--version}
+@table @code
+@item -V
+@itemx --version
 @opindex -V
 @opindex --version
 @cindex Version, printing
-Print out the version of @code{sed} that is being run and a copyright notice,
+Print out the version of @command{sed} that is being run and a copyright notice,
 then exit.
 
-@item @code{-h}
-@itemx @code{--help}
+@item -h
+@itemx --help
 @opindex -h
 @opindex --help
 @cindex Usage summary, printing
@@ -188,21 +186,21 @@ Print a usage message briefly summarizing these command-line options
 and the bug-reporting address,
 then exit.
 
-@item @code{-n}
-@itemx @code{--quiet}
-@itemx @code{--silent}
+@item -n
+@itemx --quiet
+@itemx --silent
 @opindex -n
 @opindex --quiet
 @opindex --silent
 @cindex Disabling autoprint, from command line
-By default, @code{sed} will print out the pattern space
+By default, @command{sed} prints out the pattern space
 at the end of each cycle through the script.
 These options disable this automatic printing,
-and @code{sed} will only produce output when explicitly told to
+and @command{sed} only produces output when explicitly told to
 via the @code{p} command.
 
-@item @code{-i}[@var{SUFFIX}]
-@itemx @code{--in-place[=@var{SUFFIX}]}
+@item -i[@var{SUFFIX}]
+@itemx --in-place[=@var{SUFFIX}]
 @opindex -i
 @opindex --in-place
 @cindex In-place editing
@@ -210,12 +208,12 @@ via the @code{p} command.
 This option specifies that files are to be edited in-place.
 @value{SSED} does this by creating a temporary file and
 sending output to this file rather than to the standard
-output@footnote{This applies to commands such as @code{=},
+output.@footnote{This applies to commands such as @code{=},
 @code{a}, @code{c}, @code{i}, @code{l}, @code{p}.  You can
 still write to the standard output by using the @code{w}
 @cindex @value{SSEDEXT}, @file{/dev/stdout} file
 or @code{W} commands together with the @file{/dev/stdout}
-special file}.
+special file}
 
 When the end of the file is reached, the temporary file is
 renamed to the output file's original name.
@@ -235,33 +233,33 @@ addition to) a suffix, or even to place backup copies of
 the original files into another directory (provided the
 directory already exists).
 
-This option implies @code{-s}.
+This option implies @option{-s}.
 
-@item @code{-l} @var{N}
-@itemx @code{--line-length=@var{N}}
+@item -l @var{N}
+@itemx --line-length=@var{N}
 @opindex -l
 @opindex --line-length
 @cindex Line length, setting
-Specify the default line-wrap length for the 'l' command.
+Specify the default line-wrap length for the @code{l} command.
 A length of 0 (zero) means to never wrap long lines.  If
 not specified, it is taken to be 70.
 
-@item @code{-r}
-@itemx @code{--regexp-extended}
+@item -r
+@itemx --regexp-extended
 @opindex -r
 @opindex --regexp-extended
 @cindex Extended regular expressions, choosing
 @cindex @acronym{GNU} extensions, extended regular expressions
 Use extended regular expressions rather than basic
 regular expressions.  Extended regexps are those that
-@code{egrep} accepts; they can be clearer because they
-usually have less backslashes, but are a @sc{gnu} extension
-and hence scripts that use it are not portable.
+@command{egrep} accepts; they can be clearer because they
+usually have less backslashes, but are a @acronym{GNU} extension
+and hence scripts that use them are not portable.
 @xref{Extended regexps, , Extended regular expressions}.
 
 @ifset PERL
-@item @code{-R}
-@itemx @code{--regexp-perl}
+@item -R
+@itemx --regexp-perl
 @opindex -R
 @opindex --regexp-perl
 @cindex Perl-style regular expressions, choosing
@@ -273,38 +271,38 @@ use it are not portable.  @xref{Perl regexps, ,
 Perl-style regular expressions}.
 @end ifset
 
-@item @code{-s}
-@itemx @code{--separate}
+@item -s
+@itemx --separate
 @cindex Working on separate files
-By default, @code{sed} will consider the files specified on the
+By default, @command{sed} will consider the files specified on the
 command line as a single continuous long stream.  This @value{SSED}
-extension allows the user to consider them separate files:
-range addresses (such as @code{/abc/,/def/}) are not allowed
+extension allows the user to consider them as separate files:
+range addresses (such as @samp{/abc/,/def/}) are not allowed
 to span several files, line numbers are relative to the start
 of each file, @code{$} refers to the last line of each file,
 and files invoked from the @code{R} commands are rewound at the
 start of each file.
 
-@item @code{-u}
-@itemx @code{--unbuffered}
+@item -u
+@itemx --unbuffered
 @opindex -u
 @opindex --unbuffered
 @cindex Unbuffered I/O, choosing
 Buffer both input and output as minimally as practical.
 (This is particularly useful if the input is coming from
-the likes of @code{tail -f}, and you wish to see the transformed
+the likes of @samp{tail -f}, and you wish to see the transformed
 output as soon as possible.)
 
-@item @code{-e} @var{script}
-@itemx @code{--expression=@var{script}}
+@item -e @var{script}
+@itemx --expression=@var{script}
 @opindex -e
 @opindex --expression
 @cindex Script, from command line
 Add the commands in @var{script} to the set of commands to be
 run while processing the input.
 
-@item @code{-f} @var{script-file}
-@itemx @code{--file=@var{script-file}}
+@item -f @var{script-file}
+@itemx --file=@var{script-file}
 @opindex -f
 @opindex --file
 @cindex Script, from a file
@@ -313,7 +311,7 @@ to the set of commands to be run while processing the input.
 
 @end table
 
-If no @samp{-e}, @samp{-f}, @samp{--expression}, or @samp{--file}
+If no @option{-e}, @option{-f}, @option{--expression}, or @option{--file}
 options are given on the command-line,
 then the first non-option argument on the command line is
 taken to be the @var{script} to be executed.
@@ -328,17 +326,17 @@ The standard input will be processed if no file names are specified.
 
 
 @node sed Programs
-@chapter @code{sed} Programs
+@chapter @command{sed} Programs
 
-@cindex @code{sed} program structure
+@cindex @command{sed} program structure
 @cindex Script structure
-A @code{sed} program consists of one or more @code{sed} commands,
+A @command{sed} program consists of one or more @command{sed} commands,
 passed in by one or more of the
-@samp{-e}, @samp{-f}, @samp{--expression}, and @samp{--file}
+@option{-e}, @option{-f}, @option{--expression}, and @option{--file}
 options, or the first non-option argument if zero of these
 options are used.
-This document will refer to ``the'' @code{sed} script;
-this will be understood to mean the in-order catenation
+This document will refer to ``the'' @command{sed} script;
+this is understood to mean the in-order catenation
 of all of the @var{script}s and @var{script-file}s passed in.
 
 Each @code{sed} command consists of an optional address or
@@ -346,52 +344,52 @@ address range, followed by a one-character command name
 and any additional command-specific code.
 
 @menu
-* Addresses::                Selecting lines with @code{sed}
+* Addresses::                Selecting lines with @command{sed}
 * Regular Expressions::      Overview of regular expression syntax
-* Data Spaces::              Where @code{sed} buffers data
+* Data Spaces::              Where @command{sed} buffers data
 * Common Commands::          Often used commands
-* The "s" Command::          @code{sed}'s Swiss Army Knife
+* The "s" Command::          @command{sed}'s Swiss Army Knife
 * Other Commands::           Less frequently used commands
-* Programming Commands::     Commands for @code{sed} gurus
-* SSED-specific Commands::   Commands specific of @value{SSED}
+* Programming Commands::     Commands for @command{sed} gurus
+* Extended Commands::        Commands specific of @value{SSED}
 * Escapes::                  Specifying special characters
 @end menu
 
 
 @node Addresses
-@section Selecting lines with @code{sed}
-@cindex Addresses, in @code{sed} scripts
+@section Selecting lines with @command{sed}
+@cindex Addresses, in @command{sed} scripts
 @cindex Line selection
 @cindex Selecting lines to process
 
-Addresses in a @code{sed} script can be in any of the following forms:
-@table @samp
+Addresses in a @command{sed} script can be in any of the following forms:
+@table @code
 @item @var{number}
 @cindex Address, numeric
 @cindex Line, selecting by number
 Specifying a line number will match only that line in the input.
-(Note that @code{sed} counts lines continuously across all input files
-unless @code{-i} or @code{-s} options are specified.)
+(Note that @command{sed} counts lines continuously across all input files
+unless @option{-i} or @option{-s} options are specified.)
 
 @item @var{first}~@var{step}
-@cindex @acronym{GNU} extensions, @code{@var{n}~@var{m}} addresses
-This @sc{gnu} extension matches every @var{step}th line
+@cindex @acronym{GNU} extensions, @samp{@var{n}~@var{m}} addresses
+This @acronym{GNU} extension matches every @var{step}th line
 starting with line @var{first}.
 In particular, lines will be selected when there exists
 a non-negative @var{n} such that the current line-number equals
 @var{first} + (@var{n} * @var{step}).
 Thus, to select the odd-numbered lines,
 one would use @code{1~2};
-to pick every third line starting with the second, @code{2~3} would be used;
-to pick every fifth line starting with the tenth, use @code{10~5};
-and @code{50~0} is just an obscure way of saying @code{50}.
+to pick every third line starting with the second, @samp{2~3} would be used;
+to pick every fifth line starting with the tenth, use @samp{10~5};
+and @samp{50~0} is just an obscure way of saying @code{50}.
 
 @item $
 @cindex Address, last line
 @cindex Last line, selecting
 @cindex Line, selecting last
 This address matches the last line of the last file of input, or
-the last line of each file when the @code{-i} or @code{-s} options
+the last line of each file when the @option{-i} or @option{-s} options
 are specified.
 
 @item /@var{regexp}/
@@ -406,14 +404,15 @@ each must be escaped by a backslash (@code{\}).
 @cindex @acronym{GNU} extensions, modifiers and the empty regular expression
 @cindex @value{SSEDEXT}, modifiers and the empty regular expression
 Unless @code{POSIXLY_CORRECT} is set, the empty regular expression
-@code{//} repeats the last regular expression match (the same holds
+@samp{//} repeats the last regular expression match (the same holds
 if the empty regular expression is passed to the @code{s} command).
 Note that modifiers to regular expressions are evaluated
 when the regular expression is compiled, thus it is illegal to specify
 them together with the empty regular expression.
-If @code{POSIXLY_CORRECT} is set, instead, @code{//} is the null match:
+@c *** CHECK CURRENT POSIX, I'M NOT SURE THIS IS STILL TRUE. ADR.
+If @code{POSIXLY_CORRECT} is set, instead, @samp{//} is the null match:
 this behavior is mandated by @sc{posix}, but it would break too many legacy
-sed scripts to blithely change @value{SSED}'s default behavior.
+@command{sed} scripts to blithely change @value{SSED}'s default behavior.
 
 @item \%@var{regexp}%
 (The @code{%} may be replaced by any other single character.)
@@ -422,7 +421,7 @@ sed scripts to blithely change @value{SSED}'s default behavior.
 This also matches the regular expression @var{regexp},
 but allows one to use a different delimiter than @code{/}.
 This is particularly useful if the @var{regexp} itself contains
-a lot of @code{/}s, since it avoids the tedious escaping of every @code{/}.
+a lot of slashes, since it avoids the tedious escaping of every @code{/}.
 If @var{regexp} itself includes any delimiter characters,
 each must be escaped by a backslash (@code{\}).
 
@@ -432,7 +431,7 @@ each must be escaped by a backslash (@code{\}).
 @ifset PERL
 @cindex Perl-style regular expressions, case-insensitive
 @end ifset
-The @code{I} modifier to regular-expression matching is a @sc{gnu}
+The @code{I} modifier to regular-expression matching is a @acronym{GNU}
 extension which causes the @var{regexp} to be matched in
 a case-insensitive manner.
 
@@ -446,8 +445,16 @@ The @code{M} modifier to regular-expression matching is a @value{SSED}
 extension which causes @code{^} and @code{$} to match respectively
 (in addition to the normal behavior) the empty string after a new-line,
 and the empty string before a new-line.  There are special character
-sequences (@code{\A} and @code{\Z} in Perl mode, @code{\`} and @code{\'}
-in basic or extended regular expression modes) which always match
+sequences
+@ifset PERL
+(@code{\A} and @code{\Z} in Perl mode,
+@code{\`} and @code{\'}
+@end ifset
+@ifclear PERL
+(@code{\`} and @code{\'}
+@end ifclear
+in basic or extended regular expression modes)
+which always match
 the beginning or the end of the buffer.  @code{M} stands for
 @cite{multi-line}.
 
@@ -490,9 +497,9 @@ address matches, and continues until the second address matches
 (inclusively).
 If the second address is a @var{regexp}, then checking for the
 ending match will start with the line @emph{following} the
-line which matched the first address.  As a @sc{gnu} extension, a
+line which matched the first address.  As a @acronym{GNU} extension, a
 line number of @code{0} can be used in an address specification
-like @code{0,/@var{regexp}/} so that @var{regexp} will be
+like @samp{0,/@var{regexp}/} so that @var{regexp} will be
 matched in the first input line too.
 
 If the second address is a @var{number} less than (or equal to)
@@ -508,26 +515,28 @@ then only the one line is matched.
 @cindex @acronym{GNU} extensions, 0,@var{addr2} addressing
 @cindex @acronym{GNU} extensions, @var{addr1},+@var{N} addressing
 @cindex @acronym{GNU} extensions, @var{addr1},~@var{N} addressing
-@value{SSED} also supports some special 2-address forms:
-@table @samp
+@value{SSED} also supports some special two-address forms:
+@table @code
 @item 0,@var{addr2}
-Start out in "matched first address" state,
+Start out in ``matched first address'' state,
 until @var{addr2} is found.
-This is similar to 1,@var{addr2},
+This is similar to @samp{1,@var{addr2}},
 except that if @var{addr2} matches the very first line of input
 the 0,@var{addr2} form will be at the end of its range,
 whereas the 1,@var{addr2} form will still be at the beginning of its range.
+
 @item @var{addr1},+@var{N}
-Will match @var{addr1} and the @var{N} lines following @var{addr1}.
+Matches @var{addr1} and the @var{N} lines following @var{addr1}.
+
 @item @var{addr1},~@var{N}
-Will match @var{addr1} and the lines following @var{addr1}
+Matches @var{addr1} and the lines following @var{addr1}
 until the next line whose input line number is a multiple of @var{N}.
 @end table
 
 @cindex Excluding lines
 @cindex Selecting non-matching lines
 Appending the @code{!} character to the end of an address
-specification will negate the sense of the match.
+specification negates the sense of the match.
 That is, if the @code{!} character follows an address range,
 then only lines which do @emph{not} match the address range
 will be selected.
@@ -536,9 +545,9 @@ and, perhaps perversely, for the null address.
 
 
 @node Regular Expressions
-@section Overview of regular expression syntax
+@section Overview of Regular Expression Syntax
 
-To know how to use @code{sed}, people should understand regular
+To know how to use @command{sed}, people should understand regular
 expressions (@dfn{regexp} for short).  A regular expression
 is a pattern that is matched against a
 subject string from left to right. Most characters stand for
@@ -556,23 +565,23 @@ ability to include alternatives and repetitions in the pattern.
 These are encoded in the pattern by the use of metacharacters,
 which do not stand for themselves but instead
 are interpreted in some special way.  Here is a brief description
-of regular expression syntax as used in @code{sed}.
+of regular expression syntax as used in @command{sed}.
 
 @table @code
 @item @var{char}
-A single char, if not special, is matched against text.
+A single character, if not special, is matched against text.
 
 @item *
-Matches a sequence of zero or more repetitions of previous char,
+Matches a sequence of zero or more repetitions of previous character,
 grouped regexp (see below), or class.
 
 @item \+
 @cindex @acronym{GNU} extensions, to basic regular expressions
-As *, but matches one or more.  It is a @sc{gnu} extension.
+As *, but matches one or more.  It is a @acronym{GNU} extension.
 
 @item \?
 @cindex @acronym{GNU} extensions, to basic regular expressions
-As *, but only matches zero or one.  It is a @sc{gnu} extension.
+As *, but only matches zero or one.  It is a @acronym{GNU} extension.
 
 @item \@{@var{i}\@}
 As *, but matches exactly @var{i} sequences (@var{i} is a
@@ -589,39 +598,41 @@ Groups the inner @var{regexp} as a whole, this is used to:
 
 @itemize @bullet
 @item
-apply postfix operators, like @code{\(abcd\)*}:
+@cindex @acronym{GNU} extensions, to basic regular expressions
+Apply postfix operators, like @code{\(abcd\)*}:
 this will search for zero or more whole sequences 
 of @samp{abcd}, while @code{abcd*} would search
 for @samp{abc} followed by zero or more occurrences
-of @samp{d}
+of @samp{d}.  Note that this is not in the @sc{posix}
+standard and hence is not portable.
 
 @item
-use back references (see below)
+Use back references (see below)
 @end itemize
 
 @item .
 Matches any character 
 
 @item ^
-Match the null string at beginning of line, i.e. what
-what appears after the caret must appear at the 
+Matches the null string at beginning of line, i.e. what
+appears after the caret must appear at the 
 beginning of line. @code{^#include} will match only 
-lines where "#include" is the first thing on line---if
-there are one or two spaces before, the match fails.
+lines where @samp{#include} is the first thing on line---if
+there are spaces before, for example, the match fails.
 
 @item $
 It is the same as @code{^}, but refers to end of line
 
 @item [@var{list}]
 @itemx [^@var{list}]
-Matches any single char in @var{list}: for example,
+Matches any single character in @var{list}: for example,
 @samp{[aeiou]} matches all vowels.  A list may include
 sequences like @samp{@var{char1}-@var{char2}}, which
 matches any character between (inclusive) @var{char1}
 and @var{char2}.
 
 The caret reverses the meaning of the regexp, so that
-it matches any single char NOT in list.  To include
+it matches any single character NOT in list.  To include
 @samp{]} in the list, make it the first character (after
 the caret if needed), to include @samp{-} in the list,
 make it the first or last; to include @samp{^} put
@@ -633,25 +644,25 @@ Matches either @var{regexp1} or @var{regexp2}.  Use
 parentheses to use complex alternative regular expressions.
 The matching process tries each alternative in turn, from
 left to right, and the first one that succeeds is used.
-It is a @sc{gnu} extension.
+It is a @acronym{GNU} extension.
 
 @item \@var{digit}
-Matches the @var{digit}-th @code{\(\)} reference in the
+Matches the @var{digit}-th @code{\(@dots{}\)} reference in the
 regular expression.
 
 @item \@var{char}
 Matches character @var{char}; this is to be used to match
-special chars, referred above.  Note that the only C-like
+special characters, referred above.  Note that the only C-like
 backslash sequence that you can portably assume to be
 interpreted is @code{\n} for a new-line; in particular
 @code{\t} matches a @samp{t} under most implementations
-of @code{sed}, rather than a tabulation character.
+of @command{sed}, rather than a tabulation character.
 
 @end table
 
 @cindex Greedy regular expression matching
-Note that the regular expression matcher is greedy, i.e. if
-two or more matches are detected, it selects the longest, if
+Note that the regular expression matcher is greedy, i.e., if
+two or more matches are detected, it selects the longest; if
 there are two or more selected with the same size, it
 selects the first in text.
 
@@ -659,14 +670,14 @@ selects the first in text.
 Examples:
 @table @samp
 @item abcdef
-Matches @samp{abcdef}
+Matches @samp{abcdef}.
 
 @item a*b
 Matches zero or more @samp{a}s followed by a single
 @samp{b}.  For example, @samp{b} or @samp{aaaaab}. 
 
 @item a\?b
-Matches @samp{b} or @samp{ab}
+Matches @samp{b} or @samp{ab}.
 
 @item a\+b\+
 Matches one or more @samp{a}s followed by one or more
@@ -676,61 +687,61 @@ other examples are @samp{aaaab} or @samp{abbbbb} or
 
 @item .*
 @itemx .\+
-These two will both match all the characters on a line;
-however, the first will match every line (including empty
-ones), while the second will only match lines containing
-at least one char.
+These two both match all the characters on a line;
+however, the first matches every line (including empty
+ones), while the second only matches lines containing
+at least one character.
 
 @item ^main.*(.*)
-This will search for a line containing "main" as the first
+This searches for a line containing @samp{main} as the first
 thing on the line, followed by an opening and closing
 parenthesis.  The @samp{n}, @samp{(} and @samp{)} need not
-be adjacent
+be adjacent.
 
 @item ^#
-This will match lines beginning with a hash (or sharp)
+This matches lines beginning with a hash (or sharp)
 character.
 
 @item \\$
-This will match lines ending with a single backslash.  The
+This matches lines ending with a single backslash.  The
 regexp contains two backslashes for escaping.
 
 @item \$
-Instead, this will match lines containing a single dollar,
+Instead, this matches lines containing a single dollar,
 because it is escaped.
 
-@item [a-zA-Z_]
-This will match any letters or digits
+@item [a-zA-Z0-9]
+This matches any letters or digits.
 
 @item [^ @kbd{tab}]\+
-This will match one or more sequences
-of any char that isn't a space or tab.
-Usually this means a word
+This matches one or more sequences
+of any character that isn't a space or tab.
+Usually this means a word.
 
 @item ^\(.*\)\n\1$
-This will match two equal lines without a trailing new-line
+This matches two equal lines without a trailing new-line.
 
-@item A.\@{9\@}$
-This will match an "A" that is exactly the last tenth
-character on line
+@item .\@{9\@}A$
+This matches an @code{A} that is the last
+character on line, with at least nine preceding characters.
 
-@item ^.\@{,15\@}A
-Match the last "A" on the first 16 chars of the line
+@item ^.\@{15\@}A
+This matches an @code{A} that is the 16th character on a line.
 
 @end table
 
 
 
 @node Data Spaces
-@section Where @code{sed} buffers data
+@section Where @command{sed} Buffers Data
 
 @cindex Buffer spaces, pattern and hold
 @cindex Spaces, pattern and hold
 @cindex Pattern space, definition
 @cindex Hold space, definition
-@code{sed} maintains two data buffers: the active @emph{pattern} space,
+@command{sed} maintains two data buffers: the active @emph{pattern} space,
 and the auxiliary @emph{hold} space.
-In ``normal'' operation, @code{sed} reads in one line from the
+In ``normal'' operation, @command{sed} reads in one line from the
 input stream and places it in the pattern space.
 This pattern space is where text manipulations occur.
 The hold space is initially empty, but there are commands
@@ -739,12 +750,12 @@ for moving data between the pattern and hold spaces.
 
 
 @node Common Commands
-@section Often used commands
+@section Often-Used Commands
 
-If you use @code{sed} at all, you will quite likely want to know
+If you use @command{sed} at all, you will quite likely want to know
 these commands.
 
-@table @samp
+@table @code
 @item #
 [No addresses allowed.]
 
@@ -755,30 +766,30 @@ the comment continues until the next newline.
 
 @cindex Portability, comments
 If you are concerned about portability, be aware that
-some implementations of @code{sed} (which are not @sc{posix.2}
+some implementations of @command{sed} (which are not @sc{posix}
 conformant) may only support a single one-line comment,
 and then only when the very first character of the script is a @code{#}.
 
 @findex -n, forcing from within a script
 @cindex Caveat --- #n on first line
-Warning: if the first two characters of the @code{sed} script
-are @code{#n}, then the @samp{-n} (no-autoprint) option is forced.
+Warning: if the first two characters of the @command{sed} script
+are @code{#n}, then the @option{-n} (no-autoprint) option is forced.
 If you want to put a comment in the first line of your script
-and that comment begins with the letter `n'
+and that comment begins with the letter @samp{n}
 and you do not want this behavior,
-then be sure to either use a capital `N',
-or place at least one space before the `n'.
+then be sure to either use a capital @samp{N},
+or place at least one space before the @samp{n}.
 
 @item q [@var{exit-code}]
-[At most one address allowed.]
+This command only accepts a single address.
 
 @findex q (quit) command
 @cindex @value{SSEDEXT}, returning an exit code
 @cindex Quitting
-Exit @code{sed} without processing any more commands or input.
+Exit @command{sed} without processing any more commands or input.
 Note that the current pattern space is printed if auto-print is
-not disabled with the @code{-n} switch.  The ability to return
-an exit code from the @code{sed} script is a @value{SSED} extension.
+not disabled with the @option{-n} options.  The ability to return
+an exit code from the @command{sed} script is a @value{SSED} extension.
 
 @item d
 @findex d (delete) command
@@ -790,20 +801,21 @@ immediately start next cycle.
 @findex p (print) command
 @cindex Text, printing
 Print out the pattern space (to the standard output).
-This command is usually only used in conjunction with the @samp{-n}
+This command is usually only used in conjunction with the @option{-n}
 command-line option.
 
-Note: some implementations of @code{sed}, such as this one, will
+Note: some implementations of @command{sed}, such as this one, will
 double-print lines when auto-print is not disabled and the @code{p}
 command is given.
 Other implementations will only print the line once.
-Both ways conform with the @sc{posix.2} standard, and so neither
+@c CHECK CURRENT STANDARD. I THINK NOT DOUBLE-PRINTING IS HOW IT WORKS. ADR.
+Both ways conform with the @sc{posix} standard, and so neither
 way can be considered to be in error.
 
-@cindex Non-bugs, @code{p} command and @samp{-n} flag
-@cindex Portability, @code{p} command and @samp{-n} flag
-Portable @code{sed} scripts should thus avoid relying on either behavior;
-either use the @samp{-n} option and explicitly print what you want,
+@cindex Non-bugs, @code{p} command and @option{-n} flag
+@cindex Portability, @code{p} command and @option{-n} flag
+Portable @command{sed} scripts should thus avoid relying on either behavior;
+either use the @option{-n} option and explicitly print what you want,
 or avoid use of the @code{p} command (and also the @code{p} flag to the
 @code{s} command).
 
@@ -813,7 +825,7 @@ or avoid use of the @code{p} command (and also the @code{p} flag to the
 @cindex Read next input line
 If auto-print is not disabled, print the pattern space,
 then, regardless, replace the pattern space with the next line of input.
-If there is no more input then @code{sed} exits without processing
+If there is no more input then @command{sed} exits without processing
 any more commands.
 
 @item @{ @var{commands} @}
@@ -831,14 +843,14 @@ to be triggered by a single address (or address-range) match.
 @section The @code{s} Command
 
 The syntax of the @code{s} (as in substitute) command is
-s/@var{regexp}/@var{replacement}/@var{flags}.  The @code{/}
+@samp{s/@var{regexp}/@var{replacement}/@var{flags}}.  The @code{/}
 characters may be uniformly replaced by any other single
 character within any given @code{s} command.  The @code{/}
 character (or whatever other character is used in its stead)
 can appear in the @var{regexp} or @var{replacement}
 only if it is preceded by a @code{\} character.
 
-The @code{s} command is probably the most important in @code{sed}
+The @code{s} command is probably the most important in @command{sed}
 and has a lot of different options.  Its basic concept is simple:
 the @code{s} command attempts to match the pattern
 space against the supplied @var{regexp}; if the match is
@@ -852,27 +864,45 @@ a number from 1 to 9, inclusive) references, which refer to
 the portion of the match which is contained between the @var{n}th
 @code{\(} and its matching @code{\)}.
 Also, the @var{replacement} can contain unescaped @code{&}
-characters which will reference the whole matched portion
+characters which reference the whole matched portion
 of the pattern space.
-@cindex @value{SSEDEXT}, case modifiers in `s' commands
+@cindex @value{SSEDEXT}, case modifiers in @code{s} commands
 Finally (this is a @value{SSED} extension) you can include a
 special sequence made of a backslash and one of the letters
-@code{LlUuE}.  The meaning is, respectively: turn the replacement
-to lowercase until a @code{\U} or @code{\E} is found, turn the
-next character to lowercase, turn the replacement to uppercase
-until a @code{\L} or @code{\E} is found, turn the next character
-to uppercase, and stop case conversion started by @code{\L} or
-@code{\U}.
+@code{L}, @code{l}, @code{U}, @code{u}, or @code{E}.
+The meaning is as follows:
+
+@table @code
+@item \L
+Turn the replacement
+to lowercase until a @code{\U} or @code{\E} is found,
+
+@item \l
+Turn the
+next character to lowercase,
+
+@item \U
+Turn the replacement to uppercase
+until a @code{\L} or @code{\E} is found,
+
+@item \u
+Turn the next character
+to uppercase,
+
+@item \E
+Stop case conversion started by @code{\L} or @code{\U}.
+@end table
+
 To include a literal @code{\}, @code{&}, or newline in the final
 replacement, be sure to precede the desired @code{\}, @code{&},
 or newline in the @var{replacement} with a @code{\}.
 
 @findex s command, option flags
 @cindex Substitution of text, options
-The @code{s} command can be followed with zero or more of the
+The @code{s} command can be followed by zero or more of the
 following @var{flags}:
 
-@table @samp
+@table @code
 @item g
 @cindex Global substitution
 @cindex Replacing all text matching regexp in a line
@@ -885,10 +915,10 @@ Only replace the @var{number}th match of the @var{regexp}.
 
 @cindex @acronym{GNU} extensions, @code{g} and @var{number} modifier interaction in @code{s} command
 @cindex Mixing @code{g} and @var{number} modifiers in the @code{s} command
-Note: the @sc{posix.2} standard does not specify what should happen
+Note: the @sc{posix} standard does not specify what should happen
 when you mix the @code{g} and @var{number} modifiers,
 and currently there is no widely agreed upon meaning
-across @code{sed} implementations.
+across @command{sed} implementations.
 For @value{SSED}, the interaction is defined to be:
 ignore matches before the @var{number}th,
 and then match and replace all matches from
@@ -900,11 +930,11 @@ If the substitution was made, then print the new pattern space.
 
 Note: when both the @code{p} and @code{e} options are specified,
 the relative ordering of the two produces very different results.
-In general, @code{ep} (evaluate then print) will be what you want,
+In general, @code{ep} (evaluate then print) is what you want,
 but operating the other way round can be useful for debugging.
-For this reason, the current versions of @value{SSED} interprets
+For this reason, the current version of @value{SSED} interprets
 specially the presence of @code{p} options both before and after
-@code{e}, printing pattern space before and after evaluation,
+@code{e}, printing the pattern space before and after evaluation,
 while in general flags for the @code{s} command show their
 effect just once.  This behavior, although documented, might
 change in future versions.
@@ -917,8 +947,8 @@ If the substitution was made, then write out the result to the named file.
 As a @value{SSED} extension, two special values of @var{file-name} are
 supported: @file{/dev/stderr}, which writes the result to the standard
 error, and @file{/dev/stdout}, which writes to the standard
-output.@footnote{This is equivalent to @code{p} unless the @code{-i}
-switch is being used.}
+output.@footnote{This is equivalent to @code{p} unless the @option{-i}
+option is being used.}
 
 @item e
 @cindex Evaluate Bourne-shell commands, after substitution
@@ -930,7 +960,7 @@ into pattern space.  If a substitution was made, the command
 that is found in pattern space is executed and pattern space
 is replaced with its output.  A trailing new-line is suppressed;
 results are undefined if the command to be executed contains
-a @code{nul} character.  This is a @value{SSED} extension.
+a @sc{nul} character.  This is a @value{SSED} extension.
 
 @item I
 @itemx i
@@ -939,8 +969,8 @@ a @code{nul} character.  This is a @value{SSED} extension.
 @ifset PERL
 @cindex Perl-style regular expressions, case-insensitive
 @end ifset
-The @code{I} modifier to regular-expression matching is a @sc{gnu}
-extension which makes @code{sed} match @var{regexp} in a
+The @code{I} modifier to regular-expression matching is a @acronym{GNU}
+extension which makes @command{sed} match @var{regexp} in a
 case-insensitive manner.
 
 @item M
@@ -953,7 +983,13 @@ The @code{M} modifier to regular-expression matching is a @value{SSED}
 extension which causes @code{^} and @code{$} to match respectively
 (in addition to the normal behavior) the empty string after a new-line,
 and the empty string before a new-line.  There are special character
-sequences (@code{\A} and @code{\Z} in Perl mode, @code{\`} and @code{\'}
+sequences
+@ifset PERL
+(@code{\A} and @code{\Z} in Perl mode, @code{\`} and @code{\'}
+@end ifset
+@ifclear PERL
+(@code{\`} and @code{\'}
+@end ifclear
 in basic or extended regular expression modes) which always match
 the beginning or the end of the buffer.  @code{M} stands for
 @cite{multi-line}.
@@ -985,44 +1021,13 @@ of the pattern.
 
 
 @node Other Commands
-@section Less frequently used commands
+@section Less Frequently-Used Commands
 
 Though perhaps less frequently used than those in the previous
-section, some very small yet useful @code{sed} scripts can be built with
+section, some very small yet useful @command{sed} scripts can be built with
 these commands.
 
-@table @samp
-@item v
-@findex v (version) command
-@cindex @value{SSEDEXT}, checking for their presence
-@cindex Requiring @value{SSED}
-This command does nothing, but will make @code{sed} fail if
-@value{SSED} extensions are not supported, simply because other
-implementations of @code{sed} do not implement it.
-
-@item Q [@var{exit-code}]
-@findex Q (silent Quit) command
-@cindex @value{SSEDEXT}, quitting silently
-@cindex @value{SSEDEXT}, returning an exit code
-@cindex Quitting
-This command is the same as @code{q}, but will not print the
-contents of pattern space.  Like @code{q}, it provides the
-ability to return an exit code to the caller.
-
-This command can be useful because the only alternative ways
-to accomplish this apparently trivial function are to use
-the @code{-n} option (which can unnecessarily complicate
-your script) or resorting to the following snippet, which
-wastes time by reading the whole file without any visible effect:
-
-@example
-:eat
-$d       # @r{Quit silently on the last line}
-N        # @r{Read another line, silently}
-g        # @r{Overwrite pattern space each time to save memory}
-b eat
-@end example
-
+@table @code
 @item y/@var{source-chars}/@var{dest-chars}/
 (The @code{/} characters may be uniformly replaced by
 any other single character within any given @code{y} command.)
@@ -1041,18 +1046,20 @@ contain the same number of characters (after de-escaping).
 
 @item a\
 @itemx @var{text}
-[At most one address allowed.]
+@cindex @code{POSIXLY_CORRECT} behavior, two addresses
+In @code{POSIXLY_CORRECT} mode, this command only accepts a single
+address.
 
 @findex a (append text lines) command
 @cindex Appending text after a line
 @cindex Text, appending
 Queue the lines of text which follow this command
 (each but the last ending with a @code{\},
-which will be removed from the output)
+which are removed from the output)
 to be output at the end of the current cycle,
 or when the next input line is read.
 
-As a @sc{gnu} extension, if between the @code{a} and the newline there is
+As a @acronym{GNU} extension, if between the @code{a} and the newline there is
 other than a whitespace-@code{\} sequence, then the text of this line,
 starting at the first non-whitespace character after the @code{a},
 is taken as the first line of the @var{text} block.
@@ -1061,14 +1068,16 @@ This extension also works with the @code{i} and @code{c} commands.
 
 @item i\
 @itemx @var{text}
-[At most one address allowed.]
+@cindex @code{POSIXLY_CORRECT} behavior, two addresses
+In @code{POSIXLY_CORRECT} mode, this command only accepts a single
+address.
 
 @findex i (insert text lines) command
 @cindex Inserting text before a line
 @cindex Text, insertion
 Immediately output the lines of text which follow this command
 (each but the last ending with a @code{\},
-which will be removed from the output).
+which are removed from the output).
 
 @item c\
 @itemx @var{text}
@@ -1077,14 +1086,16 @@ which will be removed from the output).
 Delete the lines matching the address or address-range,
 and output the lines of text which follow this command
 (each but the last ending with a @code{\},
-which will be removed from the output)
+which are removed from the output)
 in place of the last line
 (or in place of each line, if no addresses were specified).
 A new cycle is started after this command is done,
 since the pattern space will have been deleted.
 
 @item =
-[At most one address allowed.]
+@cindex @code{POSIXLY_CORRECT} behavior, two addresses
+In @code{POSIXLY_CORRECT} mode, this command only accepts a single
+address.
 
 @findex = (print line number) command
 @cindex Printing line number
@@ -1108,31 +1119,10 @@ a length of 0 (zero) means to never wrap long lines.  If omitted,
 the default as specified on the command line is used.  The @var{n}
 parameter is a @value{SSED} extension.
 
-@item L @var{n}
-@findex L (fLow paragraphs) command
-@cindex Reformat pattern space
-@cindex Reformatting paragraphs
-@cindex @value{SSEDEXT}, reformatting paragraphs
-@cindex @value{SSEDEXT}, @code{L} command
-This @value{SSED} extension fills and joins lines in pattern space
-to produce output lines of (at most) @var{n} characters, like
-@code{fmt} does; if @var{n} is omitted, the default as specified
-on the command line is used.
-
-Blank lines, spaces between words, and indentation are
-preserved in the output; successive input lines with different
-indentation are not joined; tabs are expanded to 8 columns.
-
-If pattern space contains multiple lines, they are joined, but
-since pattern space usually contains a single line, the behavior
-of a simple @code{L;d} script is the same as @code{fmt -s} (i.e.
-it does not join short lines to form longer ones).
-
-@var{n} specifies the desired line-wrap length; if omitted,
-the default as specified on the command line is used.
-
 @item r @var{filename}
-[At most one address allowed.]
+@cindex @code{POSIXLY_CORRECT} behavior, two addresses
+In @code{POSIXLY_CORRECT} mode, this command only accepts a single
+address.
 
 @findex r (read file) command
 @cindex Read text from a file
@@ -1147,22 +1137,6 @@ As a @value{SSED} extension, the special value @file{/dev/stdin}
 is supported for the file name, which reads the contents of the
 standard input.
 
-@item R @var{filename}
-@findex R (read line) command
-@cindex Read text from a file
-@cindex @value{SSEDEXT}, reading a file a line at a time
-@cindex @value{SSEDEXT}, @code{R} command
-@cindex @value{SSEDEXT}, @file{/dev/stdin} file
-Queue a line of @var{filename} to be read and
-inserted into the output stream at the end of the current cycle,
-or when the next input line is read.
-Note that if @var{filename} cannot be read, or if its end is
-reached, no line is appended, without any error indication.
-
-As with the @code{r} command, the special value @file{/dev/stdin}
-is supported for the file name, which reads a line from the
-standard input.
-
 @item w @var{filename}
 @findex w (write file) command
 @cindex Write to a file
@@ -1172,8 +1146,8 @@ Write the pattern space to @var{filename}.
 As a @value{SSED} extension, two special values of @var{file-name} are
 supported: @file{/dev/stderr}, which writes the result to the standard
 error, and @file{/dev/stdout}, which writes to the standard
-output.@footnote{This is equivalent to @code{p} unless the @code{-i}
-switch is being used.}
+output.@footnote{This is equivalent to @code{p} unless the @option{-i}
+option is being used.}
 
 The file will be created (or truncated) before the
 first input line is read; all @code{w} commands
@@ -1195,7 +1169,7 @@ otherwise start a normal new cycle.
 @cindex Append next input line to pattern space
 Add a newline to the pattern space,
 then append the next line of input to the pattern space.
-If there is no more input then @code{sed} exits without processing
+If there is no more input then @command{sed} exits without processing
 any more commands.
 
 @item P
@@ -1241,16 +1215,16 @@ Exchange the contents of the hold and pattern spaces.
 
 
 @node Programming Commands
-@section Commands for @code{sed} gurus
+@section Commands for @command{sed} gurus
 
 In most cases, use of these commands indicates that you are
-probably better off programming in something like @code{awk}
+probably better off programming in something like @command{awk}
 or Perl.  But occasionally one is committed to sticking
-with @code{sed}, and these commands can enable one to write
+with @command{sed}, and these commands can enable one to write
 quite convoluted scripts.
 
 @cindex Flow of control in scripts
-@table @samp
+@table @code
 @item : @var{label}
 [No addresses allowed.]
 
@@ -1274,69 +1248,18 @@ Branch to @var{label} only if there has been a successful @code{s}ubstitution
 since the last input line was read or conditional branch was taken.
 The @var{label} may be omitted, in which case the next cycle is started.
 
-@item T @var{label}
-@findex T (test and branch if failed) command
-@cindex @value{SSEDEXT}, branch if @code{s///} failed
-@cindex Branch to a label, if @code{s///} failed
-@cindex Conditional branch
-Branch to @var{label} only if there have been no successful
-@code{s}ubstitutions since the last input line was read or
-conditional branch was taken. The @var{label} may be omitted,
-in which case the next cycle is started.
-
 @end table
 
-@node SSED-specific Commands
-@section Commands specific of @value{SSED}
+@node Extended Commands
+@section Commands Specific to @value{SSED}
 
-These commands are specific of @value{SSED}, so you
+These commands are specific to @value{SSED}, so you
 must use them with care and only when you are sure that
-hindering portability is not so evil.  They allow to check
+hindering portability is not evil.  They allow you to check
 for @value{SSED} extensions or to do tasks that are required
-quite often, yet unsupported by standard @code{sed}s.
+quite often, yet are unsupported by standard @command{sed}s.
 
 @table @code
-@item v
-@findex v (version) command
-@cindex @value{SSEDEXT}, checking for their presence
-@cindex Requiring @value{SSED}
-This command does nothing, but will make @code{sed} fail if
-@value{SSED} extensions are not supported, simply because other
-implementations of @code{sed} do not implement it.
-
-@item Q [@var{exit-code}]
-@findex Q (silent Quit) command
-@cindex @value{SSEDEXT}, quitting silently
-@cindex @value{SSEDEXT}, returning an exit code
-@cindex Quitting
-This command is the same as @code{q}, but will not print the
-contents of pattern space.  Like @code{q}, it provides the
-ability to return an exit code to the caller.
-
-This command can be useful because the only alternative ways
-to accomplish this apparently trivial function are to use
-the @code{-n} option (which can unnecessarily complicate
-your script) or resorting to the following snippet, which
-wastes time by reading the whole file without any visible effect:
-
-@example
-:eat
-$d       # @r{Quit silently on the last line}
-N        # @r{Read another line, silently}
-g        # @r{Overwrite pattern space each time to save memory}
-b eat
-@end example
-
-@item T @var{label}
-@findex T (test and branch if failed) command
-@cindex @value{SSEDEXT}, branch if @code{s///} failed
-@cindex Branch to a label, if @code{s///} failed
-@cindex Conditional branch
-Branch to @var{label} only if there have been no successful
-@code{s}ubstitutions since the last input line was read or
-conditional branch was taken. The @var{label} may be omitted,
-in which case the next cycle is started.
-
 @item e [@var{command}]
 @findex e (evaluate) command
 @cindex Evaluate Bourne-shell commands
@@ -1346,7 +1269,7 @@ in which case the next cycle is started.
 This command allows one to pipe input from a shell command
 into pattern space.  Without parameters, the @code{e} command
 executes the command that is found in pattern space and
-replaces pattern space with the output; a trailing new-line
+replaces the pattern space with the output; a trailing new-line
 is suppressed.
 
 If a parameter is specified, instead, the @code{e} command
@@ -1354,18 +1277,14 @@ interprets it as a command and sends it to the output stream
 (like @code{r} does).  The command can run across multiple
 lines, all but the last ending with a back-slash.
 
-In both cases, results are undefined if the command to be
-executed contains a @code{nul} character.
-
-@item W @var{filename}
-@findex W (write first line) command
-@cindex Write first line to a file
-@cindex @value{SSEDEXT}, writing first line to a file
-Write to the given filename the portion of the pattern space up to
-the first newline.  Everything said under the @code{w} command about
-file handling holds here too.
+In both cases, the results are undefined if the command to be
+executed contains a @sc{nul} character.
 
 @item L @var{n}
+@cindex @code{POSIXLY_CORRECT} behavior, two addresses
+In @code{POSIXLY_CORRECT} mode, this command only accepts a single
+address.
+
 @findex L (fLow paragraphs) command
 @cindex Reformat pattern space
 @cindex Reformatting paragraphs
@@ -1380,13 +1299,38 @@ Blank lines, spaces between words, and indentation are
 preserved in the output; successive input lines with different
 indentation are not joined; tabs are expanded to 8 columns.
 
-If pattern space contains multiple lines, they are joined, but
-since pattern space usually contains a single line, the behavior
-of a simple @code{L;d} script is the same as @code{fmt -s} (i.e.
+If the pattern space contains multiple lines, they are joined, but
+since the pattern space usually contains a single line, the behavior
+of a simple @code{L;d} script is the same as @samp{fmt -s} (i.e.,
 it does not join short lines to form longer ones).
 
 @var{n} specifies the desired line-wrap length; if omitted,
 the default as specified on the command line is used.
+
+@item Q [@var{exit-code}]
+This command only accepts a single address.
+
+@findex Q (silent Quit) command
+@cindex @value{SSEDEXT}, quitting silently
+@cindex @value{SSEDEXT}, returning an exit code
+@cindex Quitting
+This command is the same as @code{q}, but will not print the
+contents of pattern space.  Like @code{q}, it provides the
+ability to return an exit code to the caller.
+
+This command can be useful because the only alternative ways
+to accomplish this apparently trivial function are to use
+the @option{-n} option (which can unnecessarily complicate
+your script) or resorting to the following snippet, which
+wastes time by reading the whole file without any visible effect:
+
+@example
+:eat
+$d       @i{Quit silently on the last line}
+N        @i{Read another line, silently}
+g        @i{Overwrite pattern space each time to save memory}
+b eat
+@end example
 
 @item R @var{filename}
 @findex R (read line) command
@@ -1404,36 +1348,61 @@ As with the @code{r} command, the special value @file{/dev/stdin}
 is supported for the file name, which reads a line from the
 standard input.
 
+@item T @var{label}
+@findex T (test and branch if failed) command
+@cindex @value{SSEDEXT}, branch if @code{s///} failed
+@cindex Branch to a label, if @code{s///} failed
+@cindex Conditional branch
+Branch to @var{label} only if there have been no successful
+@code{s}ubstitutions since the last input line was read or
+conditional branch was taken. The @var{label} may be omitted,
+in which case the next cycle is started.
+
+@item v
+@findex v (version) command
+@cindex @value{SSEDEXT}, checking for their presence
+@cindex Requiring @value{SSED}
+This command does nothing, but makes @command{sed} fail if
+@value{SSED} extensions are not supported, simply because other
+versions of @command{sed} do not implement it.
+
+@item W @var{filename}
+@findex W (write first line) command
+@cindex Write first line to a file
+@cindex @value{SSEDEXT}, writing first line to a file
+Write to the given filename the portion of the pattern space up to
+the first newline.  Everything said under the @code{w} command about
+file handling holds here too.
 @end table
 
 @node Escapes
-@section @sc{gnu} extensions for escapes in regular expressions
+@section @acronym{GNU} Extensions for Escapes in Regular Expressions
 
 @cindex @acronym{GNU} extensions, special escapes
-Until this chapter, you have only encountered escapes of the form
-@samp{\^}, which tell @code{sed} not to interpret the caret
+Until this chapter, we have only encountered escapes of the form
+@samp{\^}, which tell @command{sed} not to interpret the caret
 as a special character, but rather to take it literally.  For
 example, @samp{\*} matches a single asterisk rather than zero
 or more backslashes.
 
 @cindex @code{POSIXLY_CORRECT} behavior, escapes
-This chapter introduces another kind of escapes@footnote{All
-the escapes that are introduced in this character are@sc{gnu}
+This chapter introduces another kind of escape@footnote{All
+the escapes introduced here are @acronym{GNU}
 extensions, with the exception of @code{\n}.  In basic regular
 expression mode, setting @code{POSIXLY_CORRECT} disables them.}---that
 is, escapes that are applied to a character or sequence of characters
-that ordinarily is taken literally, and that @code{sed} replaces
+that ordinarily are taken literally, and that @command{sed} replaces
 with a special character.  This provides a way
 of encoding non-printable characters in patterns in a visible manner.
 There is no restriction on the appearance of non-printing characters
-in a @code{sed} script but when a script is being prepared in the
+in a @command{sed} script but when a script is being prepared in the
 shell or by text editing, it is usually easier to use one of
 the following escape sequences than the binary character it
 represents:
 
 The list of these escapes is:
 
-@table @samp
+@table @code
 @item \a
 Produces or matches a @sc{bel} character, that is an ``alert'' (@sc{ascii} 7).
 
@@ -1456,7 +1425,7 @@ Produces or matches a so called ``vertical tab'' (@sc{ascii} 11).
 Produces or matches @kbd{@sc{Control}-@var{x}}, where @var{x} is
 any character.  The precise effect of @samp{\c@var{x}} is as follows:
 if @var{x} is a lower case letter, it is converted to upper case.
-Then bit 6 of the character (hex 40) is inverted.  Thus "\cz" becomes
+Then bit 6 of the character (hex 40) is inverted.  Thus @samp{\cz} becomes
 hex 1A, but @samp{\c@{} becomes hex 3B, while @samp{\c;} becomes hex 7B.
 
 @item \d@var{xxx}
@@ -1478,31 +1447,32 @@ Produces or matches a character whose hexadecimal @sc{ascii} value is @var{xx}.
 @end table
 
 @samp{\b} (backspace) was omitted because of the conflict with
-the existing "word boundary" meaning.
+the existing ``word boundary'' meaning.
+@c \b AND \B ARE NOT INTRODUCED, NOR ARE \` and \'. ADR
 
 Other escapes match particular character class and are only valid in
 regular expressions:
 
-@table @samp
+@table @code
 @item \s
-Matches any whitespace character
+Matches any whitespace character.
 
 @item \S
-Matches any character that is not a whitespace character
+Matches any character that is not a whitespace character.
 
 @item \w
 Matches any ``word'' character.  A ``word'' character is any
 letter or digit or the underscore character.
 
 @item \W
-Matches any ``non-word'' character
+Matches any ``non-word'' character.
 @end table
 
 @node Examples
-@chapter Some sample scripts
+@chapter Some Sample Scripts
 
-Here are some @code{sed} scripts to guide you in the art of mastering
-@code{sed}...
+Here are some @command{sed} scripts to guide you in the art of mastering
+@command{sed}.
 
 @menu
 Some exotic examples:
@@ -1528,10 +1498,10 @@ Emulating standard utilities:
 @end menu
 
 @node Centering lines
-@section Centering lines
+@section Centering Lines
 
-This script will center all lines of a file on a 80 columns width.
-To change that width, the number in @code{\@{\@}} must be
+This script centers all lines of a file on a 80 columns width.
+To change that width, the number in @code{\@{@dots{}\@}} must be
 replaced, and the number of added spaces also must be changed.
 
 Note how the buffer commands are used to separate parts in
@@ -1543,7 +1513,7 @@ technique.
 #!/usr/bin/sed -f
 
 @group
-#@r{ Put 80 spaces in the buffer}
+# Put 80 spaces in the buffer
 1 @{
   x
   s/^$/          /
@@ -1553,36 +1523,36 @@ technique.
 @end group
 
 @group
-#@r{ del leading and trailing spaces}
+# del leading and trailing spaces
 y/@kbd{tab}/ /
 s/^ *//
 s/ *$//
 @end group
 
 @group
-#@r{ add a new-line and 80 spaces to end of line}
+# add a new-line and 80 spaces to end of line
 G
 @end group
 
 @group
-#@r{ keep first 81 chars (80 + a new-line)}
+# keep first 81 chars (80 + a new-line)
 s/^\(.\@{81\@}\).*$/\1/
 @end group
 
 @group
-#@r{ \2 matches half of the spaces, which are moved to the beginning}
+# \2 matches half of the spaces, which are moved to the beginning
 s/^\(.*\)\n\(.*\)\2/\2\1/
 @end group
 @end example
 @c end---------------------------------------------
 
 @node Increment a number
-@section Increment a number
+@section Increment a Number
 
 This script is one of a few that demonstrate how to do arithmetic
-in @code{sed}.  This is indeed possible@footnote{@code{sed} guru Greg
-Ubben wrote an implementation of the @code{dc} @sc{rpn} calculator!
-It is distributed together with sed.}, but must be done manually.
+in @command{sed}.  This is indeed possible,@footnote{@command{sed} guru Greg
+Ubben wrote an implementation of the @command{dc} @sc{rpn} calculator!
+It is distributed together with sed.} but must be done manually.
 
 To increment one number you just add 1 to last digit, replacing
 it by the following digit.  There is one exception: when the digit
@@ -1591,7 +1561,7 @@ don't have a nine.
 
 This solution by Bruno Haible is very clever and smart because
 it uses a single buffer; if you don't have this limitation, the
-algorithm used in @ref{cat -n, Numbering lines} is faster.
+algorithm used in @ref{cat -n, Numbering lines}, is faster.
 It works by replacing trailing nines with an underscore, then
 using multiple @code{s} commands to increment the last digit,
 and then again substituting underscores with zeros.
@@ -1603,19 +1573,19 @@ and then again substituting underscores with zeros.
 /[^0-9]/ d
 
 @group
-#@r{ replace all leading 9s by _ (any other char except digits, could}
-#@r{ be used)}
+# replace all leading 9s by _ (any other character except digits, could
+# be used)
 :d
 s/9\(_*\)$/_\1/
 td
 @end group
 
 @group
-#@r{ incr last digit only.  The first line adds a most-significant}
-#@r{ digit of 1 if we have to add a digit.}
-#@r{}
-#@r{ The @code{tn} commands are not necessary, but make the thing}
-#@r{ faster}
+# incr last digit only.  The first line adds a most-significant
+# digit of 1 if we have to add a digit.
+#
+# The @code{tn} commands are not necessary, but make the thing
+# faster
 @end group
 
 @group
@@ -1639,15 +1609,15 @@ y/_/0/
 @c end---------------------------------------------
 
 @node Rename files to lower case
-@section Rename files to lower case
+@section Rename Files to Lower Case
 
-This is a pretty strange use of @code{sed}.  We transform text, and
+This is a pretty strange use of @command{sed}.  We transform text, and
 transform it to be shell commands, then just feed them to shell.
-Don't worry, even worse hacks are done when using @code{sed}; I have
-seen a script converting the output of @code{date} into a @code{bc}
+Don't worry, even worse hacks are done when using @command{sed}; I have
+seen a script converting the output of @command{date} into a @command{bc}
 program!
  
-The main body of this is the @code{sed} script, which remaps the name
+The main body of this is the @command{sed} script, which remaps the name
 from lower to upper (or vice-versa) and even checks out 
 if the remapped name is the same as the original name.
 Note how the script is parameterized using shell
@@ -1657,15 +1627,15 @@ variables and proper quoting.
 @example
 @group
 #! /bin/sh
-#@r{ rename files to lower/upper case... }
-#@r{}
-#@r{ usage: }
-#@r{    move-to-lower * }
-#@r{    move-to-upper * }
-#@r{ or}
-#@r{    move-to-lower -R .}
-#@r{    move-to-upper -R .}
-#@r{}	
+# rename files to lower/upper case... 
+#
+# usage: 
+#    move-to-lower * 
+#    move-to-upper * 
+# or
+#    move-to-lower -R .
+#    move-to-upper -R .
+#
 @end group
 
 @group
@@ -1697,7 +1667,7 @@ eof
 
 @group
 apply_cmd='sh'
-finder='echo $* | tr " " "\n"'
+finder='echo "$@" | tr " " "\n"'
 files_only=
 @end group
 
@@ -1706,7 +1676,7 @@ while :
 do
     case "$1" in 
         -n) apply_cmd='cat' ;;
-        -R) finder='find $* -type f';;
+        -R) finder='find "$@" -type f';;
         -h) help ; exit 1 ;;
         *) break ;;
     esac
@@ -1716,7 +1686,7 @@ done
 
 @group
 if [ -z "$1" ]; then
-        echo Usage: $0 [-n] [-r] files...
+        echo Usage: $0 [-h] [-n] [-r] files...
         exit 1
 fi
 @end group
@@ -1736,51 +1706,51 @@ esac
 eval $finder | sed -n '
 
 @group
-#@r{ remove all trailing slashes}
+# remove all trailing slashes
 s/\/*$//
 @end group
 
 @group
-#@r{ add ./ if there are no path, only filename}
+# add ./ if there is no path, only a filename
 /\//! s/^/.\//
 @end group
 
 @group
-#@r{ save path+filename}
+# save path+filename
 h
 @end group
 
 @group
-#@r{ remove path}
+# remove path
 s/.*\///
 @end group
 
 @group
-#@r{ do conversion only on filename}
+# do conversion only on filename
 y/'$FROM'/'$TO'/
 @end group
 
 @group
-#@r{ now line contains original path+file, while}
-#@r{ hold space contains the new filename}
+# now line contains original path+file, while
+# hold space contains the new filename
 x
 @end group
 
 @group
-#@r{ add converted file name to line, which now contains}
-#@r{ @var{path}/@var{file-name}\n@var{converted-file-name}}
+# add converted file name to line, which now contains
+# path/file-name\nconverted-file-name
 G
 @end group
 
 @group
-#@r{ check if converted file name is equal to original file name,}
-#@r{ if it is, do not print nothing}
+# check if converted file name is equal to original file name,
+# if it is, do not print nothing
 /^.*\/\(.*\)\n\1/b
 @end group
 
 @group
-#@r{ now, transform @code{@var{path}/@var{fromfile}\n@var{tofile}}, into}
-#@r{ @code{mv @var{path}/@var{fromfile} @var{path}/@var{tofile}} and print it}
+# now, transform path/fromfile\n, into
+# mv path/fromfile path/tofile and print it
 s/^\(.*\/\)\(.*\)\n\(.*\)$/mv \1\2 \1\3/p
 @end group
 
@@ -1789,10 +1759,10 @@ s/^\(.*\/\)\(.*\)\n\(.*\)$/mv \1\2 \1\3/p
 @c end---------------------------------------------
 
 @node Print bash environment
-@section Print bash environment
+@section Print @command{bash} Environment
 
 This script strips the definition of the shell functions
-from the output of the @code{set} Bourne-shell command.
+from the output of the @command{set} Bourne-shell command.
 
 @c start-------------------------------------------
 @example
@@ -1804,30 +1774,36 @@ set | sed -n '
 @end group
 
 @group
-#@r{ if no occurrence of @samp{=()} print and load next line}
-/=() /! @{ p; b; @}
+@ifinfo
+# if no occurrence of "=()" print and load next line
+@end ifinfo
+@ifnotinfo
+# if no occurrence of @samp{=()} print and load next line
+@end ifnotinfo
+/=()/! @{ p; b; @}
+/ () $/! @{ p; b; @}
 @end group
 
 @group
-#@r{ possible start of functions section}
-#@r{ save the line in case this is a var like FOO="() "}
+# possible start of functions section
+# save the line in case this is a var like FOO="() "
 h
 @end group
 
 @group
-#@r{ if the next line has a brace, we quit because}
-#@r{ nothing comes after functions}
+# if the next line has a brace, we quit because
+# nothing comes after functions
 n
 /^@{/ q
 @end group
 
 @group
-#@r{ print the old line}
+# print the old line
 x; p
 @end group
 
 @group
-#@r{ work on the new line now}
+# work on the new line now
 x; bx
 '
 @end group
@@ -1835,7 +1811,7 @@ x; bx
 @c end---------------------------------------------
 
 @node Reverse chars of lines
-@section Reverse chars of lines
+@section Reverse Characters of Lines
 
 This script can be used to reverse the position of characters
 in lines.  The technique moves two characters at a time, hence
@@ -1845,8 +1821,8 @@ Note the @code{tx} command before the definition of the label.
 This is often needed to reset the flag that is tested by
 the @code{t} command.
 
-Imaginative readers will find uses to this script.  An example
-is reversing the output of @code{banner}@footnote{This requires
+Imaginative readers will find uses for this script.  An example
+is reversing the output of @command{banner}.@footnote{This requires
 another script to pad the output of banner; for example
 
 @example
@@ -1856,7 +1832,7 @@ banner -w $1 $2 $3 $4 |
   sed -e :a -e '/^.\@{0,'$1'\@}$/ @{ s/$/ /; ba; @}' |
   ~/sedscripts/reverseline.sed
 @end example
-}.
+}
 
 @c start-------------------------------------------
 @example
@@ -1865,15 +1841,15 @@ banner -w $1 $2 $3 $4 |
 /../! b
 
 @group
-#@r{ Reverse a line.  Begin embedding the line between two new-lines}
+# Reverse a line.  Begin embedding the line between two new-lines
 s/^.*$/\
 &\
 /
 @end group
 
 @group
-#@r{ Move first character at the end.  The regexp matches until}
-#@r{ there are zero or one characters between the markers}
+# Move first character at the end.  The regexp matches until
+# there are zero or one characters between the markers
 tx
 :x
 s/\(\n.\)\(.*\)\(.\n\)/\3\2\1/
@@ -1881,51 +1857,54 @@ tx
 @end group
 
 @group
-#@r{ Remove the new-line markers}
+# Remove the new-line markers
 s/\n//g
 @end group
 @end example
 @c end---------------------------------------------
 
 @node tac
-@section Reverse lines of files
+@section Reverse Lines of Files
 
 This one begins a series of totally useless (yet interesting)
 scripts emulating various Unix commands.  This, in particular,
-is a @code{tac} workalike.
+is a @command{tac} workalike.
 
-Note that on implementations other than @sc{gnu} @code{sed}
-and @value{SSED} this script might easily overflow internal buffers.
+Note that on implementations other than @acronym{GNU} @command{sed}
+@ifset PERL
+and @value{SSED}
+@end ifset
+this script might easily overflow internal buffers.
 
 @c start-------------------------------------------
 @example
 #!/usr/bin/sed -nf
 
-#@r{ reverse all lines of input, i.e. first line became last, ...}
+# reverse all lines of input, i.e. first line became last, ...
 
 @group
-#@r{ from the second line, the buffer (which contains all previous lines)}
-#@r{ is *appended* to current line, so, the order will be reversed}
+# from the second line, the buffer (which contains all previous lines)
+# is *appended* to current line, so, the order will be reversed
 1! G
 @end group
 
 @group
-#@r{ on the last line we're done -- print everything}
+# on the last line we're done -- print everything
 $ p
 @end group
 
 @group
-#@r{ store everything on the buffer again}
+# store everything on the buffer again
 h
 @end group
 @end example
 @c end---------------------------------------------
 
 @node cat -n
-@section Numbering lines
+@section Numbering Lines
 
-This script replaces @code{cat -n}; in fact it formats its output
-exactly like @sc{gnu} @code{cat} does.
+This script replaces @samp{cat -n}; in fact it formats its output
+exactly like @acronym{GNU} @command{cat} does.
 
 Of course this is completely useless and for two reasons:  first,
 because somebody else did it in C, second, because the following
@@ -1945,8 +1924,8 @@ sed -e "=" $@@ | sed -e '
 @end example
 @c end---------------------------------------------
 
-It uses @code{sed} to print the line number, then groups lines two
-by two using N.  Of course, this script does not teach as much as
+It uses @command{sed} to print the line number, then groups lines two
+by two using @code{N}.  Of course, this script does not teach as much as
 the one presented below.
 
 The algorithm used for incrementing uses both buffers, so the line
@@ -1954,7 +1933,7 @@ is printed as soon as possible and then discarded.  The number
 is split so that changing digits go in a buffer and unchanged ones go
 in the other; the changed digits are modified in a single step
 (using a @code{y} command).  The line number for the next line
-is then composed and stored in hold space, to be used in the
+is then composed and stored in the hold space, to be used in the
 next iteration.
 
 @c start-------------------------------------------
@@ -1962,38 +1941,38 @@ next iteration.
 #!/usr/bin/sed -nf
 
 @group
-#@r{ Prime the pump on the first line}
+# Prime the pump on the first line
 x
 /^$/ s/^.*$/1/
 @end group
 
 @group
-#@r{ Add the correct line number before the pattern}
+# Add the correct line number before the pattern
 G
 h
 @end group
 
 @group
-#@r{ Format it and print it}
+# Format it and print it
 s/^/      /
 s/^ *\(......\)\n/\1  /p
 @end group
 
 @group
-#@r{ Get the line number from hold space; add a zero}
-#@r{ if we're going to add a digit on the next line}
+# Get the line number from hold space; add a zero
+# if we're going to add a digit on the next line
 g
 s/\n.*$//
 /^9*$/ s/^/0/
 @end group
 
 @group
-#@r{ separate changing/unchanged digits with an x}
+# separate changing/unchanged digits with an x
 s/.9*$/x&/
 @end group
 
 @group
-#@r{ keep changing digits in hold space}
+# keep changing digits in hold space
 h
 s/^.*x//
 y/0123456789/1234567890/
@@ -2001,12 +1980,12 @@ x
 @end group
 
 @group
-#@r{ keep unchanged digits in pattern space}
+# keep unchanged digits in pattern space
 s/x.*$//
 @end group
 
 @group
-#@r{ compose the new number, remove the new-line implicitly added by G}
+# compose the new number, remove the new-line implicitly added by G
 G
 s/\n//
 h
@@ -2015,13 +1994,13 @@ h
 @c end---------------------------------------------
 
 @node cat -b
-@section Numbering non-blank lines
+@section Numbering Non-blank Lines
 
-Emulating @code{cat -b} is almost the same as @code{cat -n}---we only
+Emulating @samp{cat -b} is almost the same as @samp{cat -n}---we only
 have to select which lines are to be numbered and which are not.
 
 The part that is common to this script and the previous one is
-not commented to show how important it is to comment @code{sed}
+not commented to show how important it is to comment @command{sed}
 scripts properly...
 
 @c start-------------------------------------------
@@ -2036,7 +2015,7 @@ scripts properly...
 @end group
 
 @group
-#@r{ Same as cat -n from now}
+# Same as cat -n from now
 x
 /^$/ s/^.*$/1/
 G
@@ -2060,15 +2039,15 @@ h
 @c end---------------------------------------------
 
 @node wc -c
-@section Counting chars
+@section Counting Characters
 
-This script shows another way to do arithmetic with @code{sed}.
+This script shows another way to do arithmetic with @command{sed}.
 In this case we have to add possibly large numbers, so implementing
 this by successive increments would not be feasible (and possibly
-even more complicated to contrive than this script...).
+even more complicated to contrive than this script).
 
 The approach is to map numbers to letters, kind of an abacus
-implemented with @code{sed}.  @samp{a}s are units, @samp{b}s are
+implemented with @command{sed}.  @samp{a}s are units, @samp{b}s are
 tenths and so on: we simply add the number of characters
 on the current line as units, and then propagate the carry
 to tenths, hundredths, and so on.
@@ -2088,7 +2067,7 @@ until no more letters remain.
 #!/usr/bin/sed -nf
 
 @group
-#@r{ Add n+1 a's to hold space (+1 is for the new-line)}
+# Add n+1 a's to hold space (+1 is for the new-line)
 s/./a/g
 H
 x
@@ -2096,8 +2075,8 @@ s/\n/a/
 @end group
 
 @group
-#@r{ Do the carry.  The t's and b's are not necessary,}
-#@r{ but they do speed up the thing}
+# Do the carry.  The t's and b's are not necessary,
+# but they do speed up the thing
 t a
 : a;  s/aaaaaaaaaa/b/g; t b; b done
 : b;  s/bbbbbbbbbb/c/g; t c; b done
@@ -2117,7 +2096,7 @@ $! @{
 @}
 @end group
 
-#@r{ On the last line, convert back to decimal}
+# On the last line, convert back to decimal
 
 @group
 : loop
@@ -2143,27 +2122,27 @@ p
 @c end---------------------------------------------
 
 @node wc -w
-@section Counting words
+@section Counting Words
 
 This script is almost the same as the previous one, once each
 of the words on the line is converted to a single @samp{a}
 (in the previous script each letter was changed to an @samp{a}).
 
-It is interesting that real @code{wc} programs have optimized
-loops for @code{wc -c}, so they are much slower at counting
-words rather than characters.  These scripts' bottleneck,
+It is interesting that real @command{wc} programs have optimized
+loops for @samp{wc -c}, so they are much slower at counting
+words rather than characters.  This script's bottleneck,
 instead, is arithmetic, and hence the word-counting one
 is faster (it has to manage smaller numbers).
 
 Again, the common parts are not commented to show the importance
-of commenting @code{sed} scripts.
+of commenting @command{sed} scripts.
 
 @c start-------------------------------------------
 @example
 #!/usr/bin/sed -nf
 
 @group
-#@r{ Convert words to a's}
+# Convert words to a's
 s/[ @kbd{tab}][ @kbd{tab}]*/ /g
 s/^/ /
 s/ [^ ][^ ]*/a /g
@@ -2171,14 +2150,14 @@ s/ //g
 @end group
 
 @group
-#@r{ Append them to hold space}
+# Append them to hold space
 H
 x
 s/\n//
 @end group
 
 @group
-#@r{ From here on it is the same as in wc -c.}
+# From here on it is the same as in wc -c.
 /aaaaaaaaaa/! bx;   s/aaaaaaaaaa/b/g
 /bbbbbbbbbb/! bx;   s/bbbbbbbbbb/c/g
 /cccccccccc/! bx;   s/cccccccccc/d/g
@@ -2208,10 +2187,10 @@ p
 @c end---------------------------------------------
 
 @node wc -l
-@section Counting lines
+@section Counting Lines
 
-No strange things are done now, because @code{sed} gives us
-@code{wc -l} functionality for free!!! Look:
+No strange things are done now, because @command{sed} gives us
+@samp{wc -l} functionality for free!!! Look:
 
 @c start-------------------------------------------
 @example
@@ -2223,9 +2202,9 @@ $=
 @c end---------------------------------------------
 
 @node head
-@section Printing the first lines
+@section Printing the First Lines
 
-This script is probably the simplest useful @code{sed} script.
+This script is probably the simplest useful @command{sed} script.
 It displays the first 10 lines of input; the number of displayed
 lines is right before the @code{q} command.
 
@@ -2239,14 +2218,14 @@ lines is right before the @code{q} command.
 @c end---------------------------------------------
 
 @node tail
-@section Printing the last lines
+@section Printing the Last Lines
 
 Printing the last @var{n} lines rather than the first is more complex
 but indeed possible.  @var{n} is encoded in the second line, before
 the bang character.
 
-This script is similar to the @code{tac} script in that it keeps the
-final output in hold space and prints it at the end:
+This script is similar to the @command{tac} script in that it keeps the
+final output in the hold space and prints it at the end:
 
 @c start-------------------------------------------
 @example
@@ -2267,17 +2246,17 @@ on the second line works like a @code{D} command but does not
 restart the loop).
 
 The ``sliding window'' technique is a very powerful way to write
-efficient and complex @code{sed} scripts, because commands like
+efficient and complex @command{sed} scripts, because commands like
 @code{P} would require a lot of work if implemented manually.
 
 To introduce the technique, which is fully demonstrated in the
 rest of this chapter and is based on the @code{N}, @code{P}
-and @code{D} commands, here is an implementation of @code{tail}
-using a simple `sliding window'.
+and @code{D} commands, here is an implementation of @command{tail}
+using a simple ``sliding window.''
 
 This looks complicated but in fact the working is the same as
 the last script: after we have kicked in the appropriate number
-of lines, however, we stop using hold space to keep inter-line
+of lines, however, we stop using the hold space to keep inter-line
 state, and instead use @code{N} and @code{D} to slide pattern
 space by one line:
 
@@ -2298,7 +2277,7 @@ D
 
 
 @node uniq
-@section Make duplicate lines unique
+@section Make Duplicate Lines Unique
 
 This is an example of the art of using the @code{N}, @code{P}
 and @code{D} commands, probably the most difficult to master.
@@ -2312,7 +2291,7 @@ h
 
 @group
 :b
-@r{On the last line, print and exit}
+# On the last line, print and exit
 $b
 N
 /^\(.*\)\n\1$/ @{
@@ -2324,13 +2303,13 @@ N
 @end group
 
 @group
-#@r{ If the @code{N} command had added the last line, print and exit}
+# If the @code{N} command had added the last line, print and exit
 $b
 @end group
 
 @group
-#@r{ The lines are different; print the first and go}
-#@r{ back working on the second.}
+# The lines are different; print the first and go
+# back working on the second.
 P
 D
 @end group
@@ -2338,12 +2317,12 @@ D
 @c end---------------------------------------------
 
 As you can see, we mantain a 2-line window using @code{P} and @code{D}.
-This technique is often used in advanced @code{sed} scripts.
+This technique is often used in advanced @command{sed} scripts.
 
 @node uniq -d
-@section Print duplicated lines of input
+@section Print Duplicated Lines of Input
 
-This script prints only duplicated lines, like @code{uniq -d}.
+This script prints only duplicated lines, like @samp{uniq -d}.
 
 @c start-------------------------------------------
 @example
@@ -2353,13 +2332,13 @@ This script prints only duplicated lines, like @code{uniq -d}.
 $b
 N
 /^\(.*\)\n\1$/ @{
-    #@r{ Print the first of the duplicated lines}
+    # Print the first of the duplicated lines
     s/.*\n//
     p
 @end group
 
 @group
-    #@r{ Loop until we get a different line}
+    # Loop until we get a different line
     :b
     $b
     N
@@ -2371,29 +2350,29 @@ N
 @end group
 
 @group
-#@r{ The last line cannot be followed by duplicates}
+# The last line cannot be followed by duplicates
 $b
 @end group
 
 @group
-#@r{ Found a different one.  Leave it alone in the pattern space}
-#@r{ and go back to the top, hunting its duplicates}
+# Found a different one.  Leave it alone in the pattern space
+# and go back to the top, hunting its duplicates
 D
 @end group
 @end example
 @c end---------------------------------------------
 
 @node uniq -u
-@section Remove all duplicated lines
+@section Remove All Duplicated Lines
 
-This script prints only unique lines, like @code{uniq -u}.
+This script prints only unique lines, like @samp{uniq -u}.
 
 @c start-------------------------------------------
 @example
 #!/usr/bin/sed -f
 
 @group
-#@r{ Search for a duplicate line --- until that, print what you find.}
+# Search for a duplicate line --- until that, print what you find.
 $b
 N
 /^\(.*\)\n\1$/ ! @{
@@ -2404,14 +2383,14 @@ N
 
 @group
 :c
-#@r{ Got two equal lines in pattern space.  At the}
-#@r{ end of the file we simply exit}
+# Got two equal lines in pattern space.  At the
+# end of the file we simply exit
 $d
 @end group
 
 @group
-#@r{ Else, we keep reading lines with @code{N} until we}
-#@r{ find a different one}
+# Else, we keep reading lines with @code{N} until we
+# find a different one
 s/.*\n//
 N
 /^\(.*\)\n\1$/ @{
@@ -2420,18 +2399,18 @@ N
 @end group
 
 @group
-#@r{ Remove the last instance of the duplicate line}
-#@r{ and go back to the top}
+# Remove the last instance of the duplicate line
+# and go back to the top
 D
 @end group
 @end example
 @c end---------------------------------------------
 
 @node cat -s
-@section Squeezing blank lines
+@section Squeezing Blank Lines
 
 As a final example, here are three scripts, of increasing complexity
-and speed, that implement the same function as @code{cat -s}, that is
+and speed, that implement the same function as @samp{cat -s}, that is
 squeezing blank lines.
 
 The first leaves a blank line at the beginning and end if there are
@@ -2442,8 +2421,8 @@ some already.
 #!/usr/bin/sed -f
 
 @group
-#@r{ on empty lines, join with next}
-#@r{ Note there is a star in the regexp}
+# on empty lines, join with next
+# Note there is a star in the regexp
 :x
 /^\n*$/ @{
 N
@@ -2452,8 +2431,8 @@ bx
 @end group
 
 @group
-#@r{ now, squeeze all '\n', this can be also done by:}
-#@r{ @code{s/^\(\n\)*/\1/}}
+# now, squeeze all '\n', this can be also done by:
+# s/^\(\n\)*/\1/
 s/\n*/\
 /
 @end group
@@ -2469,15 +2448,15 @@ if one was there.
 #!/usr/bin/sed -f
 
 @group
-#@r{ delete all leading empty lines}
+# delete all leading empty lines
 1,/^./@{
 /./!d
 @}
 @end group
 
 @group
-#@r{ on an empty line we remove it and all the following}
-#@r{ empty lines, but one}
+# on an empty line we remove it and all the following
+# empty lines, but one
 :x
 /./!@{
 N
@@ -2490,7 +2469,7 @@ tx
 
 This removes leading and trailing blank lines.  It is also the
 fastest.  Note that loops are completely done with @code{n} and
-@code{b}, without exploting the fact that @code{sed} cycles back
+@code{b}, without exploting the fact that @command{sed} cycles back
 to the top of the script automatically at the end of a line.
 
 @c start-------------------------------------------
@@ -2498,35 +2477,35 @@ to the top of the script automatically at the end of a line.
 #!/usr/bin/sed -nf
 
 @group
-#@r{ delete all (leading) blanks}
+# delete all (leading) blanks
 /./!d
 @end group
 
 @group
-#@r{ get here: so there is a non empty}
+# get here: so there is a non empty
 :x
-#@r{ print it}
+# print it
 p
-#@r{ get next}
+# get next
 n
-#@r{ got chars? print it again, etc... }
+# got chars? print it again, etc... 
 /./bx
 @end group
 
 @group
-#@r{ no, don't have chars: got an empty line}
+# no, don't have chars: got an empty line
 :z
-#@r{ get next, if last line we finish here so no trailing}
-#@r{ empty lines are written}
+# get next, if last line we finish here so no trailing
+# empty lines are written
 n
-#@r{ also empty? then ignore it, and get next... this will}
-#@r{ remove ALL empty lines}
+# also empty? then ignore it, and get next... this will
+# remove ALL empty lines
 /./!bz
 @end group
 
 @group
-#@r{ all empty lines were deleted/ignored, but we have a non empty.  As}
-#@r{ what we want to do is to squeeze, insert a blank line artificially}
+# all empty lines were deleted/ignored, but we have a non empty.  As
+# what we want to do is to squeeze, insert a blank line artificially
 i\
 @end group
 
@@ -2535,19 +2514,19 @@ bx
 @c end---------------------------------------------
 
 @node Limitations
-@chapter @value{SSED}'s limitations and non-limitations
+@chapter @value{SSED}'s Limitations and Non-limitations
 
 @cindex @acronym{GNU} extensions, unlimited line length
 @cindex Portability, line length limitations
-For those who want to write portable @code{sed} scripts,
+For those who want to write portable @command{sed} scripts,
 be aware that some implementations have been known to
 limit line lengths (for the pattern and hold spaces)
 to be no more than 4000 bytes.
-The @sc{posix.2} standard specifies that conforming @code{sed}
+The @sc{posix} standard specifies that conforming @command{sed}
 implementations shall support at least 8192 byte line lengths.
 @value{SSED} has no built-in limit on line length;
-as long as it can malloc() more (virtual) memory,
-you can feed or construct lines as long as you care.
+as long as it can @code{malloc()} more (virtual) memory,
+you can feed or construct lines as long as you like.
 
 However, recursion is used to handle subpatterns and indefinite
 repetition.  This means that the available stack space may limit
@@ -2572,7 +2551,7 @@ are not supported, and an error is given if they are
 encountered.
 
 Here are a few distinctions between the real Perl-style
-regular expressions and those that @code{-R} recognizes.
+regular expressions and those that @option{-R} recognizes.
 
 @enumerate
 @item
@@ -2629,14 +2608,14 @@ against @samp{a} leaves $1 unset.
 @end ifset
 
 @node Other Resources
-@chapter Other resources for learning about @code{sed}
+@chapter Other Resources for Learning About @command{sed}
 
-@cindex Additional reading about @code{sed}
-In addition to several books that have been written about @code{sed}
+@cindex Additional reading about @command{sed}
+In addition to several books that have been written about @command{sed}
 (either specifically or as chapters in books which discuss
-shell programming), one can find out more about @code{sed}
+shell programming), one can find out more about @command{sed}
 (including suggestions of a few books) from the FAQ
-for the sed-users mailing list, available from any of:
+for the @code{sed-users} mailing list, available from any of:
 @display
  @uref{http://www.student.northpark.edu/pemente/sed/sedfaq.html}
  @uref{http://sed.sf.net/grabbag/tutorials/sedfaq.html}
@@ -2645,103 +2624,146 @@ for the sed-users mailing list, available from any of:
 Also of interest are
 @uref{http://www.student.northpark.edu/pemente/sed/index.htm}
 and @uref{http://sed.sf.net/grabbag},
-which include sed tutorials and other sed-related goodies.
+which include @command{sed} tutorials and other @command{sed}-related goodies.
 
-There is a ``sed-users'' mailing list maintained by Sven Guckes.
+The @code{sed-users} mailing list itself maintained by Sven Guckes.
 To subscribe, visit @uref{http://groups.yahoo.com} and search
 for the @code{sed-users} mailing list.
 
 @node Reporting Bugs
-@chapter Reporting bugs
+@chapter Reporting Bugs
 
 @cindex Bugs, reporting
 Email bug reports to @email{bonzini@@gnu.org}.
 Be sure to include the word ``sed'' somewhere in the @code{Subject:} field.
-Also, please include the output of @code{sed --version} in the body
+Also, please include the output of @samp{sed --version} in the body
 of your report if at all possible.
 
 Please do not send a bug report like this:
 
 @example
-	@r{[while building frobme-1.3.4]}
-	$ configure 
-	sed: file sedscr line 1: Unknown option to 's'
+@i{while building frobme-1.3.4}
+$ configure 
+@error{} sed: file sedscr line 1: Unknown option to 's'
 @end example
 
 If @value{SSED} doesn't configure your favorite package, take a
 few extra minutes to identify the specific problem and make a stand-alone
 test case.  Unlike other programs such as C compilers, making such test
-cases for @code{sed} is quite simple.
+cases for @command{sed} is quite simple.
 
 A stand-alone test case includes all the data necessary to perform the
-test, and the specific invocation of @code{sed} that causes the problem.
+test, and the specific invocation of @command{sed} that causes the problem.
 The smaller a stand-alone test case is, the better.  A test case should
-not involve something as far removed from @code{sed} as ``try to configure
+not involve something as far removed from @command{sed} as ``try to configure
 frobme-1.3.4''.  Yes, that is in principle enough information to look
 for the bug, but that is not a very practical prospect.
 
 Here are a few commonly reported bugs that are not bugs.
 
 @table @asis
-@item @code{sed -n} and @code{s/regex/replace/p}
-@cindex Portability, @code{p} command and @samp{-n} flag
-@cindex Non-bugs, @code{p} command and @samp{-n} flag
-Some versions of sed ignore the `p' (print) option of an `s' command
-unless the `-n' command switch has been specified.  Other versions
-always honor the `p' option.  Both approaches are allowed by @sc{posix.2}
-and @sc{gnu} @code{sed} (on which @value{SSED} is based) is the
-latter sort; I judge this approach to be better (give enough rope
-etc.) when you write complex scripts, but portable scripts should
-be written to work correctly with either behavior.
+@item @samp{sed -n} and @samp{s/@var{regex}/@samp{replace}/p}
+@cindex Portability, @code{p} command and @option{-n} flag
+@cindex Non-bugs, @code{p} command and @option{-n} flag
+Some versions of @command{sed} ignore the @code{p} (print) option of an @code{s} command
+unless the @option{-n} command-line option has been specified.  Other versions
+always honor the @code{p} option.
+@c CHECK THE CURRENT STANDARD. ADR.
+Both approaches are allowed by @sc{posix}
+and @acronym{GNU} @command{sed}
+@ifset PERL
+(on which @value{SSED} is based)
+@end ifset
+is the
+better when you write complex scripts and also more intuitive, but
+portable scripts should be written to work correctly with either
+behavior.
 
-@item regex syntax clashes
+@item @code{N} command on the last line
+@cindex Portability, @code{N} command on the last line
+@cindex Non-bugs, @code{N} command on the last line
+
+Most versions of @command{sed} exit without printing anything when
+the @command{N} command is issued on the last line of a file.
+@value{SSED} prints pattern space before exiting unless of course
+the @command{-n} command switch has been specified.  This choice is
+by design.
+
+For example, the behavior of
+@example
+sed N foo bar
+@end example
+@noindent
+would depend on whether foo has an even or an odd number of
+lines@footnote{which is the actual ``bug'' that prompted the
+change in behavior}.  Or, when writing a script to read the
+next few lines following a pattern match, traditional
+implementations of @code{sed} would force you to write
+something like
+@example
+/foo/@{ $!N; $!N; $!N; $!N; $!N; $!N; $!N; $!N; $!N @}
+@end example
+@noindent
+instead of just
+@example
+/foo/@{ N;N;N;N;N;N;N;N;N; @}
+@end example
+ 
+In any case, the simplest workaround is to use @code{$d;N} in
+scripts that rely on the traditional behavior.
+
+@item Regex syntax clashes
 @cindex @acronym{GNU} extensions, to basic regular expressions
 @cindex Non-bugs, regex syntax clashes
-@code{sed} uses the Posix basic regular expression syntax.  According to
+@command{sed} uses the @sc{posix} basic regular expression syntax.  According to
 the standard, the meaning of some escape sequences is undefined in
-this syntax;  notable in the case of @code{sed} are @code{\|},
-@code{\+}, @code{\?}, @code{\@code{}, @code{\}}, @code{\<},
+this syntax;  notable in the case of @command{sed} are @code{\|},
+@code{\+}, @code{\?}, @code{\`}, @code{\'}, @code{\<},
 @code{\>}, @code{\b}, @code{\B}, @code{\w}, and @code{\W}.
 
-As in all GNU programs that use Posix basic regular expressions, sed
+As in all GNU programs that use @sc{posix} basic regular expressions, @command{sed}
 interprets these escape sequences as meta-characters.  So, @code{x\+}
-matches one or more occurrences of @code{x}.  @code{abc\|def} matches
-either @code{abc} or @code{def}.
+matches one or more occurrences of @samp{x}.  @code{abc\|def} matches
+either @samp{abc} or @samp{def}.
 
 This syntax may cause problems when running scripts written for other
-@code{sed}s.  Some @code{sed} programs have been written with the
+@command{sed}s.  Some @command{sed} programs have been written with the
 assumption that @code{\|} and @code{\+} match the literal characters
 @code{|} and @code{+}.  Such scripts must be modified by removing the
 spurious backslashes if they are to be used with modern implementations
-of @code{sed}, like @sc{gnu} @code{sed} or @value{SSED}.
+of @command{sed}, like
+@ifset PERL
+@value{SSED} or
+@end ifset
+@acronym{GNU} @command{sed}.
 
 @cindex @acronym{GNU} extensions, special escapes
-In addition, this version of @code{sed} supports several escape characters
+In addition, this version of @command{sed} supports several escape characters
 (some of which are multi-character) to insert non-printable characters
 in scripts (@code{\a}, @code{\c}, @code{\d}, @code{\o}, @code{\r},
 @code{\t}, @code{\v}, @code{\x}).  These can cause similar problems
-with scripts written for other @code{sed}s.
+with scripts written for other @command{sed}s.
 
-@item @code{-i} clobbers read-only files
+@item @option{-i} clobbers read-only files
 @cindex In-place editing
 @cindex @value{SSEDEXT}, in-place editing
 @cindex Non-bugs, in-place editing
 
-In short, @code{sed d -i} will let one delete the contents of
-a read-only file, and in general the @code{-i} option
-(@pxref{Invoking sed, , Invocation} will let one clobber
+In short, @samp{sed -i} will let you delete the contents of
+a read-only file, and in general the @option{-i} option
+(@pxref{Invoking sed, , Invocation}) lets you clobber
 protected files.  This is not a bug, but rather a consequence
 of how the Unix filesystem works.
 
 The permissions on a file say what can happen to the data
 in that file, while the permissions on a directory say what can
-happen to the list of files in that directory.  @code{sed -i}
-will not ever open for writing  a file that is already on disk,
-rather, it will work on a temporary file that is finally renamed
+happen to the list of files in that directory.  @samp{sed -i}
+will not ever open for writing  a file that is already on disk.
+Rather, it will work on a temporary file that is finally renamed
 to the original name: if you rename or delete files, you're actually
 modifying the contents of the directory, so the operation depends on
-the permissions of the directory, not of the file).  For this same
-reason, @code{sed} will not let one use @code{-i} on a writeable file
+the permissions of the directory, not of the file.  For this same
+reason, @command{sed} does not let you use @option{-i} on a writeable file
 in a read-only directory (but unbelievably nobody reports that as a
 bug@dots{}).
 @end table
@@ -2759,7 +2781,7 @@ you want them @emph{to match a literal character}.
 
 @noindent
 Examples:
-@table @samp
+@table @code
 @item abc?
 becomes @samp{abc\?} when using extended regular expressions.  It matches
 the literal string @samp{abc?}.
@@ -2787,11 +2809,12 @@ expressions.
 @appendix Perl-style regular expressions
 @cindex Perl-style regular expressions, syntax
 
-@emph{This part is taken from the @code{pcre.txt} file distributed together with the free @sc{pcre} regular expression matcher; it was written by Philip Hazel.}
+@emph{This part is taken from the @file{pcre.txt} file distributed together
+with the free @sc{pcre} regular expression matcher; it was written by Philip Hazel.}
 
 Perl introduced several extensions to regular expressions, some
 of them incompatible with the syntax of regular expressions
-accepted by Emacs and other @sc{gnu} tools (whose matcher was
+accepted by Emacs and other @acronym{GNU} tools (whose matcher was
 based on the Emacs matcher).  @value{SSED} implements
 both kinds of extensions.
 
@@ -2827,7 +2850,7 @@ You can do complex look aheads and look behinds (in the spirit of
 @code{\b}, but with subpatterns).
 
 @item
-You can often improve performance by avoiding that @code{sed} wastes
+You can often improve performance by avoiding that @command{sed} wastes
 time with backtracking
 
 @item
@@ -2886,7 +2909,7 @@ instead represented by @code{\0007}).
 
 @cindex Perl-style regular expressions, backreferences
 The handling of a backslash followed by a digit other than 0
-is complicated.  Outside a character class, @code{sed} reads it
+is complicated.  Outside a character class, @command{sed} reads it
 and any following digits as a decimal number. If the number
 is less than 10, or if there have been at least that many
 previous capturing left parentheses in the expression, the
@@ -2896,25 +2919,25 @@ of parenthesized subpatterns.
 
 Inside a character class, or if the decimal number is
 greater than 9 and there have not been that many capturing
-subpatterns, @code{sed} re-reads up to three octal digits following
+subpatterns, @command{sed} re-reads up to three octal digits following
 the backslash, and generates a single byte from the
 least significant 8 bits of the value. Any subsequent digits
 stand for themselves.  For example:
 
 @example
-     \040  @r{is another way of writing a space}
-     \40   @r{is the same, provided there are fewer than 40}
-           @r{previous capturing subpatterns}
-     \7    @r{is always a back reference}
-     \011  @r{is always a tab}
-     \11   @r{might be a back reference, or another way of}
-           @r{writing a tab}
-     \0113 @r{is a tab followed by the character @samp{3}}
-     \113  @r{is the character with octal code 113 (since there}
-           @r{can be no more than 99 back references)}
-     \377  @r{is a byte consisting entirely of 1 bits (@sc{ascii} 255)}
-     \81   @r{is either a back reference, or a binary zero}
-           @r{followed by the two characters @samp{81}}
+     \040  @i{is another way of writing a space}
+     \40   @i{is the same, provided there are fewer than 40}
+           @i{previous capturing subpatterns}
+     \7    @i{is always a back reference}
+     \011  @i{is always a tab}
+     \11   @i{might be a back reference, or another way of}
+           @i{writing a tab}
+     \0113 @i{is a tab followed by the character @samp{3}}
+     \113  @i{is the character with octal code 113 (since there}
+           @i{can be no more than 99 back references)}
+     \377  @i{is a byte consisting entirely of 1 bits (@sc{ascii} 255)}
+     \81   @i{is either a back reference, or a binary zero}
+           @i{followed by the two characters @samp{81}}
 @end example
 
 Note that octal values of 100 or greater must not be introduced
@@ -2984,7 +3007,7 @@ These assertions may not appear in character classes (but
 note that @code{\b} has a different meaning, namely the
 backspace character, inside a character class).
 Note that Perl mode does not support directly assertions
-for the beginning and the end of word; the @sc{gnu} extensions
+for the beginning and the end of word; the @acronym{GNU} extensions
 @code{\<} and @code{\>} achieve this purpose in @sc{posix} mode
 instead.
 
@@ -2992,7 +3015,7 @@ The @code{\A}, @code{\Z}, and @code{\z} assertions differ
 from the traditional circumflex and dollar (described below)
 in that they only ever match at the very start and end of the
 subject string, whatever options are set; in particular @code{\A}
-and @code{\z} are the same as the @sc{gnu} extensions
+and @code{\z} are the same as the @acronym{GNU} extensions
 @code{\`} and @code{\'} that are active in @sc{posix} mode.
 
 @node Caret/dollar/full stop
@@ -3395,9 +3418,9 @@ appears in a position where a quantifier is not allowed, or
 one that does not match the syntax of a quantifier, is taken
 as a literal character. For example, @{,6@} is not a quantifier,
 but a literal string of four characters.@footnote{It
-raises an error if @code{-R} is not used.}
+raises an error if @option{-R} is not used.}
 
-The quantifier @{0@} is permitted, causing the expression to
+The quantifier @samp{@{0@}} is permitted, causing the expression to
 behave as if the previous item and the quantifier were not
 present.
 
@@ -3814,7 +3837,7 @@ of the subject string. Consider a simple pattern such as
 
 @noindent
 when applied to a long string which does not match.  Because
-matching proceeds from left to right, @code{sed} will look for
+matching proceeds from left to right, @command{sed} will look for
 each @samp{a} in the subject and then see if what follows matches
 the rest of the pattern. If the pattern is specified as
 
@@ -3980,7 +4003,7 @@ this:
 
 The @code{(?p@{...@})} item interpolates Perl code at run time,
 and in this case refers recursively to the pattern in which it
-appears. Obviously, @code{sed} cannot support the interpolation of
+appears. Obviously, @command{sed} cannot support the interpolation of
 Perl code.  Instead, the special item @code{(?R)} is provided for
 the specific case of recursion. This pattern solves the
 parentheses problem (assume the @code{X} modifier option is used
@@ -4045,7 +4068,7 @@ up to the next newline character in the pattern.
 @unnumbered Concept Index
 
 This is a general index of all issues discussed in this manual, with the
-exception of the @code{sed} commands and command-line options.
+exception of the @command{sed} commands and command-line options.
 
 @printindex cp
 
@@ -4053,7 +4076,7 @@ exception of the @code{sed} commands and command-line options.
 @node Command and Option Index
 @unnumbered Command and Option Index
 
-This is an alphabetical list of all @code{sed} commands and command-line
+This is an alphabetical list of all @command{sed} commands and command-line
 options.
 
 @printindex fn

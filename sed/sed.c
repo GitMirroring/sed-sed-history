@@ -1,9 +1,9 @@
-#define COPYRIGHT_NOTICE "Copyright (C) 1999 Free Software Foundation, Inc."
+#define COPYRIGHT_NOTICE "Copyright (C) 2002 Free Software Foundation, Inc."
 #define BUG_ADDRESS "bonzini@gnu.org"
 
 /*  GNU SED, a batch stream editor.
-    Copyright (C) 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1998, 1999 \
-    Free Software Foundation, Inc."
+    Copyright (C) 1989,90,91,92,93,94,95,98,99,2002
+    Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by

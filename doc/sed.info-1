@@ -1,11 +1,12 @@
 This is sed.info, produced by makeinfo version 4.2 from sed.texi.
 
+INFO-DIR-SECTION Text creation and manipulation
 START-INFO-DIR-ENTRY
 * sed: (sed).                   Stream EDitor.
 
 END-INFO-DIR-ENTRY
 
-This file documents version 4.0.3 of GNU `sed', a stream editor.
+This file documents version 4.0.5 of GNU `sed', a stream editor.
 
    Copyright (C) 1998, 1999, 2001, 2002 Free Software Foundation, Inc.
 
@@ -25,7 +26,7 @@ File: sed.info,  Node: Top,  Next: Introduction,  Up: (dir)
 
 
 
-This file documents version 4.0.3 of GNU `sed', a stream editor.
+This file documents version 4.0.5 of GNU `sed', a stream editor.
 
    Copyright (C) 1998, 1999, 2001, 2002 Free Software Foundation, Inc.
 
@@ -66,7 +67,7 @@ sed Programs:
 * The "s" Command::                 `sed''s Swiss Army Knife
 * Other Commands::                  Less frequently used commands
 * Programming Commands::            Commands for `sed' gurus
-* SSED-specific Commands::          Commands specific of GNU `sed'
+* Extended Commands::               Commands specific of GNU `sed'
 * Escapes::                         Specifying special characters
 
 Examples:
@@ -110,29 +111,29 @@ Invocation
 
    `sed' may be invoked with the following command-line options:
 
-``-V''
-``--version''
+`-V'
+`--version'
      Print out the version of `sed' that is being run and a copyright
      notice, then exit.
 
-``-h''
-``--help''
+`-h'
+`--help'
      Print a usage message briefly summarizing these command-line
      options and the bug-reporting address, then exit.
 
-``-n''
-``--quiet''
-``--silent''
-     By default, `sed' will print out the pattern space at the end of
-     each cycle through the script.  These options disable this
-     automatic printing, and `sed' will only produce output when
-     explicitly told to via the `p' command.
+`-n'
+`--quiet'
+`--silent'
+     By default, `sed' prints out the pattern space at the end of each
+     cycle through the script.  These options disable this automatic
+     printing, and `sed' only produces output when explicitly told to
+     via the `p' command.
 
-``-i'[SUFFIX]'
-``--in-place[=SUFFIX]''
+`-i[SUFFIX]'
+`--in-place[=SUFFIX]'
      This option specifies that files are to be edited in-place.  GNU
      `sed' does this by creating a temporary file and sending output to
-     this file rather than to the standard output(1).
+     this file rather than to the standard output.(1)
 
      When the end of the file is reached, the temporary file is renamed
      to the output file's original name.
@@ -150,44 +151,44 @@ Invocation
 
      This option implies `-s'.
 
-``-l' N'
-``--line-length=N''
-     Specify the default line-wrap length for the 'l' command.  A
+`-l N'
+`--line-length=N'
+     Specify the default line-wrap length for the `l' command.  A
      length of 0 (zero) means to never wrap long lines.  If not
      specified, it is taken to be 70.
 
-``-r''
-``--regexp-extended''
+`-r'
+`--regexp-extended'
      Use extended regular expressions rather than basic regular
      expressions.  Extended regexps are those that `egrep' accepts;
      they can be clearer because they usually have less backslashes,
-     but are a GNU extension and hence scripts that use it are not
+     but are a GNU extension and hence scripts that use them are not
      portable.  *Note Extended regular expressions: Extended regexps.
 
-``-s''
-``--separate''
+`-s'
+`--separate'
      By default, `sed' will consider the files specified on the command
      line as a single continuous long stream.  This GNU `sed' extension
-     allows the user to consider them separate files: range addresses
-     (such as `/abc/,/def/') are not allowed to span several files,
-     line numbers are relative to the start of each file, `$' refers to
-     the last line of each file, and files invoked from the `R'
-     commands are rewound at the start of each file.
+     allows the user to consider them as separate files: range
+     addresses (such as `/abc/,/def/') are not allowed to span several
+     files, line numbers are relative to the start of each file, `$'
+     refers to the last line of each file, and files invoked from the
+     `R' commands are rewound at the start of each file.
 
-``-u''
-``--unbuffered''
+`-u'
+`--unbuffered'
      Buffer both input and output as minimally as practical.  (This is
      particularly useful if the input is coming from the likes of `tail
      -f', and you wish to see the transformed output as soon as
      possible.)
 
-``-e' SCRIPT'
-``--expression=SCRIPT''
+`-e SCRIPT'
+`--expression=SCRIPT'
      Add the commands in SCRIPT to the set of commands to be run while
      processing the input.
 
-``-f' SCRIPT-FILE'
-``--file=SCRIPT-FILE''
+`-f SCRIPT-FILE'
+`--file=SCRIPT-FILE'
      Add the commands contained in the file SCRIPT-FILE to the set of
      commands to be run while processing the input.
 
@@ -218,9 +219,9 @@ File: sed.info,  Node: sed Programs,  Next: Examples,  Prev: Invoking sed,  Up: 
    A `sed' program consists of one or more `sed' commands, passed in by
 one or more of the `-e', `-f', `--expression', and `--file' options, or
 the first non-option argument if zero of these options are used.  This
-document will refer to "the" `sed' script; this will be understood to
-mean the in-order catenation of all of the SCRIPTs and SCRIPT-FILEs
-passed in.
+document will refer to "the" `sed' script; this is understood to mean
+the in-order catenation of all of the SCRIPTs and SCRIPT-FILEs passed
+in.
 
    Each `sed' command consists of an optional address or address range,
 followed by a one-character command name and any additional
@@ -235,7 +236,7 @@ command-specific code.
 * The "s" Command::          `sed''s Swiss Army Knife
 * Other Commands::           Less frequently used commands
 * Programming Commands::     Commands for `sed' gurus
-* SSED-specific Commands::   Commands specific of GNU `sed'
+* Extended Commands::        Commands specific of GNU `sed'
 * Escapes::                  Specifying special characters
 
 
@@ -276,7 +277,7 @@ Selecting lines with `sed'
      expression is compiled, thus it is illegal to specify them
      together with the empty regular expression.  If `POSIXLY_CORRECT'
      is set, instead, `//' is the null match: this behavior is mandated
-     by POSIX, but it would break too many legacy sed scripts to
+     by POSIX, but it would break too many legacy `sed' scripts to
      blithely change GNU `sed''s default behavior.
 
 `\%REGEXP%'
@@ -284,8 +285,8 @@ Selecting lines with `sed'
 
      This also matches the regular expression REGEXP, but allows one to
      use a different delimiter than `/'.  This is particularly useful
-     if the REGEXP itself contains a lot of `/'s, since it avoids the
-     tedious escaping of every `/'.  If REGEXP itself includes any
+     if the REGEXP itself contains a lot of slashes, since it avoids
+     the tedious escaping of every `/'.  If REGEXP itself includes any
      delimiter characters, each must be escaped by a backslash (`\').
 
 `/REGEXP/I'
@@ -299,9 +300,9 @@ Selecting lines with `sed'
      extension which causes `^' and `$' to match respectively (in
      addition to the normal behavior) the empty string after a new-line,
      and the empty string before a new-line.  There are special
-     character sequences (`\A' and `\Z' in Perl mode, `\`' and `\'' in
-     basic or extended regular expression modes) which always match the
-     beginning or the end of the buffer.  `M' stands for `multi-line'.
+     character sequences (`\`' and `\'' in basic or extended regular
+     expression modes) which always match the beginning or the end of
+     the buffer.  `M' stands for `multi-line'.
 
    If no addresses are given, then all lines are matched; if one
 address is given, then only lines matching that address are matched.
@@ -318,31 +319,31 @@ so that REGEXP will be matched in the first input line too.
    If the second address is a NUMBER less than (or equal to) the line
 matching the first address, then only the one line is matched.
 
-   GNU `sed' also supports some special 2-address forms:
+   GNU `sed' also supports some special two-address forms:
 `0,ADDR2'
      Start out in "matched first address" state, until ADDR2 is found.
-     This is similar to 1,ADDR2, except that if ADDR2 matches the very
-     first line of input the 0,ADDR2 form will be at the end of its
-     range, whereas the 1,ADDR2 form will still be at the beginning of
-     its range.
+     This is similar to `1,ADDR2', except that if ADDR2 matches the
+     very first line of input the 0,ADDR2 form will be at the end of
+     its range, whereas the 1,ADDR2 form will still be at the beginning
+     of its range.
 
 `ADDR1,+N'
-     Will match ADDR1 and the N lines following ADDR1.
+     Matches ADDR1 and the N lines following ADDR1.
 
 `ADDR1,~N'
-     Will match ADDR1 and the lines following ADDR1 until the next line
+     Matches ADDR1 and the lines following ADDR1 until the next line
      whose input line number is a multiple of N.
 
    Appending the `!' character to the end of an address specification
-will negate the sense of the match.  That is, if the `!' character
-follows an address range, then only lines which do _not_ match the
-address range will be selected.  This also works for singleton
-addresses, and, perhaps perversely, for the null address.
+negates the sense of the match.  That is, if the `!' character follows
+an address range, then only lines which do _not_ match the address range
+will be selected.  This also works for singleton addresses, and,
+perhaps perversely, for the null address.
 
 
 File: sed.info,  Node: Regular Expressions,  Next: Data Spaces,  Prev: Addresses,  Up: sed Programs
 
-Overview of regular expression syntax
+Overview of Regular Expression Syntax
 =====================================
 
    To know how to use `sed', people should understand regular
@@ -362,11 +363,11 @@ but instead are interpreted in some special way.  Here is a brief
 description of regular expression syntax as used in `sed'.
 
 `CHAR'
-     A single char, if not special, is matched against text.
+     A single character, if not special, is matched against text.
 
 `*'
-     Matches a sequence of zero or more repetitions of previous char,
-     grouped regexp (see below), or class.
+     Matches a sequence of zero or more repetitions of previous
+     character, grouped regexp (see below), or class.
 
 `\+'
      As *, but matches one or more.  It is a GNU extension.
@@ -387,36 +388,38 @@ description of regular expression syntax as used in `sed'.
 `\(REGEXP\)'
      Groups the inner REGEXP as a whole, this is used to:
 
-        * apply postfix operators, like `\(abcd\)*': this will search
+        * Apply postfix operators, like `\(abcd\)*': this will search
           for zero or more whole sequences of `abcd', while `abcd*'
           would search for `abc' followed by zero or more occurrences
-          of `d'
+          of `d'.  Note that this is not in the POSIX standard and
+          hence is not portable.
 
-        * use back references (see below)
+        * Use back references (see below)
 
 `.'
      Matches any character
 
 `^'
-     Match the null string at beginning of line, i.e. what what appears
+     Matches the null string at beginning of line, i.e. what appears
      after the caret must appear at the beginning of line. `^#include'
-     will match only lines where "#include" is the first thing on
-     line--if there are one or two spaces before, the match fails.
+     will match only lines where `#include' is the first thing on
+     line--if there are spaces before, for example, the match fails.
 
 `$'
      It is the same as `^', but refers to end of line
 
 `[LIST]'
 `[^LIST]'
-     Matches any single char in LIST: for example, `[aeiou]' matches
-     all vowels.  A list may include sequences like `CHAR1-CHAR2', which
-     matches any character between (inclusive) CHAR1 and CHAR2.
+     Matches any single character in LIST: for example, `[aeiou]'
+     matches all vowels.  A list may include sequences like
+     `CHAR1-CHAR2', which matches any character between (inclusive)
+     CHAR1 and CHAR2.
 
      The caret reverses the meaning of the regexp, so that it matches
-     any single char NOT in list.  To include `]' in the list, make it
-     the first character (after the caret if needed), to include `-' in
-     the list, make it the first or last; to include `^' put it after
-     the first character.
+     any single character NOT in list.  To include `]' in the list,
+     make it the first character (after the caret if needed), to
+     include `-' in the list, make it the first or last; to include `^'
+     put it after the first character.
 
 `REGEXP1\|REGEXP2'
      Matches either REGEXP1 or REGEXP2.  Use parentheses to use complex
@@ -425,29 +428,29 @@ description of regular expression syntax as used in `sed'.
      succeeds is used.  It is a GNU extension.
 
 `\DIGIT'
-     Matches the DIGIT-th `\(\)' reference in the regular expression.
+     Matches the DIGIT-th `\(...\)' reference in the regular expression.
 
 `\CHAR'
-     Matches character CHAR; this is to be used to match special chars,
-     referred above.  Note that the only C-like backslash sequence that
-     you can portably assume to be interpreted is `\n' for a new-line;
-     in particular `\t' matches a `t' under most implementations of
-     `sed', rather than a tabulation character.
+     Matches character CHAR; this is to be used to match special
+     characters, referred above.  Note that the only C-like backslash
+     sequence that you can portably assume to be interpreted is `\n'
+     for a new-line; in particular `\t' matches a `t' under most
+     implementations of `sed', rather than a tabulation character.
 
-   Note that the regular expression matcher is greedy, i.e. if two or
-more matches are detected, it selects the longest, if there are two or
+   Note that the regular expression matcher is greedy, i.e., if two or
+more matches are detected, it selects the longest; if there are two or
 more selected with the same size, it selects the first in text.
 
 Examples:
 `abcdef'
-     Matches `abcdef'
+     Matches `abcdef'.
 
 `a*b'
      Matches zero or more `a's followed by a single `b'.  For example,
      `b' or `aaaaab'.
 
 `a\?b'
-     Matches `b' or `ab'
+     Matches `b' or `ab'.
 
 `a\+b\+'
      Matches one or more `a's followed by one or more `b's: `ab' is the
@@ -456,47 +459,47 @@ Examples:
 
 `.*'
 `.\+'
-     These two will both match all the characters on a line; however,
-     the first will match every line (including empty ones), while the
-     second will only match lines containing at least one char.
+     These two both match all the characters on a line; however, the
+     first matches every line (including empty ones), while the second
+     only matches lines containing at least one character.
 
 `^main.*(.*)'
-     This will search for a line containing "main" as the first thing
-     on the line, followed by an opening and closing parenthesis.  The
-     `n', `(' and `)' need not be adjacent
+     This searches for a line containing `main' as the first thing on
+     the line, followed by an opening and closing parenthesis.  The
+     `n', `(' and `)' need not be adjacent.
 
 `^#'
-     This will match lines beginning with a hash (or sharp) character.
+     This matches lines beginning with a hash (or sharp) character.
 
 `\\$'
-     This will match lines ending with a single backslash.  The regexp
+     This matches lines ending with a single backslash.  The regexp
      contains two backslashes for escaping.
 
 `\$'
-     Instead, this will match lines containing a single dollar, because
-     it is escaped.
+     Instead, this matches lines containing a single dollar, because it
+     is escaped.
 
-`[a-zA-Z_]'
-     This will match any letters or digits
+`[a-zA-Z0-9]'
+     This matches any letters or digits.
 
 `[^ tab]\+'
-     This will match one or more sequences of any char that isn't a
-     space or tab.  Usually this means a word
+     This matches one or more sequences of any character that isn't a
+     space or tab.  Usually this means a word.
 
 `^\(.*\)\n\1$'
-     This will match two equal lines without a trailing new-line
+     This matches two equal lines without a trailing new-line.
 
-`A.\{9\}$'
-     This will match an "A" that is exactly the last tenth character on
-     line
+`.\{9\}A$'
+     This matches an `A' that is the last character on line, with at
+     least nine preceding characters.
 
-`^.\{,15\}A'
-     Match the last "A" on the first 16 chars of the line
+`^.\{15\}A'
+     This matches an `A' that is the 16th character on a line.
 
 
 File: sed.info,  Node: Data Spaces,  Next: Common Commands,  Prev: Regular Expressions,  Up: sed Programs
 
-Where `sed' buffers data
+Where `sed' Buffers Data
 ========================
 
    `sed' maintains two data buffers: the active _pattern_ space, and
@@ -509,7 +512,7 @@ pattern and hold spaces.
 
 File: sed.info,  Node: Common Commands,  Next: The "s" Command,  Prev: Data Spaces,  Up: sed Programs
 
-Often used commands
+Often-Used Commands
 ===================
 
    If you use `sed' at all, you will quite likely want to know these
@@ -522,9 +525,9 @@ commands.
      the next newline.
 
      If you are concerned about portability, be aware that some
-     implementations of `sed' (which are not POSIX.2 conformant) may
-     only support a single one-line comment, and then only when the
-     very first character of the script is a `#'.
+     implementations of `sed' (which are not POSIX conformant) may only
+     support a single one-line comment, and then only when the very
+     first character of the script is a `#'.
 
      Warning: if the first two characters of the `sed' script are `#n',
      then the `-n' (no-autoprint) option is forced.  If you want to put
@@ -534,12 +537,12 @@ commands.
      before the `n'.
 
 `q [EXIT-CODE]'
-     [At most one address allowed.]
+     This command only accepts a single address.
 
      Exit `sed' without processing any more commands or input.  Note
      that the current pattern space is printed if auto-print is not
-     disabled with the `-n' switch.  The ability to return an exit code
-     from the `sed' script is a GNU `sed' extension.
+     disabled with the `-n' options.  The ability to return an exit
+     code from the `sed' script is a GNU `sed' extension.
 
 `d'
      Delete the pattern space; immediately start next cycle.
@@ -552,7 +555,7 @@ commands.
      Note: some implementations of `sed', such as this one, will
      double-print lines when auto-print is not disabled and the `p'
      command is given.  Other implementations will only print the line
-     once.  Both ways conform with the POSIX.2 standard, and so neither
+     once.  Both ways conform with the POSIX standard, and so neither
      way can be considered to be in error.
 
      Portable `sed' scripts should thus avoid relying on either
@@ -578,7 +581,7 @@ The `s' Command
 ===============
 
    The syntax of the `s' (as in substitute) command is
-s/REGEXP/REPLACEMENT/FLAGS.  The `/' characters may be uniformly
+`s/REGEXP/REPLACEMENT/FLAGS'.  The `/' characters may be uniformly
 replaced by any other single character within any given `s' command.
 The `/' character (or whatever other character is used in its stead)
 can appear in the REGEXP or REPLACEMENT only if it is preceded by a `\'
@@ -593,18 +596,32 @@ matched is replaced with REPLACEMENT.
    The REPLACEMENT can contain `\N' (N being a number from 1 to 9,
 inclusive) references, which refer to the portion of the match which is
 contained between the Nth `\(' and its matching `\)'.  Also, the
-REPLACEMENT can contain unescaped `&' characters which will reference
-the whole matched portion of the pattern space.  Finally (this is a GNU
+REPLACEMENT can contain unescaped `&' characters which reference the
+whole matched portion of the pattern space.  Finally (this is a GNU
 `sed' extension) you can include a special sequence made of a backslash
-and one of the letters `LlUuE'.  The meaning is, respectively: turn the
-replacement to lowercase until a `\U' or `\E' is found, turn the next
-character to lowercase, turn the replacement to uppercase until a `\L'
-or `\E' is found, turn the next character to uppercase, and stop case
-conversion started by `\L' or `\U'.  To include a literal `\', `&', or
-newline in the final replacement, be sure to precede the desired `\',
-`&', or newline in the REPLACEMENT with a `\'.
+and one of the letters `L', `l', `U', `u', or `E'.  The meaning is as
+follows:
 
-   The `s' command can be followed with zero or more of the following
+`\L'
+     Turn the replacement to lowercase until a `\U' or `\E' is found,
+
+`\l'
+     Turn the next character to lowercase,
+
+`\U'
+     Turn the replacement to uppercase until a `\L' or `\E' is found,
+
+`\u'
+     Turn the next character to uppercase,
+
+`\E'
+     Stop case conversion started by `\L' or `\U'.
+
+   To include a literal `\', `&', or newline in the final replacement,
+be sure to precede the desired `\', `&', or newline in the REPLACEMENT
+with a `\'.
+
+   The `s' command can be followed by zero or more of the following
 FLAGS:
 
 `g'
@@ -614,26 +631,25 @@ FLAGS:
 `NUMBER'
      Only replace the NUMBERth match of the REGEXP.
 
-     Note: the POSIX.2 standard does not specify what should happen
-     when you mix the `g' and NUMBER modifiers, and currently there is
-     no widely agreed upon meaning across `sed' implementations.  For
-     GNU `sed', the interaction is defined to be: ignore matches before
-     the NUMBERth, and then match and replace all matches from the
-     NUMBERth on.
+     Note: the POSIX standard does not specify what should happen when
+     you mix the `g' and NUMBER modifiers, and currently there is no
+     widely agreed upon meaning across `sed' implementations.  For GNU
+     `sed', the interaction is defined to be: ignore matches before the
+     NUMBERth, and then match and replace all matches from the NUMBERth
+     on.
 
 `p'
      If the substitution was made, then print the new pattern space.
 
      Note: when both the `p' and `e' options are specified, the
      relative ordering of the two produces very different results.  In
-     general, `ep' (evaluate then print) will be what you want, but
+     general, `ep' (evaluate then print) is what you want, but
      operating the other way round can be useful for debugging.  For
-     this reason, the current versions of GNU `sed' interprets
-     specially the presence of `p' options both before and after `e',
-     printing pattern space before and after evaluation, while in
-     general flags for the `s' command show their effect just once.
-     This behavior, although documented, might change in future
-     versions.
+     this reason, the current version of GNU `sed' interprets specially
+     the presence of `p' options both before and after `e', printing
+     the pattern space before and after evaluation, while in general
+     flags for the `s' command show their effect just once.  This
+     behavior, although documented, might change in future versions.
 
 `w FILE-NAME'
      If the substitution was made, then write out the result to the
@@ -647,8 +663,8 @@ FLAGS:
      pattern space.  If a substitution was made, the command that is
      found in pattern space is executed and pattern space is replaced
      with its output.  A trailing new-line is suppressed; results are
-     undefined if the command to be executed contains a `nul'
-     character.  This is a GNU `sed' extension.
+     undefined if the command to be executed contains a NUL character.
+     This is a GNU `sed' extension.
 
 `I'
 `i'
@@ -661,45 +677,23 @@ FLAGS:
      extension which causes `^' and `$' to match respectively (in
      addition to the normal behavior) the empty string after a new-line,
      and the empty string before a new-line.  There are special
-     character sequences (`\A' and `\Z' in Perl mode, `\`' and `\'' in
-     basic or extended regular expression modes) which always match the
-     beginning or the end of the buffer.  `M' stands for `multi-line'.
+     character sequences (`\`' and `\'' in basic or extended regular
+     expression modes) which always match the beginning or the end of
+     the buffer.  `M' stands for `multi-line'.
 
    ---------- Footnotes ----------
 
-   (1) This is equivalent to `p' unless the `-i' switch is being used.
+   (1) This is equivalent to `p' unless the `-i' option is being used.
 
 
 File: sed.info,  Node: Other Commands,  Next: Programming Commands,  Prev: The "s" Command,  Up: sed Programs
 
-Less frequently used commands
+Less Frequently-Used Commands
 =============================
 
    Though perhaps less frequently used than those in the previous
 section, some very small yet useful `sed' scripts can be built with
 these commands.
-
-`v'
-     This command does nothing, but will make `sed' fail if GNU `sed'
-     extensions are not supported, simply because other implementations
-     of `sed' do not implement it.
-
-`Q [EXIT-CODE]'
-     This command is the same as `q', but will not print the contents
-     of pattern space.  Like `q', it provides the ability to return an
-     exit code to the caller.
-
-     This command can be useful because the only alternative ways to
-     accomplish this apparently trivial function are to use the `-n'
-     option (which can unnecessarily complicate your script) or
-     resorting to the following snippet, which wastes time by reading
-     the whole file without any visible effect:
-
-          :eat
-          $d       # Quit silently on the last line
-          N        # Read another line, silently
-          g        # Overwrite pattern space each time to save memory
-          b eat
 
 `y/SOURCE-CHARS/DEST-CHARS/'
      (The `/' characters may be uniformly replaced by any other single
@@ -716,11 +710,12 @@ these commands.
 
 `a\'
 `TEXT'
-     [At most one address allowed.]
+     In `POSIXLY_CORRECT' mode, this command only accepts a single
+     address.
 
      Queue the lines of text which follow this command (each but the
-     last ending with a `\', which will be removed from the output) to
-     be output at the end of the current cycle, or when the next input
+     last ending with a `\', which are removed from the output) to be
+     output at the end of the current cycle, or when the next input
      line is read.
 
      As a GNU extension, if between the `a' and the newline there is
@@ -732,23 +727,25 @@ these commands.
 
 `i\'
 `TEXT'
-     [At most one address allowed.]
+     In `POSIXLY_CORRECT' mode, this command only accepts a single
+     address.
 
      Immediately output the lines of text which follow this command
-     (each but the last ending with a `\', which will be removed from
-     the output).
+     (each but the last ending with a `\', which are removed from the
+     output).
 
 `c\'
 `TEXT'
      Delete the lines matching the address or address-range, and output
      the lines of text which follow this command (each but the last
-     ending with a `\', which will be removed from the output) in place
-     of the last line (or in place of each line, if no addresses were
+     ending with a `\', which are removed from the output) in place of
+     the last line (or in place of each line, if no addresses were
      specified).  A new cycle is started after this command is done,
      since the pattern space will have been deleted.
 
 `='
-     [At most one address allowed.]
+     In `POSIXLY_CORRECT' mode, this command only accepts a single
+     address.
 
      Print out the current input line number (with a trailing newline).
 
@@ -763,26 +760,9 @@ these commands.
      specified on the command line is used.  The N parameter is a GNU
      `sed' extension.
 
-`L N'
-     This GNU `sed' extension fills and joins lines in pattern space to
-     produce output lines of (at most) N characters, like `fmt' does;
-     if N is omitted, the default as specified on the command line is
-     used.
-
-     Blank lines, spaces between words, and indentation are preserved
-     in the output; successive input lines with different indentation
-     are not joined; tabs are expanded to 8 columns.
-
-     If pattern space contains multiple lines, they are joined, but
-     since pattern space usually contains a single line, the behavior
-     of a simple `L;d' script is the same as `fmt -s' (i.e.  it does
-     not join short lines to form longer ones).
-
-     N specifies the desired line-wrap length; if omitted, the default
-     as specified on the command line is used.
-
 `r FILENAME'
-     [At most one address allowed.]
+     In `POSIXLY_CORRECT' mode, this command only accepts a single
+     address.
 
      Queue the contents of FILENAME to be read and inserted into the
      output stream at the end of the current cycle, or when the next
@@ -792,16 +772,6 @@ these commands.
      As a GNU `sed' extension, the special value `/dev/stdin' is
      supported for the file name, which reads the contents of the
      standard input.
-
-`R FILENAME'
-     Queue a line of FILENAME to be read and inserted into the output
-     stream at the end of the current cycle, or when the next input
-     line is read.  Note that if FILENAME cannot be read, or if its end
-     is reached, no line is appended, without any error indication.
-
-     As with the `r' command, the special value `/dev/stdin' is
-     supported for the file name, which reads a line from the standard
-     input.
 
 `w FILENAME'
      Write the pattern space to FILENAME.  As a GNU `sed' extension,
@@ -849,10 +819,10 @@ these commands.
 
    ---------- Footnotes ----------
 
-   (1) This is equivalent to `p' unless the `-i' switch is being used.
+   (1) This is equivalent to `p' unless the `-i' option is being used.
 
 
-File: sed.info,  Node: Programming Commands,  Next: SSED-specific Commands,  Prev: Other Commands,  Up: sed Programs
+File: sed.info,  Node: Programming Commands,  Next: Extended Commands,  Prev: Other Commands,  Up: sed Programs
 
 Commands for `sed' gurus
 ========================
@@ -877,29 +847,55 @@ commands can enable one to write quite convoluted scripts.
      since the last input line was read or conditional branch was taken.
      The LABEL may be omitted, in which case the next cycle is started.
 
-`T LABEL'
-     Branch to LABEL only if there have been no successful
-     `s'ubstitutions since the last input line was read or conditional
-     branch was taken. The LABEL may be omitted, in which case the next
-     cycle is started.
-
 
-File: sed.info,  Node: SSED-specific Commands,  Next: Escapes,  Prev: Programming Commands,  Up: sed Programs
+File: sed.info,  Node: Extended Commands,  Next: Escapes,  Prev: Programming Commands,  Up: sed Programs
 
-Commands specific of GNU `sed'
+Commands Specific to GNU `sed'
 ==============================
 
-   These commands are specific of GNU `sed', so you must use them with
-care and only when you are sure that hindering portability is not so
-evil.  They allow to check for GNU `sed' extensions or to do tasks that
-are required quite often, yet unsupported by standard `sed's.
+   These commands are specific to GNU `sed', so you must use them with
+care and only when you are sure that hindering portability is not evil.
+They allow you to check for GNU `sed' extensions or to do tasks that
+are required quite often, yet are unsupported by standard `sed's.
 
-`v'
-     This command does nothing, but will make `sed' fail if GNU `sed'
-     extensions are not supported, simply because other implementations
-     of `sed' do not implement it.
+`e [COMMAND]'
+     This command allows one to pipe input from a shell command into
+     pattern space.  Without parameters, the `e' command executes the
+     command that is found in pattern space and replaces the pattern
+     space with the output; a trailing new-line is suppressed.
+
+     If a parameter is specified, instead, the `e' command interprets
+     it as a command and sends it to the output stream (like `r' does).
+     The command can run across multiple lines, all but the last
+     ending with a back-slash.
+
+     In both cases, the results are undefined if the command to be
+     executed contains a NUL character.
+
+`L N'
+     In `POSIXLY_CORRECT' mode, this command only accepts a single
+     address.
+
+     This GNU `sed' extension fills and joins lines in pattern space to
+     produce output lines of (at most) N characters, like `fmt' does;
+     if N is omitted, the default as specified on the command line is
+     used.
+
+     Blank lines, spaces between words, and indentation are preserved
+     in the output; successive input lines with different indentation
+     are not joined; tabs are expanded to 8 columns.
+
+     If the pattern space contains multiple lines, they are joined, but
+     since the pattern space usually contains a single line, the
+     behavior of a simple `L;d' script is the same as `fmt -s' (i.e.,
+     it does not join short lines to form longer ones).
+
+     N specifies the desired line-wrap length; if omitted, the default
+     as specified on the command line is used.
 
 `Q [EXIT-CODE]'
+     This command only accepts a single address.
+
      This command is the same as `q', but will not print the contents
      of pattern space.  Like `q', it provides the ability to return an
      exit code to the caller.
@@ -911,53 +907,10 @@ are required quite often, yet unsupported by standard `sed's.
      the whole file without any visible effect:
 
           :eat
-          $d       # Quit silently on the last line
-          N        # Read another line, silently
-          g        # Overwrite pattern space each time to save memory
+          $d       Quit silently on the last line
+          N        Read another line, silently
+          g        Overwrite pattern space each time to save memory
           b eat
-
-`T LABEL'
-     Branch to LABEL only if there have been no successful
-     `s'ubstitutions since the last input line was read or conditional
-     branch was taken. The LABEL may be omitted, in which case the next
-     cycle is started.
-
-`e [COMMAND]'
-     This command allows one to pipe input from a shell command into
-     pattern space.  Without parameters, the `e' command executes the
-     command that is found in pattern space and replaces pattern space
-     with the output; a trailing new-line is suppressed.
-
-     If a parameter is specified, instead, the `e' command interprets
-     it as a command and sends it to the output stream (like `r' does).
-     The command can run across multiple lines, all but the last
-     ending with a back-slash.
-
-     In both cases, results are undefined if the command to be executed
-     contains a `nul' character.
-
-`W FILENAME'
-     Write to the given filename the portion of the pattern space up to
-     the first newline.  Everything said under the `w' command about
-     file handling holds here too.
-
-`L N'
-     This GNU `sed' extension fills and joins lines in pattern space to
-     produce output lines of (at most) N characters, like `fmt' does;
-     if N is omitted, the default as specified on the command line is
-     used.
-
-     Blank lines, spaces between words, and indentation are preserved
-     in the output; successive input lines with different indentation
-     are not joined; tabs are expanded to 8 columns.
-
-     If pattern space contains multiple lines, they are joined, but
-     since pattern space usually contains a single line, the behavior
-     of a simple `L;d' script is the same as `fmt -s' (i.e.  it does
-     not join short lines to form longer ones).
-
-     N specifies the desired line-wrap length; if omitted, the default
-     as specified on the command line is used.
 
 `R FILENAME'
      Queue a line of FILENAME to be read and inserted into the output
@@ -969,20 +922,36 @@ are required quite often, yet unsupported by standard `sed's.
      supported for the file name, which reads a line from the standard
      input.
 
-
-File: sed.info,  Node: Escapes,  Prev: SSED-specific Commands,  Up: sed Programs
+`T LABEL'
+     Branch to LABEL only if there have been no successful
+     `s'ubstitutions since the last input line was read or conditional
+     branch was taken. The LABEL may be omitted, in which case the next
+     cycle is started.
 
-GNU extensions for escapes in regular expressions
+`v'
+     This command does nothing, but makes `sed' fail if GNU `sed'
+     extensions are not supported, simply because other versions of
+     `sed' do not implement it.
+
+`W FILENAME'
+     Write to the given filename the portion of the pattern space up to
+     the first newline.  Everything said under the `w' command about
+     file handling holds here too.
+
+
+File: sed.info,  Node: Escapes,  Prev: Extended Commands,  Up: sed Programs
+
+GNU Extensions for Escapes in Regular Expressions
 =================================================
 
-   Until this chapter, you have only encountered escapes of the form
+   Until this chapter, we have only encountered escapes of the form
 `\^', which tell `sed' not to interpret the caret as a special
 character, but rather to take it literally.  For example, `\*' matches
 a single asterisk rather than zero or more backslashes.
 
-   This chapter introduces another kind of escapes(1)--that is, escapes
+   This chapter introduces another kind of escape(1)--that is, escapes
 that are applied to a character or sequence of characters that
-ordinarily is taken literally, and that `sed' replaces with a special
+ordinarily are taken literally, and that `sed' replaces with a special
 character.  This provides a way of encoding non-printable characters in
 patterns in a visible manner.  There is no restriction on the
 appearance of non-printing characters in a `sed' script but when a
@@ -1014,7 +983,7 @@ character it represents:
      Produces or matches `CONTROL-X', where X is any character.  The
      precise effect of `\cX' is as follows: if X is a lower case
      letter, it is converted to upper case.  Then bit 6 of the
-     character (hex 40) is inverted.  Thus "\cz" becomes hex 1A, but
+     character (hex 40) is inverted.  Thus `\cz' becomes hex 1A, but
      `\c{' becomes hex 3B, while `\c;' becomes hex 7B.
 
 `\dXXX'
@@ -1034,32 +1003,32 @@ existing "word boundary" meaning.
 regular expressions:
 
 `\s'
-     Matches any whitespace character
+     Matches any whitespace character.
 
 `\S'
-     Matches any character that is not a whitespace character
+     Matches any character that is not a whitespace character.
 
 `\w'
      Matches any "word" character.  A "word" character is any letter or
      digit or the underscore character.
 
 `\W'
-     Matches any "non-word" character
+     Matches any "non-word" character.
 
    ---------- Footnotes ----------
 
-   (1) All the escapes that are introduced in this character areGNU
-extensions, with the exception of `\n'.  In basic regular expression
-mode, setting `POSIXLY_CORRECT' disables them.
+   (1) All the escapes introduced here are GNU extensions, with the
+exception of `\n'.  In basic regular expression mode, setting
+`POSIXLY_CORRECT' disables them.
 
 
 File: sed.info,  Node: Examples,  Next: Limitations,  Prev: sed Programs,  Up: Top
 
-Some sample scripts
+Some Sample Scripts
 *******************
 
    Here are some `sed' scripts to guide you in the art of mastering
-`sed'...
+`sed'.
 
 * Menu:
 
@@ -1087,11 +1056,11 @@ Emulating standard utilities:
 
 File: sed.info,  Node: Centering lines,  Next: Increment a number,  Up: Examples
 
-Centering lines
+Centering Lines
 ===============
 
-   This script will center all lines of a file on a 80 columns width.
-To change that width, the number in `\{\}' must be replaced, and the
+   This script centers all lines of a file on a 80 columns width.  To
+change that width, the number in `\{...\}' must be replaced, and the
 number of added spaces also must be changed.
 
    Note how the buffer commands are used to separate parts in the
@@ -1124,11 +1093,11 @@ regular expressions to be matched--this is a common technique.
 
 File: sed.info,  Node: Increment a number,  Next: Rename files to lower case,  Prev: Centering lines,  Up: Examples
 
-Increment a number
+Increment a Number
 ==================
 
    This script is one of a few that demonstrate how to do arithmetic in
-`sed'.  This is indeed possible(1), but must be done manually.
+`sed'.  This is indeed possible,(1) but must be done manually.
 
    To increment one number you just add 1 to last digit, replacing it
 by the following digit.  There is one exception: when the digit is a
@@ -1137,16 +1106,16 @@ a nine.
 
    This solution by Bruno Haible is very clever and smart because it
 uses a single buffer; if you don't have this limitation, the algorithm
-used in *Note Numbering lines: cat -n is faster.  It works by replacing
-trailing nines with an underscore, then using multiple `s' commands to
-increment the last digit, and then again substituting underscores with
-zeros.
+used in *Note Numbering lines: cat -n, is faster.  It works by
+replacing trailing nines with an underscore, then using multiple `s'
+commands to increment the last digit, and then again substituting
+underscores with zeros.
 
      #!/usr/bin/sed -f
      
      /[^0-9]/ d
      
-     # replace all leading 9s by _ (any other char except digits, could
+     # replace all leading 9s by _ (any other character except digits, could
      # be used)
      :d
      s/9\(_*\)$/_\1/
@@ -1180,7 +1149,7 @@ calculator!  It is distributed together with sed.
 
 File: sed.info,  Node: Rename files to lower case,  Next: Print bash environment,  Prev: Increment a number,  Up: Examples
 
-Rename files to lower case
+Rename Files to Lower Case
 ==========================
 
    This is a pretty strange use of `sed'.  We transform text, and
@@ -1194,11 +1163,11 @@ name is the same as the original name.  Note how the script is
 parameterized using shell variables and proper quoting.
 
      #! /bin/sh
-     # rename files to lower/upper case... 
+     # rename files to lower/upper case...
      #
-     # usage: 
-     #    move-to-lower * 
-     #    move-to-upper * 
+     # usage:
+     #    move-to-lower *
+     #    move-to-upper *
      # or
      #    move-to-lower -R .
      #    move-to-upper -R .
@@ -1224,14 +1193,14 @@ parameterized using shell variables and proper quoting.
      }
      
      apply_cmd='sh'
-     finder='echo $* | tr " " "\n"'
+     finder='echo "$|" tr " " "\n"'
      files_only=
      
      while :
      do
          case "$1" in
              -n) apply_cmd='cat' ;;
-             -R) finder='find $* -type f';;
+             -R) finder='find "$-"type f';;
              -h) help ; exit 1 ;;
              *) break ;;
          esac
@@ -1239,7 +1208,7 @@ parameterized using shell variables and proper quoting.
      done
      
      if [ -z "$1" ]; then
-             echo Usage: $0 [-n] [-r] files...
+             echo Usage: $0 [-h] [-n] [-r] files...
              exit 1
      fi
      
@@ -1256,7 +1225,7 @@ parameterized using shell variables and proper quoting.
      # remove all trailing slashes
      s/\/*$//
      
-     # add ./ if there are no path, only filename
+     # add ./ if there is no path, only a filename
      /\//! s/^/.\//
      
      # save path+filename
@@ -1273,15 +1242,15 @@ parameterized using shell variables and proper quoting.
      x
      
      # add converted file name to line, which now contains
-     # PATH/FILE-NAME\nCONVERTED-FILE-NAME
+     # path/file-name\nconverted-file-name
      G
      
      # check if converted file name is equal to original file name,
      # if it is, do not print nothing
      /^.*\/\(.*\)\n\1/b
      
-     # now, transform `PATH/FROMFILE\nTOFILE', into
-     # `mv PATH/FROMFILE PATH/TOFILE' and print it
+     # now, transform path/fromfile\n, into
+     # mv path/fromfile path/tofile and print it
      s/^\(.*\/\)\(.*\)\n\(.*\)$/mv \1\2 \1\3/p
      
      ' | $apply_cmd
@@ -1289,8 +1258,8 @@ parameterized using shell variables and proper quoting.
 
 File: sed.info,  Node: Print bash environment,  Next: Reverse chars of lines,  Prev: Rename files to lower case,  Up: Examples
 
-Print bash environment
-======================
+Print `bash' Environment
+========================
 
    This script strips the definition of the shell functions from the
 output of the `set' Bourne-shell command.
@@ -1300,8 +1269,9 @@ output of the `set' Bourne-shell command.
      set | sed -n '
      :x
      
-     # if no occurrence of `=()' print and load next line
-     /=() /! { p; b; }
+     # if no occurrence of "=()" print and load next line
+     /=()/! { p; b; }
+     / () $/! { p; b; }
      
      # possible start of functions section
      # save the line in case this is a var like FOO="() "
@@ -1322,8 +1292,8 @@ output of the `set' Bourne-shell command.
 
 File: sed.info,  Node: Reverse chars of lines,  Next: tac,  Prev: Print bash environment,  Up: Examples
 
-Reverse chars of lines
-======================
+Reverse Characters of Lines
+===========================
 
    This script can be used to reverse the position of characters in
 lines.  The technique moves two characters at a time, hence it is
@@ -1332,8 +1302,8 @@ faster than more intuitive implementations.
    Note the `tx' command before the definition of the label.  This is
 often needed to reset the flag that is tested by the `t' command.
 
-   Imaginative readers will find uses to this script.  An example is
-reversing the output of `banner'(1).
+   Imaginative readers will find uses for this script.  An example is
+reversing the output of `banner'.(1)
 
      #!/usr/bin/sed -f
      
@@ -1364,4 +1334,31 @@ example
      banner -w $1 $2 $3 $4 |
        sed -e :a -e '/^.\{0,'$1'\}$/ { s/$/ /; ba; }' |
        ~/sedscripts/reverseline.sed
+
+
+File: sed.info,  Node: tac,  Next: cat -n,  Prev: Reverse chars of lines,  Up: Examples
+
+Reverse Lines of Files
+======================
+
+   This one begins a series of totally useless (yet interesting)
+scripts emulating various Unix commands.  This, in particular, is a
+`tac' workalike.
+
+   Note that on implementations other than GNU `sed' this script might
+easily overflow internal buffers.
+
+     #!/usr/bin/sed -nf
+     
+     # reverse all lines of input, i.e. first line became last, ...
+     
+     # from the second line, the buffer (which contains all previous lines)
+     # is *appended* to current line, so, the order will be reversed
+     1! G
+     
+     # on the last line we're done -- print everything
+     $ p
+     
+     # store everything on the buffer again
+     h
 

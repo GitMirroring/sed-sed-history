@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GNU sed 3.02.80\n"
-"POT-Creation-Date: 2002-10-28 08:07+0100\n"
+"POT-Creation-Date: 2002-12-16 20:32+0100\n"
 "PO-Revision-Date: 2002-03-08 12:57+0000\n"
 "Last-Translator: Simos Xenitellis <simos@hellug.gr>\n"
 "Language-Team: Greek <nls@tux.hellug.gr>\n"
@@ -13,119 +13,110 @@ msgstr ""
 "Content-Type: text/plain; charset=iso-8859-7\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#. Various error messages we may want to print
-#: sed/compile.c:165
-msgid "Invalid use of address modifier"
-msgstr "Ακατάλληλη χρήση του διαμορφωτή διεύθυνσης"
-
-#: sed/compile.c:166
+#: sed/compile.c:189
 msgid "Multiple `!'s"
 msgstr "Πολλαπλά `!'s"
 
-#: sed/compile.c:167
+#: sed/compile.c:190
 msgid "Unexpected `,'"
 msgstr "Αναπάντεχο `,'"
 
-#: sed/compile.c:168
-msgid "Unexpected End-of-file"
-msgstr "Αναπάντεχο Τέλος-αρχείου"
-
-#: sed/compile.c:169
+#: sed/compile.c:191
 msgid "Cannot use +N or ~N as first address"
 msgstr "Δεν είναι δυνατή η χρήση των +N ή ~N για πρώτη διεύθυνση"
 
-#: sed/compile.c:170
+#: sed/compile.c:192
 msgid "Unmatched `{'"
 msgstr "Αταίριαστο `{'"
 
-#: sed/compile.c:171
+#: sed/compile.c:193
 msgid "Unexpected `}'"
 msgstr "Αταίριαστο `}'"
 
-#: sed/compile.c:172
+#: sed/compile.c:194
 msgid "Extra characters after command"
 msgstr "Επιπλέον χαρακτήρες μετά την εντολή"
 
-#: sed/compile.c:173
+#: sed/compile.c:195
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr "Απαιτείται \\ μετά τις εντολές `a', `c' ή `i'"
 
-#: sed/compile.c:174
+#: sed/compile.c:196
 msgid "`}' doesn't want any addresses"
 msgstr "το `}' δεν χρειάζεται διευθύνσεις"
 
-#: sed/compile.c:175
+#: sed/compile.c:197
 msgid ": doesn't want any addresses"
 msgstr ": δεν χρειάζεται διευθύνσεις"
 
-#: sed/compile.c:176
+#: sed/compile.c:198
 msgid "Comments don't accept any addresses"
 msgstr "Τα σχόλια δεν δέχονται διευθύνσεις"
 
-#: sed/compile.c:177
+#: sed/compile.c:199
 msgid "Missing command"
 msgstr "Λείπει η εντολή"
 
-#: sed/compile.c:178
+#: sed/compile.c:200
 msgid "Command only uses one address"
 msgstr "Η εντολή χρησιμοποιεί μόνο μια διεύθυνση"
 
-#: sed/compile.c:179
+#: sed/compile.c:201
 msgid "Unterminated address regex"
 msgstr "Μη τερματισμένη διεύθυνση κανονικής έκφρασης"
 
-#: sed/compile.c:180
+#: sed/compile.c:202
 msgid "Unterminated `s' command"
 msgstr "Μη τερματισμένη εντολή `s'"
 
-#: sed/compile.c:181
+#: sed/compile.c:203
 msgid "Unterminated `y' command"
 msgstr "Μη τερματισμένη εντολή `y'"
 
-#: sed/compile.c:182
+#: sed/compile.c:204
 msgid "Unknown option to `s'"
 msgstr "¶γνωστη επιλογή για το `s'"
 
-#: sed/compile.c:183
+#: sed/compile.c:205
 msgid "multiple `p' options to `s' command"
 msgstr "πολλαπλές επιλογές `p' στην εντολή `s'"
 
-#: sed/compile.c:184
+#: sed/compile.c:206
 msgid "multiple `g' options to `s' command"
 msgstr "πολλαπλές επιλογές `g' στην εντολή `s'"
 
-#: sed/compile.c:186
+#: sed/compile.c:207
 msgid "multiple number options to `s' command"
 msgstr "πολλαπλός επιλογές αριθμού στην εντολή `s'"
 
-#: sed/compile.c:188
+#: sed/compile.c:208
 msgid "number option to `s' command may not be zero"
 msgstr "η επιλογή αριθμού στην εντολή `s' δεν μπορεί να είναι μηδέν"
 
-#: sed/compile.c:190
+#: sed/compile.c:209
 msgid "strings for y command are different lengths"
 msgstr "τα αλφαριθμητικά για την εντολή `y' είναι διαφορετικού μεγέθους"
 
-#: sed/compile.c:233
+#: sed/compile.c:252
 #, c-format
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "Κλήση της savchar() με μη αναμενόμενο pushback (%x)"
 
-#: sed/compile.c:1319
+#: sed/compile.c:1343
 msgid "Unknown command:"
 msgstr "¶γνωστη εντολή:"
 
-#: sed/compile.c:1340
+#: sed/compile.c:1364
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: αρχείο %s γραμμή %lu: %s\n"
 
-#: sed/compile.c:1343
+#: sed/compile.c:1367
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e έκφραση #%lu, χαρακτήρας %lu: %s\n"
 
-#: sed/compile.c:1543
+#: sed/compile.c:1567
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Δεν ήταν δυνατή η εύρεση ετικέττας για μετάβαση στο `%s'"
@@ -157,15 +148,15 @@ msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "ΕΣΩΤΕΡΙΚΟ ΣΦΑΛΜΑ: Κακή εντολή %c"
 
 #. XXX shouldn't this be (UCHAR_MAX+1)?
-#: lib/regcomp.c:658 sed/regex.c:47
+#: lib/regcomp.c:661 sed/regex.c:46
 msgid "No previous regular expression"
 msgstr "Δεν βρέθηκε προηγούμενη κανονική έκφραση"
 
-#: sed/regex.c:48
+#: sed/regex.c:47
 msgid "Cannot specify modifiers on empty regexp"
 msgstr "δεν επιτρέπεται ο ορισμός διαμορφωτών σε κενή κανονική έκφραση"
 
-#: sed/regex.c:146
+#: sed/regex.c:145
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr "Μη έγκυρη αναφορά \\%d στο δεξί τμήμα της εντολής `s'"
@@ -371,6 +362,12 @@ msgstr "πολύ μεγάλη κανονική έκφραση"
 #, fuzzy
 msgid "Unmatched ) or \\)"
 msgstr "Αταίριαστο `{'"
+
+#~ msgid "Invalid use of address modifier"
+#~ msgstr "Ακατάλληλη χρήση του διαμορφωτή διεύθυνσης"
+
+#~ msgid "Unexpected End-of-file"
+#~ msgstr "Αναπάντεχο Τέλος-αρχείου"
 
 #~ msgid "bad regexp: %s\n"
 #~ msgstr "ακατάλληλη κανονική έκφραση: %s\n"

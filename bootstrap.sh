@@ -19,7 +19,7 @@ if test -f config.h; then :; else
 */
 
 #define PACKAGE "sed"
-#define VERSION "4.0.3-boot"
+#define VERSION "4.0.5-boot"
 #define BOOTSTRAP 1
 
 /* Undefine if your compiler/headers have a conflicting definition. */
@@ -46,7 +46,7 @@ rm -f lib/*.o sed/*.o sed/sed
 cd lib || exit 1
 ${CC} -DHAVE_CONFIG_H -I.. -I. -c \
   alloca.c getline.c getopt.c getopt1.c memchr.c memcmp.c memmove.c \
-  obstack.c regex.c snprintf.c strerror.c utils.c || exit 1
+  mkstemp.c obstack.c regex.c snprintf.c strerror.c utils.c || exit 1
 
 cd ../sed || exit 1
 ${CC} -DHAVE_CONFIG_H -I.. -I. -I../lib -c \

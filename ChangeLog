@@ -1,3 +1,39 @@
+2002-12-16  Paolo Bonzini  <bonzini@gnu.org>
+
+	* sed/compile.c: improvements to some error messages;
+	`a', `i', `l', `L', `r' accept two addresses except in
+	POSIXLY_CORRECT mode.
+
+2002-12-14  Paolo Bonzini  <bonzini@gnu.org>
+
+	* lib/regex_internal.c: fix problem on non-glibc
+	systems, from Jakub Jelinek
+	* lib/regex.c (RE_ENABLE_I18N): conditionalize on
+	HAVE_MBRTOWC and HAVE_WCRTOMB.
+	* lib/getline.c: fix compilation on non-glibc system
+	* lib/snprintf.c: fix compilation on non-glibc system
+	* lib/basicdefs.h [P_]: make more portable
+
+2002-12-12  Paolo Bonzini  <bonzini@gnu.org>
+
+	* Version 4.0.4 released
+
+2002-11-21  Paolo Bonzini  <bonzini@gnu.org>
+
+	* Version 4.0.3 released
+
+2002-11-19  Paolo Bonzini  <bonzini@gnu.org>
+
+	* Version 4.0.2 released
+
+2002-11-05  Paolo Bonzini  <bonzini@gnu.org>
+
+	* Version 4.0.1 released
+
+2002-10-23  Paolo Bonzini  <bonzini@gnu.org>
+
+	* Version 4.0 released
+
 2002-10-28  Paolo Bonzini  <bonzini@gnu.org>
 
 	* lib/utils.c: don't fail for EBADF in fflush

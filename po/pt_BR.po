@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.1\n"
-"POT-Creation-Date: 2002-10-28 08:07+0100\n"
+"POT-Creation-Date: 2002-12-16 20:32+0100\n"
 "PO-Revision-Date: 2002-11-08 17:44-0300\n"
 "Last-Translator: Aurélio Marinho Jargas <aurelio@verde666.org>\n"
 "Language-Team: Brazilian Portuguese <ldp-br@bazar.conectiva.com.br>\n"
@@ -17,119 +17,110 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#. Various error messages we may want to print
-#: sed/compile.c:165
-msgid "Invalid use of address modifier"
-msgstr "Uso incorreto do modificador de endereço"
-
-#: sed/compile.c:166
+#: sed/compile.c:189
 msgid "Multiple `!'s"
 msgstr "Exclamações `!' múltiplas"
 
-#: sed/compile.c:167
+#: sed/compile.c:190
 msgid "Unexpected `,'"
 msgstr "Vírgula `,' inesperada"
 
-#: sed/compile.c:168
-msgid "Unexpected End-of-file"
-msgstr "Fim-de-arquivo inesperado"
-
-#: sed/compile.c:169
+#: sed/compile.c:191
 msgid "Cannot use +N or ~N as first address"
 msgstr "Não use +N ou ~N como o primeiro endereço"
 
-#: sed/compile.c:170
+#: sed/compile.c:192
 msgid "Unmatched `{'"
 msgstr "`{' não terminada"
 
-#: sed/compile.c:171
+#: sed/compile.c:193
 msgid "Unexpected `}'"
 msgstr "`}' inesperada"
 
-#: sed/compile.c:172
+#: sed/compile.c:194
 msgid "Extra characters after command"
 msgstr "Há caracteres sobrando após o comando"
 
-#: sed/compile.c:173
+#: sed/compile.c:195
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr "Deve haver um escape \\ depois dos comandos `a', `c' e `i'"
 
-#: sed/compile.c:174
+#: sed/compile.c:196
 msgid "`}' doesn't want any addresses"
 msgstr "`}' não recebe endereços"
 
-#: sed/compile.c:175
+#: sed/compile.c:197
 msgid ": doesn't want any addresses"
 msgstr "`:' não recebe endereços"
 
-#: sed/compile.c:176
+#: sed/compile.c:198
 msgid "Comments don't accept any addresses"
 msgstr "Comentários não aceitam endereços"
 
-#: sed/compile.c:177
+#: sed/compile.c:199
 msgid "Missing command"
 msgstr "Falta especificar um comando ao endereço"
 
-#: sed/compile.c:178
+#: sed/compile.c:200
 msgid "Command only uses one address"
 msgstr "Este comando usa apenas um endereço"
 
-#: sed/compile.c:179
+#: sed/compile.c:201
 msgid "Unterminated address regex"
 msgstr "A expressão regular do endereço está inacabada (falta a /)"
 
-#: sed/compile.c:180
+#: sed/compile.c:202
 msgid "Unterminated `s' command"
 msgstr "Comando `s' inacabado (s/// - faltou delimitador)"
 
-#: sed/compile.c:181
+#: sed/compile.c:203
 msgid "Unterminated `y' command"
 msgstr "Comando `y' inacabado (y/// - faltou delimitador)"
 
-#: sed/compile.c:182
+#: sed/compile.c:204
 msgid "Unknown option to `s'"
 msgstr "Opção desconhecida para o comando `s' (s///?)"
 
-#: sed/compile.c:183
+#: sed/compile.c:205
 msgid "multiple `p' options to `s' command"
 msgstr "opções `p' múltiplas para o comando `s'"
 
-#: sed/compile.c:184
+#: sed/compile.c:206
 msgid "multiple `g' options to `s' command"
 msgstr "opções `g' múltiplas para o comando `s'"
 
-#: sed/compile.c:186
+#: sed/compile.c:207
 msgid "multiple number options to `s' command"
 msgstr "opções numéricas múltiplas para o comando `s' (s///n)"
 
-#: sed/compile.c:188
+#: sed/compile.c:208
 msgid "number option to `s' command may not be zero"
 msgstr "A opção numérica para o comando `s' não pode ser zero (s///0)"
 
-#: sed/compile.c:190
+#: sed/compile.c:209
 msgid "strings for y command are different lengths"
 msgstr "Os textos para o comando `y' têm tamanhos diferentes (y/abc/z/)"
 
-#: sed/compile.c:233
+#: sed/compile.c:252
 #, c-format
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "Foi chamado savchar() com um retorno (%x) não esperado"
 
-#: sed/compile.c:1319
+#: sed/compile.c:1343
 msgid "Unknown command:"
 msgstr "Comando desconhecido:"
 
-#: sed/compile.c:1340
+#: sed/compile.c:1364
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: arquivo %s linha %lu: %s\n"
 
-#: sed/compile.c:1343
+#: sed/compile.c:1367
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e expressão #%lu, caractere %lu: %s\n"
 
-#: sed/compile.c:1543
+#: sed/compile.c:1567
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "Não foi possível encontrar a marcação `%s'"
@@ -161,15 +152,15 @@ msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "ERRO INTERNO: Comando inválido %c"
 
 #. XXX shouldn't this be (UCHAR_MAX+1)?
-#: lib/regcomp.c:658 sed/regex.c:47
+#: lib/regcomp.c:661 sed/regex.c:46
 msgid "No previous regular expression"
 msgstr "Não há expressão regular anterior"
 
-#: sed/regex.c:48
+#: sed/regex.c:47
 msgid "Cannot specify modifiers on empty regexp"
 msgstr "Não é permitido especificar modificadores numa expressão regular vazia"
 
-#: sed/regex.c:146
+#: sed/regex.c:145
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr "Referência inválida \\%d na segunda parte do comando `s'"
@@ -374,3 +365,9 @@ msgstr "Expressão regular grande demais"
 #: lib/regcomp.c:227
 msgid "Unmatched ) or \\)"
 msgstr ") or \\) inesperado"
+
+#~ msgid "Invalid use of address modifier"
+#~ msgstr "Uso incorreto do modificador de endereço"
+
+#~ msgid "Unexpected End-of-file"
+#~ msgstr "Fim-de-arquivo inesperado"

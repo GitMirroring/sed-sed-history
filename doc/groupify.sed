@@ -34,7 +34,7 @@ n
 h
 :c
 n
-/^@end/! {
+/^@end example/! {
   /^[ 	]*$/! {
     H
     bc

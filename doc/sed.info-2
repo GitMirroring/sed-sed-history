@@ -1,41 +1,15 @@
 This is sed.info, produced by makeinfo version 4.2 from sed.texi.
 
+INFO-DIR-SECTION Text creation and manipulation
 START-INFO-DIR-ENTRY
 * sed: (sed).                   Stream EDitor.
 
 END-INFO-DIR-ENTRY
 
 
-File: sed.info,  Node: tac,  Next: cat -n,  Prev: Reverse chars of lines,  Up: Examples
-
-Reverse lines of files
-======================
-
-   This one begins a series of totally useless (yet interesting)
-scripts emulating various Unix commands.  This, in particular, is a
-`tac' workalike.
-
-   Note that on implementations other than GNU `sed' and GNU `sed' this
-script might easily overflow internal buffers.
-
-     #!/usr/bin/sed -nf
-     
-     # reverse all lines of input, i.e. first line became last, ...
-     
-     # from the second line, the buffer (which contains all previous lines)
-     # is *appended* to current line, so, the order will be reversed
-     1! G
-     
-     # on the last line we're done - print everything
-     $ p
-     
-     # store everything on the buffer again
-     h
-
-
 File: sed.info,  Node: cat -n,  Next: cat -b,  Prev: tac,  Up: Examples
 
-Numbering lines
+Numbering Lines
 ===============
 
    This script replaces `cat -n'; in fact it formats its output exactly
@@ -54,7 +28,7 @@ much faster:
      '
 
    It uses `sed' to print the line number, then groups lines two by two
-using N.  Of course, this script does not teach as much as the one
+using `N'.  Of course, this script does not teach as much as the one
 presented below.
 
    The algorithm used for incrementing uses both buffers, so the line
@@ -62,7 +36,7 @@ is printed as soon as possible and then discarded.  The number is split
 so that changing digits go in a buffer and unchanged ones go in the
 other; the changed digits are modified in a single step (using a `y'
 command).  The line number for the next line is then composed and
-stored in hold space, to be used in the next iteration.
+stored in the hold space, to be used in the next iteration.
 
      #!/usr/bin/sed -nf
      
@@ -104,7 +78,7 @@ stored in hold space, to be used in the next iteration.
 
 File: sed.info,  Node: cat -b,  Next: wc -c,  Prev: cat -n,  Up: Examples
 
-Numbering non-blank lines
+Numbering Non-blank Lines
 =========================
 
    Emulating `cat -b' is almost the same as `cat -n'--we only have to
@@ -144,13 +118,13 @@ properly...
 
 File: sed.info,  Node: wc -c,  Next: wc -w,  Prev: cat -b,  Up: Examples
 
-Counting chars
-==============
+Counting Characters
+===================
 
    This script shows another way to do arithmetic with `sed'.  In this
 case we have to add possibly large numbers, so implementing this by
 successive increments would not be feasible (and possibly even more
-complicated to contrive than this script...).
+complicated to contrive than this script).
 
    The approach is to map numbers to letters, kind of an abacus
 implemented with `sed'.  `a's are units, `b's are tenths and so on: we
@@ -217,7 +191,7 @@ more letters remain.
 
 File: sed.info,  Node: wc -w,  Next: wc -l,  Prev: wc -c,  Up: Examples
 
-Counting words
+Counting Words
 ==============
 
    This script is almost the same as the previous one, once each of the
@@ -226,7 +200,7 @@ each letter was changed to an `a').
 
    It is interesting that real `wc' programs have optimized loops for
 `wc -c', so they are much slower at counting words rather than
-characters.  These scripts' bottleneck, instead, is arithmetic, and
+characters.  This script's bottleneck, instead, is arithmetic, and
 hence the word-counting one is faster (it has to manage smaller
 numbers).
 
@@ -275,7 +249,7 @@ commenting `sed' scripts.
 
 File: sed.info,  Node: wc -l,  Next: head,  Prev: wc -w,  Up: Examples
 
-Counting lines
+Counting Lines
 ==============
 
    No strange things are done now, because `sed' gives us `wc -l'
@@ -287,7 +261,7 @@ functionality for free!!! Look:
 
 File: sed.info,  Node: head,  Next: tail,  Prev: wc -l,  Up: Examples
 
-Printing the first lines
+Printing the First Lines
 ========================
 
    This script is probably the simplest useful `sed' script.  It
@@ -300,7 +274,7 @@ right before the `q' command.
 
 File: sed.info,  Node: tail,  Next: uniq,  Prev: head,  Up: Examples
 
-Printing the last lines
+Printing the Last Lines
 =======================
 
    Printing the last N lines rather than the first is more complex but
@@ -308,7 +282,7 @@ indeed possible.  N is encoded in the second line, before the bang
 character.
 
    This script is similar to the `tac' script in that it keeps the
-final output in hold space and prints it at the end:
+final output in the hold space and prints it at the end:
 
      #!/usr/bin/sed -nf
      
@@ -327,12 +301,12 @@ require a lot of work if implemented manually.
 
    To introduce the technique, which is fully demonstrated in the rest
 of this chapter and is based on the `N', `P' and `D' commands, here is
-an implementation of `tail' using a simple `sliding window'.
+an implementation of `tail' using a simple "sliding window."
 
    This looks complicated but in fact the working is the same as the
 last script: after we have kicked in the appropriate number of lines,
-however, we stop using hold space to keep inter-line state, and instead
-use `N' and `D' to slide pattern space by one line:
+however, we stop using the hold space to keep inter-line state, and
+instead use `N' and `D' to slide pattern space by one line:
 
      #!/usr/bin/sed -f
      
@@ -346,7 +320,7 @@ use `N' and `D' to slide pattern space by one line:
 
 File: sed.info,  Node: uniq,  Next: uniq -d,  Prev: tail,  Up: Examples
 
-Make duplicate lines unique
+Make Duplicate Lines Unique
 ===========================
 
    This is an example of the art of using the `N', `P' and `D'
@@ -356,7 +330,7 @@ commands, probably the most difficult to master.
      h
      
      :b
-     On the last line, print and exit
+     # On the last line, print and exit
      $b
      N
      /^\(.*\)\n\1$/ {
@@ -380,7 +354,7 @@ technique is often used in advanced `sed' scripts.
 
 File: sed.info,  Node: uniq -d,  Next: uniq -u,  Prev: uniq,  Up: Examples
 
-Print duplicated lines of input
+Print Duplicated Lines of Input
 ===============================
 
    This script prints only duplicated lines, like `uniq -d'.
@@ -414,14 +388,14 @@ Print duplicated lines of input
 
 File: sed.info,  Node: uniq -u,  Next: cat -s,  Prev: uniq -d,  Up: Examples
 
-Remove all duplicated lines
+Remove All Duplicated Lines
 ===========================
 
    This script prints only unique lines, like `uniq -u'.
 
      #!/usr/bin/sed -f
      
-     # Search for a duplicate line -- until that, print what you find.
+     # Search for a duplicate line --- until that, print what you find.
      $b
      N
      /^\(.*\)\n\1$/ ! {
@@ -449,7 +423,7 @@ Remove all duplicated lines
 
 File: sed.info,  Node: cat -s,  Prev: uniq -u,  Up: Examples
 
-Squeezing blank lines
+Squeezing Blank Lines
 =====================
 
    As a final example, here are three scripts, of increasing complexity
@@ -470,7 +444,7 @@ some already.
      }
      
      # now, squeeze all '\n', this can be also done by:
-     # `s/^\(\n\)*/\1/'
+     # s/^\(\n\)*/\1/
      s/\n*/\
      /
 
@@ -509,7 +483,7 @@ automatically at the end of a line.
      p
      # get next
      n
-     # got chars? print it again, etc... 
+     # got chars? print it again, etc...
      /./bx
      
      # no, don't have chars: got an empty line
@@ -530,16 +504,16 @@ automatically at the end of a line.
 
 File: sed.info,  Node: Limitations,  Next: Other Resources,  Prev: Examples,  Up: Top
 
-GNU `sed''s limitations and non-limitations
+GNU `sed''s Limitations and Non-limitations
 *******************************************
 
    For those who want to write portable `sed' scripts, be aware that
 some implementations have been known to limit line lengths (for the
-pattern and hold spaces) to be no more than 4000 bytes.  The POSIX.2
+pattern and hold spaces) to be no more than 4000 bytes.  The POSIX
 standard specifies that conforming `sed' implementations shall support
 at least 8192 byte line lengths.  GNU `sed' has no built-in limit on
-line length; as long as it can malloc() more (virtual) memory, you can
-feed or construct lines as long as you care.
+line length; as long as it can `malloc()' more (virtual) memory, you
+can feed or construct lines as long as you like.
 
    However, recursion is used to handle subpatterns and indefinite
 repetition.  This means that the available stack space may limit the
@@ -548,30 +522,30 @@ size of the buffer that can be processed by certain patterns.
 
 File: sed.info,  Node: Other Resources,  Next: Reporting Bugs,  Prev: Limitations,  Up: Top
 
-Other resources for learning about `sed'
+Other Resources for Learning About `sed'
 ****************************************
 
    In addition to several books that have been written about `sed'
 (either specifically or as chapters in books which discuss shell
 programming), one can find out more about `sed' (including suggestions
-of a few books) from the FAQ for the sed-users mailing list, available
-from any of:
+of a few books) from the FAQ for the `sed-users' mailing list,
+available from any of:
       `http://www.student.northpark.edu/pemente/sed/sedfaq.html'
       `http://sed.sf.net/grabbag/tutorials/sedfaq.html'
 
    Also of interest are
 `http://www.student.northpark.edu/pemente/sed/index.htm' and
-`http://sed.sf.net/grabbag', which include sed tutorials and other
-sed-related goodies.
+`http://sed.sf.net/grabbag', which include `sed' tutorials and other
+`sed'-related goodies.
 
-   There is a "sed-users" mailing list maintained by Sven Guckes.  To
+   The `sed-users' mailing list itself maintained by Sven Guckes.  To
 subscribe, visit `http://groups.yahoo.com' and search for the
 `sed-users' mailing list.
 
 
 File: sed.info,  Node: Reporting Bugs,  Next: Extended regexps,  Prev: Other Resources,  Up: Top
 
-Reporting bugs
+Reporting Bugs
 **************
 
    Email bug reports to <bonzini@gnu.org>.  Be sure to include the word
@@ -580,9 +554,9 @@ output of `sed --version' in the body of your report if at all possible.
 
    Please do not send a bug report like this:
 
-     	[while building frobme-1.3.4]
-     	$ configure
-     	sed: file sedscr line 1: Unknown option to 's'
+     while building frobme-1.3.4
+     $ configure
+     error--> sed: file sedscr line 1: Unknown option to 's'
 
    If GNU `sed' doesn't configure your favorite package, take a few
 extra minutes to identify the specific problem and make a stand-alone
@@ -598,23 +572,43 @@ for the bug, but that is not a very practical prospect.
 
    Here are a few commonly reported bugs that are not bugs.
 
-`sed -n' and `s/regex/replace/p'
-     Some versions of sed ignore the `p' (print) option of an `s'
-     command unless the `-n' command switch has been specified.  Other
-     versions always honor the `p' option.  Both approaches are allowed
-     by POSIX.2 and GNU `sed' (on which GNU `sed' is based) is the
-     latter sort; I judge this approach to be better (give enough rope
-     etc.) when you write complex scripts, but portable scripts should
-     be written to work correctly with either behavior.
+`sed -n' and `s/REGEX/`replace'/p'
+     Some versions of `sed' ignore the `p' (print) option of an `s'
+     command unless the `-n' command-line option has been specified.
+     Other versions always honor the `p' option.  Both approaches are
+     allowed by POSIX and GNU `sed' is the better when you write
+     complex scripts and also more intuitive, but portable scripts
+     should be written to work correctly with either behavior.
 
-regex syntax clashes
-     `sed' uses the Posix basic regular expression syntax.  According to
+`N' command on the last line
+     Most versions of `sed' exit without printing anything when the `N'
+     command is issued on the last line of a file.  GNU `sed' prints
+     pattern space before exiting unless of course the `-n' command
+     switch has been specified.  This choice is by design.
+
+     For example, the behavior of
+          sed N foo bar
+
+     would depend on whether foo has an even or an odd number of
+     lines(1).  Or, when writing a script to read the next few lines
+     following a pattern match, traditional implementations of `sed'
+     would force you to write something like
+          /foo/{ $!N; $!N; $!N; $!N; $!N; $!N; $!N; $!N; $!N }
+
+     instead of just
+          /foo/{ N;N;N;N;N;N;N;N;N; }
+
+     In any case, the simplest workaround is to use `$d;N' in scripts
+     that rely on the traditional behavior.
+
+Regex syntax clashes
+     `sed' uses the POSIX basic regular expression syntax.  According to
      the standard, the meaning of some escape sequences is undefined in
      this syntax;  notable in the case of `sed' are `\|', `\+', `\?',
      `\`', `\'', `\<', `\>', `\b', `\B', `\w', and `\W'.
 
-     As in all GNU programs that use Posix basic regular expressions,
-     sed interprets these escape sequences as meta-characters.  So,
+     As in all GNU programs that use POSIX basic regular expressions,
+     `sed' interprets these escape sequences as meta-characters.  So,
      `x\+' matches one or more occurrences of `x'.  `abc\|def' matches
      either `abc' or `def'.
 
@@ -623,7 +617,7 @@ regex syntax clashes
      assumption that `\|' and `\+' match the literal characters `|' and
      `+'.  Such scripts must be modified by removing the spurious
      backslashes if they are to be used with modern implementations of
-     `sed', like GNU `sed' or GNU `sed'.
+     `sed', like GNU `sed'.
 
      In addition, this version of `sed' supports several escape
      characters (some of which are multi-character) to insert
@@ -632,22 +626,26 @@ regex syntax clashes
      written for other `sed's.
 
 `-i' clobbers read-only files
-     In short, `sed d -i' will let one delete the contents of a
-     read-only file, and in general the `-i' option (*note Invocation:
-     Invoking sed. will let one clobber protected files.  This is not a
-     bug, but rather a consequence of how the Unix filesystem works.
+     In short, `sed -i' will let you delete the contents of a read-only
+     file, and in general the `-i' option (*note Invocation: Invoking
+     sed.) lets you clobber protected files.  This is not a bug, but
+     rather a consequence of how the Unix filesystem works.
 
      The permissions on a file say what can happen to the data in that
      file, while the permissions on a directory say what can happen to
      the list of files in that directory.  `sed -i' will not ever open
-     for writing  a file that is already on disk, rather, it will work
+     for writing  a file that is already on disk.  Rather, it will work
      on a temporary file that is finally renamed to the original name:
      if you rename or delete files, you're actually modifying the
      contents of the directory, so the operation depends on the
-     permissions of the directory, not of the file).  For this same
-     reason, `sed' will not let one use `-i' on a writeable file in a
+     permissions of the directory, not of the file.  For this same
+     reason, `sed' does not let you use `-i' on a writeable file in a
      read-only directory (but unbelievably nobody reports that as a
      bug...).
+
+   ---------- Footnotes ----------
+
+   (1) which is the actual "bug" that prompted the change in behavior
 
 
 File: sed.info,  Node: Extended regexps,  Next: Concept Index,  Prev: Reporting Bugs,  Up: Top
@@ -707,8 +705,7 @@ the exception of the `sed' commands and command-line options.
 * Append pattern space to hold space:    Other Commands.
 * Appending text after a line:           Other Commands.
 * Backreferences, in regular expressions: The "s" Command.
-* Branch to a label, if s/// failed <1>: SSED-specific Commands.
-* Branch to a label, if s/// failed:     Programming Commands.
+* Branch to a label, if s/// failed:     Extended Commands.
 * Branch to a label, if s/// succeeded:  Programming Commands.
 * Branch to a label, unconditionally:    Programming Commands.
 * Buffer spaces, pattern and hold:       Data Spaces.
@@ -717,14 +714,14 @@ the exception of the `sed' commands and command-line options.
 * Caveat -- #n on first line:            Common Commands.
 * Command groups:                        Common Commands.
 * Comments, in scripts:                  Common Commands.
-* Conditional branch <1>:                SSED-specific Commands.
+* Conditional branch <1>:                Extended Commands.
 * Conditional branch:                    Programming Commands.
 * Copy hold space into pattern space:    Other Commands.
 * Copy pattern space into hold space:    Other Commands.
 * Delete first line from pattern space:  Other Commands.
 * Disabling autoprint, from command line: Invoking sed.
 * empty regular expression:              Addresses.
-* Evaluate Bourne-shell commands:        SSED-specific Commands.
+* Evaluate Bourne-shell commands:        Extended Commands.
 * Evaluate Bourne-shell commands, after substitution: The "s" Command.
 * Exchange hold space with pattern space: Other Commands.
 * Excluding lines:                       Addresses.
@@ -735,7 +732,7 @@ the exception of the `sed' commands and command-line options.
 * Global substitution:                   The "s" Command.
 * GNU extensions, /dev/stderr file <1>:  Other Commands.
 * GNU extensions, /dev/stderr file:      The "s" Command.
-* GNU extensions, /dev/stdin file <1>:   SSED-specific Commands.
+* GNU extensions, /dev/stdin file <1>:   Extended Commands.
 * GNU extensions, /dev/stdin file:       Other Commands.
 * GNU extensions, /dev/stdout file <1>:  Other Commands.
 * GNU extensions, /dev/stdout file <2>:  The "s" Command.
@@ -744,12 +741,10 @@ the exception of the `sed' commands and command-line options.
 * GNU extensions, 0,ADDR2 addressing:    Addresses.
 * GNU extensions, ADDR1,+N addressing:   Addresses.
 * GNU extensions, ADDR1,~N addressing:   Addresses.
-* GNU extensions, branch if s/// failed <1>: SSED-specific Commands.
-* GNU extensions, branch if s/// failed: Programming Commands.
-* GNU extensions, case modifiers in `s' commands: The "s" Command.
-* GNU extensions, checking for their presence <1>: SSED-specific Commands.
-* GNU extensions, checking for their presence: Other Commands.
-* GNU extensions, evaluating Bourne-shell commands <1>: SSED-specific Commands.
+* GNU extensions, branch if s/// failed: Extended Commands.
+* GNU extensions, case modifiers in s commands: The "s" Command.
+* GNU extensions, checking for their presence: Extended Commands.
+* GNU extensions, evaluating Bourne-shell commands <1>: Extended Commands.
 * GNU extensions, evaluating Bourne-shell commands: The "s" Command.
 * GNU extensions, extended regular expressions: Invoking sed.
 * GNU extensions, g and NUMBER modifier interaction in s command: The "s" Command.
@@ -757,32 +752,26 @@ the exception of the `sed' commands and command-line options.
 * GNU extensions, I modifier:            Addresses.
 * GNU extensions, in-place editing <1>:  Reporting Bugs.
 * GNU extensions, in-place editing:      Invoking sed.
-* GNU extensions, L command <1>:         SSED-specific Commands.
-* GNU extensions, L command:             Other Commands.
+* GNU extensions, L command:             Extended Commands.
 * GNU extensions, M modifier:            The "s" Command.
 * GNU extensions, modifiers and the empty regular expression: Addresses.
 * GNU extensions, N~M addresses:         Addresses.
-* GNU extensions, quitting silently <1>: SSED-specific Commands.
-* GNU extensions, quitting silently:     Other Commands.
-* GNU extensions, R command <1>:         SSED-specific Commands.
-* GNU extensions, R command:             Other Commands.
-* GNU extensions, reading a file a line at a time <1>: SSED-specific Commands.
-* GNU extensions, reading a file a line at a time: Other Commands.
-* GNU extensions, reformatting paragraphs <1>: SSED-specific Commands.
-* GNU extensions, reformatting paragraphs: Other Commands.
-* GNU extensions, returning an exit code <1>: SSED-specific Commands.
-* GNU extensions, returning an exit code <2>: Other Commands.
+* GNU extensions, quitting silently:     Extended Commands.
+* GNU extensions, R command:             Extended Commands.
+* GNU extensions, reading a file a line at a time: Extended Commands.
+* GNU extensions, reformatting paragraphs: Extended Commands.
+* GNU extensions, returning an exit code <1>: Extended Commands.
 * GNU extensions, returning an exit code: Common Commands.
 * GNU extensions, setting line length:   Other Commands.
 * GNU extensions, special escapes <1>:   Reporting Bugs.
 * GNU extensions, special escapes:       Escapes.
 * GNU extensions, special two-address forms: Addresses.
-* GNU extensions, subprocesses <1>:      SSED-specific Commands.
+* GNU extensions, subprocesses <1>:      Extended Commands.
 * GNU extensions, subprocesses:          The "s" Command.
 * GNU extensions, to basic regular expressions <1>: Reporting Bugs.
 * GNU extensions, to basic regular expressions: Regular Expressions.
 * GNU extensions, unlimited line length: Limitations.
-* GNU extensions, writing first line to a file: SSED-specific Commands.
+* GNU extensions, writing first line to a file: Extended Commands.
 * Goto, in scripts:                      Programming Commands.
 * Greedy regular expression matching:    Regular Expressions.
 * Grouping commands:                     Common Commands.
@@ -809,6 +798,7 @@ the exception of the `sed' commands and command-line options.
 * Next input line, append to pattern space: Other Commands.
 * Next input line, replace pattern space with: Common Commands.
 * Non-bugs, in-place editing:            Reporting Bugs.
+* Non-bugs, N command on the last line:  Reporting Bugs.
 * Non-bugs, p command and -n flag <1>:   Reporting Bugs.
 * Non-bugs, p command and -n flag:       Common Commands.
 * Non-bugs, regex syntax clashes:        Reporting Bugs.
@@ -817,32 +807,31 @@ the exception of the `sed' commands and command-line options.
 * Perl-style regular expressions, multiline: Addresses.
 * Portability, comments:                 Common Commands.
 * Portability, line length limitations:  Limitations.
+* Portability, N command on the last line: Reporting Bugs.
 * Portability, p command and -n flag <1>: Reporting Bugs.
 * Portability, p command and -n flag:    Common Commands.
 * POSIXLY_CORRECT behavior, empty regular expression: Addresses.
 * POSIXLY_CORRECT behavior, escapes:     Escapes.
+* POSIXLY_CORRECT behavior, two addresses <1>: Extended Commands.
+* POSIXLY_CORRECT behavior, two addresses: Other Commands.
 * Print first line from pattern space:   Other Commands.
 * Printing line number:                  Other Commands.
 * Printing text unambiguously:           Other Commands.
-* Quitting <1>:                          SSED-specific Commands.
-* Quitting <2>:                          Other Commands.
+* Quitting <1>:                          Extended Commands.
 * Quitting:                              Common Commands.
 * Range of lines:                        Addresses.
 * Range with start address of zero:      Addresses.
 * Read next input line:                  Common Commands.
-* Read text from a file <1>:             SSED-specific Commands.
+* Read text from a file <1>:             Extended Commands.
 * Read text from a file:                 Other Commands.
-* Reformat pattern space <1>:            SSED-specific Commands.
-* Reformat pattern space:                Other Commands.
-* Reformatting paragraphs <1>:           SSED-specific Commands.
-* Reformatting paragraphs:               Other Commands.
+* Reformat pattern space:                Extended Commands.
+* Reformatting paragraphs:               Extended Commands.
 * Replace hold space with copy of pattern space: Other Commands.
 * Replace pattern space with copy of hold space: Other Commands.
 * Replacing all text matching regexp in a line: The "s" Command.
 * Replacing only Nth match of regexp in a line: The "s" Command.
 * Replacing selected lines with other text: Other Commands.
-* Requiring GNU sed <1>:                 SSED-specific Commands.
-* Requiring GNU sed:                     Other Commands.
+* Requiring GNU sed:                     Extended Commands.
 * Script structure:                      sed Programs.
 * Script, from a file:                   Invoking sed.
 * Script, from command line:             Invoking sed.
@@ -855,7 +844,7 @@ the exception of the `sed' commands and command-line options.
 * Special addressing forms:              Addresses.
 * Standard input, processing as input:   Invoking sed.
 * Stream editor:                         Introduction.
-* Subprocesses <1>:                      SSED-specific Commands.
+* Subprocesses <1>:                      Extended Commands.
 * Subprocesses:                          The "s" Command.
 * Substitution of text, options:         The "s" Command.
 * Text, appending:                       Other Commands.
@@ -869,7 +858,7 @@ the exception of the `sed' commands and command-line options.
 * Usage summary, printing:               Invoking sed.
 * Version, printing:                     Invoking sed.
 * Working on separate files:             Invoking sed.
-* Write first line to a file:            SSED-specific Commands.
+* Write first line to a file:            Extended Commands.
 * Write to a file:                       Other Commands.
 * Zero, as range start address:          Addresses.
 
@@ -912,33 +901,28 @@ options.
 * c (change to text lines) command:      Other Commands.
 * D (delete first line) command:         Other Commands.
 * d (delete) command:                    Common Commands.
-* e (evaluate) command:                  SSED-specific Commands.
+* e (evaluate) command:                  Extended Commands.
 * G (appending Get) command:             Other Commands.
 * g (get) command:                       Other Commands.
 * H (append Hold) command:               Other Commands.
 * h (hold) command:                      Other Commands.
 * i (insert text lines) command:         Other Commands.
-* L (fLow paragraphs) command <1>:       SSED-specific Commands.
-* L (fLow paragraphs) command:           Other Commands.
+* L (fLow paragraphs) command:           Extended Commands.
 * l (list unambiguously) command:        Other Commands.
 * N (append Next line) command:          Other Commands.
 * n (next-line) command:                 Common Commands.
 * P (print first line) command:          Other Commands.
 * p (print) command:                     Common Commands.
 * q (quit) command:                      Common Commands.
-* Q (silent Quit) command <1>:           SSED-specific Commands.
-* Q (silent Quit) command:               Other Commands.
+* Q (silent Quit) command:               Extended Commands.
 * r (read file) command:                 Other Commands.
-* R (read line) command <1>:             SSED-specific Commands.
-* R (read line) command:                 Other Commands.
+* R (read line) command:                 Extended Commands.
 * s command, option flags:               The "s" Command.
-* T (test and branch if failed) command <1>: SSED-specific Commands.
-* T (test and branch if failed) command: Programming Commands.
+* T (test and branch if failed) command: Extended Commands.
 * t (test and branch if successful) command: Programming Commands.
-* v (version) command <1>:               SSED-specific Commands.
-* v (version) command:                   Other Commands.
+* v (version) command:                   Extended Commands.
 * w (write file) command:                Other Commands.
-* W (write first line) command:          SSED-specific Commands.
+* W (write first line) command:          Extended Commands.
 * x (eXchange) command:                  Other Commands.
 * y (transliterate) command:             Other Commands.
 * {} command grouping:                   Common Commands.

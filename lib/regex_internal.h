@@ -30,6 +30,7 @@
 
 /* The character which represents newline.  */
 #define NEWLINE_CHAR '\n'
+#define WIDE_NEWLINE_CHAR L'\n'
 
 /* Rename to standard API for using out of glibc.  */
 #ifndef _LIBC
@@ -190,20 +191,20 @@ typedef struct
 {
   union
   {
-    unsigned char c;            /* for CHARACTER */
-    re_bitset_ptr_t sbcset;     /* for SIMPLE_BRACKET */
+    unsigned char c;		/* for CHARACTER */
+    re_bitset_ptr_t sbcset;	/* for SIMPLE_BRACKET */
 #ifdef RE_ENABLE_I18N
-    re_charset_t *mbcset;       /* for COMPLEX_BRACKET */
+    re_charset_t *mbcset;	/* for COMPLEX_BRACKET */
 #endif /* RE_ENABLE_I18N */
-    int idx;                    /* for BACK_REF */
-    re_context_type ctx_type;   /* for ANCHOR */
+    int idx;			/* for BACK_REF */
+    re_context_type ctx_type;	/* for ANCHOR */
   } opr;
 #if __GNUC__ >= 2
   re_token_type_t type : 8;
 #else
   re_token_type_t type;
 #endif
-  unsigned int constraint : 10; /* context constraint */
+  unsigned int constraint : 10;	/* context constraint */
   unsigned int duplicated : 1;
 #ifdef RE_ENABLE_I18N
   unsigned int mb_partial : 1;
@@ -211,9 +212,9 @@ typedef struct
 } re_token_t;
 
 #define IS_EPSILON_NODE(type) \
-  ((1 << (type)) & ((1 << OP_ALT) | (1 << OP_DUP_ASTERISK) | (1 << OP_DUP_PLUS) \
-   | (1 << OP_DUP_QUESTION) | (1 << ANCHOR) \
-   | (1 << OP_OPEN_SUBEXP) | (1 << OP_CLOSE_SUBEXP)))
+  ((type) == OP_ALT || (type) == OP_DUP_ASTERISK || (type) == OP_DUP_PLUS \
+   || (type) == OP_DUP_QUESTION || (type) == ANCHOR \
+   || (type) == OP_OPEN_SUBEXP || (type) == OP_CLOSE_SUBEXP)
 
 #define ACCEPT_MB_NODE(type) \
   ((type) == COMPLEX_BRACKET || (type) == OP_PERIOD)
@@ -270,15 +271,15 @@ typedef struct re_string_t re_string_t;
 
 
 static reg_errcode_t re_string_allocate (re_string_t *pstr, const char *str,
-                                         int len, int init_len,
-                                         RE_TRANSLATE_TYPE trans, int icase);
+					 int len, int init_len,
+					 RE_TRANSLATE_TYPE trans, int icase);
 static reg_errcode_t re_string_construct (re_string_t *pstr, const char *str,
-                                          int len, RE_TRANSLATE_TYPE trans,
-                                          int icase);
+					  int len, RE_TRANSLATE_TYPE trans,
+					  int icase);
 static reg_errcode_t re_string_reconstruct (re_string_t *pstr, int idx,
-                                            int eflags, int newline);
+					    int eflags, int newline);
 static reg_errcode_t re_string_realloc_buffers (re_string_t *pstr,
-                                                int new_buf_len);
+						int new_buf_len);
 #ifdef RE_ENABLE_I18N
 static void build_wcs_buffer (re_string_t *pstr);
 static void build_wcs_upper_buffer (re_string_t *pstr);
@@ -292,7 +293,7 @@ static inline int re_string_char_size_at (const re_string_t *pstr, int idx);
 static inline wint_t re_string_wchar_at (const re_string_t *pstr, int idx);
 #endif /* RE_ENABLE_I18N */
 static unsigned int re_string_context_at (const re_string_t *input, int idx,
-                                          int eflags, int newline_anchor);
+					  int eflags, int newline_anchor);
 #define re_string_peek_byte(pstr, offset) \
   ((pstr)->mbs[(pstr)->cur_idx + offset])
 #define re_string_peek_byte_case(pstr, offset) \
@@ -305,7 +306,7 @@ static unsigned int re_string_context_at (const re_string_t *input, int idx,
   ((idx) == (pstr)->len || (pstr)->wcs[idx] != WEOF)
 #define re_string_is_single_byte_char(pstr, idx) \
   ((pstr)->wcs[idx] != WEOF && ((pstr)->len == (idx) \
-                                || (pstr)->wcs[(idx) + 1] != WEOF))
+				|| (pstr)->wcs[(idx) + 1] != WEOF))
 #define re_string_eoi(pstr) ((pstr)->stop <= (pstr)->cur_idx)
 #define re_string_cur_idx(pstr) ((pstr)->cur_idx)
 #define re_string_get_buffer(pstr) ((pstr)->mbs)
@@ -349,6 +350,8 @@ typedef struct bin_tree_t bin_tree_t;
 
 #define IS_WORD_CHAR(ch) (isalnum (ch) || (ch) == '_')
 #define IS_NEWLINE(ch) ((ch) == NEWLINE_CHAR)
+#define IS_WIDE_WORD_CHAR(ch) (iswalnum (ch) || (ch) == L'_')
+#define IS_WIDE_NEWLINE(ch) ((ch) == WIDE_NEWLINE_CHAR)
 
 #define NOT_SATISFY_PREV_CONSTRAINT(constraint,context) \
  ((((constraint) & PREV_WORD_CONSTRAINT) && !IS_WORD_CONTEXT (context)) \
@@ -398,14 +401,42 @@ struct re_state_table_entry
   re_dfastate_t **array;
 };
 
+typedef struct
+{
+  int next_idx;
+  int alloc;
+  re_dfastate_t **array;
+} state_array_t;
+
+typedef struct
+{
+  int node;
+  int str_idx;
+  state_array_t path;
+  re_node_set *limits;
+} re_sub_match_last_t;
+
+typedef struct
+{
+  int str_idx;
+  int node;
+  int next_last_offset;
+  int alasts;
+  int nlasts;
+  re_sub_match_last_t **lasts;
+  state_array_t *path;
+  re_node_set *limits;
+} re_sub_match_top_t;
+
 struct re_backref_cache_entry
 {
-  int node, str_idx, hash;
-  int dst_node;
+  int node;
+  int str_idx;
   int subexp_from;
   int subexp_to;
-  int subexp_len;
   int flag;
+  re_sub_match_top_t *top;
+  re_sub_match_last_t *last;
 };
 
 typedef struct
@@ -425,8 +456,9 @@ typedef struct
   int abkref_ents;
   struct re_backref_cache_entry *bkref_ents;
   int max_mb_elem_len;
-  /* Cache the last lookup in the back reference cache.  */
-  int cache_node, cache_str_idx, cache_first_idx, cache_last_idx;
+  int nsub_tops;
+  int asub_tops;
+  re_sub_match_top_t **sub_tops;
 } re_match_context_t;
 
 typedef struct
@@ -498,21 +530,21 @@ typedef struct re_dfa_t re_dfa_t;
 static reg_errcode_t re_node_set_alloc (re_node_set *set, int size);
 static reg_errcode_t re_node_set_init_1 (re_node_set *set, int elem);
 static reg_errcode_t re_node_set_init_2 (re_node_set *set, int elem1,
-                                         int elem2);
+					 int elem2);
 #define re_node_set_init_empty(set) memset (set, '\0', sizeof (re_node_set))
 static reg_errcode_t re_node_set_init_copy (re_node_set *dest,
-                                            const re_node_set *src);
+					    const re_node_set *src);
 static reg_errcode_t re_node_set_add_intersect (re_node_set *dest,
-                                                const re_node_set *src1,
-                                                const re_node_set *src2);
+						const re_node_set *src1,
+						const re_node_set *src2);
 static reg_errcode_t re_node_set_init_union (re_node_set *dest,
-                                             const re_node_set *src1,
-                                             const re_node_set *src2);
+					     const re_node_set *src1,
+					     const re_node_set *src2);
 static reg_errcode_t re_node_set_merge (re_node_set *dest,
-                                        const re_node_set *src);
+					const re_node_set *src);
 static int re_node_set_insert (re_node_set *set, int elem);
 static int re_node_set_compare (const re_node_set *set1,
-                                const re_node_set *set2);
+				const re_node_set *set2);
 static int re_node_set_contains (const re_node_set *set, int elem);
 static void re_node_set_remove_at (re_node_set *set, int idx);
 #define re_node_set_remove(set,id) \
@@ -521,11 +553,12 @@ static void re_node_set_remove_at (re_node_set *set, int idx);
 #define re_node_set_free(set) re_free ((set)->elems)
 static int re_dfa_add_node (re_dfa_t *dfa, re_token_t token, int mode);
 static re_dfastate_t *re_acquire_state (reg_errcode_t *err, re_dfa_t *dfa,
-                                        const re_node_set *nodes);
+					const re_node_set *nodes);
 static re_dfastate_t *re_acquire_state_context (reg_errcode_t *err,
-                                                re_dfa_t *dfa,
-                                                const re_node_set *nodes,
-                                                unsigned int context);
+						re_dfa_t *dfa,
+						const re_node_set *nodes,
+						unsigned int context);
+static void free_state (re_dfastate_t *state);
 
 
 typedef enum
@@ -621,9 +654,9 @@ re_string_elem_size_at (pstr, idx)
     {
       table = (const int32_t *) _NL_CURRENT (LC_COLLATE, _NL_COLLATE_TABLEMB);
       extra = (const unsigned char *)
-        _NL_CURRENT (LC_COLLATE, _NL_COLLATE_EXTRAMB);
+	_NL_CURRENT (LC_COLLATE, _NL_COLLATE_EXTRAMB);
       indirect = (const int32_t *) _NL_CURRENT (LC_COLLATE,
-                                                _NL_COLLATE_INDIRECTMB);
+						_NL_COLLATE_INDIRECTMB);
       p = pstr->mbs + idx;
       tmp = findidx (&p);
       return p - pstr->mbs - idx;
@@ -635,4 +668,3 @@ re_string_elem_size_at (pstr, idx)
 #endif /* RE_ENABLE_I18N */
 
 #endif /*  _REGEX_INTERNAL_H */
-

@@ -9,7 +9,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GNU sed 4.0\n"
-"POT-Creation-Date: 2002-10-28 08:07+0100\n"
+"POT-Creation-Date: 2002-12-16 20:32+0100\n"
 "PO-Revision-Date: 2002-10-24 23:18+0900\n"
 "Last-Translator: IIDA Yosiaki <iida@gnu.org>\n"
 "Language-Team: Japanese <translation-team-ja@lists.sourceforge.net>\n"
@@ -18,119 +18,110 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#. Various error messages we may want to print
-#: sed/compile.c:165
-msgid "Invalid use of address modifier"
-msgstr "アドレス修飾子の使い方が誤っています"
-
-#: sed/compile.c:166
+#: sed/compile.c:189
 msgid "Multiple `!'s"
 msgstr "複数の`!'があります"
 
-#: sed/compile.c:167
+#: sed/compile.c:190
 msgid "Unexpected `,'"
 msgstr "予期されない`,'です"
 
-#: sed/compile.c:168
-msgid "Unexpected End-of-file"
-msgstr "予期されないファイル終端(EOF)です"
-
-#: sed/compile.c:169
+#: sed/compile.c:191
 msgid "Cannot use +N or ~N as first address"
 msgstr "+Nや~Nを最初のアドレスに指定することはできません"
 
-#: sed/compile.c:170
+#: sed/compile.c:192
 msgid "Unmatched `{'"
 msgstr "`{'が一致しません"
 
-#: sed/compile.c:171
+#: sed/compile.c:193
 msgid "Unexpected `}'"
 msgstr "`}'が一致しません"
 
-#: sed/compile.c:172
+#: sed/compile.c:194
 msgid "Extra characters after command"
 msgstr "コマンドの後ろに余計な文字があります"
 
-#: sed/compile.c:173
+#: sed/compile.c:195
 msgid "Expected \\ after `a', `c' or `i'"
 msgstr "\\が「a」「c」「i」の後に予期されます"
 
-#: sed/compile.c:174
+#: sed/compile.c:196
 msgid "`}' doesn't want any addresses"
 msgstr "`}'にアドレスはいりません"
 
-#: sed/compile.c:175
+#: sed/compile.c:197
 msgid ": doesn't want any addresses"
 msgstr ":にアドレスはいりません"
 
-#: sed/compile.c:176
+#: sed/compile.c:198
 msgid "Comments don't accept any addresses"
 msgstr "コメントはアドレス受け付けません"
 
-#: sed/compile.c:177
+#: sed/compile.c:199
 msgid "Missing command"
 msgstr "コマンドが足りません"
 
-#: sed/compile.c:178
+#: sed/compile.c:200
 msgid "Command only uses one address"
 msgstr "コマンドはひとつのアドレスだけを使います"
 
-#: sed/compile.c:179
+#: sed/compile.c:201
 msgid "Unterminated address regex"
 msgstr "アドレスregexが終了していません"
 
-#: sed/compile.c:180
+#: sed/compile.c:202
 msgid "Unterminated `s' command"
 msgstr "`s'コマンドが終了していません"
 
-#: sed/compile.c:181
+#: sed/compile.c:203
 msgid "Unterminated `y' command"
 msgstr "`y'コマンドが終了していません"
 
-#: sed/compile.c:182
+#: sed/compile.c:204
 msgid "Unknown option to `s'"
 msgstr "`s'へのオプションが不明です"
 
-#: sed/compile.c:183
+#: sed/compile.c:205
 msgid "multiple `p' options to `s' command"
 msgstr "`s'コマンドに対して複数の`p'オプションがあります"
 
-#: sed/compile.c:184
+#: sed/compile.c:206
 msgid "multiple `g' options to `s' command"
 msgstr "`s'コマンドに対して複数の`g'オプションがあります"
 
-#: sed/compile.c:186
+#: sed/compile.c:207
 msgid "multiple number options to `s' command"
 msgstr "`s'コマンドに対して複数の数値オプションがあります"
 
-#: sed/compile.c:188
+#: sed/compile.c:208
 msgid "number option to `s' command may not be zero"
 msgstr "`s'コマンドへの数値オプションは零ではいけません"
 
-#: sed/compile.c:190
+#: sed/compile.c:209
 msgid "strings for y command are different lengths"
 msgstr "yコマンドへの文字列の長さが違います"
 
-#: sed/compile.c:233
+#: sed/compile.c:252
 #, c-format
 msgid "Called savchar() with unexpected pushback (%x)"
 msgstr "押戻しを予期せずにsavchar()が呼ばれました (%x)"
 
-#: sed/compile.c:1319
+#: sed/compile.c:1343
 msgid "Unknown command:"
 msgstr "不明なコマンドです:"
 
-#: sed/compile.c:1340
+#: sed/compile.c:1364
 #, c-format
 msgid "%s: file %s line %lu: %s\n"
 msgstr "%s: ファイル %s %lu行: %s\n"
 
-#: sed/compile.c:1343
+#: sed/compile.c:1367
 #, c-format
 msgid "%s: -e expression #%lu, char %lu: %s\n"
 msgstr "%s: -e 表現 #%lu, 文字数 %lu: %s\n"
 
-#: sed/compile.c:1543
+#: sed/compile.c:1567
 #, c-format
 msgid "Can't find label for jump to `%s'"
 msgstr "`%s'へのジャンプのラベルが見つかりません"
@@ -162,15 +153,15 @@ msgid "INTERNAL ERROR: Bad cmd %c"
 msgstr "内部エラー: 不正コマンド %c"
 
 #. XXX shouldn't this be (UCHAR_MAX+1)?
-#: lib/regcomp.c:658 sed/regex.c:47
+#: lib/regcomp.c:661 sed/regex.c:46
 msgid "No previous regular expression"
 msgstr "直前の正規表現が、ありません"
 
-#: sed/regex.c:48
+#: sed/regex.c:47
 msgid "Cannot specify modifiers on empty regexp"
 msgstr "修飾子は、空の正規表現に指定できません"
 
-#: sed/regex.c:146
+#: sed/regex.c:145
 #, c-format
 msgid "Invalid reference \\%d on `s' command's RHS"
 msgstr "「s」コマンドの右側に無効な\\%dの参照"
@@ -383,3 +374,9 @@ msgstr "大き過ぎる正規表現"
 #: lib/regcomp.c:227
 msgid "Unmatched ) or \\)"
 msgstr ")や\\)が一致しません"
+
+#~ msgid "Invalid use of address modifier"
+#~ msgstr "アドレス修飾子の使い方が誤っています"
+
+#~ msgid "Unexpected End-of-file"
+#~ msgstr "予期されないファイル終端(EOF)です"

@@ -1,5 +1,5 @@
 /*  GNU SED, a batch stream editor.
-    Copyright (C) 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1998, 1999
+    Copyright (C) 1989,90,91,92,93,94,95,98,99,2002
     Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
@@ -162,32 +162,51 @@ static struct sed_label *blocks = NULL;
 static struct obstack obs;
 
 /* Various error messages we may want to print */
-static const char BAD_ADDR_MOD[] = N_("Invalid use of address modifier");
-static const char BAD_BANG[] = N_("Multiple `!'s");
-static const char BAD_COMMA[] = N_("Unexpected `,'");
-static const char BAD_EOF[] = N_("Unexpected End-of-file");
-static const char BAD_PLUS[] = N_("Cannot use +N or ~N as first address");
-static const char EXCESS_OPEN_BRACE[] = N_("Unmatched `{'");
-static const char EXCESS_CLOSE_BRACE[] = N_("Unexpected `}'");
-static const char EXCESS_JUNK[] = N_("Extra characters after command");
-static const char EXPECTED_SLASH[] = N_("Expected \\ after `a', `c' or `i'");
-static const char NO_CLOSE_BRACE_ADDR[] = N_("`}' doesn't want any addresses");
-static const char NO_COLON_ADDR[] = N_(": doesn't want any addresses");
-static const char NO_SHARP_ADDR[] = N_("Comments don't accept any addresses");
-static const char NO_COMMAND[] = N_("Missing command");
-static const char ONE_ADDR[] = N_("Command only uses one address");
-static const char UNTERM_ADDR_RE[] = N_("Unterminated address regex");
-static const char UNTERM_S_CMD[] = N_("Unterminated `s' command");
-static const char UNTERM_Y_CMD[] = N_("Unterminated `y' command");
-static const char UNKNOWN_S_OPT[] = N_("Unknown option to `s'");
-static const char EXCESS_P_OPT[] = N_("multiple `p' options to `s' command");
-static const char EXCESS_G_OPT[] = N_("multiple `g' options to `s' command");
-static const char EXCESS_N_OPT[] =
-			N_("multiple number options to `s' command");
-static const char ZERO_N_OPT[] =
-			N_("number option to `s' command may not be zero");
-static const char Y_CMD_LEN[] =
-			N_("strings for y command are different lengths");
+static const char errors[] =
+  "Multiple `!'s\0"
+  "Unexpected `,'\0"
+  "Cannot use +N or ~N as first address\0"
+  "Unmatched `{'\0"
+  "Unexpected `}'\0"
+  "Extra characters after command\0"
+  "Expected \\ after `a', `c' or `i'\0"
+  "`}' doesn't want any addresses\0"
+  ": doesn't want any addresses\0"
+  "Comments don't accept any addresses\0"
+  "Missing command\0"
+  "Command only uses one address\0"
+  "Unterminated address regex\0"
+  "Unterminated `s' command\0"
+  "Unterminated `y' command\0"
+  "Unknown option to `s'\0"
+  "multiple `p' options to `s' command\0"
+  "multiple `g' options to `s' command\0"
+  "multiple number options to `s' command\0"
+  "number option to `s' command may not be zero\0"
+  "strings for y command are different lengths";
+
+#define BAD_BANG (errors)
+#define BAD_COMMA (BAD_BANG + sizeof(N_("Multiple `!'s")))
+#define BAD_PLUS (BAD_COMMA + sizeof(N_("Unexpected `,'")))
+#define EXCESS_OPEN_BRACE (BAD_PLUS + sizeof(N_("Cannot use +N or ~N as first address")))
+#define EXCESS_CLOSE_BRACE (EXCESS_OPEN_BRACE + sizeof(N_("Unmatched `{'")))
+#define EXCESS_JUNK (EXCESS_CLOSE_BRACE + sizeof(N_("Unexpected `}'")))
+#define EXPECTED_SLASH (EXCESS_JUNK + sizeof(N_("Extra characters after command")))
+#define NO_CLOSE_BRACE_ADDR (EXPECTED_SLASH + sizeof(N_("Expected \\ after `a', `c' or `i'")))
+#define NO_COLON_ADDR (NO_CLOSE_BRACE_ADDR + sizeof(N_("`}' doesn't want any addresses")))
+#define NO_SHARP_ADDR (NO_COLON_ADDR + sizeof(N_(": doesn't want any addresses")))
+#define NO_COMMAND (NO_SHARP_ADDR + sizeof(N_("Comments don't accept any addresses")))
+#define ONE_ADDR (NO_COMMAND + sizeof(N_("Missing command")))
+#define UNTERM_ADDR_RE (ONE_ADDR + sizeof(N_("Command only uses one address")))
+#define UNTERM_S_CMD (UNTERM_ADDR_RE + sizeof(N_("Unterminated address regex")))
+#define UNTERM_Y_CMD (UNTERM_S_CMD + sizeof(N_("Unterminated `s' command")))
+#define UNKNOWN_S_OPT (UNTERM_Y_CMD + sizeof(N_("Unterminated `y' command")))
+#define EXCESS_P_OPT (UNKNOWN_S_OPT + sizeof(N_("Unknown option to `s'")))
+#define EXCESS_G_OPT (EXCESS_P_OPT + sizeof(N_("multiple `p' options to `s' command")))
+#define EXCESS_N_OPT (EXCESS_G_OPT + sizeof(N_("multiple `g' options to `s' command")))
+#define ZERO_N_OPT (EXCESS_N_OPT + sizeof(N_("multiple number options to `s' command")))
+#define Y_CMD_LEN (ZERO_N_OPT + sizeof(N_("number option to `s' command may not be zero")))
+#define END_ERRORS (Y_CMD_LEN + sizeof(N_("strings for y command are different lengths")))
 
 static struct fp_list *file_read = NULL;
 static struct fp_list *file_write = NULL;
@@ -1075,7 +1094,7 @@ compile_program(vector)
 
 	case 'a':
 	case 'i':
-	  if (cur_cmd->a2)
+	  if (POSIXLY_CORRECT && cur_cmd->a2)
 	    bad_prog(_(ONE_ADDR));
 	  /* Fall Through */
 
@@ -1109,11 +1128,15 @@ compile_program(vector)
 	  jumps = setup_label(jumps, vector->v_length, read_label(), NULL);
 	  break;
 
-	case 'l':
-	case 'L':
 	case 'q':
 	case 'Q':
 	  if (cur_cmd->a2)
+	    bad_prog(_(ONE_ADDR));
+	  /* Fall through */
+
+	case 'l':
+	case 'L':
+	  if (POSIXLY_CORRECT && cur_cmd->a2)
 	    bad_prog(_(ONE_ADDR));
 
 	  ch = in_nonblank();
@@ -1133,7 +1156,7 @@ compile_program(vector)
 	  break;
 
 	case '=':
-	  if (cur_cmd->a2)
+	  if (POSIXLY_CORRECT && cur_cmd->a2)
 	    bad_prog(_(ONE_ADDR));
 	  /* Fall Through */
 	case 'd':
@@ -1155,7 +1178,7 @@ compile_program(vector)
 	  break;
 
 	case 'r':
-	  if (cur_cmd->a2)
+	  if (POSIXLY_CORRECT && cur_cmd->a2)
 	    bad_prog(_(ONE_ADDR));
 	  b = read_filename();
 	  cur_cmd->x.fname = ck_strdup(get_buffer(b));
@@ -1299,13 +1322,14 @@ compile_program(vector)
                     if (ch == '\\')
                       ch = inchar();
                     if (ch == EOF)
-                      bad_prog(BAD_EOF);
+                      bad_prog(UNTERM_Y_CMD);
                     cur_cmd->x.translate[*ustring++] = ch;
                   }
                 free_buffer(b);
 
-                if (inchar() != slash ||
-                    ((ch = in_nonblank()) != EOF && ch != '\n' && ch != ';'))
+                if (inchar() != slash)
+		  bad_prog(_(Y_CMD_LEN));
+                else if ((ch = in_nonblank()) != EOF && ch != '\n' && ch != ';')
                   bad_prog(_(EXCESS_JUNK));
 	      }
 	  }

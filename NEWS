@@ -1,3 +1,22 @@
+Sed 4.0.5
+
+* portability fixes
+
+* improvements to some error messages (e.g. y/abc/defg/ incorrectly said
+  `excess characters after command' instead of `y arguments have different
+  lengths')
+
+* `a', `i', `l', `L', `r' accept two addresses except in POSIXLY_CORRECT
+  mode.  Only `q' and `Q' do not accept two address in standard (GNU) mode.
+
+----------------------------------------------------------------------------
+Sed 4.0.4
+
+* documentation fixes
+
+* update regex matcher
+
+----------------------------------------------------------------------------
 Sed 4.0.3
 
 * fix packaging problem (two missing translation catalogs)

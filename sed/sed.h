@@ -1,5 +1,5 @@
 /*  GNU SED, a batch stream editor.
-    Copyright (C) 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1998, 1999
+    Copyright (C) 1989,90,91,92,93,94,95,98,99,2002
     Free Software Foundation, Inc.
 
     This program is free software; you can redistribute it and/or modify
@@ -101,7 +101,7 @@ struct addr {
 struct replacement {
   char *prefix;
   size_t prefix_length;
-  char subst_id;
+  int subst_id;
   enum replacement_types repl_type;
   struct replacement *next;
 };

@@ -1,5 +1,5 @@
 dnl Process this file with -*- autoconf -*- to produce a configure script.
-AC_INIT(sed, 4.0.3, bonzini@gnu.org, sed)
+AC_INIT(sed, 4.0.5, bonzini@gnu.org, sed)
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_SRCDIR([sed/sed.c])
 AM_CONFIG_HEADER(config.h:config_h.in)
@@ -28,7 +28,7 @@ AM_FUNC_GETLINE
 AC_FUNC_OBSTACK
 AC_REPLACE_FUNCS(memchr memcmp memmove strerror snprintf mkstemp)
 AC_CHECK_FUNCS(isatty bcopy bzero isascii memcpy memset strchr strtoul popen \
-		fchmod setlocale mbrtowc)
+		fchmod setlocale mbrtowc wcrtomb)
 
 AC_ARG_ENABLE(html, 
 [  --enable-html           build HTML documentation], ,
