@@ -1,7 +1,9 @@
 # Testsuite makefile for GNU sed
 
-srcdir=.
-SED=LANG=LC_CTYPE=C LC_MESSAGES=C LANG=C ../sed/sed
+# These are only fallback values. They are usually overridden by runtest.
+srcdir = .
+SED = LC_ALL=C ../sed/sed
+
 #TIME=time
 CMP=cmp
 RM=rm -f
@@ -33,7 +35,7 @@ subwrite::
 	@$(RM) $@.1out $@.wout
 
 spencer::
-	sh $(srcdir)/$@.sh $(SED) < $(srcdir)/$@.inp \
+	sh $(srcdir)/$@.sh '$(SED)' < $(srcdir)/$@.inp \
 		| $(TIME) sh | grep failed; \
 	test $$? = 1
 

@@ -6,7 +6,7 @@ ACLOCAL_AMFLAGS = -I config
 
 PACKAGE = sed
 
-SUBDIRS = doc lib intl po sed testsuite
+SUBDIRS = intl lib po sed doc testsuite
 
 noinst_DATA = bootstrap.sh
 noinst_HEADERS = basicdefs.h

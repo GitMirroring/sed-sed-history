@@ -1,22 +1,22 @@
 ## Process this file with automake to produce Makefile.in
 info_TEXINFOS = sed.texi
 dist_man_MANS = sed.1
-EXTRA_DIST = sed.x sed-in.texi groupify.sed
-noinst_DATA = sed.texi
-DISTCLEANFILES = sed.texi
+dist_noinst_DATA = sed.x sed-in.texi
+dist_noinst_SCRIPTS = groupify.sed
 CLEANFILES = sed.html
 TEXI2DVI = $(top_srcdir)/config/texi2dvi --expand
 HELP2MAN = $(top_srcdir)/config/help2man 
+SED = $(top_builddir)/sed/sed
 
 # To produce better quality output, in the example sed
 # scripts we group comments with lines following them;
 # since mantaining the "@group...@end group" manually
 # is a burden, we do this automatically
 sed.texi: sed-in.texi groupify.sed
-	sed -nf groupify.sed < sed-in.texi > sed.texi
+	sed -nf groupify.sed < $(srcdir)/sed-in.texi > $(srcdir)/sed.texi
 
 sed.1: $(top_srcdir)/sed/sed.c sed.x
-	$(HELP2MAN) --include sed.x $(top_builddir)/sed/sed > $(srcdir)/sed.1
+	$(HELP2MAN) --include sed.x $(SED) > $(srcdir)/sed.1
 
 dist-hook:
 	touch $(distdir)/sed.1

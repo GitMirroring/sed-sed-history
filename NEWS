@@ -1,3 +1,10 @@
+Sed 4.0.2
+
+* more translations
+
+* fix build problems (vpath builds and bootstrap builds)
+
+----------------------------------------------------------------------------
 Sed 4.0.1
 
 * Remove last vestiges of super-sed

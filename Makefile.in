@@ -147,7 +147,7 @@ target_alias = @target_alias@
 AUTOMAKE_OPTIONS = gnu 1.4
 ACLOCAL_AMFLAGS = -I config
 
-SUBDIRS = doc lib intl po sed testsuite
+SUBDIRS = intl lib po sed doc testsuite
 
 noinst_DATA = bootstrap.sh
 noinst_HEADERS = basicdefs.h
