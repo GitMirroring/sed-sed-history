@@ -1,3 +1,8 @@
+Thu May 27 11:13:03 1993  Tom Lord  (lord@unix3.andrew.cmu.edu)
+
+	* sed.c (execute_program, match_addr): caught more cases
+	that need to be sensitive to a missing \n at EOF.
+
 Fri May 21 00:39:22 1993  Tom Lord  (lord@unix8.andrew.cmu.edu)
 
 	* sed.c (execute_program): apply gaumondp's patch
