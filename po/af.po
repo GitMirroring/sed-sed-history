@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.9\n"
-"POT-Creation-Date: 2004-04-01 09:59+0200\n"
+"POT-Creation-Date: 2004-03-26 19:48+0100\n"
 "PO-Revision-Date: 2004-01-11 21:06+0000\n"
 "Last-Translator: Ysbeer <ysbeer@af.org.za>\n"
 "Language-Team: Afrikaans <i18n@af.org.za>\n"
@@ -158,7 +158,7 @@ msgstr "Kan nie etiket vir sprong na `%s' kry nie"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: Kan nie %s lees nie: %s\n"
 
-#: sed/execute.c:685
+#: sed/execute.c:685 lib/utils.c:196
 #, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Kon nie tydelike lêer %s oopmaak nie: %s"
@@ -341,14 +341,9 @@ msgid "cannot remove %s: %s"
 msgstr "%s: Kan nie %s lees nie: %s\n"
 
 #: lib/utils.c:143
-#, fuzzy, c-format
-msgid "couldn't open file %s: %s"
+#, c-format
+msgid "Couldn't open file %s: %s"
 msgstr "Kon nie die lêer %s oopmaak nie: %s"
-
-#: lib/utils.c:196
-#, fuzzy, c-format
-msgid "couldn't open temporary file %s: %s"
-msgstr "Kon nie tydelike lêer %s oopmaak nie: %s"
 
 #: lib/utils.c:220
 #, c-format
@@ -362,28 +357,10 @@ msgstr[1] "kon nie %d items na %s skryf nie: %s"
 msgid "read error on %s: %s"
 msgstr "leesfout op %s: %s"
 
-#: lib/utils.c:263
-#, fuzzy, c-format
-msgid "couldn't flush %s: %s"
-msgstr "Kon nie die lêer %s oopmaak nie: %s"
-
-#: lib/utils.c:314
-#, fuzzy, c-format
-msgid "couldn't close %s: %s"
-msgstr "Kon nie die lêer %s oopmaak nie: %s"
-
 #: lib/utils.c:341
 #, fuzzy, c-format
 msgid "cannot rename %s: %s"
 msgstr "%s: Kan nie %s lees nie: %s\n"
-
-#: lib/utils.c:354
-msgid "couldn't allocate memory"
-msgstr ""
-
-#: lib/utils.c:383
-msgid "couldn't re-allocate memory"
-msgstr ""
 
 #: lib/regcomp.c:150
 msgid "Success"

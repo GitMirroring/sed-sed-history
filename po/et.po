@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.8\n"
-"POT-Creation-Date: 2004-04-01 09:59+0200\n"
+"POT-Creation-Date: 2004-03-26 19:48+0100\n"
 "PO-Revision-Date: 2003-10-24 19:39+0300\n"
 "Last-Translator: Toomas Soome <Toomas.Soome@microlink.ee>\n"
 "Language-Team: Estonian <et@li.org>\n"
@@ -157,7 +157,7 @@ msgstr "Ei leia märgendit, et hüpata kohale `%s'"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: ei saa lugeda %s: %s\n"
 
-#: sed/execute.c:685
+#: sed/execute.c:685 lib/utils.c:196
 #, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Ajutist faili %s ei saa avada: %s"
@@ -338,14 +338,9 @@ msgid "cannot remove %s: %s"
 msgstr "%s: ei saa lugeda %s: %s\n"
 
 #: lib/utils.c:143
-#, fuzzy, c-format
-msgid "couldn't open file %s: %s"
+#, c-format
+msgid "Couldn't open file %s: %s"
 msgstr "Faili %s ei saa avada: %s"
-
-#: lib/utils.c:196
-#, fuzzy, c-format
-msgid "couldn't open temporary file %s: %s"
-msgstr "Ajutist faili %s ei saa avada: %s"
 
 #: lib/utils.c:220
 #, c-format
@@ -359,28 +354,10 @@ msgstr[1] "%d elemendi faili %s kirjutamine ebaõnnestus: %s"
 msgid "read error on %s: %s"
 msgstr "lugemisviga %s: %s"
 
-#: lib/utils.c:263
-#, fuzzy, c-format
-msgid "couldn't flush %s: %s"
-msgstr "Faili %s ei saa avada: %s"
-
-#: lib/utils.c:314
-#, fuzzy, c-format
-msgid "couldn't close %s: %s"
-msgstr "Faili %s ei saa avada: %s"
-
 #: lib/utils.c:341
 #, fuzzy, c-format
 msgid "cannot rename %s: %s"
 msgstr "%s: ei saa lugeda %s: %s\n"
-
-#: lib/utils.c:354
-msgid "couldn't allocate memory"
-msgstr ""
-
-#: lib/utils.c:383
-msgid "couldn't re-allocate memory"
-msgstr ""
 
 #: lib/regcomp.c:150
 msgid "Success"

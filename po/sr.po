@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.9\n"
-"POT-Creation-Date: 2004-04-01 09:59+0200\n"
+"POT-Creation-Date: 2004-03-26 19:48+0100\n"
 "PO-Revision-Date: 2004-01-13 22:51-0500\n"
 "Last-Translator: Aleksandar Jelenak <jelenak@netlinkplus.net>\n"
 "Language-Team: Serbian <sr@li.org>\n"
@@ -159,7 +159,7 @@ msgstr "Не могу да нађем ознаку за скок на „%s“"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: не може читати  %s: %s\n"
 
-#: sed/execute.c:685
+#: sed/execute.c:685 lib/utils.c:196
 #, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Не могу отворити привремену датотеку %s: %s"
@@ -340,14 +340,9 @@ msgid "cannot remove %s: %s"
 msgstr "%s: не може читати  %s: %s\n"
 
 #: lib/utils.c:143
-#, fuzzy, c-format
-msgid "couldn't open file %s: %s"
+#, c-format
+msgid "Couldn't open file %s: %s"
 msgstr "Не може се отворити датотека %s: %s"
-
-#: lib/utils.c:196
-#, fuzzy, c-format
-msgid "couldn't open temporary file %s: %s"
-msgstr "Не могу отворити привремену датотеку %s: %s"
 
 #: lib/utils.c:220
 #, c-format
@@ -362,28 +357,10 @@ msgstr[2] "неуспешан запис %d ставки на %s: %s"
 msgid "read error on %s: %s"
 msgstr "грешка учитавања на %s: %s"
 
-#: lib/utils.c:263
-#, fuzzy, c-format
-msgid "couldn't flush %s: %s"
-msgstr "Не може се отворити датотека %s: %s"
-
-#: lib/utils.c:314
-#, fuzzy, c-format
-msgid "couldn't close %s: %s"
-msgstr "Не може се отворити датотека %s: %s"
-
 #: lib/utils.c:341
 #, fuzzy, c-format
 msgid "cannot rename %s: %s"
 msgstr "%s: не може читати  %s: %s\n"
-
-#: lib/utils.c:354
-msgid "couldn't allocate memory"
-msgstr ""
-
-#: lib/utils.c:383
-msgid "couldn't re-allocate memory"
-msgstr ""
 
 #: lib/regcomp.c:150
 msgid "Success"

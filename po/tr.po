@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.7\n"
-"POT-Creation-Date: 2004-04-01 09:59+0200\n"
+"POT-Creation-Date: 2004-03-26 19:48+0100\n"
 "PO-Revision-Date: 2003-07-12 13:05+0300\n"
 "Last-Translator: Deniz Akkus Kanca <deniz@arayan.com>\n"
 "Language-Team: Turkish <gnu-tr-u12a@lists.sourceforge.net>\n"
@@ -158,7 +158,7 @@ msgstr "`%s'e atlamak için etiket bulunamıyor"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: %s okunamıyor: %s\n"
 
-#: sed/execute.c:685
+#: sed/execute.c:685 lib/utils.c:196
 #, fuzzy, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "%s dosyası açılamadı: %s"
@@ -340,13 +340,8 @@ msgid "cannot remove %s: %s"
 msgstr "%s: %s okunamıyor: %s\n"
 
 #: lib/utils.c:143
-#, fuzzy, c-format
-msgid "couldn't open file %s: %s"
-msgstr "%s dosyası açılamadı: %s"
-
-#: lib/utils.c:196
-#, fuzzy, c-format
-msgid "couldn't open temporary file %s: %s"
+#, c-format
+msgid "Couldn't open file %s: %s"
 msgstr "%s dosyası açılamadı: %s"
 
 #: lib/utils.c:220
@@ -361,28 +356,10 @@ msgstr[1] "%d sayıda öğe %s'e yazılamadı: %s"
 msgid "read error on %s: %s"
 msgstr "%s'de okuma hatası: %s"
 
-#: lib/utils.c:263
-#, fuzzy, c-format
-msgid "couldn't flush %s: %s"
-msgstr "%s dosyası açılamadı: %s"
-
-#: lib/utils.c:314
-#, fuzzy, c-format
-msgid "couldn't close %s: %s"
-msgstr "%s dosyası açılamadı: %s"
-
 #: lib/utils.c:341
 #, fuzzy, c-format
 msgid "cannot rename %s: %s"
 msgstr "%s: %s okunamıyor: %s\n"
-
-#: lib/utils.c:354
-msgid "couldn't allocate memory"
-msgstr ""
-
-#: lib/utils.c:383
-msgid "couldn't re-allocate memory"
-msgstr ""
 
 #: lib/regcomp.c:150
 msgid "Success"

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: GNU sed 4.0.8\n"
-"POT-Creation-Date: 2004-04-01 09:59+0200\n"
+"POT-Creation-Date: 2004-03-26 19:48+0100\n"
 "PO-Revision-Date: 2003-10-25 17:22+0200\n"
 "Last-Translator: Marcel Telka <marcel@telka.sk>\n"
 "Language-Team: Slovak <sk-i18n@lists.linux.sk>\n"
@@ -158,7 +158,7 @@ msgstr "Návestie pre skok na `%s' nie je možné nájsť?"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: %s nie je možné čítať: %s\n"
 
-#: sed/execute.c:685
+#: sed/execute.c:685 lib/utils.c:196
 #, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Nebolo možné otvoriť dočasný súbor %s: %s"
@@ -342,14 +342,9 @@ msgid "cannot remove %s: %s"
 msgstr "%s: %s nie je možné čítať: %s\n"
 
 #: lib/utils.c:143
-#, fuzzy, c-format
-msgid "couldn't open file %s: %s"
+#, c-format
+msgid "Couldn't open file %s: %s"
 msgstr "Nebolo možné otvoriť súbor %s: %s"
-
-#: lib/utils.c:196
-#, fuzzy, c-format
-msgid "couldn't open temporary file %s: %s"
-msgstr "Nebolo možné otvoriť dočasný súbor %s: %s"
 
 #: lib/utils.c:220
 #, c-format
@@ -364,28 +359,10 @@ msgstr[2] "nebolo možné zapísať %d položky do %s: %s"
 msgid "read error on %s: %s"
 msgstr "chyba pri čítaní z %s: %s"
 
-#: lib/utils.c:263
-#, fuzzy, c-format
-msgid "couldn't flush %s: %s"
-msgstr "Nebolo možné otvoriť súbor %s: %s"
-
-#: lib/utils.c:314
-#, fuzzy, c-format
-msgid "couldn't close %s: %s"
-msgstr "Nebolo možné otvoriť súbor %s: %s"
-
 #: lib/utils.c:341
 #, fuzzy, c-format
 msgid "cannot rename %s: %s"
 msgstr "%s: %s nie je možné čítať: %s\n"
-
-#: lib/utils.c:354
-msgid "couldn't allocate memory"
-msgstr ""
-
-#: lib/utils.c:383
-msgid "couldn't re-allocate memory"
-msgstr ""
 
 #: lib/regcomp.c:150
 msgid "Success"

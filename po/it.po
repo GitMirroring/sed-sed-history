@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0a\n"
-"POT-Creation-Date: 2004-04-01 09:59+0200\n"
+"POT-Creation-Date: 2004-03-26 19:48+0100\n"
 "PO-Revision-Date: 2002-11-26 12:44+0100\n"
 "Last-Translator: Paolo Bonzini <bonzini@gnu.org>\n"
 "Language-Team: Italian <tp@lists.linux.it>\n"
@@ -17,38 +17,45 @@ msgstr ""
 
 # sed/compile.c:166
 #: sed/compile.c:162
+#, fuzzy
 msgid "multiple `!'s"
 msgstr "`!' multipli"
 
 # sed/compile.c:167
 #: sed/compile.c:163
+#, fuzzy
 msgid "unexpected `,'"
 msgstr "`,' inattesa"
 
 # sed/compile.c:169
 #: sed/compile.c:164
+#, fuzzy
 msgid "invalid usage of +N or ~N as first address"
-msgstr "impossibile usare +N o ~N come primo indirizzo"
+msgstr "Impossibile usare +N o ~N come primo indirizzo"
 
 # sed/compile.c:170
 #: sed/compile.c:165
+#, fuzzy
 msgid "unmatched `{'"
 msgstr "`{' non bilanciata"
 
 # sed/compile.c:171
 #: sed/compile.c:166
+#, fuzzy
 msgid "unexpected `}'"
 msgstr "`}' inattesa"
 
 # sed/compile.c:172
 #: sed/compile.c:167
+#, fuzzy
 msgid "extra characters after command"
-msgstr "ci sono altri caratteri dopo il comando"
+msgstr "Ci sono altri caratteri dopo il comando"
 
 # sed/compile.c:173
 #: sed/compile.c:168
+#, fuzzy
 msgid "expected \\ after `a', `c' or `i'"
-msgstr "atteso \\ dopo `a', `c' o `i'"
+msgstr "Atteso \\ dopo `a', `c' o `i'"
 
 # sed/compile.c:174
 #: sed/compile.c:169
@@ -62,38 +69,45 @@ msgstr ": non accetta indirizzi"
 
 # sed/compile.c:176
 #: sed/compile.c:171
+#, fuzzy
 msgid "comments don't accept any addresses"
-msgstr "i commenti non accettano indirizzi"
+msgstr "I commenti non accettano indirizzi"
 
 # sed/compile.c:177
 #: sed/compile.c:172
+#, fuzzy
 msgid "missing command"
-msgstr "manca il comando"
+msgstr "Manca il comando"
 
 # sed/compile.c:178
 #: sed/compile.c:173
+#, fuzzy
 msgid "command only uses one address"
-msgstr "il comando usa solo un indirizzo"
+msgstr "Il comando usa solo un indirizzo"
 
 # sed/compile.c:179
 #: sed/compile.c:174
+#, fuzzy
 msgid "unterminated address regex"
-msgstr "indirizzo della regex non terminato"
+msgstr "Indirizzo della regex non terminato"
 
 # sed/compile.c:180
 #: sed/compile.c:175
+#, fuzzy
 msgid "unterminated `s' command"
-msgstr "comando `s' non terminato"
+msgstr "Comando `s' non terminato"
 
 # sed/compile.c:181
 #: sed/compile.c:176
+#, fuzzy
 msgid "unterminated `y' command"
-msgstr "comando `y' non terminato"
+msgstr "Comando `y' non terminato"
 
 # sed/compile.c:182
 #: sed/compile.c:177
+#, fuzzy
 msgid "unknown option to `s'"
-msgstr "opzione di `s' sconosciuta"
+msgstr "Opzione di `s' sconosciuta"
 
 # sed/compile.c:183
 #: sed/compile.c:178
@@ -170,7 +184,7 @@ msgid "%s: can't read %s: %s\n"
 msgstr "%s: impossibile leggere %s: %s\n"
 
 # lib/utils.c:131
-#: sed/execute.c:685
+#: sed/execute.c:685 lib/utils.c:196
 #, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Impossibile aprire il file temporaneo %s: %s"
@@ -393,29 +407,23 @@ msgstr ""
 
 # sed/execute.c:516
 #: lib/utils.c:98 lib/utils.c:336
-#, c-format
+#, fuzzy, c-format
 msgid "cannot remove %s: %s"
-msgstr "impossibile eliminare %s: %s"
+msgstr "%s: impossibile leggere %s: %s\n"
 
 # lib/utils.c:131
 #: lib/utils.c:143
 #, c-format
-msgid "couldn't open file %s: %s"
-msgstr "impossibile aprire il file %s: %s"
-
-# lib/utils.c:131
-#: lib/utils.c:196
-#, c-format
-msgid "couldn't open temporary file %s: %s"
-msgstr "impossibile aprire il file temporaneo %s: %s"
+msgid "Couldn't open file %s: %s"
+msgstr "Impossibile aprire il file %s: %s"
 
 # lib/utils.c:161
 #: lib/utils.c:220
 #, c-format
 msgid "couldn't write %d item to %s: %s"
 msgid_plural "couldn't write %d items to %s: %s"
-msgstr[0] "impossibile scrivere %d elemento su %s: %s"
-msgstr[1] "impossibile scrivere %d elementi su %s: %s"
+msgstr[0] "Impossibile scrivere %d elemento su %s: %s"
+msgstr[1] "Impossibile scrivere %d elementi su %s: %s"
 
 # lib/utils.c:176
 #: lib/utils.c:235 lib/utils.c:251
@@ -423,31 +431,11 @@ msgstr[1] "impossibile scrivere %d elementi su %s: %s"
 msgid "read error on %s: %s"
 msgstr "errore di lettura su %s: %s"
 
-# lib/utils.c:131
-#: lib/utils.c:263
-#, c-format
-msgid "couldn't flush %s: %s"
-msgstr "impossibile scrivere sul file %s: %s"
-
-# lib/utils.c:131
-#: lib/utils.c:314
-#, c-format
-msgid "couldn't close %s: %s"
-msgstr "impossibile aprire il file %s: %s"
-
 # sed/execute.c:516
 #: lib/utils.c:341
-#, c-format
+#, fuzzy, c-format
 msgid "cannot rename %s: %s"
-msgstr "impossibile rinominare %s: %s"
-
-#: lib/utils.c:354
-msgid "couldn't allocate memory"
-msgstr "impossibile allocare memoria"
-
-#: lib/utils.c:383
-msgid "couldn't re-allocate memory"
-msgstr "impossibile riallocare memoria"
+msgstr "%s: impossibile leggere %s: %s\n"
 
 # lib/regcomp.c:179
 #: lib/regcomp.c:150

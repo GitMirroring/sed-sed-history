@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed-4.0.5\n"
-"POT-Creation-Date: 2004-04-01 09:59+0200\n"
+"POT-Creation-Date: 2004-03-26 19:48+0100\n"
 "PO-Revision-Date: 2003-01-15 18:51+0200\n"
 "Last-Translator: Andrew W. Nosenko <awn@bcs.zp.ua>\n"
 "Language-Team: Russian <ru@li.org>\n"
@@ -159,7 +159,7 @@ msgstr "Не найдена метка для перехода к `%s'"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: ошибка чтения %s: %s\n"
 
-#: sed/execute.c:685
+#: sed/execute.c:685 lib/utils.c:196
 #, fuzzy, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Не удалось открыть файл %s: %s"
@@ -334,13 +334,8 @@ msgid "cannot remove %s: %s"
 msgstr "%s: ошибка чтения %s: %s\n"
 
 #: lib/utils.c:143
-#, fuzzy, c-format
-msgid "couldn't open file %s: %s"
-msgstr "Не удалось открыть файл %s: %s"
-
-#: lib/utils.c:196
-#, fuzzy, c-format
-msgid "couldn't open temporary file %s: %s"
+#, c-format
+msgid "Couldn't open file %s: %s"
 msgstr "Не удалось открыть файл %s: %s"
 
 #: lib/utils.c:220
@@ -356,28 +351,10 @@ msgstr[2] "не удалось записать %d элементов в %s: %s"
 msgid "read error on %s: %s"
 msgstr "ошибка чтения %s: %s"
 
-#: lib/utils.c:263
-#, fuzzy, c-format
-msgid "couldn't flush %s: %s"
-msgstr "Не удалось открыть файл %s: %s"
-
-#: lib/utils.c:314
-#, fuzzy, c-format
-msgid "couldn't close %s: %s"
-msgstr "Не удалось открыть файл %s: %s"
-
 #: lib/utils.c:341
 #, fuzzy, c-format
 msgid "cannot rename %s: %s"
 msgstr "%s: ошибка чтения %s: %s\n"
-
-#: lib/utils.c:354
-msgid "couldn't allocate memory"
-msgstr ""
-
-#: lib/utils.c:383
-msgid "couldn't re-allocate memory"
-msgstr ""
 
 #: lib/regcomp.c:150
 msgid "Success"

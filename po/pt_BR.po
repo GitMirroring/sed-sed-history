@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 4.0.1\n"
-"POT-Creation-Date: 2004-04-01 09:59+0200\n"
+"POT-Creation-Date: 2004-03-26 19:48+0100\n"
 "PO-Revision-Date: 2002-11-08 17:44-0300\n"
 "Last-Translator: Aurélio Marinho Jargas <aurelio@verde666.org>\n"
 "Language-Team: Brazilian Portuguese <ldp-br@bazar.conectiva.com.br>\n"
@@ -160,7 +160,7 @@ msgstr "Não foi possível encontrar a marcação `%s'"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s: não foi possível ler %s: %s\n"
 
-#: sed/execute.c:685
+#: sed/execute.c:685 lib/utils.c:196
 #, fuzzy, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "Não foi possível abrir o arquivo %s: %s"
@@ -341,13 +341,8 @@ msgid "cannot remove %s: %s"
 msgstr "%s: não foi possível ler %s: %s\n"
 
 #: lib/utils.c:143
-#, fuzzy, c-format
-msgid "couldn't open file %s: %s"
-msgstr "Não foi possível abrir o arquivo %s: %s"
-
-#: lib/utils.c:196
-#, fuzzy, c-format
-msgid "couldn't open temporary file %s: %s"
+#, c-format
+msgid "Couldn't open file %s: %s"
 msgstr "Não foi possível abrir o arquivo %s: %s"
 
 #: lib/utils.c:220
@@ -362,28 +357,10 @@ msgstr[1] "não foi possível escrever %d items para %s: %s"
 msgid "read error on %s: %s"
 msgstr "erro de leitura em %s: %s"
 
-#: lib/utils.c:263
-#, fuzzy, c-format
-msgid "couldn't flush %s: %s"
-msgstr "Não foi possível abrir o arquivo %s: %s"
-
-#: lib/utils.c:314
-#, fuzzy, c-format
-msgid "couldn't close %s: %s"
-msgstr "Não foi possível abrir o arquivo %s: %s"
-
 #: lib/utils.c:341
 #, fuzzy, c-format
 msgid "cannot rename %s: %s"
 msgstr "%s: não foi possível ler %s: %s\n"
-
-#: lib/utils.c:354
-msgid "couldn't allocate memory"
-msgstr ""
-
-#: lib/utils.c:383
-msgid "couldn't re-allocate memory"
-msgstr ""
 
 #: lib/regcomp.c:150
 msgid "Success"

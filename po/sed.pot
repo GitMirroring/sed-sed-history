@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2004-04-01 09:59+0200\n"
+"POT-Creation-Date: 2004-03-26 19:48+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -142,7 +142,7 @@ msgstr ""
 msgid "%s: can't read %s: %s\n"
 msgstr ""
 
-#: sed/execute.c:685
+#: sed/execute.c:685 lib/utils.c:196
 #, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr ""
@@ -311,12 +311,7 @@ msgstr ""
 
 #: lib/utils.c:143
 #, c-format
-msgid "couldn't open file %s: %s"
-msgstr ""
-
-#: lib/utils.c:196
-#, c-format
-msgid "couldn't open temporary file %s: %s"
+msgid "Couldn't open file %s: %s"
 msgstr ""
 
 #: lib/utils.c:220
@@ -331,27 +326,9 @@ msgstr[1] ""
 msgid "read error on %s: %s"
 msgstr ""
 
-#: lib/utils.c:263
-#, c-format
-msgid "couldn't flush %s: %s"
-msgstr ""
-
-#: lib/utils.c:314
-#, c-format
-msgid "couldn't close %s: %s"
-msgstr ""
-
 #: lib/utils.c:341
 #, c-format
 msgid "cannot rename %s: %s"
-msgstr ""
-
-#: lib/utils.c:354
-msgid "couldn't allocate memory"
-msgstr ""
-
-#: lib/utils.c:383
-msgid "couldn't re-allocate memory"
 msgstr ""
 
 #: lib/regcomp.c:150

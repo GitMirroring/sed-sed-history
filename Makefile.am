@@ -1,7 +1,7 @@
 ## Process this file with automake to produce Makefile.in
 
 # Automake requirements
-AUTOMAKE_OPTIONS = gnits 1.8
+AUTOMAKE_OPTIONS = gnu 1.8
 ACLOCAL_AMFLAGS = -I config
 
 PACKAGE = sed
@@ -25,6 +25,6 @@ update-regex:
 	  wget -O regcomp.c "$$BASEURL/regcomp.c?$$QUERY" && \
 	  wget -O regexec.c "$$BASEURL/regexec.c?$$QUERY" && \
 	  wget -O regex.c "$$BASEURL/regex.c?$$QUERY" && \
-	  wget -O regex.h "$$BASEURL/regex.h?$$QUERY" && \
+	  wget -O regex_.h "$$BASEURL/regex.h?$$QUERY" && \
 	  wget -O regex_internal.c "$$BASEURL/regex_internal.c?$$QUERY" && \
 	  wget -O regex_internal.h "$$BASEURL/regex_internal.h?$$QUERY"

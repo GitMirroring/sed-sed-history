@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sed 3.02.80\n"
-"POT-Creation-Date: 2004-04-01 09:59+0200\n"
+"POT-Creation-Date: 2004-03-26 19:48+0100\n"
 "PO-Revision-Date: 2001-08-04 20:37+0300\n"
 "Last-Translator: Eli Zaretskii <eliz@gnu.org>\n"
 "Language-Team: Hebrew <eliz@gnu.org>\n"
@@ -155,7 +155,7 @@ msgstr "האצמנ אל `%s' הציפק תיוות"
 msgid "%s: can't read %s: %s\n"
 msgstr "%s תינכתב %s תאירקב (%s) האיגש\n"
 
-#: sed/execute.c:685
+#: sed/execute.c:685 lib/utils.c:196
 #, fuzzy, c-format
 msgid "Couldn't open temporary file %s: %s"
 msgstr "%s ץבוק תחיתפב הלקת"
@@ -330,12 +330,7 @@ msgstr "%s תינכתב %s תאירקב (%s) האיגש\n"
 
 #: lib/utils.c:143
 #, fuzzy, c-format
-msgid "couldn't open file %s: %s"
-msgstr "%s ץבוק תחיתפב הלקת"
-
-#: lib/utils.c:196
-#, fuzzy, c-format
-msgid "couldn't open temporary file %s: %s"
+msgid "Couldn't open file %s: %s"
 msgstr "%s ץבוק תחיתפב הלקת"
 
 #: lib/utils.c:220
@@ -350,28 +345,10 @@ msgstr[1] "טלפהמ םיקלח %d לש %s-ל הביתכב (%s) הלקת"
 msgid "read error on %s: %s"
 msgstr "%s תאירקב (%s) הלקת"
 
-#: lib/utils.c:263
-#, fuzzy, c-format
-msgid "couldn't flush %s: %s"
-msgstr "%s ץבוק תחיתפב הלקת"
-
-#: lib/utils.c:314
-#, fuzzy, c-format
-msgid "couldn't close %s: %s"
-msgstr "%s ץבוק תחיתפב הלקת"
-
 #: lib/utils.c:341
 #, fuzzy, c-format
 msgid "cannot rename %s: %s"
 msgstr "%s תינכתב %s תאירקב (%s) האיגש\n"
-
-#: lib/utils.c:354
-msgid "couldn't allocate memory"
-msgstr ""
-
-#: lib/utils.c:383
-msgid "couldn't re-allocate memory"
-msgstr ""
 
 #: lib/regcomp.c:150
 msgid "Success"

@@ -63,7 +63,7 @@
 # include <libintl.h>
 #else
 # define gettext(msgid) (msgid)
-# define ngettext(sing, plur, n) ((n) == 1 ? (sing) : (plur))
+# define ngettext(n, sing, plur) ((n) == 1 ? (sing) : (plur))
 #endif
 #define _(String) gettext(String)
 
